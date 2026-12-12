@@ -357,8 +357,6 @@ npm run check:content
 
 **검증기의 한계**: `blank` 정답 노출은 **문자열 일치만** 본다. 정답이 "체크카드"인데 다른 보기에 "직불카드"가 있는 식으로 의미로 답이 드러나는 경우는 잡지 못한다. 작성 후 세트 전체를 읽으며 눈으로 확인하는 절차가 여전히 필요하다.
 
-형식 정의와 설계 배경: `docs/superpowers/specs/2026-08-09-quiz-design.md`
-
 ## 주요 참고사항
 
 ### TypeScript 설정
@@ -486,7 +484,7 @@ SITE_URL=https://investment.advenoh.pe.kr # SEO/사이트맵 생성에 사용 (�
    - **Step 1: PRD 작성** — `docs/start/`에 PRD(기획 문서)를 작성하여 목차, 논의사항 등을 정리
    - **Step 2: 초안 작성** — PRD 기반으로 `docs/start/{slug}/index.md` 형태로 블로그 초안을 작성. 이 단계에서는 `contents/`에 직접 넣지 않는다
    - **Step 3: 리뷰 완료** — 사용자가 리뷰 완료 후 `docs/merge_ready/{slug}/index.md`로 이동. `docs/start/`에는 아직 작업 중인 초안만 남긴다
-   - **Step 4: 최종 반영** — `docs/merge_ready/`에서 `contents/{category}/{slug}/index.md`로 이동. 완료된 PRD는 `docs/done/`으로 이동
+   - **Step 4: 최종 반영** — `docs/merge_ready/`에서 `contents/{category}/{slug}/index.md`로 이동. 완료된 PRD는 지운다
    - `npm run dev` 재시작 또는 빌드를 실행하여 JSON 데이터 재생성
 
 2. **컴포넌트 추가**:

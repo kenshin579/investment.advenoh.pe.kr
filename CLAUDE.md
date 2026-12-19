@@ -102,7 +102,7 @@ await mcp_playwright.fill({ selector: 'input[type="search"]', value: '투자' })
 - **Next.js 정적 생성** (`src/app/`):
   - 모든 페이지가 빌드 시점에 HTML로 사전 렌더링
   - 서버 사이드 런타임 불필요
-  - CDN/정적 호스팅(Netlify)으로 배포
+  - Cloudflare Workers 정적 자산으로 배포 (`.github/workflows/deploy.yml`, `wrangler.jsonc`)
 
 - **빌드 출력** (`out/`):
   - 모든 페이지의 정적 HTML 파일
@@ -508,7 +508,7 @@ SITE_URL=https://investment.advenoh.pe.kr # SEO/사이트맵 생성에 사용 (�
 
 6. **배포**:
    - main 브랜치에 push
-   - CI/CD가 자동으로 빌드 후 Netlify에 배포
+   - GitHub Actions(`.github/workflows/deploy.yml`)가 자동으로 빌드 후 Cloudflare Workers에 배포 (`wrangler deploy`, secret `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`)
 
 ## 공통 작업
 

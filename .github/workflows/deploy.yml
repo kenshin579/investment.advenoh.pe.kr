@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # 이 저장소는 package-lock.json 을 커밋하지 않아서(.gitignore) Netlify 처럼 npm install 로 설치한다
+      # 이 저장소는 package-lock.json 을 커밋하지 않아서(.gitignore) npm ci 대신 npm install 로 설치한다
       - run: npm install --legacy-peer-deps --no-audit --no-fund
       - run: npm run build
       # public/ 은 빌드 때 만들어지는 폴더라 Cloudflare 설정 파일은 cloudflare/ 에 두고 여기서 복사한다

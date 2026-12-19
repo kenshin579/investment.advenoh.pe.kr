@@ -39,8 +39,7 @@ const nextConfig: NextConfig = {
   generateEtags: false,
 
   // NOTE: headers는 static export (output: 'export')에서 적용되지 않음
-  // 보안 헤더 및 캐싱은 호스팅 서비스 (Netlify 등)에서 설정해야 함
-  // Netlify의 경우 netlify.toml 또는 _headers 파일에서 설정
+  // 헤더는 Cloudflare Workers 정적 자산이 읽는 cloudflare/_headers 에서 설정한다 (배포 때 out/ 으로 복사)
 };
 
 export default nextConfig;

@@ -36,24 +36,6 @@ npm run lint
 npm run test:performance
 ```
 
-### README 생성
-```bash
-# Docker를 사용하여 로컬에서 README.md 생성
-make generate-readme
-
-# Makefile 명령어 목록 확인
-make help
-```
-
-**요구사항**:
-- Docker가 설치되어 있고 실행 중이어야 한다
-- GitHub Actions와 동일한 Docker 이미지 사용 (`kenshin579/readme-generator:latest`)
-- `contents/` 디렉토리의 블로그 글 기반으로 README.md를 생성한다
-
-**에러 시나리오**:
-- **Docker 미설치**: Mac/Windows는 Docker Desktop, Linux는 Docker Engine 설치
-- **Docker 데몬 미실행**: Docker Desktop을 시작하거나 `sudo systemctl start docker` 실행
-
 ### Playwright 로컬 테스트
 `npm run start` 실행 후 MCP Playwright로 빌드를 검증한다:
 

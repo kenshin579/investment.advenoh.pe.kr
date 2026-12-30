@@ -1,0 +1,128 @@
+'use client'
+
+import { useEffect, useRef } from 'react';
+import { useTheme } from '@/components/theme-provider';
+import type { BlogHtmlHeading } from '@/lib/blog-html';
+
+interface BlogHtmlEmbedProps {
+  src: string;
+  title: string;
+  headings: BlogHtmlHeading[];
+}
+
+/**
+ * 글 폴더의 blog.html 을 본문처럼 보이게 끼워 넣는다.
+ *
+ * - 높이: 내용 높이에 맞춰 늘려 iframe 안에서 따로 스크롤되지 않게 한다
+ * - 테마: 블로그의 라이트/다크 값을 <html data-theme> 로 넘긴다
+ * - 글꼴: 블로그가 쓰는 글꼴 이름을 --font-sans 로 넘긴다
+ * - 목차: 보이지 않는 앵커 제목을 iframe 안 실제 제목 높이에 둔다. 목차는 이 앵커를 본다
+ * - 링크: #링크는 바깥 페이지를 스크롤하고, 그 밖의 링크는 바깥 창에서 연다
+ *
+ * blog.html 은 같은 오리진에서 서빙되므로 contentDocument 에 바로 접근한다.
+ */
+export function BlogHtmlEmbed({ src, title, headings }: BlogHtmlEmbedProps) {
+  const { theme } = useTheme();
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const anchorsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    let detach: (() => void) | undefined;
+    const onLoad = () => {
+      detach?.();
+      detach = attach(frame, Array.from(anchorsRef.current?.children ?? []) as HTMLElement[], theme);
+    };
+    frame.addEventListener('load', onLoad);
+
+    // 이 효과가 돌기 전에 이미 다 읽었을 수 있다
+    const doc = frame.contentDocument;
+    if (doc?.readyState === 'complete' && doc.location.href !== 'about:blank') onLoad();
+
+    return () => {
+      frame.removeEventListener('load', onLoad);
+      detach?.();
+    };
+  }, [src, theme]);
+
+  return (
+    <div className="not-prose relative">
+      {/* 자리를 잡기 전에는 맨 아래에 둔다. 위에 겹쳐 두면 목차가 마지막 항목을 현재 위치로 본다 */}
+      <div ref={anchorsRef} aria-hidden="true">
+        {headings.map(({ id, text, level }) => {
+          const Tag = level === 2 ? 'h2' : 'h3';
+          return (
+            <Tag
+              key={id}
+              id={id}
+              className="pointer-events-none absolute left-0 top-full h-px w-px scroll-mt-28 overflow-hidden opacity-0"
+            >
+              {text}
+            </Tag>
+          );
+        })}
+      </div>
+      {/* iframe 과 그 안 문서의 color-scheme 이 다르면 브라우저가 불투명한 배경을 칠한다 */}
+      <iframe
+        ref={frameRef}
+        src={src}
+        title={title}
+        className="block h-[85vh] w-full border-0 bg-transparent"
+        style={{ colorScheme: theme }}
+      />
+    </div>
+  );
+}
+
+/** 제목으로 갈 때 위에 남기는 여백. 앵커의 scroll-mt-28 과 같다 */
+const HEADING_OFFSET = 112;
+
+function attach(frame: HTMLIFrameElement, anchors: HTMLElement[], theme: string): () => void {
+  const doc = frame.contentDocument;
+  if (!doc?.body) return () => {};
+  const root = doc.documentElement;
+
+  root.setAttribute('data-theme', theme);
+  root.style.setProperty('--font-sans', getComputedStyle(document.body).fontFamily);
+
+  const sync = () => {
+    const height = Math.ceil(root.getBoundingClientRect().height);
+    if (height > 0 && frame.style.height !== `${height}px`) {
+      frame.style.height = `${height}px`;
+      root.style.overflow = 'hidden';
+    }
+    for (const anchor of anchors) {
+      const target = doc.getElementById(anchor.id);
+      if (target) anchor.style.top = `${Math.round(frame.offsetTop + target.getBoundingClientRect().top)}px`;
+    }
+  };
+
+  const observer = new ResizeObserver(sync);
+  observer.observe(root);
+  observer.observe(doc.body);
+  sync();
+
+  const onClick = (event: MouseEvent) => {
+    const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+    if (!link) return;
+    const href = link.getAttribute('href') ?? '';
+    if (!href.startsWith('#')) {
+      // iframe 안에서 다른 페이지가 열리지 않게 한다. 새 탭 지정(target)은 그대로 둔다
+      if (!link.target) link.target = '_top';
+      return;
+    }
+    const target = doc.getElementById(decodeURIComponent(href.slice(1)));
+    if (!target) return;
+    event.preventDefault();
+    const top = frame.getBoundingClientRect().top + target.getBoundingClientRect().top + window.scrollY - HEADING_OFFSET;
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
+  doc.addEventListener('click', onClick);
+
+  return () => {
+    observer.disconnect();
+    doc.removeEventListener('click', onClick);
+  };
+}

@@ -52,7 +52,7 @@ export function generateArticleSchema(post: BlogPost, baseUrl: string) {
     },
     "keywords": post.tags?.join(', ') || '',
     "articleSection": post.categories.join(', '),
-    "wordCount": post.content.split(/\s+/).length,
+    "wordCount": `${post.content} ${post.blogHtml?.text ?? ''}`.trim().split(/\s+/).length,
     "inLanguage": "ko-KR"
   };
 }

@@ -54,7 +54,8 @@ export function HomePageClient({ posts, categories }: HomePageClientProps) {
       filteredPosts = filteredPosts.filter(post =>
         post.title.toLowerCase().includes(searchLower) ||
         post.excerpt?.toLowerCase().includes(searchLower) ||
-        post.content?.toLowerCase().includes(searchLower)
+        post.content?.toLowerCase().includes(searchLower) ||
+        post.blogHtml?.text.toLowerCase().includes(searchLower)
       )
     }
 

@@ -4,6 +4,15 @@ import { buildEvent, type EventFrontMatter, type TimelineEvent } from './lib/tim
 import type { SeriesFile } from './lib/timeline/types';
 import { extractQuizBlocks } from '../src/lib/quiz';
 import { parseQuiz } from '../src/lib/quiz-parse';
+import {
+  BLOG_HTML_FILE,
+  blogHtmlToText,
+  buildBlogHtmlPage,
+  extractBlogHtmlHeadings,
+  hasBlogHtmlMarker,
+  splitAtBlogHtmlMarker,
+  type BlogHtmlHeading,
+} from '../src/lib/blog-html';
 
 interface MarkdownFrontMatter {
   title: string;
@@ -37,6 +46,7 @@ interface BlogPost {
   hasQuiz?: boolean;
   quizCount?: number;
   stub?: boolean;
+  blogHtml?: { src: string; headings: BlogHtmlHeading[]; text: string };
 }
 
 interface CategoryData {
@@ -200,6 +210,30 @@ function extractFirstImageFromMarkdown(content: string): string | null {
   return null;
 }
 
+/**
+ * 본문에 마커가 있는 글의 blog.html 을 {글주소}/blog/ 로 배포하고, 페이지가 쓸 정보를 돌려준다.
+ * 마커가 있는데 파일이 없는 경우는 npm run check:content 가 잡는다.
+ */
+async function publishBlogHtml(
+  folderPath: string,
+  articlePath: string,
+  markdown: string,
+): Promise<BlogPost['blogHtml']> {
+  if (!hasBlogHtmlMarker(markdown)) return undefined;
+
+  const html = await readFile(join(folderPath, BLOG_HTML_FILE), 'utf-8');
+  const siteUrl = process.env.SITE_URL || 'https://investment.advenoh.pe.kr';
+  const targetDir = join('public', articlePath, 'blog');
+  await mkdir(targetDir, { recursive: true });
+  await writeFile(join(targetDir, 'index.html'), buildBlogHtmlPage(html, articlePath, siteUrl), 'utf-8');
+
+  return {
+    src: `${articlePath}blog/`,
+    headings: extractBlogHtmlHeadings(html),
+    text: blogHtmlToText(html),
+  };
+}
+
 async function importMarkdownFiles(contentDir: string = 'contents'): Promise<BlogPost[]> {
   const posts: BlogPost[] = [];
 
@@ -228,10 +262,20 @@ async function importMarkdownFiles(contentDir: string = 'contents'): Promise<Blo
             const { frontMatter, content: markdownContent } = parseMarkdownFile(content);
 
             const slug = createSlug(folder);
-            const excerpt = extractExcerpt(markdownContent);
             const firstImage = extractFirstImageFromMarkdown(markdownContent);
 
             const finalCategory = frontMatter.category || category;
+
+            const blogHtml = await publishBlogHtml(
+              folderPath,
+              `/${finalCategory.toLowerCase()}/${slug}/`,
+              markdownContent,
+            );
+            // 본문이 blog.html 뿐이면 요약을 뽑을 마크다운이 없으므로 frontmatter 의 설명을 쓴다
+            const excerpt =
+              extractExcerpt(splitAtBlogHtmlMarker(markdownContent).join('\n').trim()) ||
+              frontMatter.description ||
+              '';
 
             let featuredImagePath = null;
             if (firstImage && !firstImage.startsWith('http')) {
@@ -242,7 +286,7 @@ async function importMarkdownFiles(contentDir: string = 'contents'): Promise<Blo
 
             // Calculate reading time
             const wordsPerMinute = 200;
-            const wordCount = markdownContent.split(/\s+/).length;
+            const wordCount = `${markdownContent} ${blogHtml?.text ?? ''}`.trim().split(/\s+/).length;
             const readingTime = Math.ceil(wordCount / wordsPerMinute);
 
             // 퀴즈: 빌드가 센 수와 페이지가 렌더한 수가 어긋나면 목록 숫자가 틀리므로
@@ -282,6 +326,7 @@ async function importMarkdownFiles(contentDir: string = 'contents'): Promise<Blo
               hasQuiz: quizCount > 0 || undefined,
               quizCount: quizCount || undefined,
               stub: frontMatter.stub === true,
+              blogHtml,
             };
 
             posts.push(blogPost);

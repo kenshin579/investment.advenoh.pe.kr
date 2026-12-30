@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주가는 금리, 원/달러 환율과 함께 읽는다</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#09090b);--ink:light-dark(#10223a,#eaf2fa);--soft:light-dark(#4a5d75,#a9bccf);
+--sky:light-dark(#4fb3e8,#134464);--pale:light-dark(#e4f3fc,#10273c);--line:light-dark(#c3d9e8,#2a4560);
+--board:light-dark(#ffffff,#09090b);--up:light-dark(#d9480f,#ff9a56);--down:light-dark(#1a5fb0,#7dbcff);--mark:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}html[data-framed]{background:none}
+body{margin:0;color:var(--ink);font:17px/1.7 var(--font-sans,"Apple SD Gothic Neo","Noto Sans KR",sans-serif);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,68px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin-inline:auto}
+/* 블로그 본문 칸에 들어가면 색 띠를 둥근 판으로 바꾸고 왼쪽을 바깥 글과 맞춘다 */
+[data-framed] .band{padding-inline:0;padding-block:clamp(28px,4vw,44px)}
+[data-framed] .sky,[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px);border-radius:16px}
+[data-framed] .pale+.sky{margin-top:24px}
+.sky{background:var(--sky)}.pale{background:var(--pale)}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.3;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px}
+p{margin:0 0 14px;max-width:42em}
+small,.t{font-size:14px;color:var(--soft)}
+.sky .t,.sky small{color:var(--ink)}
+.t{white-space:nowrap;font-weight:400}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.up{color:var(--up);font-weight:700}.dn{color:var(--down);font-weight:700}
+
+/* 칠판 */
+.board{background:var(--board);border:10px solid light-dark(#dfe6ea,#29405a);border-radius:10px;margin-top:26px;box-shadow:0 14px 0 -4px light-dark(#3a97ca,#0d3049)}
+.arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.arrows button{appearance:none;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:18px 6px 14px;display:grid;justify-items:center;gap:6px;border-radius:8px}
+.arrows button+button{border-left:1px solid var(--line)}
+.arrows button:hover{background:var(--pale)}
+.arrows b{font-size:clamp(19px,3vw,26px)}
+.arrows svg{height:clamp(110px,17vw,170px);width:auto;transition:transform .3s}
+.arrows [data-d="0"] svg{transform:rotate(180deg)}
+.arrows [data-d="1"]{--c:var(--up)}.arrows [data-d="0"]{--c:var(--down)}
+.arrows span{color:var(--c);font-weight:700}
+.arrows path{fill:var(--c)}
+@media(prefers-reduced-motion:reduce){.arrows svg{transition:none}}
+#out{border-top:1px solid var(--line);padding:20px clamp(16px,3vw,30px) 22px;min-height:230px}
+#out h2{font-size:clamp(21px,2.8vw,28px);margin-bottom:8px}
+#out p{margin-bottom:8px}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(24px,5vw,64px)}
+.chain{list-style:none;margin:8px 0 14px;padding:0}
+.chain li{position:relative;padding:9px 14px;background:var(--pale);border-radius:6px;margin-bottom:20px;max-width:26em}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:24px;bottom:-15px;border:7px solid transparent;border-top:9px solid var(--soft);border-bottom:0}
+.chain li:last-child{margin-bottom:0}
+.pale .chain li{background:var(--bg)}
+
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:start;vertical-align:top;padding:13px 14px 13px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;font-size:15px;color:var(--soft)}
+td:nth-child(-n+1){font-weight:700}
+.six td:nth-child(n+2):nth-child(-n+4){white-space:nowrap}
+.six small{display:block;font-weight:400;line-height:1.5}
+.six td:first-child{width:12.5em}
+.six .sep td{border-bottom:2px solid var(--ink);padding-top:26px;font-size:19px}
+
+.sig .sep td{border-bottom:2px solid var(--ink);padding-top:26px;font-size:19px}
+.sig td:first-child{width:15em}.sig td{width:auto}
+.sig small{display:block;font-weight:400;line-height:1.5}
+
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(18px,4vw,48px);margin:24px 0 20px}
+.figs div{border-top:3px solid var(--ink);padding-top:12px}
+.figs b{display:block;font-size:clamp(23px,3.2vw,40px);line-height:1.15;font-variant-numeric:tabular-nums}
+.figs i{font-style:normal;color:var(--mark)}
+
+.steps{margin:0;padding-left:1.3em;max-width:46em}.steps li{margin-bottom:10px;padding-left:.3em}.steps li::marker{font-weight:700}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:20px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.fork>*{padding:16px 20px}
+.fork .q{grid-column:1/-1;background:var(--sky);font-weight:700;font-size:19px;text-align:center}
+.fork>div+div{border-left:1px solid var(--line)}
+.fork .q+div{border-left:0}
+.fork p{margin:0 0 8px}
+.note{border:1px dashed var(--soft);border-radius:8px;padding:14px 18px;margin-top:20px;max-width:46em}
+.note p:last-child{margin:0}
+.tag{display:inline-block;font-size:14px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:4px;padding:0 8px;margin-right:6px}
+
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;font-family:inherit;font-size:14px;fill:var(--ink)}
+#chart{display:block;width:100%;height:360px;margin:16px 0 6px}
+
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 34px 15px 0;font-weight:500;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:24px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:28px}
+details p{padding:0 0 6px}
+
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,64px);margin:12px 0 0}
+.words div{border-top:1px solid var(--line);padding:12px 0}
+.words dt{font-weight:700}.words dd{margin:0}
+ul.src{padding-left:20px;margin:0}ul.src li{margin-bottom:6px;overflow-wrap:anywhere}
+
+@media(max-width:700px){
+.two,.words{grid-template-columns:minmax(0,1fr)}
+.figs{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}
+.stack td{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;font-size:14px;line-height:28px}
+.sig td:first-child{width:auto}
+.stack .sep td{display:block;border-bottom:0;padding-top:12px}.stack .sep td::before{content:none}
+.fork>*{padding:14px}
+.six tr:not(.sep){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+.six tr:not(.sep) td{display:block}.six td:first-child,.six td:last-child{grid-column:1/-1;width:auto}
+.six td::before{display:block;line-height:1.5}.six td:first-child::before,.six td:last-child::before{content:none}
+}
+</style>
+</head>
+<body>
+
+<section class="band sky"><div class="in">
+<p>주가가 움직인 것만 보면 이유를 알 수 없다. 금리와 원/달러 환율이 어느 쪽으로 움직였는지 함께 보면 원인이 드러난다. 화살표를 눌러 방향을 바꿔 보면 그 조합이 무슨 뜻인지 나온다.</p>
+<div class="board">
+<div class="arrows" id="arrows"></div>
+<div id="out" aria-live="polite"></div>
+</div>
+<p style="margin:26px 0 0"><small>원/달러는 1달러가 몇 원인지를 나타내는 환율이다(<a href="#dxy">달러 인덱스와는 다르다</a>). 오르면 달러가 비싸지고 원화가 싸진 것이다. 금리는 따로 적지 않으면 10년 만기 국채 금리다. 오건영의 매크로 강의 1강을 바탕으로 정리하고 실제 기록으로 보충했다.</small></p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="why">원리는 두 가지다</h2>
+<p>아래 두 가지만 이해하면 나머지 조합은 외우지 않아도 순서대로 따라갈 수 있다.</p>
+<div class="two">
+<div>
+<h3>금리는 돈의 값이다</h3>
+<p>물건값처럼 금리도 수요와 공급으로 정해진다. 돈을 빌리려는 쪽은 주로 기업이고, 돈을 내주는 쪽은 중앙은행과 은행이다.</p>
+<ol class="chain">
+<li>경기가 좋아서 기업이 투자를 늘린다</li>
+<li>돈을 빌리려는 사람이 많아진다</li>
+<li>돈의 값인 금리가 <span class="up">오른다</span></li>
+</ol>
+<p>반대로 중앙은행이 돈을 풀면 돈이 흔해져서 금리가 <span class="dn">내린다</span>.</p>
+</div>
+<div>
+<h3>달러의 힘은 미국의 금리와 성장에서 나온다</h3>
+<p>미국에 투자하려면 먼저 원화를 팔고 달러를 사야 한다. 그래서 미국이 매력 있을수록 달러를 찾는 사람이 는다.</p>
+<ol class="chain">
+<li>미국이 잘 성장하거나 이자를 더 준다</li>
+<li>미국에 투자하려고 달러를 산다</li>
+<li>원/달러 환율이 <span class="up">오른다</span></li>
+</ol>
+<p>다른 나라가 더 잘 성장하면 돈이 그쪽으로 가서 환율이 <span class="dn">내린다</span>. 다만 세계가 불안할 때는 성장과 상관없이 안전한 달러를 찾아서 환율이 오른다.</p>
+</div>
+</div>
+<div class="note"><h3>국채에 돈이 몰리면 왜 금리가 내리나</h3><p>돈을 빌리는 쪽에서 생각하면 쉽다. 서로 빌려주겠다고 하면 이자를 가장 적게 받겠다는 사람에게 빌리면 된다. 그래서 금리가 내린다. 아무도 빌려주지 않으려 하면 이자를 올려서라도 빌려야 한다.</p></div>
+<h3 id="dxy" style="margin-top:34px">원/달러 환율과 달러 인덱스는 다르다</h3>
+<p>원/달러 환율은 원화로 잰 달러의 값이다. 달러 인덱스는 유로, 엔, 파운드, 캐나다 달러, 스웨덴 크로나, 스위스 프랑의 여섯 통화로 잰 달러의 값이다. 유로의 비중이 57.6%로 가장 크고 원화는 들어 있지 않다. 그래서 둘은 함께 움직일 때가 많지만 늘 같지는 않다.</p>
+<table class="stack">
+<thead><tr><th>기간</th><th>달러 인덱스</th><th>원/달러 환율</th><th>읽는 법</th></tr></thead>
+<tbody>
+<tr><td data-l="기간">2021년 12월 30일 → 2022년 9월 30일</td><td data-l="달러 인덱스"><span>96.0 → 112.1 <span class="up">+17%</span></span></td><td data-l="원/달러 환율"><span>1,189 → 1,432원 <span class="up">+20%</span></span></td><td data-l="읽는 법">둘 다 크게 올랐다. 달러가 세계 어디서나 강했다</td></tr>
+<tr><td data-l="기간">2025년 6월 30일 → 12월 23일</td><td data-l="달러 인덱스"><span>96.9 → 97.9 <span class="up">+1%</span></span></td><td data-l="원/달러 환율"><span>1,354 → 1,481원 <span class="up">+9%</span></span></td><td data-l="읽는 법">환율만 크게 올랐다. 달러가 강했다기보다 원화가 약했다</td></tr>
+<tr><td data-l="기간">2026년 6월 30일 → 12월 24일</td><td data-l="달러 인덱스"><span>101.2 → 106.1 <span class="up">+5%</span></span></td><td data-l="원/달러 환율"><span>1,549 → 1,333원 <span class="dn">−14%</span></span></td><td data-l="읽는 법">서로 반대로 갔다. 달러가 강했지만 원화는 더 강했다</td></tr>
+</tbody></table>
+<p style="margin-top:18px">우리나라에서 투자할 때는 원/달러 환율을 먼저 본다. 환율이 왜 움직였는지 알고 싶을 때 달러 인덱스를 함께 놓으면, 달러 때문인지 원화 때문인지 가려낼 수 있다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="cases">여덟 가지 조합과 실제로 그랬던 때</h2>
+<p>주가, 금리, 원/달러 환율이 각각 오르거나 내리니 조합은 여덟 가지다. 긴축과 위기는 방향이 같아서 장면으로 나누면 아홉 개가 된다. 앞의 여섯을 먼저 익히고, 드물게 나타나는 뒤의 셋은 나중에 본다.</p>
+<table class="six stack">
+<thead><tr><th>원인</th><th>주가</th><th>금리</th><th>원/달러</th><th>왜 그렇게 움직이나</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div></section>
+
+<section class="band sky"><div class="in">
+<h2 id="steps">읽는 순서를 2022년으로 연습해 본다</h2>
+<div class="figs">
+<div>코스피<b>2,978 → 2,155</b></div>
+<div>10년 국채 금리<b>2.19 → 3.90%</b></div>
+<div>원/달러 환율<b>1,189 → 1,432원</b></div>
+</div>
+<ol class="steps">
+<li><b>기간을 정한다.</b> 하루하루는 방향이 자주 바뀐다. 몇 달에서 1년을 놓고 본다. 위 숫자는 2021년 12월과 2022년 9월의 것이다. 코스피와 원/달러 환율은 말일 값이고 금리는 월평균이다.</li>
+<li><b>세 가지의 방향을 적는다.</b> 주가는 내리고, 금리와 원/달러 환율은 올랐다.</li>
+<li><b>조합에서 원인 후보를 찾는다.</b> 연준의 긴축이거나, 우리나라에서 돈이 빠져나가는 위기다.</li>
+<li><b>다른 나라도 보고 후보를 좁힌다.</b> 미국 10년 금리도 1.5%에서 3.8%로 올랐다. 우리나라만의 일이 아니니 긴축이다.</li>
+<li><b>원인에 맞는 지표를 정해 따라간다.</b> 이때는 연준의 말과 미국의 물가를 먼저 본다. 물가가 오르는 속도가 느려지면 긴축이 끝나 간다는 뜻이다.</li>
+</ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="watch">원인을 알면 무엇을 볼지 정해진다</h2>
+<p>의사가 아픈 곳을 알아야 다음에도 그곳부터 살피는 것과 같다. 원인을 알았으면 볼 것을 고르고, 그것이 어떻게 되면 생각을 바꿀지 미리 정해 둔다. 아래와 같은 일이 없으면 지금 힘이 이어지는 것으로 본다.</p>
+<table class="stack sig">
+<thead><tr><th>볼 것</th><th>이렇게 되면</th><th>이런 뜻이다</th></tr></thead>
+<tbody>
+<tr class="sep"><td colspan="3">풀린 돈이 주가를 올릴 때</td></tr>
+<tr><td data-l="볼 것"><span>연준의 말</span></td><td data-l="이렇게 되면">돈을 덜 풀거나 금리를 올리겠다고 한다</td><td data-l="이런 뜻이다">주식으로 가던 돈이 줄어든다. 주가가 내리기 쉽다</td></tr>
+<tr><td data-l="볼 것"><span>미국 2년 국채 금리</span></td><td data-l="이렇게 되면">오르기 시작한다</td><td data-l="이런 뜻이다">연준이 곧 금리를 올릴 것으로 시장이 보고 있다</td></tr>
+<tr class="sep"><td colspan="3">미국의 성장이 주가를 올릴 때</td></tr>
+<tr><td data-l="볼 것"><span>ISM 제조업 지수<small>매달 첫 영업일 발표</small></span></td><td data-l="이렇게 되면">몇 달 이어서 내려가거나 50 아래로 떨어진다</td><td data-l="이런 뜻이다">공장의 경기가 식고 있다. 주가를 올리던 힘이 약해진다</td></tr>
+<tr><td data-l="볼 것"><span>미국 고용<small>매달 초 발표</small></span></td><td data-l="이렇게 되면">새 일자리가 크게 줄거나 실업률이 오른다</td><td data-l="이런 뜻이다">사람들이 쓸 돈이 줄어 성장이 식는다. 역시 주가에 나쁘다</td></tr>
+<tr class="sep"><td colspan="3">중국의 성장이 주가를 올릴 때</td></tr>
+<tr><td data-l="볼 것"><span>중국 지도부의 정책과 발언</span></td><td data-l="이렇게 되면">경기를 살리겠다던 말이 규제나 긴축으로 바뀐다</td><td data-l="이런 뜻이다">중국 성장을 기대하고 오른 주가가 힘을 잃는다</td></tr>
+<tr class="sep"><td colspan="3">연준의 긴축이 주가를 누를 때</td></tr>
+<tr><td data-l="볼 것"><span>미국 물가<small>매달 중순 발표</small></span></td><td data-l="이렇게 되면">물가가 오르는 속도가 몇 달 이어서 느려진다</td><td data-l="이런 뜻이다">금리를 더 올릴 까닭이 줄어든다. 내리던 주가가 멈추거나 오르기 쉽다</td></tr>
+<tr><td data-l="볼 것"><span>연준의 말</span></td><td data-l="이렇게 되면">금리를 그만 올리겠다고 한다</td><td data-l="이런 뜻이다">긴축이 끝나 간다</td></tr>
+<tr class="sep"><td colspan="3">경기 침체 걱정이 주가를 누를 때</td></tr>
+<tr><td data-l="볼 것"><span>우리나라 금리와 원/달러 환율</span></td><td data-l="이렇게 되면">내리던 금리가 갑자기 튀고 환율도 크게 오른다</td><td data-l="이런 뜻이다">돈이 빠져나가는 위기로 번지고 있다</td></tr>
+</tbody></table>
+<p style="margin-top:20px">그래서 늘 중요한 지표는 없다. ISM 제조업 지수도 미국의 성장이 시장을 이끌 때는 크게 흔들지만, 풀린 돈이 이끌 때는 나쁘게 나와도 시장이 꿈쩍하지 않기도 한다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="traps">외우면 틀리는 것</h2>
+<div class="two">
+<div><h3>“금리가 오르면 주가는 내린다”</h3><p>왜 오르는지에 달렸다. 경기가 좋아서 오르는 금리는 주가와 함께 오른다. 2017년이 그랬다. 중앙은행이 돈줄을 조여서 오르는 금리는 주가를 끌어내린다. 2022년이 그랬다.</p></div>
+<div><h3>“원/달러 환율이 오르면 나쁜 신호다”</h3><p>이 환율은 미국이 아주 좋을 때도 오르고, 세계가 불안할 때도 오른다. 주가가 함께 오르면 앞쪽, 주가가 내리면 뒤쪽이다. 주가가 내릴 때 환율이 오르는 일이 많아서, 달러를 조금 갖고 있으면 손실을 덜어 준다.</p></div>
+<div><h3>“방향이 같으면 원인도 같다”</h3><p>긴축과 위기는 화살표 방향이 똑같다. 긴축은 여러 달에 걸쳐 오르고 미국 금리도 함께 오른다. 위기는 짧은 기간에 튀고 우리나라 금리만 튄다. 1997년 외환위기 때 미국 금리는 오히려 내렸다.</p></div>
+<div><h3>“위기 때는 반드시 금리가 뛴다”</h3><p>2008년 8월 말부터 10월 24일까지 코스피는 36% 내리고 원/달러 환율은 31% 올랐다. 그런데 10년 국채 금리의 월평균은 5.9%에서 5.5%로 조금 내렸다. 한국은행이 10월에 기준금리를 내린 영향이 섞여 있다. 조합은 실마리일 뿐이라서 정책까지 함께 본다.</p></div>
+</div>
+<h3 style="margin-top:34px">나쁜 소식에 주가가 빠졌을 때 가려내는 법</h3>
+<p>북한이 미사일을 쏘아 코스피가 내렸다고 하자. 시장이 정말 전쟁을 걱정하는지는 주가로는 알 수 없고, 우리나라 국채 금리를 보면 알 수 있다.</p>
+<div class="fork">
+<div class="q">주가가 빠졌다. 우리나라 금리는?</div>
+<div><h3 class="dn">내린다</h3><p>기업이 불안해서 투자를 줄일 것이라고 보는 것이다. 돈을 빌리려는 사람이 줄어 금리가 내린다.</p><p><b>전쟁이 아니라 경기를 걱정하는 모습이다.</b></p></div>
+<div><h3 class="up">크게 뛴다</h3><p>전쟁이 날 나라에는 아무도 돈을 빌려주지 않으려 한다. 이자를 20% 준다고 해도 빌리기 어렵다.</p><p><b>진짜 위험을 걱정하는 모습이다.</b></p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="predict">같은 예측도 언제 확인하느냐에 따라 맞고 틀린다</h2>
+<p>2021년 1월 말에 “코스피는 오른다”고 말했다고 하자. 다섯 달 뒤에는 맞은 말이고, 열한 달 뒤에는 제자리고, 열일곱 달 뒤에는 틀린 말이다.</p>
+<svg id="chart" role="img" aria-label="2021년 1월 말을 100으로 놓은 코스피와 S&amp;P500 그래프. 코스피는 2021년 6월 말 10.8% 올랐고, 12월 말 제자리로 돌아왔고, 2022년 6월 말 21.6% 내렸다."></svg>
+<p><small>2021년 1월 29일을 100으로 놓은 주간 종가</small></p>
+<div class="two" style="margin-top:20px">
+<div><h3>평가할 기준이 없다</h3><p>야구 선수는 타율로 평가하지만, 예측은 기간을 정하지 않으면 맞았는지 틀렸는지 말할 수 없다. “미국 주식이 우리나라보다 낫다”는 말도 그렇다. 2021년 하반기에는 맞았지만, 2022년 1월 말부터 5월 말까지는 코스피가 0.8% 오르는 동안 S&amp;P500이 6.8% 내렸다.</p></div>
+<div><h3>생각하지 못한 일이 계속 생긴다</h3><p>주가지수는 전 세계에서 벌어지는 일이 모두 모인 결과다. 2022년 2월 초에 한 달 뒤를 내다본 사람도 2월 24일 러시아가 우크라이나를 침공할 줄은 알기 어려웠다. 환율은 두 나라를 함께 봐야 해서 주가보다 더 맞히기 어렵다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="use">매크로는 맞히는 도구가 아니라 지금을 읽는 도구다</h2>
+<div class="two">
+<div>
+<h3>내비게이션처럼 쓴다</h3>
+<p>서울에서 부산까지 3시간 52분이라고 나와도 그대로 믿는 사람은 없다. 그래도 내비게이션을 켜는 것은 지금 어디가 막히는지 알고 싶어서다. 길을 아는 사람일수록 더 잘 쓴다.</p>
+<p>전문가의 말도 그렇게 듣는다. 며칠에 반등하는지가 아니라, 어떤 논리로 보는지와 어디가 자주 막히는지를 듣는다.</p>
+</div>
+<div>
+<h3>선수만 보지 말고 경기장도 본다</h3>
+<p>축구 경기에 돈을 건다고 하자. 우리 팀 선수가 더 좋으니 9 대 1로 걸고 싶다. 그런데 상대 팀 홈이고, 숨이 찬 고지대이고, 우리 팀은 경기 한 시간 전에 도착한다. 선수 이야기는 하나도 안 했는데 거는 돈이 달라진다.</p>
+<p>환경이 나쁘다고 꼭 지는 것은 아니다. 조금 덜 걸어서 위험을 줄이면 된다.</p>
+</div>
+</div>
+<table class="stack">
+<thead><tr><th></th><th>바텀업</th><th>탑다운(매크로)</th></tr></thead>
+<tbody>
+<tr><td data-l="">보는 것</td><td data-l="바텀업">기업 하나하나. 실적, 점유율</td><td data-l="탑다운">기업을 둘러싼 환경. 금리, 환율, 물가</td></tr>
+<tr><td data-l="">축구로 치면</td><td data-l="바텀업">선수가 얼마나 잘하나</td><td data-l="탑다운">경기장이 어디고 비가 오나</td></tr>
+<tr><td data-l="">장단점</td><td data-l="바텀업">숫자로 바로 보여서 와닿는다</td><td data-l="탑다운">추상적이라 와닿지 않지만 시장 전체를 흔들 때가 있다</td></tr>
+<tr><td data-l="">더 볼 때</td><td data-l="바텀업">금리와 물가가 잔잔할 때</td><td data-l="탑다운">물가, 금리, 침체 걱정으로 주가가 흔들릴 때</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="quiz">문제로 확인하기</h2>
+<p>먼저 답을 말해 보고 눌러서 맞춰 본다.</p>
+<details><summary>주가가 오르는데 금리는 내린다. 무엇이 주가를 올리고 있나?</summary><p>풀린 돈이다. 경기가 좋아서 오르는 것이라면 기업이 돈을 빌리느라 금리도 올랐을 것이다. 원/달러 환율까지 내리고 있다면 미국이 돈을 푼 쪽이다.</p></details>
+<details><summary>주가와 금리가 함께 오르는데 원/달러 환율은 내린다. 어느 나라가 이끌고 있나?</summary><p>중국이나 우리나라처럼 미국이 아닌 곳이다. 미국이 이끌었다면 달러를 사려는 사람이 늘어 환율도 올랐을 것이다.</p></details>
+<details><summary>북한 미사일 소식에 코스피가 내렸고 우리나라 국채 금리도 뚝 떨어졌다. 시장은 전쟁을 걱정하나?</summary><p>아니다. 전쟁을 걱정했다면 우리나라에 돈을 빌려주지 않으려고 해서 금리가 뛰었을 것이다. 금리가 내렸으니 기업 투자가 줄고 경기가 나빠질 것을 걱정하는 모습이다.</p></details>
+<details><summary>돈의 힘으로 오른 장에서 ISM 제조업 지수가 나쁘게 나왔다. 무엇부터 봐야 하나?</summary><p>연준의 말과 단기 금리다. 이 장을 올린 힘은 미국의 성장이 아니라 풀린 돈이라서, ISM 지수가 나빠도 시장이 크게 반응하지 않을 수 있다.</p></details>
+<details><summary>경기가 나빠지면 금리가 내리는 이유를 두 가지로 설명해 보자.</summary><p>첫째, 기업이 투자를 줄여서 돈을 빌리려는 사람이 준다. 둘째, 불안한 돈이 안전한 국채로 몰려서 서로 빌려주겠다고 하니 이자를 덜 줘도 된다.</p></details>
+<details><summary>주가가 내리고 금리와 원/달러 환율이 오른다. 원인을 하나로 말할 수 있나?</summary><p>아직 아니다. 연준의 긴축일 수도 있고, 우리나라에서 돈이 빠져나가는 위기일 수도 있다. 움직임이 얼마나 갑작스럽고 큰지, 미국 금리도 함께 올랐는지를 더 본다.</p></details>
+<details><summary>금리가 올랐다는 소식만 듣고 주식을 팔아야 할까?</summary><p>아직 모른다. 경기가 좋아서 오른 금리인지, 중앙은행이 돈줄을 조여서 오른 금리인지부터 가린다. 앞쪽이면 기업 실적도 함께 좋아진다.</p></details>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="words">용어</h2>
+<dl class="words">
+<div><dt>매크로(거시 경제)</dt><dd>기업 하나가 아니라 금리, 환율, 물가처럼 경제 전체를 보는 것</dd></div>
+<div><dt>연준</dt><dd>미국의 중앙은행. 미국의 기준금리를 정하고 돈을 풀거나 거둔다</dd></div>
+<div><dt>기준금리와 국채 금리</dt><dd>기준금리는 중앙은행이 정한다. 국채 금리는 시장에서 사고팔면서 날마다 바뀌고, 앞으로의 경기와 물가에 대한 생각이 담긴다</dd></div>
+<div><dt>단기 금리와 장기 금리</dt><dd>2년처럼 만기가 짧은 금리는 중앙은행의 태도를, 10년처럼 긴 금리는 성장과 물가 전망을 더 많이 반영한다</dd></div>
+<div><dt>원/달러와 달러/원</dt><dd>둘 다 1달러가 몇 원인지를 뜻한다. 원/달러는 “달러당 원”으로 읽는 우리나라식 표기이고, 달러/원(USD/KRW)은 값을 매길 통화를 앞에 쓰는 국제 외환시장식 표기다</dd></div>
+<div><dt>달러 인덱스(DXY)</dt><dd>유로, 엔, 파운드 등 여섯 통화로 잰 달러의 값. 원화는 들어 있지 않다</dd></div>
+<div><dt>유동성</dt><dd>시장에 풀려 있는 돈. 유동성을 공급한다는 말은 돈을 푼다는 뜻이다</dd></div>
+<div><dt>긴축</dt><dd>금리를 올리거나 풀었던 돈을 거두는 것</dd></div>
+<div><dt>테이퍼링</dt><dd>돈을 푸는 양을 조금씩 줄이는 것. 거두는 것이 아니라 덜 푸는 단계다</dd></div>
+<div><dt>안전자산</dt><dd>불안할 때 사람들이 찾는 자산. 달러와 미국 국채가 대표다</dd></div>
+<div><dt>ISM 제조업 지수</dt><dd>미국 제조업체에 경기를 물어 만드는 지수. 50을 넘으면 넓어지는 중, 밑돌면 줄어드는 중으로 본다</dd></div>
+<div><dt>미국 고용</dt><dd>매달 초에 나오는 미국의 새 일자리 수와 실업률. 일자리가 잘 늘면 사람들이 쓸 돈이 있어 경기가 좋다고 본다</dd></div>
+<div><dt>콜금리</dt><dd>은행끼리 하루 동안 돈을 빌릴 때의 금리. 1997년처럼 옛 국채 자료가 없을 때 대신 본다</dd></div>
+</dl>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="refs">참고</h2>
+<ul class="src">
+<li>오건영 매크로 강의 Part 1의 1강 「매크로 경제의 기본: 주가, 금리, 달러」. 두 원리와 기본 여섯 장면, 내비게이션·축구 비유가 여기서 나왔다.</li>
+<li>코스피, S&amp;P500, 미국 10년 금리, 달러 인덱스: Yahoo Finance 일별 종가</li>
+<li>FRED: <a href="https://fred.stlouisfed.org/series/DEXKOUS">원/달러 환율</a>, <a href="https://fred.stlouisfed.org/series/IRLTLT01KRM156N">한국 10년 국채 금리(월평균)</a>, <a href="https://fred.stlouisfed.org/series/IRSTCI01KRM156N">한국 콜금리(월평균)</a></li>
+<li><a href="https://www.etoday.co.kr/news/view/191305">2008년 10월 27일 한국은행 기준금리 인하(이투데이)</a></li>
+</ul>
+<p style="margin:16px 0 0">드물게 나타나는 세 장면과 실제 사례의 원인 설명은 강의에 없어서 보탠 것이다. 숫자는 기록 그대로지만, 시장이 움직인 이유는 보는 사람에 따라 다르게 설명할 수 있다.</p>
+</div></section>
+
+<script>
+{
+const names=['주가','금리','원/달러'], s=[0,1,1];
+const R={
+'111':['미국이 잘 성장하고 있다','경기가 좋아 기업이 돈을 빌리니 금리가 오르고, 돈이 미국으로 가니 원/달러 환율도 오른다.','ISM 제조업 지수와 미국 고용. 지수가 몇 달 이어서 내려가거나 새 일자리가 크게 줄면, 미국 성장이 식어 주가를 올리던 힘이 약해진다.','2016년 말'],
+'110':['미국이 아닌 곳이 이끌고 있다','경기가 좋아 금리는 오르는데 돈은 중국이나 우리나라로 간다. 그래서 원/달러 환율이 내린다.','이끄는 나라의 수출과 정책. 수출이 줄거나 경기를 살리던 정책이 규제로 돌아서면, 주가를 올리던 힘이 약해진다.','2017년'],
+'100':['미국이 돈을 풀었다','돈이 흔해져서 금리와 원/달러 환율이 내리고, 남는 돈이 주식으로 들어간다.','연준의 말과 미국 2년 국채 금리. 연준이 돈을 덜 풀겠다고 하거나 2년 금리가 오르기 시작하면, 주식으로 가던 돈이 줄어든다.','코로나 직후인 2020년 봄과 여름'],
+'011':['연준이 돈줄을 조이고 있거나, 돈이 빠져나가는 위기다','미국이 금리를 올리면 돈이 미국으로 쏠려 원/달러 환율이 오른다. 우리나라에서 돈이 한꺼번에 빠져나갈 때도 방향은 같고, 움직임이 훨씬 크고 빠르다.','미국 금리. 우리나라 금리와 함께 오르면 긴축이고, 우리나라 금리만 튀면 위기다.','긴축은 2022년, 위기는 1997년'],
+'001':['경기가 나빠질까 걱정하고 있다','돈을 빌리려는 기업이 줄어 금리가 내리고, 불안한 돈이 안전한 달러로 간다.','우리나라 금리. 내리던 금리가 갑자기 튀면 위기로 번진다는 신호다.','2019년 봄과 여름'],
+'101':['다른 나라가 돈을 더 많이 풀고 있다','세계에 돈이 풀려 금리는 내리는데, 그 가운데 미국이 가장 나아서 돈이 미국으로 간다.','미국과 다른 나라의 금리 차이. 더 벌어지면 돈이 계속 미국으로 가고, 좁혀지면 원/달러 환율을 올리던 힘이 약해진다.','2014년 하반기'],
+'000':['미국 경기만 유독 걱정된다','미국이 금리를 내릴 것으로 보고 금리와 원/달러 환율이 함께 내린다.','미국 고용과 다른 나라의 경기. 고용이 되살아나면 걱정이 풀린다. 다른 나라 경기까지 나빠지면 안전한 달러를 찾아 환율이 다시 오르기 쉽다.','2024년 7월과 8월 초'],
+'010':['미국 자산을 한꺼번에 판다','주식도 국채도 달러도 함께 판다. 달러가 피난처 노릇을 못 하는 드문 장면이다.','미국의 정책과 국채 금리. 정책을 되돌리고 국채 금리가 내리면 가라앉는 것이고, 금리가 계속 오르면 아직 팔고 있다는 뜻이다.','2025년 4월']};
+const box=document.getElementById('arrows'), out=document.getElementById('out');
+box.innerHTML=names.map((n,i)=>`<button type="button" id="a${i}"><b>${n}</b><svg viewBox="0 0 80 130" aria-hidden="true"><path d="M40 4 76 48 53 48 53 126 27 126 27 48 4 48Z"/></svg><span></span></button>`).join('');
+const show=()=>{
+ s.forEach((d,i)=>{const b=document.getElementById('a'+i),w=d?'오른다':'내린다';b.dataset.d=d;b.querySelector('span').textContent=w;b.setAttribute('aria-label',`${names[i]} ${w}. 누르면 방향이 바뀐다`)});
+ const [h,w,k,t]=R[s.join('')];
+ out.innerHTML=`<h2>${h}</h2><p>${w}</p><p><b>지켜볼 것</b> ${k}</p><p><b>그랬던 때</b> ${t}</p>`;
+};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.id[1];s[i]=1-s[i];show()});
+show();
+
+const G=[
+['주가가 오를 때'],
+['미국의 성장','2016년 11월 8일~12월 30일',1,'S&amp;P500','+4.6%',1,'미국 10년','1.86 → 2.45%',1,'1,131 → 1,204원','대통령 선거 뒤 미국 경기가 좋아질 것이라는 기대가 컸다. 돈을 빌리려는 곳이 늘어 금리가 오르고, 세계의 돈이 미국으로 갔다.'],
+['미국 밖의 성장','2017년 한 해',1,'코스피','+21.8%',1,'한국 10년','2.16 → 2.47%',0,'1,207 → 1,069원','세계 경기가 살아나고 반도체 수출이 잘됐다. 돈이 우리나라로 들어와 원/달러 환율이 내렸다.'],
+['미국이 푼 돈','2020년 3월 23일~8월 31일',1,'코스피','+56.9%',0,'한국 10년','1.49 → 1.37%',0,'1,267 → 1,187원','코로나로 경기는 나빴지만 연준이 돈을 크게 풀었다. 흔해진 돈이 주식으로 들어갔다.'],
+['주가가 내릴 때'],
+['연준의 긴축','2021년 12월 30일~2022년 9월 30일',0,'코스피','−27.6%',1,'한국 10년','2.19 → 3.90%',1,'1,189 → 1,432원','물가를 잡으려고 미국이 금리를 빠르게 올렸다. 이자를 더 주는 미국으로 돈이 쏠렸다.'],
+['경기 침체 걱정','2019년 4월 16일~8월 30일',0,'코스피','−12.5%',0,'한국 10년','1.89 → 1.25%',1,'1,136 → 1,211원','미국과 중국의 무역 다툼으로 투자와 수출이 줄까 걱정했다. 불안한 돈은 국채와 달러로 갔다.'],
+['돈이 빠져나가는 위기','1997년 9월 30일~12월 23일',0,'코스피','−43.4%',1,'콜금리','13.2 → 21.3%',1,'917 → 1,960원','외환위기 때 외국인이 한꺼번에 나갔다. 붙잡으려면 이자를 더 줘야 해서 금리가 튀었다.'],
+['드물게 나타날 때'],
+['다른 나라가 푼 돈','2014년 하반기',1,'S&amp;P500','+5.0%',0,'미국 10년','2.52 → 2.17%',1,'1,012 → 1,091원','유럽과 일본은 돈을 더 풀고 미국은 그만 풀었다. 세계 금리는 내렸지만 돈은 미국으로 갔다.'],
+['미국 경기만 걱정','2024년 7월 10일~8월 5일',0,'S&amp;P500','−7.9%',0,'미국 10년','4.28 → 3.79%',0,'1,383 → 1,368원','미국 고용이 나쁘게 나와 연준이 금리를 내릴 것으로 봤다. 금리와 원/달러 환율이 함께 내렸다.'],
+['미국 자산을 함께 판다','2025년 4월 2일~21일',0,'S&amp;P500','−9.0%',1,'미국 10년','4.20 → 4.41%',0,'1,462 → 1,421원','미국이 높은 관세를 발표한 뒤 주식, 국채, 달러를 함께 팔았다.']];
+const c=(d,l,a,b)=>`<td data-l="${l}"><span class="${d?'up':'dn'}">${d?'오름':'내림'}</span><small>${a?a+'<br>':''}${b}</small></td>`;
+document.getElementById('rows').innerHTML=G.map(g=>g.length==1?`<tr class="sep"><td colspan="5">${g[0]}</td></tr>`:
+`<tr><td data-l="원인">${g[0]}<small>${g[1]}</small></td>${c(g[2],'주가',g[3],g[4])}${c(g[5],'금리',g[6],g[7])}${c(g[8],'원/달러','',g[9])}<td data-l="왜">${g[10]}</td></tr>`).join('');
+
+const K=[100,104.9,104.2,104.4,101.2,101.7,102.6,102.1,102.2,104.6,105.2,107.5,106.9,105.8,107.4,106,106.1,107.1,108.9,109.2,109.8,111,110.3,108.1,110.1,109.3,107.6,109.9,106.6,102.8,105.3,107.6,105,105.5,105,101.4,99.3,101.3,101,99.8,99.8,99.8,99.8,98.7,99.7,101.1,101.4,101.2,100,99.3,98.2,95.2,89.5,92.4,92.3,92.2,89.9,91.2,89.4,91,91.7,92.1,90.7,90.6,90.9,90.6,88.9,87.5,88.7,88.6,89.7,87.2,82,79.5,77.5];
+const P=[100,104.6,105.9,105.2,102.6,103.4,106.2,105.4,107,108.2,111.2,112.7,112.5,112.6,114,112.4,111.9,113.2,113.9,114.4,112.2,115.3,117.2,117.6,116.5,118.8,118.3,119.4,120.3,119.6,121.4,122.1,120,119.4,120,117.3,118.2,120.4,122.4,124,126.5,126.1,126.5,123.7,122.2,126.9,124.4,127.2,128.3,125.9,125.5,118.4,119.3,121.2,119,117.1,118,116.5,113.2,120.2,122.3,122.4,120.8,118.3,115,111.2,111,108.3,105,112,110.6,105,98.9,105.3,103];
+const svg=document.getElementById('chart'), t0=Date.UTC(2021,0,29), wk=6048e5, n=K.length-1;
+const draw=()=>{
+ const W=svg.clientWidth,H=360,L=34,Rt=12,top=16,bot=30;
+ if(!W)return;
+ const x=w=>L+w/n*(W-L-Rt), y=v=>top+(135-v)/(135-62)*(H-top-bot), at=(Y,M,D)=>(Date.UTC(Y,M-1,D)-t0)/wk;
+ const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ let g='';
+ for(const v of [80,100,120])g+=`<line x1="${L}" x2="${W-Rt}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${v==100?2:1}"/><text x="0" y="${y(v)+5}">${v}</text>`;
+ for(const [Y,M,l] of [[2021,4,'21년 4월'],[2021,10,'10월'],[2022,1,'22년 1월'],[2022,4,'4월']])g+=`<text x="${x(at(Y,M,1))}" y="${H-6}" text-anchor="middle">${l}</text>`;
+ g+=`<path d="${path(P)}" fill="none" stroke="var(--soft)" stroke-width="2"/><path d="${path(K)}" fill="none" stroke="var(--mark)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ g+=`<text x="${x(27)}" y="${y(126)}" text-anchor="middle">S&amp;P500</text><text x="${x(58)}" y="${y(83)}" text-anchor="middle" font-weight="700">코스피</text>`;
+ for(const [Y,M,D,v,a,b,ly] of [[2021,6,30,110.8,'6월 말 +10.8%','맞았다',94],[2021,12,30,100,'12월 말 0.0%','제자리',94],[2022,6,30,78.4,'22년 6월 말 −21.6%','틀렸다',72.5]]){
+  const X=x(at(Y,M,D)),Q=y(v),T=y(ly),tx=Math.min(X+8,W-Rt+4);
+  g+=`<line x1="${X}" x2="${X}" y1="${Q}" y2="${T-15}" stroke="var(--ink)"/><circle cx="${X}" cy="${Q}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/><text x="${tx}" y="${T}" text-anchor="end">${a}</text><text x="${tx}" y="${T+19}" text-anchor="end" font-weight="700">${b}</text>`;
+ }
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+</script>
+</body>
+</html>

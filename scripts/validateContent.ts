@@ -10,8 +10,9 @@
  * 그건 .claude/skills/history-article 의 절차가 담당한다.
  */
 import { readdir, readFile } from 'fs/promises';
-import { join } from 'path';
+import { basename, dirname, join } from 'path';
 import { extractQuizBlocks } from '../src/lib/quiz';
+import { BLOG_HTML_FILE, hasBlogHtmlMarker } from '../src/lib/blog-html';
 import { checkQuizBlock } from './lib/quiz-checks';
 
 const HISTORY_DIR = join('contents', 'history');
@@ -241,6 +242,30 @@ async function checkAllQuizzes(): Promise<void> {
   console.log(`퀴즈 검사: 글 ${articleCount}편, 블록 ${blockCount}개\n`);
 }
 
+// ---------------------------------------------------------------------------
+// 규칙 — blog.html 파일과 본문의 <!-- blog html --> 마커는 짝이 맞아야 한다
+//
+// 마커만 있으면 빌드가 그 글을 통째로 빠뜨리고, 파일만 있으면 화면에 나오지 않는다.
+// 둘 다 빌드는 성공하므로 여기서 잡는다.
+// ---------------------------------------------------------------------------
+async function checkBlogHtmlPairs(): Promise<void> {
+  const files = await readdir(CONTENTS_DIR, { recursive: true });
+  const withHtml = new Set(
+    files.filter((f) => basename(f) === BLOG_HTML_FILE).map((f) => dirname(f)),
+  );
+
+  for (const file of files.filter((f) => basename(f) === 'index.md')) {
+    const folder = dirname(file);
+    const hasMarker = hasBlogHtmlMarker(await readFile(join(CONTENTS_DIR, file), 'utf-8'));
+    if (hasMarker && !withHtml.has(folder)) {
+      add(folder, 'blog.html 이 없음', '본문에 <!-- blog html --> 마커가 있는데 파일이 없다');
+    }
+    if (!hasMarker && withHtml.has(folder)) {
+      add(folder, 'blog html 마커가 없음', 'blog.html 이 있는데 본문에 <!-- blog html --> 가 자기 줄에 없다');
+    }
+  }
+}
+
 async function main(): Promise<void> {
   let events: TimelineEvent[] = [];
   try {
@@ -289,6 +314,7 @@ async function main(): Promise<void> {
   }
 
   await checkAllQuizzes();
+  await checkBlogHtmlPairs();
 
   console.log(`검사: 사건 ${slugs.length}개 중 본문 있는 글 ${checked}개\n`);
   console.log('구간 길이 — 본문 서술과 눈으로 대조할 것:');

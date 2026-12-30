@@ -4,7 +4,9 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getAllBlogPosts, getBlogPost, getRelatedPosts } from '@/lib/blog'
 import { generateStructuredData } from '@/lib/structured-data'
+import { splitAtBlogHtmlMarker } from '@/lib/blog-html'
 import { MarkdownRenderer } from '@/components/markdown-renderer'
+import { BlogHtmlEmbed } from '@/components/blog-html-embed'
 import { TableOfContents } from '@/components/table-of-contents'
 import { RelatedPosts } from '@/components/related-posts'
 import { Breadcrumb } from '@/components/breadcrumb'
@@ -161,6 +163,7 @@ export default async function CategorySlugPage({ params }: CategorySlugPageProps
       </section>
     ) : null
 
+    const [beforeEmbed, afterEmbed] = splitAtBlogHtmlMarker(post.content)
     const relatedPosts = await getRelatedPosts(post.slug, post.categories)
     const structuredData = generateStructuredData('article', post)
 
@@ -329,17 +332,33 @@ export default async function CategorySlugPage({ params }: CategorySlugPageProps
               <div className="lg:w-3/4 order-2 lg:order-1">
                 <div className="markdown-content max-w-none">
                   {timelineBlock}
-                  <MarkdownRenderer
-                    content={post.content} 
-                    slug={post.slug}
-                    category={post.categories[0]}
-                  />
+                  {post.blogHtml ? (
+                    <>
+                      {beforeEmbed && (
+                        <MarkdownRenderer content={beforeEmbed} slug={post.slug} category={post.categories[0]} />
+                      )}
+                      <BlogHtmlEmbed
+                        src={post.blogHtml.src}
+                        title={`${post.title} 본문`}
+                        headings={post.blogHtml.headings}
+                      />
+                      {afterEmbed && (
+                        <MarkdownRenderer content={afterEmbed} slug={post.slug} category={post.categories[0]} />
+                      )}
+                    </>
+                  ) : (
+                    <MarkdownRenderer
+                      content={post.content} 
+                      slug={post.slug}
+                      category={post.categories[0]}
+                    />
+                  )}
                 </div>
               </div>
               
               <aside className="lg:w-1/4 order-1 lg:order-2">
                 <div className="sticky top-8 space-y-6">
-                  <TableOfContents content={post.content} />
+                  <TableOfContents content={post.content} embeddedHeadings={post.blogHtml?.headings} />
                 </div>
               </aside>
             </div>

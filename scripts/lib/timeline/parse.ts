@@ -8,7 +8,7 @@ function toYearMonth(isoDate: string): string {
 /**
  * FRED의 fredgraph.csv 응답을 파싱한다.
  * 형식: `observation_date,<SERIES_ID>` 헤더 + `YYYY-MM-DD,<value>` 행.
- * 결측은 "." 으로 표기된다.
+ * 결측은 빈칸이다. 예전에는 "." 으로 왔다.
  */
 export function parseFredCsv(text: string): DatedPoint[] {
   const out: DatedPoint[] = [];
@@ -21,8 +21,9 @@ export function parseFredCsv(text: string): DatedPoint[] {
     const [date, raw] = line.split(',');
     if (!date || raw === undefined) continue;
 
+    // 빈칸을 걸러 내지 않으면 Number('') 가 0 이 되어, 월말이 휴장인 달의 값이 0 으로 들어간다
     const value = Number(raw);
-    if (raw === '.' || !Number.isFinite(value)) continue;
+    if (raw === '' || !Number.isFinite(value)) continue;
 
     out.push([date, value]);
   }

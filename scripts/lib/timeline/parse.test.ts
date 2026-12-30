@@ -10,8 +10,8 @@ describe('parseFredCsv', () => {
     ]);
   });
 
-  it("결측 표기 '.' 를 제외한다", () => {
-    const csv = 'observation_date,DGS10\n1962-01-02,4.06\n1962-01-04,.\n1962-01-05,4.10\n';
+  it.each(['.', ''])("결측 표기 '%s' 를 제외한다", (missing) => {
+    const csv = `observation_date,DGS10\n1962-01-02,4.06\n1962-01-04,${missing}\n1962-01-05,4.10\n`;
     expect(parseFredCsv(csv)).toEqual([
       ['1962-01-02', 4.06],
       ['1962-01-05', 4.1],

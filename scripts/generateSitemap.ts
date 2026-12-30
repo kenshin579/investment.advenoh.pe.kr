@@ -1,12 +1,14 @@
 import { readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { CATEGORIES } from '../src/lib/categories';
+import { postHref } from '../src/lib/post-view';
 
 interface BlogPost {
   title: string;
   slug: string;
   categories: string[];
   date: string;
+  updated?: string;
   stub?: boolean;
 }
 
@@ -47,9 +49,9 @@ async function generateSitemap() {
       changefreq: determineChangefreq(`${baseUrl}${path}`),
       priority: '0.7',
     })),
-    { url: `${baseUrl}/series`, changefreq: determineChangefreq(`${baseUrl}/series`), priority: '0.7' },
-    { url: `${baseUrl}/timeline`, changefreq: determineChangefreq(`${baseUrl}/timeline`), priority: '0.8' },
-    { url: `${baseUrl}/quiz`, changefreq: determineChangefreq(`${baseUrl}/quiz`), priority: '0.7' },
+    { url: `${baseUrl}/series/`, changefreq: determineChangefreq(`${baseUrl}/series/`), priority: '0.7' },
+    { url: `${baseUrl}/timeline/`, changefreq: determineChangefreq(`${baseUrl}/timeline/`), priority: '0.8' },
+    { url: `${baseUrl}/quiz/`, changefreq: determineChangefreq(`${baseUrl}/quiz/`), priority: '0.7' },
   ];
 
   const postUrls = posts
@@ -57,14 +59,13 @@ async function generateSitemap() {
     .map(post => {
     const postDate = new Date(post.date);
     const isRecent = postDate > thirtyDaysAgo;
-    const category = post.categories[0] || 'etc';
-    const postUrl = `${baseUrl}/${category.toLowerCase()}/${post.slug}`;
+    const postUrl = `${baseUrl}${postHref(post)}`;
 
     return {
       url: postUrl,
       changefreq: determineChangefreq(postUrl),
       priority: isRecent ? '0.9' : '0.8',
-      lastmod: post.date
+      lastmod: post.updated ?? post.date
     };
   });
 

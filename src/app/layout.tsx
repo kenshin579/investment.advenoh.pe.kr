@@ -36,6 +36,8 @@ export const metadata: Metadata = {
   },
   description: '투자에 대한 깊이 있는 인사이트와 실전 경험을 공유하는 전문 금융 블로그입니다.',
   keywords: ['투자', '주식', 'ETF', '채권', '펀드', '금융', '재테크'],
+  // 화면마다 자기 주소로 풀린다
+  alternates: { canonical: './' },
   openGraph: {
     type: 'website',
     locale: 'ko_KR',

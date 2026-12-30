@@ -1,4 +1,5 @@
 import { BlogPost } from './blog';
+import { postHref } from './post-view';
 
 // Blog Schema for homepage
 export function generateBlogSchema(baseUrl: string) {
@@ -31,24 +32,20 @@ export function generateArticleSchema(post: BlogPost, baseUrl: string) {
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.excerpt,
-    "image": post.featuredImage || `${baseUrl}/api/og-image?title=${encodeURIComponent(post.title)}`,
+    ...(post.featuredImage && { "image": new URL(post.featuredImage, baseUrl).href }),
     "author": {
       "@type": "Person",
       "name": "Frank Oh"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "투자 인사이트 블로그",
-      "logo": {
-        "@type": "ImageObject",
-        "url": `${baseUrl}/logo.png`
-      }
+      "name": "투자 인사이트 블로그"
     },
     "datePublished": post.date,
-    "dateModified": post.date,
+    "dateModified": post.updated ?? post.date,
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `${baseUrl}/${post.categories?.[0]?.toLowerCase() || 'etc'}/${post.slug}`
+      "@id": `${baseUrl}${postHref(post)}`
     },
     "keywords": post.tags?.join(', ') || '',
     "articleSection": post.categories.join(', '),

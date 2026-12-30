@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { getAllBlogPosts, getBlogPost, getRelatedPosts } from '@/lib/blog'
 import { generateStructuredData } from '@/lib/structured-data'
 import { splitAtBlogHtmlMarker } from '@/lib/blog-html'
+import { findCategory } from '@/lib/categories'
 import { MarkdownRenderer } from '@/components/markdown-renderer'
 import { BlogHtmlEmbed } from '@/components/blog-html-embed'
 import { TableOfContents } from '@/components/table-of-contents'
@@ -200,26 +201,7 @@ export default async function CategorySlugPage({ params }: CategorySlugPageProps
       }
     };
 
-    const getCategoryLabel = (category: string) => {
-      switch (category?.toLowerCase()) {
-        case "stock":
-          return "주식";
-        case "etf":
-          return "ETF";
-        case "bonds":
-          return "채권";
-        case "funds":
-          return "펀드";
-        case "analysis":
-          return "분석";
-        case "etc":
-          return "기타";
-        case "weekly":
-          return "주간 리포트";
-        default:
-          return category;
-      }
-    };
+    const getCategoryLabel = (category: string) => findCategory(category)?.label ?? category
 
     return (
       <>
@@ -233,7 +215,7 @@ export default async function CategorySlugPage({ params }: CategorySlugPageProps
             <Breadcrumb
               items={[
                 { label: '홈', href: '/' },
-                { label: getCategoryLabel(category), href: `/?category=${category}` },
+                { label: getCategoryLabel(category), href: findCategory(category)?.href },
                 { label: post.title, href: `/${category}/${post.slug}` }
               ]}
             />

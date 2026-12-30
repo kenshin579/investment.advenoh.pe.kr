@@ -99,7 +99,7 @@ export function generateWebSiteSchema(baseUrl: string) {
     "description": "국내외 주식, ETF, 채권, 펀드에 대한 전문적인 투자 정보와 분석",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": `${baseUrl}/?search={search_term_string}`,
+      "target": `${baseUrl}/search/?q={search_term_string}`,
       "query-input": "required name=search_term_string"
     }
   };

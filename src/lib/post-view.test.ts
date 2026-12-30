@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { figureTone, figureWidth, formatDay, postHref, splitFigure, splitTitle } from './post-view';
+import { figureTone, figureWidth, formatDay, formatLongDay, postHref, splitFigure, splitTitle } from './post-view';
 
 describe('splitFigure', () => {
   const texts = (figure: string) => splitFigure(figure).map((part) => `${part.kind}:${part.text}`);
@@ -37,7 +37,7 @@ describe('splitTitle', () => {
   });
 });
 
-describe('postHref, formatDay', () => {
+describe('postHref, formatDay, formatLongDay', () => {
   it('분류를 소문자로 바꾸고 끝에 빗금을 붙인다', () => {
     expect(postHref({ slug: 'isa-basics', categories: ['Etc'] })).toBe('/etc/isa-basics/');
     expect(postHref({ slug: 'none', categories: [] })).toBe('/etc/none/');
@@ -45,6 +45,11 @@ describe('postHref, formatDay', () => {
 
   it('날짜를 점으로 잇는다', () => {
     expect(formatDay('2026-03-07')).toBe('2026.03.07');
+  });
+
+  it('날이 없으면 달까지만 적는다', () => {
+    expect(formatLongDay('2026-03-07')).toBe('2026년 3월 7일');
+    expect(formatLongDay('2007-10')).toBe('2007년 10월');
   });
 });
 

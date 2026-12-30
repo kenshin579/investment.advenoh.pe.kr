@@ -29,6 +29,12 @@ export function formatDay(date: string): string {
   return date.replaceAll('-', '.');
 }
 
+/** "2026-03-07" → "2026년 3월 7일", "2007-10" → "2007년 10월" */
+export function formatLongDay(date: string): string {
+  const [year, month, day] = date.split('-').map(Number);
+  return `${year}년 ${month}월${day ? ` ${day}일` : ''}`;
+}
+
 export interface FigurePart {
   kind: 'number' | 'percent' | 'unit';
   text: string;

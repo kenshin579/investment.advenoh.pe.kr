@@ -28,6 +28,9 @@ npm run check
 
 # 린트
 npm run lint
+
+# 글 검사 (화면에 그대로 남는 마크다운 기호, 없는 그림, 큰 숫자, 퀴즈, 투자 역사)
+npm run check:content
 ```
 
 ### 성능 테스트
@@ -153,12 +156,12 @@ TypeScript 경로 해석:
 **커스텀 컴포넌트** (`src/components/`):
 - `header.tsx` / `nav-links.tsx` / `footer.tsx`: 모든 화면의 머리글과 바닥글. 메뉴는 `src/lib/categories.ts`에서 나온다
 - `home/`: 홈 화면. S&P 500 그래프(`market-history.tsx`), 퀴즈 한 문제, 권하는 시리즈(손으로 고른 목록), 주간 정리 단추
-- `posts/`: 글 목록 한 줄(`post-row.tsx`)과 목록 화면(`post-archive.tsx`). 홈, `/posts/`, 분류 목록, 검색이 함께 쓴다
+- `posts/`: 글 목록 한 줄(`post-row.tsx`)과 목록 화면(`post-archive.tsx`). 홈, `/posts/`, 분류 목록, 검색, 글 끝의 "이어서 읽기"가 함께 쓴다
+- `article/`: 글 화면. 머리(`article-lead.tsx`), 차례(`article-toc.tsx`), 본문(`rich-text.tsx`), 투자 역사 그래프(`event-chart.tsx`)
+- `mermaid-diagram.tsx` / `quiz/` / `blog-html-embed.tsx`: 본문 안의 다이어그램, 퀴즈, HTML 본문
 - `search/`: `/search/?q=` 결과
 - `blog-post-card.tsx`: 시리즈와 태그 화면의 글 카드
-- `markdown-renderer.tsx`: 구문 강조가 포함된 마크다운 렌더러
 - `series-navigation.tsx`: 시리즈 글 네비게이션
-- `related-posts.tsx`: 관련 콘텐츠 추천
 
 ### 데이터 접근 패턴
 
@@ -184,6 +187,9 @@ TypeScript 경로 해석:
 - `categories.ts`: 분류의 이름, 주소, 메뉴 순서
 - `post-view.ts`: 목록에 보일 글의 주소, 날짜, 큰 숫자 나누기
 - `post-search.ts`: 브라우저에서 도는 글 찾기
+- `post-document.ts`: 본문 마크다운을 머리말과 구역으로 나누고 차례를 만든다
+- `related-posts.ts`: "이어서 읽기"에 넣을 글 고르기
+- `event-chart.ts`: 투자 역사 글의 그래프에 넣을 값
 - `market-history.ts` / `weekly.ts`: 홈의 그래프와 주간 정리 단추에 쓰는 계산
 - `theme.ts` (`src/hooks/use-theme.ts`와 짝): 밝은 화면과 어두운 화면
 - `markdown.ts`: remark/rehype를 사용한 마크다운 처리
@@ -262,6 +268,8 @@ A[주식 포트폴리오<br/>80~85%]
 A["주식 포트폴리오 (80-85%)"]
 ```
 
+**넓은 다이어그램**: 본문 폭을 넘으면 글자가 작아지지 않게 간격을 좁히고, 그래도 넘으면 `LR` 과 `TD` 를 바꿔 그린다. 폰에서는 `graph LR` 이 대개 세로가 되므로 본문에서 "오른쪽 상자"처럼 방향으로 가리키지 않는다.
+
 **지원 다이어그램 유형**:
 - `graph TD/LR` - 플로우차트
 - `sequenceDiagram` - 시퀀스 다이어그램
@@ -283,6 +291,7 @@ A["주식 포트폴리오 (80-85%)"]
 - `id` 가 붙은 `h2`/`h3` 가 블로그 목차에 오른다
 - 글꼴은 `var(--font-sans, 대체글꼴)` 로 받는다. 외부 글꼴을 부르지 않는다
 - 테마는 `<html data-theme="light|dark">` 로 넘어온다. 두 값에 `color-scheme` 을 함께 정하고, `html[data-framed]` 일 때는 배경을 비운다
+- 블로그 안에 끼워졌을 때(`html[data-framed]`)는 블로그의 색을 쓴다. `--blog-background`, `--blog-foreground`, `--blog-muted`, `--blog-muted-foreground`, `--blog-border`, `--blog-up`, `--blog-down` 으로 넘어오고, 테마가 바뀌면 함께 바뀐다. 단독으로 열면 이 변수가 없으므로 자기 색도 정해 둔다
 - `html`/`body` 에 `height:100%` 나 `vh` 를 쓰지 않는다. 높이 자동 맞춤이 `<html>` 의 높이를 읽는다
 - 표본: `contents/etc/stock-interest-rate-exchange-rate-reading-guide/`
 
@@ -304,6 +313,14 @@ figureNote: "비과세 한도를 넘긴 순이익에 붙는 세율. 일반 계�
 - `weekly/` 와 `history/` 글에는 적지 않는다. 주간 정리는 폴더 이름(`2025-aug-week2-...`)에서, 투자 역사는 사건 동안의 S&P 500 에서 저절로 만든다
 
 모양은 `npm run check:content` 가 검사한다. 빠뜨리면 경고가 나오고, 목록에는 숫자 대신 분류 이름이 보인다.
+
+### 본문의 모양
+
+- 가장 위 제목(`#` 또는 `##`)마다 구역이 되고, 구역이 셋 이상이면 차례가 나온다. 첫 구역 제목보다 앞에 쓴 글이 머리말이다
+- 글의 결론 한 줄은 머리말에 `> **결론**` 처럼 통째로 굵게 쓴 인용문으로 적는다. 크게 보인다
+- `**1.75%**까지` 처럼 강조가 문장부호로 끝나고 조사가 바로 붙으면 별표가 화면에 그대로 보인다. 조사까지 강조한다: `**1.75%까지**`
+
+별표처럼 화면에 남은 기호와 폴더에 없는 그림은 `npm run check:content` 가 모든 글에서 찾는다.
 
 ### 마지막 섹션 제목
 
@@ -386,13 +403,15 @@ npm run check:content
 
 ## 화면 디자인
 
-이름은 "시세표"다. 바탕과 홈부터 바꾸는 중이라 글, 투자 역사, 시리즈, 퀴즈, 태그 화면은 아직 예전 배치에 새 색과 글꼴만 입은 상태다.
+이름은 "시세표"다. 홈, 글 목록, 글 화면까지 바꿨다. 투자 역사 목록, 시리즈, 퀴즈 목록, 태그 화면은 아직 예전 배치에 새 색과 글꼴만 입은 상태다.
 
 - 색은 `src/app/globals.css` 의 변수로만 정한다. `text-gray-500` 같은 Tailwind 기본색을 쓰면 어두운 화면에서 어긋난다
 - 색이 `var()` 라 `bg-primary/90` 같은 투명도 표기는 듣지 않는다
 - 오른 값은 `up`(빨강), 내린 값은 `down`(파랑)이다. 두 색은 오르내림에만 쓴다
 - 글꼴은 IBM Plex Sans KR 의 400·600·700 세 굵기다. 큰 숫자만 `font-number`(IBM Plex Sans Condensed)를 쓴다
 - 본문 폭과 좌우 여백은 `mx-auto w-full max-w-page px-gutter` 로 맞춘다
+- 마크다운 본문의 모양은 `src/app/globals.css` 의 `.article-text` 에 있다. 글줄은 720px, 표와 그림은 934px 까지 쓴다. `.article-text` 규칙은 Tailwind 클래스보다 우선하므로 본문 안에 넣는 컴포넌트와 겹치지 않는지 본다
+- 그래프의 선은 `--chart-1`~`--chart-4` 를 쓴다. 넷을 함께 써도 색각 이상에서 구별되는지 검사한 값이라 하나만 바꾸지 않는다
 - 목록처럼 링크가 많은 곳은 `prefetch={false}` 를 준다. 켜 두면 화면에 보이는 글마다 데이터와 스크립트를 미리 받는다
 
 ## 주요 참고사항

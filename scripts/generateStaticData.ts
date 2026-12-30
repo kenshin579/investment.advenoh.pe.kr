@@ -35,6 +35,7 @@ interface BlogPost {
   excerpt: string;
   content: string;
   date: string;
+  updated?: string;
   formattedDate: string;
   author: string;
   categories: string[];
@@ -318,6 +319,7 @@ async function importMarkdownFiles(contentDir: string = 'contents'): Promise<Blo
               excerpt,
               content: markdownContent,
               date: frontMatter.date,
+              updated: frontMatter.update !== frontMatter.date ? frontMatter.update : undefined,
               formattedDate,
               author: 'Frank Oh',
               categories: [finalCategory],

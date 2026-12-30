@@ -4,7 +4,7 @@
  * `./quiz.ts` 는 `'use client'` 컴포넌트(`src/components/quiz/quiz.tsx`)가
  * 직접 가져다 쓰는 클라이언트 세이프 모듈이라 `yaml` import 가 있으면 안 된다.
  * 이 파일이 그 두 관심사(빌드 타임 YAML 파싱 vs 클라이언트 세이프 유틸)를
- * 분리하는 경계다. `markdown-renderer.tsx` 같은 서버 컴포넌트에서만 import
+ * 분리하는 경계다. `article/rich-text.tsx` 같은 서버 컴포넌트에서만 import
  * 할 것 — 클라이언트 컴포넌트가 이 파일을 import 하면 yaml 파서 전체가
  * 다시 번들에 실린다.
  */

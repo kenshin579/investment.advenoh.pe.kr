@@ -7,6 +7,8 @@ export interface BlogPost {
   excerpt: string;
   content: string;
   date: string;
+  /** 고친 날. 올린 날과 같으면 필드 자체를 생략한다 */
+  updated?: string;
   formattedDate: string;
   author: string;
   categories: string[];
@@ -66,11 +68,6 @@ export interface BlogSearchParams {
   search?: string;
   page?: number;
   limit?: number;
-}
-
-// Related posts interface
-export interface RelatedPost extends BlogPost {
-  score: number;
 }
 
 // Blog post metadata for SEO

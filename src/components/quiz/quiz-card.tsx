@@ -31,7 +31,7 @@ function getCategoryColor(category: string): string {
 
 export function QuizCard({ post }: QuizCardProps) {
   const category = post.categories[0] || 'etc';
-  // #quiz 는 markdown-renderer 가 글의 첫 퀴즈 블록에 심는 고정 id 다
+  // #quiz 는 post-document.ts 가 글의 첫 퀴즈 블록에 심는 고정 id 다
   const href = `/${category.toLowerCase()}/${post.slug}/#quiz`;
 
   return (

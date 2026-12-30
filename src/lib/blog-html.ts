@@ -77,11 +77,14 @@ export function blogHtmlToText(html: string): string {
     .trim();
 }
 
+/** 끼워 넣은 blog.html 에 넘기는 블로그의 색 (src/app/globals.css). 안에서는 --blog-up 처럼 부른다 */
+const SHARED_COLORS = ['background', 'foreground', 'muted', 'muted-foreground', 'border', 'up', 'down'];
+
 /**
  * 배포할 blog.html 사본을 만든다. 원본은 건드리지 않는다.
  *
  * - 첫 페인트 전에 <html data-theme> 를 블로그 설정에 맞춘다 (theme-provider 와 같이 기본은 light)
- * - iframe 안이면 <html data-framed> 를 단다
+ * - iframe 안이면 <html data-framed> 를 달고 바깥 화면의 색을 받는다. 테마가 바뀌면 다시 받는다
  * - 단독으로 열었을 때만 보이는 "글 보기" 링크와, 검색 엔진이 글 주소를 원본으로 보게 하는 canonical 을 넣는다
  */
 export function buildBlogHtmlPage(html: string, articlePath: string, siteUrl: string): string {
@@ -90,7 +93,6 @@ export function buildBlogHtmlPage(html: string, articlePath: string, siteUrl: st
 <script>
 (function () {
   var root = document.documentElement;
-  if (window.self !== window.top) root.setAttribute("data-framed", "");
   function apply() {
     var theme = null;
     try { theme = localStorage.getItem("theme"); } catch (e) {}
@@ -98,6 +100,17 @@ export function buildBlogHtmlPage(html: string, articlePath: string, siteUrl: st
   }
   apply();
   window.addEventListener("storage", function (e) { if (e.key === "theme") apply(); });
+  if (window.self === window.top) return;
+  root.setAttribute("data-framed", "");
+  var outer = window.parent.document.documentElement;
+  function paint() {
+    var colors = window.parent.getComputedStyle(outer);
+    ${JSON.stringify(SHARED_COLORS)}.forEach(function (name) {
+      root.style.setProperty("--blog-" + name, colors.getPropertyValue("--" + name));
+    });
+  }
+  paint();
+  new MutationObserver(paint).observe(outer, { attributeFilter: ["class"] });
 })();
 </script>
 <style>

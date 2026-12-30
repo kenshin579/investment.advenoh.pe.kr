@@ -54,7 +54,8 @@ const FIGURES: { key: SeriesKey; label: string }[] = [
 const GRID_VALUES = [100, 1000];
 const YEAR_STEP = 20;
 
-function toMonths(ym: string): number {
+/** "2007-10" 을 달 수로 센다. 두 달 사이가 몇 달인지 뺄셈으로 구할 때 쓴다 */
+export function toMonths(ym: string): number {
   return Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1;
 }
 
@@ -66,7 +67,7 @@ export function formatChange(value: number, unit: '%' | '%p' = '%'): string {
 }
 
 /** "고정 $35/oz" → "온스당 $35 고정", "1971년 이후" → "1971년부터 집계" */
-function readableNote(note: string): string {
+export function readableNote(note: string): string {
   return note
     .replace(/^고정 (\$[\d.,]+)\/oz$/, '온스당 $1 고정')
     .replace(/^(\d{4}년) 이후$/, '$1부터 집계');

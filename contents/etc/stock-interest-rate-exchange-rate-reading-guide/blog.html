@@ -11,14 +11,19 @@
 --board:light-dark(#ffffff,#09090b);--up:light-dark(#d9480f,#ff9a56);--down:light-dark(#1a5fb0,#7dbcff);--mark:#ff7a1a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}html[data-framed]{background:none}
+html{background:var(--bg)}
+/* 블로그 안에서는 블로그의 색과 각진 모서리를 쓴다. --blog-* 는 빌드가 넣은 스크립트가 넘긴다 */
+html[data-framed]{background:none;--bg:var(--blog-background);--ink:var(--blog-foreground);--soft:var(--blog-muted-foreground);--line:var(--blog-border);
+--sky:var(--blog-muted);--pale:var(--blog-muted);--board:var(--blog-background);--up:var(--blog-up);--down:var(--blog-down);--mark:var(--blog-foreground)}
 body{margin:0;color:var(--ink);font:17px/1.7 var(--font-sans,"Apple SD Gothic Neo","Noto Sans KR",sans-serif);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
 .band{padding-block:clamp(36px,5vw,68px);padding-inline:max(5vw,16px)}
 .in{max-width:1080px;margin-inline:auto}
-/* 블로그 본문 칸에 들어가면 색 띠를 둥근 판으로 바꾸고 왼쪽을 바깥 글과 맞춘다 */
+/* 블로그 본문 칸에 들어가면 색 띠를 판으로 바꾸고 왼쪽을 바깥 글과 맞춘다 */
 [data-framed] .band{padding-inline:0;padding-block:clamp(28px,4vw,44px)}
-[data-framed] .sky,[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px);border-radius:16px}
+[data-framed] .sky,[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px)}
 [data-framed] .pale+.sky{margin-top:24px}
+[data-framed] :is(.board,.arrows button,.chain li,.fork,.note,.tag){border-radius:0}
+[data-framed] .board{border:0;box-shadow:none}
 .sky{background:var(--sky)}.pale{background:var(--pale)}
 h2{font-size:clamp(24px,3.2vw,34px);line-height:1.3;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
 h3{font-size:19px;line-height:1.45;margin:0 0 6px}

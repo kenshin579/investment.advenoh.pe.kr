@@ -1,3 +1,5 @@
+import type { BlogHtmlHeading } from '@/lib/blog-html';
+
 // Blog post interface
 export interface BlogPost {
   slug: string;
@@ -24,6 +26,14 @@ export interface BlogPost {
    * 홈 목록·RSS·사이트맵에서 제외하고 /timeline 에서만 노출한다.
    */
   stub?: boolean;
+  /** 본문에 끼워 넣는 blog.html. 마커와 파일이 다 있을 때만 생긴다 */
+  blogHtml?: {
+    /** 배포 주소 */
+    src: string;
+    headings: BlogHtmlHeading[];
+    /** 검색·글자 수 계산용 평문 */
+    text: string;
+  };
 }
 
 // Category interface

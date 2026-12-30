@@ -260,6 +260,24 @@ A["주식 포트폴리오 (80-85%)"]
 - `pie` - 파이 차트
 - `gantt` - 간트 차트
 
+### HTML 본문 임베드 (선택)
+
+누르는 도구나 그래프가 많은 글은 본문을 HTML 로 쓰고 블로그 화면 안에 끼워 넣을 수 있다. blog-v2 의 같은 기능을 옮겨 온 것이라 쓰는 법이 같다.
+
+1. 글 폴더에 `blog.html` 을 둔다. CSS·JS 를 안에 넣은 온전한 HTML 문서여야 한다
+2. `index.md` 에는 frontmatter 를 그대로 쓰고, 본문 원하는 자리에 `<!-- blog html -->` 를 **자기 줄에 단독으로** 넣는다. 앞뒤에 일반 마크다운을 함께 써도 된다. 본문이 마커뿐이면 `description` 이 목록과 RSS 의 요약이 된다
+3. 빌드하면 `{글주소}/blog/` 로 배포되고 마커 자리에 iframe 으로 들어간다. 높이·테마·글꼴·목차·링크는 `src/components/blog-html-embed.tsx` 가 맞춘다
+
+`blog.html` 작성 규칙:
+- 제목·날짜·태그와 차례는 블로그가 보여주므로 넣지 않는다
+- `id` 가 붙은 `h2`/`h3` 가 블로그 목차에 오른다
+- 글꼴은 `var(--font-sans, 대체글꼴)` 로 받는다. 외부 글꼴을 부르지 않는다
+- 테마는 `<html data-theme="light|dark">` 로 넘어온다. 두 값에 `color-scheme` 을 함께 정하고, `html[data-framed]` 일 때는 배경을 비운다
+- `html`/`body` 에 `height:100%` 나 `vh` 를 쓰지 않는다. 높이 자동 맞춤이 `<html>` 의 높이를 읽는다
+- 표본: `contents/etc/stock-interest-rate-exchange-rate-reading-guide/`
+
+파일과 마커의 짝은 `npm run check:content` 가 검사한다. `next dev` 는 `{글주소}/blog/` 를 서빙하지 않으므로 화면은 `npm run build && npm run start` 로 확인한다.
+
 ### 마지막 섹션 제목
 
 블로그 글의 마지막 본문 섹션(참고 자료 직전)은 "정리"가 아닌 **"마무리"**로 작성한다.

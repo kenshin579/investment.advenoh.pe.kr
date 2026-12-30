@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { ChevronRight, List } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { splitAtBlogHtmlMarker, type BlogHtmlHeading } from '@/lib/blog-html';
 
 interface TocItem {
   id: string;
@@ -13,37 +14,54 @@ interface TocItem {
 
 interface TableOfContentsProps {
   content: string;
+  /** 본문에 끼워 넣은 blog.html 의 제목. 마커 자리에 들어간다 */
+  embeddedHeadings?: BlogHtmlHeading[];
   className?: string;
 }
 
-export function TableOfContents({ content, className = "" }: TableOfContentsProps) {
-  // Helper to strip Markdown links like [text](url) -> text
-  const stripMarkdownLinks = (input: string) => input.replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1');
+// Helper to strip Markdown links like [text](url) -> text
+const stripMarkdownLinks = (input: string) => input.replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1');
+
+// Parse headings from markdown content
+function parseHeadings(markdown: string): TocItem[] {
+  const headingRegex = /^(#{1,6})\s+(.+)$/gm;
+  const items: TocItem[] = [];
+  let match;
+
+  while ((match = headingRegex.exec(markdown)) !== null) {
+    const level = match[1].length;
+    const rawText = match[2].trim();
+    const plainText = stripMarkdownLinks(rawText);
+    const id = plainText
+      .toLowerCase()
+      .replace(/[^\w\s가-힣]/g, '')
+      .replace(/\s+/g, '-')
+      .trim();
+
+    items.push({ id, text: plainText, level });
+  }
+
+  return items;
+}
+
+export function TableOfContents({ content, embeddedHeadings, className = "" }: TableOfContentsProps) {
   const [tocItems, setTocItems] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState<string>('');
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   useEffect(() => {
-    // Parse headings from markdown content
-    const headingRegex = /^(#{1,6})\s+(.+)$/gm;
-    const items: TocItem[] = [];
-    let match;
-
-    while ((match = headingRegex.exec(content)) !== null) {
-      const level = match[1].length;
-      const rawText = match[2].trim();
-      const plainText = stripMarkdownLinks(rawText);
-      const id = plainText
-        .toLowerCase()
-        .replace(/[^\w\s가-힣]/g, '')
-        .replace(/\s+/g, '-')
-        .trim();
-
-      items.push({ id, text: plainText, level });
+    if (!embeddedHeadings) {
+      setTocItems(parseHeadings(content));
+      return;
     }
-
-    setTocItems(items);
-  }, [content]);
+    const [before, after] = splitAtBlogHtmlMarker(content);
+    setTocItems([
+      ...parseHeadings(before),
+      // 이 블로그의 본문은 # 부터 시작하고 blog.html 은 h2 부터 시작하므로 한 단계 올린다
+      ...embeddedHeadings.map(({ id, text, level }) => ({ id, text, level: level - 1 })),
+      ...parseHeadings(after),
+    ]);
+  }, [content, embeddedHeadings]);
 
   useEffect(() => {
     // Observer for tracking active heading

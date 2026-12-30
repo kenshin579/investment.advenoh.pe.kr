@@ -1,6 +1,8 @@
 ---
 title: "2025 2분기 주식 대가 포트폴리오 변경사항"
 description: "2025 2분기 주식 대가 포트폴리오 변경사항"
+figure: "5명"
+figureNote: "버핏, 달리오, 애크먼, 켄 피셔, 드러켄밀러가 사고판 종목."
 date: 2025-08-19
 update: 2025-08-19
 category: Stock

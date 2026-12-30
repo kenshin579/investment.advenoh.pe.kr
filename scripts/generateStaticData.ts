@@ -2,6 +2,7 @@ import { readFile, readdir, stat, writeFile, mkdir, copyFile } from 'fs/promises
 import { join } from 'path';
 import { buildEvent, type EventFrontMatter, type TimelineEvent } from './lib/timeline/buildEvents';
 import type { SeriesFile } from './lib/timeline/types';
+import { fillDerivedFigures } from './lib/figures';
 import { extractQuizBlocks } from '../src/lib/quiz';
 import { parseQuiz } from '../src/lib/quiz-parse';
 import {
@@ -17,6 +18,8 @@ import {
 interface MarkdownFrontMatter {
   title: string;
   description?: string;
+  figure?: string;
+  figureNote?: string;
   date: string;
   update?: string;
   category?: string;
@@ -47,6 +50,9 @@ interface BlogPost {
   quizCount?: number;
   stub?: boolean;
   blogHtml?: { src: string; headings: BlogHtmlHeading[]; text: string };
+  /** 목록에서 글 앞에 크게 보이는 숫자와 그 설명 */
+  figure?: string;
+  figureNote?: string;
 }
 
 interface CategoryData {
@@ -327,6 +333,8 @@ async function importMarkdownFiles(contentDir: string = 'contents'): Promise<Blo
               quizCount: quizCount || undefined,
               stub: frontMatter.stub === true,
               blogHtml,
+              figure: frontMatter.figure,
+              figureNote: frontMatter.figureNote,
             };
 
             posts.push(blogPost);
@@ -462,7 +470,7 @@ async function copyImages(contentDir: string = 'contents'): Promise<void> {
  * contents/history/ 의 frontmatter와 data/timeline/series.json 을 결합해
  * public/data/timeline.json 을 만든다.
  */
-async function generateTimeline(posts: BlogPost[]): Promise<void> {
+async function generateTimeline(posts: BlogPost[]): Promise<TimelineEvent[]> {
   const raw = await readFile(join('data', 'timeline', 'series.json'), 'utf-8');
   const seriesFile = JSON.parse(raw) as SeriesFile;
 
@@ -491,6 +499,7 @@ async function generateTimeline(posts: BlogPost[]): Promise<void> {
   );
 
   console.log(`timeline.json 생성: 사건 ${events.length}개`);
+  return events;
 }
 
 async function main() {
@@ -513,14 +522,14 @@ async function main() {
 
   await mkdir('public/data', { recursive: true });
 
+  fillDerivedFigures(posts, await generateTimeline(posts));
+
   await writeFile(
     'public/data/posts.json',
     JSON.stringify(posts, null, 2),
     'utf-8'
   );
   console.log('\n✅ Generated: public/data/posts.json');
-
-  await generateTimeline(posts);
 
   await writeFile(
     'public/data/categories.json',

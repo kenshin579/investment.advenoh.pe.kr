@@ -13,10 +13,13 @@ import { readdir, readFile } from 'fs/promises';
 import { basename, dirname, join } from 'path';
 import { extractQuizBlocks } from '../src/lib/quiz';
 import { BLOG_HTML_FILE, hasBlogHtmlMarker } from '../src/lib/blog-html';
+import { findCategory } from '../src/lib/categories';
 import { checkQuizBlock } from './lib/quiz-checks';
+import { DERIVED_CATEGORIES, checkFigure } from './lib/figures';
 
 const HISTORY_DIR = join('contents', 'history');
 const TIMELINE_JSON = join('public', 'data', 'timeline.json');
+const POSTS_JSON = join('public', 'data', 'posts.json');
 const CONTENTS_DIR = 'contents';
 
 interface Indicator {
@@ -266,6 +269,31 @@ async function checkBlogHtmlPairs(): Promise<void> {
   }
 }
 
+// ---------------------------------------------------------------------------
+// 규칙 — 목록에 필요한 값이 글마다 있어야 한다
+//
+// 분류가 src/lib/categories.ts 에 없으면 그 글은 머리글 메뉴와 분류 목록 어디에도 나오지 않는다.
+// 큰 숫자(figure)는 빠져도 화면이 깨지지 않으므로 경고만 한다.
+//
+// frontmatter 를 다시 읽지 않고 빌드가 만든 posts.json 을 본다. 화면이 쓰는 값이 이것이다.
+// ---------------------------------------------------------------------------
+async function checkListing(): Promise<void> {
+  const posts: { slug: string; categories: string[]; figure?: string; figureNote?: string }[] =
+    JSON.parse(await readFile(POSTS_JSON, 'utf-8'));
+
+  for (const post of posts) {
+    const category = post.categories[0];
+    if (!findCategory(category)) {
+      add(post.slug, '모르는 분류', `"${category}" 를 src/lib/categories.ts 에 더할 것`);
+    }
+    if (DERIVED_CATEGORIES.includes(category.toLowerCase())) continue;
+    for (const problem of checkFigure(post.figure, post.figureNote)) {
+      add(post.slug, problem.rule, problem.detail);
+      if (problem.severity === 'warn') warnings.add(`${post.slug}|${problem.rule}|${problem.detail}`);
+    }
+  }
+}
+
 async function main(): Promise<void> {
   let events: TimelineEvent[] = [];
   try {
@@ -315,6 +343,7 @@ async function main(): Promise<void> {
 
   await checkAllQuizzes();
   await checkBlogHtmlPairs();
+  await checkListing();
 
   console.log(`검사: 사건 ${slugs.length}개 중 본문 있는 글 ${checked}개\n`);
   console.log('구간 길이 — 본문 서술과 눈으로 대조할 것:');

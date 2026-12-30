@@ -1,6 +1,8 @@
 ---
 title: "IRP에서 안전자산 ETF는 어떤 것들이 있나"
 description: "IRP 계좌에서 투자할 수 있는 안전자산 ETF 종류를 정리했습니다. 금리형, 채권형, 자산배분형 등 안전자산 70% 규정에 맞는 ETF를 소개합니다."
+figure: "30%"
+figureNote: "IRP(개인형 퇴직연금)는 적어도 이만큼을 금리형, 채권형 같은 안전자산으로 채워야 한다."
 date: 2024-02-26
 update: 2024-02-26
 category: ETF

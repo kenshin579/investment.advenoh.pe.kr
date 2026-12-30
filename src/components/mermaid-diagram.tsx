@@ -74,8 +74,9 @@ export function MermaidDiagram({ chart }: MermaidDiagramProps) {
         const { fontFamily } = getComputedStyle(document.body);
         const [{ default: mermaid }] = await Promise.all([
           import('mermaid'),
-          // 글꼴이 오기 전에 재면 상자가 글자보다 좁게 그려진다
-          document.fonts.load(`16px ${fontFamily}`, chart),
+          // 글꼴이 오기 전에 재면 상자가 글자보다 좁게 그려진다. load 는 하나라도 못 받으면 바로
+          // 거부된다. 대체 글꼴이 쓰는 Arial 이 없는 안드로이드가 그렇다. 나머지가 끝나기를 기다려 그린다
+          document.fonts.load(`16px ${fontFamily}`, chart).catch(() => document.fonts.ready),
         ]);
         mermaid.initialize({
           startOnLoad: false,

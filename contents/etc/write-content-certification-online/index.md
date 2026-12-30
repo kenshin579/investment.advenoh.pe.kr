@@ -80,7 +80,7 @@ tags:
 
 - [내용증명 처음 쓰는 사람도, 갑자기 받은 사람도 '이것'만 알면 된다](https://www.lawtalk.co.kr/post/20)
 - [전세금 반환 내용증명서 양식, 내용, 작성방법](https://m.blog.naver.com/smspkkb/221698943599)
-- [[민사분쟁\] [민사서식]-전세금반환 내용증명 양식](https://lawheart.kr/m/bbs/board.php?bo_table=B93&wr_id=404&vtype=m)
+- [\[민사분쟁\] [민사서식]-전세금반환 내용증명 양식](https://lawheart.kr/m/bbs/board.php?bo_table=B93&wr_id=404&vtype=m)
 
 ## 2.3 내용증명 작성 완료후 비용 결제하면 신청 완료
 

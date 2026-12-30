@@ -310,5 +310,5 @@ IRP 계좌에서 어떤 종류의 안전자산을 채울 수 있는 알아보자
 
 - **[개인형 퇴직연금 소개](https://investments.miraeasset.com/annuity/pension/knowInstitution/individual.do)**
 - [IRP란 무엇인가? 개인형 퇴직연금 세액공제 전격 파악](https://m.blog.naver.com/hshmrno/221810699747)
-- [[1부\] IRP 안전자산 30%, 예금 대신 ETF 고르다 보니 알게 된 놀라운 사실! 일 복리로 이자가 쌓이는 ETF가 있다?](https://youtube.com/watch?v=q5iTnfUaZs4&si=PegVbK17HP0T-hiG)
-- [[2부\] IRP 안전자산 30%, ETF로 안정적이면서도 공격적으로 투자하고 싶다면?](https://youtube.com/watch?v=ml4Keb--DnE&si=ZaQez2VifBWVfHoC)
+- [\[1부\] IRP 안전자산 30%, 예금 대신 ETF 고르다 보니 알게 된 놀라운 사실! 일 복리로 이자가 쌓이는 ETF가 있다?](https://youtube.com/watch?v=q5iTnfUaZs4&si=PegVbK17HP0T-hiG)
+- [\[2부\] IRP 안전자산 30%, ETF로 안정적이면서도 공격적으로 투자하고 싶다면?](https://youtube.com/watch?v=ml4Keb--DnE&si=ZaQez2VifBWVfHoC)

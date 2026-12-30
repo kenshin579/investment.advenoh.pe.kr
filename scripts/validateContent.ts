@@ -1,5 +1,5 @@
 /**
- * contents/history/ 의 사건 글을 검사한다.
+ * 글을 검사한다. 번호가 붙은 규칙은 투자 역사의 사건 글(contents/history/)에만, 나머지는 모든 글에 쓴다.
  *
  *   npm run check:content
  *
@@ -9,11 +9,15 @@
  * 판단이 필요한 오류(예: 1차 출처를 봐야 아는 사실 오류)는 여기서 잡을 수 없다.
  * 그건 .claude/skills/history-article 의 절차가 담당한다.
  */
+import { existsSync } from 'fs';
 import { readdir, readFile } from 'fs/promises';
 import { basename, dirname, join } from 'path';
 import { extractQuizBlocks } from '../src/lib/quiz';
 import { BLOG_HTML_FILE, hasBlogHtmlMarker } from '../src/lib/blog-html';
 import { findCategory } from '../src/lib/categories';
+import { parsePost } from '../src/lib/post-document';
+import { postHref } from '../src/lib/post-view';
+import { checkArticle } from './lib/article-checks';
 import { checkQuizBlock } from './lib/quiz-checks';
 import { DERIVED_CATEGORIES, checkFigure } from './lib/figures';
 
@@ -38,6 +42,14 @@ interface TimelineEvent {
   trough: string;
   drawdown: number | null;
   indicators: Record<string, Indicator>;
+}
+
+interface Post {
+  slug: string;
+  categories: string[];
+  content: string;
+  figure?: string;
+  figureNote?: string;
 }
 
 interface Problem {
@@ -99,35 +111,7 @@ function checkSummaryAgainstBadges(slug: string, summary: string, event: Timelin
 }
 
 // ---------------------------------------------------------------------------
-// 규칙 2 — 강조가 문장부호로 끝나고 조사가 바로 붙으면 별표가 리터럴로 남는다
-//
-// 실제 사고: `**1.75%**까지` 가 화면에 별표째로 나왔다.
-//            `**1954년 9월**이` 처럼 한글로 끝나면 정상이라 눈치채기 어렵다.
-// ---------------------------------------------------------------------------
-function checkBoldBeforeParticle(slug: string, body: string) {
-  for (const m of body.matchAll(/\*\*[^*\n]*[%"'”’)\]][*]{2}[가-힣]/g)) {
-    add(slug, '강조 뒤 조사로 별표가 리터럴이 됨', `${m[0]} — 조사를 강조 안으로 넣을 것`);
-  }
-}
-
-// ---------------------------------------------------------------------------
-// 규칙 3 — 한 줄에 물결표가 둘이면 GFM 취소선이 된다
-//
-// 실제 사고: `2008년 1~3월, 그리고 2008년 9~12월` 이 통째로 취소선이 됐다.
-//            범위 표기는 이 저장소 관례라 관례를 바꾸는 대신 문장을 고쳐야 한다.
-// ---------------------------------------------------------------------------
-function checkTildeStrikethrough(slug: string, body: string) {
-  const lines = body.replace(/```[\s\S]*?```/g, '').split('\n');
-  for (const [i, line] of lines.entries()) {
-    const bare = line.replace(/\[[^\]]*\]\([^)]*\)/g, ''); // URL 안의 ~ 는 제외
-    if (/~[^\s~][^~\n]*~/.test(bare)) {
-      add(slug, '한 줄 물결표 2개 → 취소선', `${i + 1}행: ${line.trim().slice(0, 70)}`);
-    }
-  }
-}
-
-// ---------------------------------------------------------------------------
-// 규칙 4 — 링크 URL 에 괄호가 있으면 링크가 잘린다
+// 규칙 2 — 링크 URL 에 괄호가 있으면 링크가 잘린다
 //
 // 실제 사고: 위키백과의 `Irrational_Exuberance_(book)` 이 `(book)` 에서 끊겼다.
 // ---------------------------------------------------------------------------
@@ -138,7 +122,7 @@ function checkParenInLinkUrl(slug: string, body: string) {
 }
 
 // ---------------------------------------------------------------------------
-// 규칙 5 — 참고 자료 항목에 링크가 있어야 한다
+// 규칙 3 — 참고 자료 항목에 링크가 있어야 한다
 //
 // 실제 사고: 책 세 권이 제목만 적혀 있어 독자가 찾아갈 수가 없었다.
 // ---------------------------------------------------------------------------
@@ -157,7 +141,7 @@ function checkReferenceLinks(slug: string, body: string) {
 }
 
 // ---------------------------------------------------------------------------
-// 규칙 6 — 사건 구간 길이를 눈으로 대조할 수 있게 출력한다
+// 규칙 4 — 사건 구간 길이를 눈으로 대조할 수 있게 출력한다
 //
 // 실제 사고: 대공황 글이 "34개월" 이라고 했는데 1929-09 ~ 1932-06 은 33개월이다.
 //
@@ -182,7 +166,7 @@ function reportPeriod(slug: string, body: string, event: TimelineEvent): string 
 }
 
 // ---------------------------------------------------------------------------
-// 규칙 7 — 저장소 콘텐츠 규칙 (CLAUDE.md)
+// 규칙 5 — 저장소 콘텐츠 규칙 (CLAUDE.md)
 // ---------------------------------------------------------------------------
 function checkRepoRules(slug: string, body: string) {
   if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(body)) {
@@ -270,6 +254,22 @@ async function checkBlogHtmlPairs(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+// 규칙 — 본문이 화면에 제대로 그려져야 한다
+//
+// 실제 사고: `**1.75%**까지` 가 화면에 별표째로 나왔다. `**1954년 9월**이` 처럼 한글로 끝나면
+//            정상이라 눈치채기 어렵다. 폴더에 없는 그림을 부르는 글도 있었다.
+// ---------------------------------------------------------------------------
+function checkArticles(posts: Post[]): void {
+  const hasImage = (src: string) => existsSync(join('public', decodeURIComponent(src)));
+
+  for (const post of posts) {
+    for (const problem of checkArticle(parsePost(post.content, `/contents${postHref(post)}`), hasImage)) {
+      add(post.slug, problem.rule, problem.detail);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 규칙 — 목록에 필요한 값이 글마다 있어야 한다
 //
 // 분류가 src/lib/categories.ts 에 없으면 그 글은 머리글 메뉴와 분류 목록 어디에도 나오지 않는다.
@@ -277,10 +277,7 @@ async function checkBlogHtmlPairs(): Promise<void> {
 //
 // frontmatter 를 다시 읽지 않고 빌드가 만든 posts.json 을 본다. 화면이 쓰는 값이 이것이다.
 // ---------------------------------------------------------------------------
-async function checkListing(): Promise<void> {
-  const posts: { slug: string; categories: string[]; figure?: string; figureNote?: string }[] =
-    JSON.parse(await readFile(POSTS_JSON, 'utf-8'));
-
+function checkListing(posts: Post[]): void {
   for (const post of posts) {
     const category = post.categories[0];
     if (!findCategory(category)) {
@@ -333,8 +330,6 @@ async function main(): Promise<void> {
     checked += 1;
     const summary = (front.match(/^\s*summary:\s*(.+)$/m) || [, ''])[1];
     checkSummaryAgainstBadges(slug, summary, event);
-    checkBoldBeforeParticle(slug, body);
-    checkTildeStrikethrough(slug, body);
     checkParenInLinkUrl(slug, body);
     checkReferenceLinks(slug, body);
     checkRepoRules(slug, body);
@@ -343,7 +338,10 @@ async function main(): Promise<void> {
 
   await checkAllQuizzes();
   await checkBlogHtmlPairs();
-  await checkListing();
+
+  const posts: Post[] = JSON.parse(await readFile(POSTS_JSON, 'utf-8'));
+  checkArticles(posts);
+  checkListing(posts);
 
   console.log(`검사: 사건 ${slugs.length}개 중 본문 있는 글 ${checked}개\n`);
   console.log('구간 길이 — 본문 서술과 눈으로 대조할 것:');

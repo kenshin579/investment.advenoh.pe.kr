@@ -146,7 +146,7 @@ class JSONLDSchemaGenerator {
       url: this.baseUrl,
       potentialAction: {
         '@type': 'SearchAction',
-        target: `${this.baseUrl}/search?q={search_term_string}`,
+        target: `${this.baseUrl}/search/?q={search_term_string}`,
         'query-input': 'required name=search_term_string',
       },
       publisher: {

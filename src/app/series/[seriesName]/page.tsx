@@ -102,7 +102,7 @@ export default async function SeriesDetailPage({ params }: SeriesDetailPageProps
         <div className="space-y-6">
           {seriesPosts.map((post, index) => (
             <div key={post.slug} className="flex items-start space-x-4">
-              <div className="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-semibold text-sm">
+              <div className="flex-shrink-0 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-semibold text-sm">
                 {post.seriesOrder || index + 1}
               </div>
               <div className="flex-1">

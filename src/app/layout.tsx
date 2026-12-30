@@ -1,30 +1,28 @@
-import { Inter, Noto_Sans_KR } from 'next/font/google'
-import Script from 'next/script'
+import { IBM_Plex_Sans_Condensed, IBM_Plex_Sans_KR } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
-import { ThemeProvider } from '@/components/theme-provider'
-import ClientOnly from '@/components/ClientOnly'
 import React from 'react'
 import { Metadata } from 'next'
 import { generateWebSiteSchema } from '@/lib/json-ld-schema'
+import { themeScript } from '@/lib/theme'
 import { GoogleAdsense } from '@/components/GoogleAdsense'
-import { ChatButton } from '@/components/chat/ChatButton'
 
-// 폰트 최적화 설정
-const inter = Inter({
-  subsets: ['latin'],
+// 한글 글꼴은 굵기마다 파일이 따로라 쓰는 굵기만 받는다. 줄이거나 늘리면 tailwind.config.ts 의 fontWeight 도 맞춘다
+const plexKr = IBM_Plex_Sans_KR({
+  // 켜 두면 한글 조각 188개를 모든 화면에서 미리 받는다. 끄면 화면에 나온 글자의 조각만 받는다
+  preload: false,
+  weight: ['400', '600', '700'],
   display: 'swap',
-  variable: '--font-inter',
-  preload: true,
+  variable: '--font-plex-kr',
 })
 
-const notoSansKR = Noto_Sans_KR({
+// 목록과 그래프의 큰 숫자
+const plexCondensed = IBM_Plex_Sans_Condensed({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['600'],
   display: 'swap',
-  variable: '--font-noto-sans-kr',
-  preload: true,
+  variable: '--font-plex-condensed',
 })
 
 // 메타데이터 설정
@@ -63,8 +61,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ko" className={`${inter.variable} ${notoSansKR.variable}`}>
+    // themeScript 가 하이드레이션 전에 dark 클래스를 붙이므로 서버 HTML 과 다를 수 있다
+    <html lang="ko" className={`${plexKr.variable} ${plexCondensed.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta name="naver-site-verification" content="531df30d4cd2fb3d7c5735bf081e668dca05794c" />
         <meta name="msvalidate.01" content="6B5D48FAB4AC7D1E78A51352B904624B" />
         <link rel="icon" href="/favicon.ico" />
@@ -93,19 +93,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} ${notoSansKR.className} font-sans antialiased`}>
-        <ThemeProvider>
-          <ClientOnly>
-            <div className="min-h-screen flex flex-col">
-              <Header />
-              <main className="flex-1">
-                {children}
-              </main>
-              <Footer />
-            </div>
-          </ClientOnly>
-          <ChatButton />
-        </ThemeProvider>
+      <body className="flex min-h-dvh flex-col">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   )

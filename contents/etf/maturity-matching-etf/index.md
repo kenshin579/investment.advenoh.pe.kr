@@ -1,6 +1,8 @@
 ---
 title: "만기매칭형 ETF란"
 description: "만기매칭형 ETF의 개념과 특징을 설명합니다. 개별 채권과 일반 채권 ETF와의 차이점, 투자 방법과 장단점을 상세히 다룹니다."
+figure: "1개월"
+figureNote: "만기를 이만큼 앞두면 유동성공급자(LP)의 호가가 끊겨 팔기 어려울 수 있다."
 date: 2024-11-07
 update: 2024-11-07
 category: ETF

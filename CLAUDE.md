@@ -4,7 +4,7 @@
 
 ## 프로젝트 개요
 
-Next.js 15 (App Router) 기반의 **완전한 정적 사이트**로 구축된 한국어 투자 인사이트 블로그. 모든 콘텐츠는 빌드 시점에 생성되며, 백엔드 서버 없이 CDN/정적 호스팅으로 배포된다.
+Next.js 16 (App Router) 기반의 **완전한 정적 사이트**로 구축된 한국어 투자 인사이트 블로그. 모든 콘텐츠는 빌드 시점에 생성되며, 백엔드 서버 없이 CDN/정적 호스팅으로 배포된다.
 
 ## 개발 명령어
 
@@ -101,7 +101,7 @@ await mcp_playwright.fill({ selector: 'input[type="search"]', value: '투자' })
 
 블로그 글은 frontmatter가 포함된 **마크다운 기반**이다:
 - 위치: `contents/{category}/{slug}/index.md`
-- 카테고리: `etc/`, `etf/`, `stock/`, `weekly/`
+- 카테고리: `etc/`, `etf/`, `history/`, `stock/`, `weekly/`
 - Frontmatter 필드:
   ```yaml
   title: string
@@ -111,6 +111,8 @@ await mcp_playwright.fill({ selector: 'input[type="search"]', value: '투자' })
   category: string
   tags: array
   series: string (선택)
+  figure: string (목록에 크게 보이는 숫자. "목록의 큰 숫자" 참고)
+  figureNote: string (그 숫자의 설명 한 줄)
   ```
 
 **빌드 시점 데이터 생성 흐름**:
@@ -149,7 +151,11 @@ TypeScript 경로 해석:
 - 새 컴포넌트 추가 시 `npx shadcn@latest add {component}` 사용
 
 **커스텀 컴포넌트** (`src/components/`):
-- `blog-post-card.tsx`: 블로그 글 미리보기 카드
+- `header.tsx` / `nav-links.tsx` / `footer.tsx`: 모든 화면의 머리글과 바닥글. 메뉴는 `src/lib/categories.ts`에서 나온다
+- `home/`: 홈 화면. S&P 500 그래프(`market-history.tsx`), 퀴즈 한 문제, 권하는 시리즈(손으로 고른 목록), 주간 정리 단추
+- `posts/`: 글 목록 한 줄(`post-row.tsx`)과 목록 화면(`post-archive.tsx`). 홈, `/posts/`, 분류 목록, 검색이 함께 쓴다
+- `search/`: `/search/?q=` 결과
+- `blog-post-card.tsx`: 시리즈와 태그 화면의 글 카드
 - `markdown-renderer.tsx`: 구문 강조가 포함된 마크다운 렌더러
 - `series-navigation.tsx`: 시리즈 글 네비게이션
 - `related-posts.tsx`: 관련 콘텐츠 추천
@@ -175,7 +181,11 @@ TypeScript 경로 해석:
 ### 주요 라이브러리 (`src/lib/`)
 
 - `blog-server.ts`: 파일 시스템에서 서버 사이드 데이터 페칭
-- `blog-client.ts`: JSON 파일에서 클라이언트 사이드 데이터 페칭
+- `categories.ts`: 분류의 이름, 주소, 메뉴 순서
+- `post-view.ts`: 목록에 보일 글의 주소, 날짜, 큰 숫자 나누기
+- `post-search.ts`: 브라우저에서 도는 글 찾기
+- `market-history.ts` / `weekly.ts`: 홈의 그래프와 주간 정리 단추에 쓰는 계산
+- `theme.ts` (`src/hooks/use-theme.ts`와 짝): 밝은 화면과 어두운 화면
 - `markdown.ts`: remark/rehype를 사용한 마크다운 처리
 - `json-ld-schema.ts`: SEO용 구조화 데이터
 - `content-management.ts`: 콘텐츠 유틸리티
@@ -278,6 +288,23 @@ A["주식 포트폴리오 (80-85%)"]
 
 파일과 마커의 짝은 `npm run check:content` 가 검사한다. `next dev` 는 `{글주소}/blog/` 를 서빙하지 않으므로 화면은 `npm run build && npm run start` 로 확인한다.
 
+### 목록의 큰 숫자 (figure)
+
+홈과 글 목록은 제목 앞에 그 글을 대표하는 숫자를 크게 놓는다. 새 글에는 frontmatter 에 두 줄을 적는다.
+
+```yaml
+figure: "9.9%"
+figureNote: "비과세 한도를 넘긴 순이익에 붙는 세율. 일반 계좌는 15.4%다."
+```
+
+- **본문에 있는 숫자만 쓴다.** 제목이 던진 질문에 답하는 숫자를 고른다
+- `figure` 는 숫자와 단위 하나로 적는다. 숫자는 7글자, 단위는 5글자까지다. 큰 수는 만·억·조로 줄인다. 예: `1,500만 원`, `3~5%`
+- 오르내린 값에는 부호를 붙인다. `+` 는 빨강, `−`(하이픈이 아닌 빼기표 U+2212)는 파랑으로 나온다
+- `figureNote` 는 60글자까지, 제목을 되풀이하지 않고 그 숫자가 무엇인지 쓴다
+- `weekly/` 와 `history/` 글에는 적지 않는다. 주간 정리는 폴더 이름(`2025-aug-week2-...`)에서, 투자 역사는 사건 동안의 S&P 500 에서 저절로 만든다
+
+모양은 `npm run check:content` 가 검사한다. 빠뜨리면 경고가 나오고, 목록에는 숫자 대신 분류 이름이 보인다.
+
 ### 마지막 섹션 제목
 
 블로그 글의 마지막 본문 섹션(참고 자료 직전)은 "정리"가 아닌 **"마무리"**로 작성한다.
@@ -294,7 +321,7 @@ A["주식 포트폴리오 (80-85%)"]
 
 글에 인터랙티브 퀴즈를 넣으려면 본문에 ` ```quiz ` 코드펜스를 열고 YAML 로 문항을 적는다. 빌드 시점에 파싱되어 퀴즈 UI 로 렌더되며, 보기를 고르면 즉시 판정·해설이 나오고 세트 단위로 점수가 집계된다.
 
-퀴즈가 있는 글은 `/quiz` 목록 페이지에 자동으로 뜬다. 별도 등록이 필요 없다.
+퀴즈가 있는 글은 `/quiz` 목록 페이지에 자동으로 뜬다. 별도 등록이 필요 없다. 홈에는 퀴즈가 있는 가장 새 글의 첫 `ox` 문항이 나온다.
 
 표본: `contents/etc/year-end-tax-settlement-preparation-guide/index.md` 의 10장.
 
@@ -356,6 +383,17 @@ npm run check:content
 **경고는 exit code 를 올리지 않으므로 출력을 직접 읽어야 한다.**
 
 **검증기의 한계**: `blank` 정답 노출은 **문자열 일치만** 본다. 정답이 "체크카드"인데 다른 보기에 "직불카드"가 있는 식으로 의미로 답이 드러나는 경우는 잡지 못한다. 작성 후 세트 전체를 읽으며 눈으로 확인하는 절차가 여전히 필요하다.
+
+## 화면 디자인
+
+이름은 "시세표"다. 바탕과 홈부터 바꾸는 중이라 글, 투자 역사, 시리즈, 퀴즈, 태그 화면은 아직 예전 배치에 새 색과 글꼴만 입은 상태다.
+
+- 색은 `src/app/globals.css` 의 변수로만 정한다. `text-gray-500` 같은 Tailwind 기본색을 쓰면 어두운 화면에서 어긋난다
+- 색이 `var()` 라 `bg-primary/90` 같은 투명도 표기는 듣지 않는다
+- 오른 값은 `up`(빨강), 내린 값은 `down`(파랑)이다. 두 색은 오르내림에만 쓴다
+- 글꼴은 IBM Plex Sans KR 의 400·600·700 세 굵기다. 큰 숫자만 `font-number`(IBM Plex Sans Condensed)를 쓴다
+- 본문 폭과 좌우 여백은 `mx-auto w-full max-w-page px-gutter` 로 맞춘다
+- 목록처럼 링크가 많은 곳은 `prefetch={false}` 를 준다. 켜 두면 화면에 보이는 글마다 데이터와 스크립트를 미리 받는다
 
 ## 주요 참고사항
 
@@ -445,8 +483,13 @@ SITE_URL=https://investment.advenoh.pe.kr # SEO/사이트맵 생성에 사용 (�
 /
 ├── src/                   # Next.js 소스
 │   ├── app/              # App Router 페이지
-│   │   ├── [category]/  # 동적 카테고리 페이지
-│   │   └── series/      # 시리즈 페이지
+│   │   ├── [category]/  # 분류 목록과 글 (/stock/, /stock/{slug}/)
+│   │   ├── posts/       # 모든 글
+│   │   ├── search/      # 검색 (/search/?q=)
+│   │   ├── series/      # 시리즈 페이지
+│   │   ├── timeline/    # 투자 역사
+│   │   ├── quiz/        # 퀴즈가 있는 글
+│   │   └── tags/        # 태그
 │   ├── components/       # React 컴포넌트
 │   │   └── ui/          # shadcn/ui 컴포넌트 (수동 수정 금지)
 │   ├── lib/             # 유틸리티 및 헬퍼
@@ -459,6 +502,7 @@ SITE_URL=https://investment.advenoh.pe.kr # SEO/사이트맵 생성에 사용 (�
 ├── contents/             # 마크다운 블로그 글
 │   ├── etc/
 │   ├── etf/
+│   ├── history/
 │   ├── stock/
 │   └── weekly/
 ├── docs/                 # 기획 및 작업 문서
@@ -515,8 +559,8 @@ SITE_URL=https://investment.advenoh.pe.kr # SEO/사이트맵 생성에 사용 (�
 ### 새 블로그 카테고리 추가
 1. 디렉토리 생성: `contents/{new-category}/`
 2. 적절한 frontmatter가 포함된 마크다운 파일 추가
-3. `npm run dev` 또는 `npm run build`를 실행하여 데이터 재생성
-4. 카테고리는 콘텐츠에서 자동 검색된다
+3. `src/lib/categories.ts`에 이름과 주소를 추가. 빠뜨리면 머리글 메뉴와 분류 목록에 나오지 않고, `npm run check:content`가 실패한다
+4. `npm run dev` 또는 `npm run build`를 실행하여 데이터 재생성
 
 ### 빌드 스크립트 수정
 1. `scripts/` 디렉토리의 파일 수정
@@ -530,7 +574,8 @@ SITE_URL=https://investment.advenoh.pe.kr # SEO/사이트맵 생성에 사용 (�
 1. 글의 frontmatter에 `series: "series-name"` 추가
 2. 같은 시리즈 이름을 가진 모든 글이 자동으로 그룹핑된다
 3. 시리즈 데이터는 `public/data/series.json`에 생성
-4. `src/lib/blog-server.ts` 또는 `blog-client.ts`를 통해 접근
+4. `src/lib/blog-server.ts`를 통해 접근
+5. 홈의 "이어서 읽기"는 `src/components/home/series-picks.tsx`에서 손으로 고른다. 시리즈 이름을 바꾸면 여기도 고친다
 
 ### 정적 데이터 구조 업데이트
 1. `scripts/generateStaticData.ts` 수정

@@ -1,6 +1,8 @@
 ---
 title: "증권 계좌 종류별로 투자 가능한 항목 정리"
 description: "연금저축, 위탁계좌, ISA, IRP, 금현물, CMA 등 증권 계좌 종류별로 투자 가능한 상품(펀드, ETF, 주식, 채권, MMF)과 투자 불가능한 상품을 정리하고 각 계좌의 특징을 설명합니다."
+figure: "6개"
+figureNote: "연금저축, 위탁, ISA, IRP, 금현물, CMA. 주식은 위탁과 ISA에서만 살 수 있다."
 date: 2023-03-18
 update: 2023-03-18
 category: Stock

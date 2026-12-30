@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
+import { findCategory } from '@/lib/categories';
 
 interface BreadcrumbItem {
   label: string;
@@ -56,7 +57,7 @@ export function generateBreadcrumbs(pageType: string, data?: Record<string, stri
       if (data?.category) {
         items.push({
           label: data.category,
-          href: `/?category=${encodeURIComponent(data.category)}`
+          href: findCategory(data.category)?.href
         });
       }
       

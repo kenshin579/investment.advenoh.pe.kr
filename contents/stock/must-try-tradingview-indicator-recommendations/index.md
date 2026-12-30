@@ -1,6 +1,8 @@
 ---
 title: "Tradingview에서 꼭 써봐야 할 유용한 Indicator 추천 모음"
 description: "TradingView에서 주식 트레이딩에 유용한 6개 핵심 지표(RSI, MACD, Auto Trendline, Zig Zag, UT Bot Alerts, MSB-OB)의 특징과 활용법을 소개"
+figure: "6개"
+figureNote: "RSI, MACD, Auto Trendline, Zig Zag, UT Bot Alerts, MSB-OB."
 date: 2025-08-17
 update: 2025-08-17
 category: Stock

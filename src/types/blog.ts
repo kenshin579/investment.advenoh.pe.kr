@@ -11,6 +11,10 @@ export interface BlogPost {
   author: string;
   categories: string[];
   tags: string[];
+  /** 목록에서 글 앞에 크게 보이는 숫자. "9.9%", "1,500만 원" */
+  figure?: string;
+  /** 그 숫자가 무엇인지 말하는 한 줄 */
+  figureNote?: string;
   featuredImage?: string;
   readingTime: number;
   series?: string;

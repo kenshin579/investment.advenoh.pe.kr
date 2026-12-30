@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
+import { CATEGORIES } from '../src/lib/categories';
 
 interface BlogPost {
   title: string;
@@ -37,8 +38,15 @@ async function generateSitemap() {
   const thirtyDaysAgo = new Date();
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
+  const listPaths = ['/posts/', ...CATEGORIES.map(({ href }) => href).filter((href) => href !== '/timeline/')];
+
   const staticPages = [
     { url: baseUrl, changefreq: determineChangefreq(baseUrl), priority: '1.0' },
+    ...listPaths.map((path) => ({
+      url: `${baseUrl}${path}`,
+      changefreq: determineChangefreq(`${baseUrl}${path}`),
+      priority: '0.7',
+    })),
     { url: `${baseUrl}/series`, changefreq: determineChangefreq(`${baseUrl}/series`), priority: '0.7' },
     { url: `${baseUrl}/timeline`, changefreq: determineChangefreq(`${baseUrl}/timeline`), priority: '0.8' },
     { url: `${baseUrl}/quiz`, changefreq: determineChangefreq(`${baseUrl}/quiz`), priority: '0.7' },

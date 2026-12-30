@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { createChart, LineSeries, type IChartApi, type Time } from 'lightweight-charts';
 
-import { useTheme } from '@/components/theme-provider';
+import { useTheme } from '@/hooks/use-theme';
 import type { SeriesKey, WindowedSeries } from './types';
 
 const LINES: { key: SeriesKey; label: string; color: string }[] = [

@@ -13,7 +13,7 @@ import {
   type Time,
 } from 'lightweight-charts';
 
-import { useTheme } from '@/components/theme-provider';
+import { useTheme } from '@/hooks/use-theme';
 import type { Point, TimelineEvent } from './types';
 
 interface Props {

@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { X, Bot } from "lucide-react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { sendChatMessage } from "@/lib/chat-api";
@@ -13,7 +13,12 @@ interface ChatWindowProps {
   onClose: () => void;
 }
 
-export function ChatWindow({ onClose }: ChatWindowProps) {
+/** 열고 닫을 때 움직임이 있는 대화창 */
+export function ChatPanel({ open, onClose }: ChatWindowProps & { open: boolean }) {
+  return <AnimatePresence>{open && <ChatWindow onClose={onClose} />}</AnimatePresence>;
+}
+
+function ChatWindow({ onClose }: ChatWindowProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [chatHistory, setChatHistory] = useState<[string, string][]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -61,7 +66,7 @@ export function ChatWindow({ onClose }: ChatWindowProps) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 20, scale: 0.95 }}
       transition={{ duration: 0.2 }}
-      className="fixed bottom-20 right-6 z-50 w-[calc(100vw-3rem)] max-w-[400px] md:w-[400px]"
+      className="fixed bottom-6 right-6 z-50 w-[calc(100vw-3rem)] max-w-[400px] md:w-[400px]"
     >
       <Card className="flex h-[500px] max-h-[70vh] flex-col overflow-hidden shadow-lg">
         {/* Header */}

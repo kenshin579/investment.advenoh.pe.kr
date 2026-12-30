@@ -7,8 +7,8 @@ function toneClass(kind: Indicator['kind'], value: number): string {
   if (kind === 'fixed' || kind === 'unavailable') {
     return 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400';
   }
-  if (value > 0) return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
-  if (value < 0) return 'bg-red-50 text-red-700 dark:bg-red-900/40 dark:text-red-300';
+  if (value > 0) return 'bg-red-50 text-red-700 dark:bg-red-900/40 dark:text-red-300';
+  if (value < 0) return 'bg-blue-50 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300';
   return 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300';
 }
 

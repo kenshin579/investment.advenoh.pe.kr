@@ -10,6 +10,25 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        // 홈 그래프 위에 제목과 숫자 판을 겹쳐 놓을 수 있는 폭. 이보다 좁으면 위아래로 쌓는다
+        wide: "1081px",
+      },
+      fontFamily: {
+        sans: ["var(--font-plex-kr)", "Apple SD Gothic Neo", "Malgun Gothic", "sans-serif"],
+        // 큰 숫자. 숫자와 라틴 글자만 들어 있어 한글은 뒤의 글꼴로 넘어간다
+        number: ["var(--font-plex-condensed)", "var(--font-plex-kr)", "Apple SD Gothic Neo", "Malgun Gothic", "sans-serif"],
+      },
+      // 한글 글꼴은 굵기마다 파일이 따로라 400·600·700 세 굵기만 받는다 (src/app/layout.tsx)
+      fontWeight: {
+        medium: "600",
+      },
+      maxWidth: {
+        page: "1440px",
+      },
+      padding: {
+        gutter: "clamp(16px, 3.55vw, 48px)",
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
@@ -45,6 +64,14 @@ export default {
         destructive: {
           DEFAULT: "var(--destructive)",
           foreground: "var(--destructive-foreground)",
+        },
+        faint: "var(--faint)",
+        up: "var(--up)",
+        down: "var(--down)",
+        panel: {
+          DEFAULT: "var(--panel)",
+          foreground: "var(--panel-foreground)",
+          muted: "var(--panel-muted)",
         },
         border: "var(--border)",
         input: "var(--input)",

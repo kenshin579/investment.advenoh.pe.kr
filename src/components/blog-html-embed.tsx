@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react';
-import { useTheme } from '@/components/theme-provider';
+import { useTheme } from '@/hooks/use-theme';
 import type { BlogHtmlHeading } from '@/lib/blog-html';
 
 interface BlogHtmlEmbedProps {
@@ -57,7 +57,7 @@ export function BlogHtmlEmbed({ src, title, headings }: BlogHtmlEmbedProps) {
             <Tag
               key={id}
               id={id}
-              className="pointer-events-none absolute left-0 top-full h-px w-px scroll-mt-28 overflow-hidden opacity-0"
+              className="pointer-events-none absolute left-0 top-full h-px w-px scroll-mt-8 overflow-hidden opacity-0"
             >
               {text}
             </Tag>
@@ -76,8 +76,8 @@ export function BlogHtmlEmbed({ src, title, headings }: BlogHtmlEmbedProps) {
   );
 }
 
-/** 제목으로 갈 때 위에 남기는 여백. 앵커의 scroll-mt-28 과 같다 */
-const HEADING_OFFSET = 112;
+/** 제목으로 갈 때 위에 남기는 여백. 앵커의 scroll-mt-8 과 같다 */
+const HEADING_OFFSET = 32;
 
 function attach(frame: HTMLIFrameElement, anchors: HTMLElement[], theme: string): () => void {
   const doc = frame.contentDocument;

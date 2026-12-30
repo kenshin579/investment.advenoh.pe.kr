@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChevronRight, List } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -45,22 +45,18 @@ function parseHeadings(markdown: string): TocItem[] {
 }
 
 export function TableOfContents({ content, embeddedHeadings, className = "" }: TableOfContentsProps) {
-  const [tocItems, setTocItems] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState<string>('');
   const [isCollapsed, setIsCollapsed] = useState(false);
 
-  useEffect(() => {
-    if (!embeddedHeadings) {
-      setTocItems(parseHeadings(content));
-      return;
-    }
+  const tocItems = useMemo(() => {
+    if (!embeddedHeadings) return parseHeadings(content);
     const [before, after] = splitAtBlogHtmlMarker(content);
-    setTocItems([
+    return [
       ...parseHeadings(before),
       // 이 블로그의 본문은 # 부터 시작하고 blog.html 은 h2 부터 시작하므로 한 단계 올린다
       ...embeddedHeadings.map(({ id, text, level }) => ({ id, text, level: level - 1 })),
       ...parseHeadings(after),
-    ]);
+    ];
   }, [content, embeddedHeadings]);
 
   useEffect(() => {
@@ -127,7 +123,7 @@ export function TableOfContents({ content, embeddedHeadings, className = "" }: T
                   w-full text-left px-2 py-1 rounded text-sm transition-colors
                   hover:bg-muted hover:text-foreground
                   ${activeId === item.id 
-                    ? 'bg-primary/10 text-primary border-l-2 border-primary' 
+                    ? 'bg-muted text-foreground border-l-2 border-foreground' 
                     : 'text-muted-foreground'
                   }
                 `}

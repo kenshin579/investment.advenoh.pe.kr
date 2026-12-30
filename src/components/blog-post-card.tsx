@@ -25,7 +25,8 @@ function formatDateSafely(date: string | undefined): string {
     return dateObj.toLocaleDateString('ko-KR', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
+      timeZone: 'UTC' // 날짜만 있는 값은 UTC 자정이다. 정하지 않으면 서버와 브라우저가 다른 날을 그린다
     });
   } catch (error) {
     return '';

@@ -30,6 +30,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
   return (
     <div className="flex gap-2 border-t p-3">
       <Input
+        autoFocus
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}

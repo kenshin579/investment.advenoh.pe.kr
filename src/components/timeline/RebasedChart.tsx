@@ -8,7 +8,7 @@ import {
   type Time,
 } from 'lightweight-charts';
 
-import { useTheme } from '@/components/theme-provider';
+import { useTheme } from '@/hooks/use-theme';
 import type { Point, SeriesKey, WindowedSeries } from './types';
 
 const LINES: { key: SeriesKey; label: string; color: string }[] = [

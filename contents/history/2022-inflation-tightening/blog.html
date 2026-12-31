@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2022년 인플레이션과 긴축</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b151d);--ink:light-dark(#0f1f2b,#e9f3f9);--soft:light-dark(#4c5f6c,#a3b7c4);
+--sky:light-dark(#7fd0f5,#0e3350);--pale:light-dark(#e3f5fd,#10222f);--line:light-dark(#cfdde5,#294050);
+--up:light-dark(#d2331b,#ff8468);--down:light-dark(#1b5fc9,#74aefc);--sun:light-dark(#ffc21a,#e0a91b);--grass:light-dark(#3c8f5a,#1f5237);
+--head:var(--font-sans,var(--body));--body:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.72 var(--font-sans,var(--body));word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.band{padding-block:clamp(38px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin-inline:auto}
+.sky{background:var(--sky)}.pale{background:var(--pale)}.pale{--ground:var(--pale)}
+/* 블로그 안에서는 블로그의 색과 각진 모서리를 쓴다. --blog-* 는 빌드가 넣은 스크립트가 넘긴다 */
+html[data-framed]{background:none;--bg:var(--blog-background);--ink:var(--blog-foreground);--soft:var(--blog-muted-foreground);--line:var(--blog-border);--sky:var(--blog-muted);--pale:var(--blog-muted);--up:var(--blog-up);--down:var(--blog-down)}
+[data-framed] body{background:none}
+[data-framed] .band{padding-inline:0;padding-block:clamp(28px,4vw,46px)}
+[data-framed] .sky,[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px)}
+[data-framed] :is(.ctl,.chips button,.nav button,.road>div){border-radius:0}
+[data-framed] .pale :is(.line li,.r,details,.figs div){border-color:var(--line)}
+[data-framed] .pale .figs div{border-color:var(--ink)}
+[data-framed] .sky .s{color:var(--soft)}
+h2{font-family:var(--head);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(25px,3.3vw,36px);line-height:1.32;margin:0 0 14px}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:42em}
+.s{font-size:14px;line-height:1.6;color:var(--soft)}
+.sky .s{color:var(--ink)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--down);outline-offset:3px}
+figure{margin:26px 0 0}figcaption{font-size:14px;line-height:1.6;color:var(--soft);margin-top:8px;max-width:54em}
+
+/* 열기구 */
+.lab{margin-top:20px}
+#air{display:block;width:100%;overflow:visible}
+.names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center;font-size:clamp(13px,1.6vw,16px);line-height:1.35;font-weight:600;margin-top:8px}
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px clamp(20px,4vw,48px);margin-top:20px;padding:18px clamp(14px,2.5vw,26px);background:var(--bg);border-radius:10px;align-items:start}
+.ctl .s{color:var(--soft);margin:0}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--up)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.nav button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:6px;background:none;font-size:15px;line-height:1.35;text-align:start}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(16px,3vw,40px);margin:26px 0 0}
+.figs div{border-top:3px solid var(--ink);padding-top:12px}
+.figs b{display:block;font:700 clamp(27px,3.8vw,42px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;margin-bottom:6px}
+.figs span{font-size:15px;line-height:1.55;display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,64px);margin-top:26px}
+
+/* 오르내린 막대 */
+.div{margin-top:22px}
+.div .r{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:2px 18px;padding:9px 0;border-top:1px solid var(--line);align-items:center;line-height:1.4}
+.div small{display:block;font-size:14px;color:var(--soft)}
+.ax{position:relative;height:26px}
+.ax i{position:absolute;top:2px;height:22px}
+.ax b{position:absolute;top:0;line-height:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax::before{content:"";position:absolute;top:-9px;bottom:-9px;left:var(--z);width:1.5px;background:var(--ink)}
+.pale .r{border-color:light-dark(#b9dcec,#294050)}
+.u{color:var(--up)}.d{color:var(--down)}
+.grp{font-weight:700;margin:22px 0 6px}
+
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.chart text{font-size:13px;fill:var(--ink);font-family:inherit;paint-order:stroke;stroke:var(--ground,var(--bg));stroke-width:4px;stroke-linejoin:round}
+.chart .a{fill:var(--soft)}
+.read{min-height:24px;font-size:14px;margin:6px 0 0;font-variant-numeric:tabular-nums;max-width:none}
+
+/* 장면 넘기기 */
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;padding-block:10px;border-block:1.5px solid var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav p{margin:0;text-align:center;font-weight:700;line-height:1.4;max-width:none}
+.nav small{display:block;font-weight:400;font-size:14px}
+#panel{padding-top:18px;min-height:236px}
+#panel dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin:14px 0 0}
+#panel dt{font-size:14px;color:var(--soft)}#panel dd{margin:0;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3}
+#jump{margin-top:14px}#jump button{font-size:14px;padding:6px 10px;border-width:1px;border-color:var(--soft)}
+
+/* 두 갈래 길 */
+.road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(18px,3vw,36px);margin-top:22px}
+.road>div{background:var(--bg);border-radius:10px;padding:18px clamp(14px,2vw,22px)}
+.road ol{list-style:none;margin:12px 0 0;padding:0}
+.road li{position:relative;padding:0 0 18px 28px;line-height:1.55}
+.road li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.road li:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;bottom:-4px;width:2px;background:var(--c)}
+.road li:last-child{font-weight:700;padding-bottom:0}
+
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:16px}
+thead th{border-bottom:2px solid var(--ink)}
+.cmp th:first-child{width:12em}.cmp td{font-variant-numeric:tabular-nums}
+.line{list-style:none;margin:22px 0 0;padding:0}
+.line li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px solid var(--line)}
+.pale .line li{border-color:light-dark(#b9dcec,#294050)}
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px);margin-top:20px}
+.take div{border-top:3px solid var(--ink);padding-top:14px}.take p{margin-bottom:0}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:13px 36px 13px 0;font-weight:600;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:26px}
+ul.src{padding-left:20px;margin:0 0 20px}ul.src li{margin-bottom:7px;overflow-wrap:anywhere;font-size:16px}
+
+@media(max-width:760px){
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctl,.cols,.take,.road{grid-template-columns:minmax(0,1fr)}
+.div .r,.line li{grid-template-columns:minmax(0,1fr)}.ax{margin-inline:36px}.ax::before{top:-1px}
+.nav{gap:8px}.nav button{padding-inline:10px}
+#panel{min-height:350px}#panel dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp th:first-child{width:7em}.cmp th,.cmp td{font-size:15px;padding-right:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="band sky"><div class="in">
+<p>금리를 움직여 보자. 채권이나 회사의 값은 앞으로 받을 돈을 지금 값으로 바꿔 더한 것으로 볼 수 있다. 금리가 높을수록 지금 값은 작아지고, 돈을 늦게 받을수록 더 많이 작아진다. 이 그림에서는 금리를 기구에 싣는 무게로 그렸다.</p>
+<div class="lab">
+<svg id="air" role="img" aria-label="열기구 다섯 개. 금리가 오를수록 모두 내려오고, 돈을 늦게 받는 것일수록 더 많이 내려온다."></svg>
+<div class="names" id="names"></div>
+<div class="ctl">
+<div>
+<label for="rate"><span>시장 금리</span><output id="ratev" for="rate"></output></label>
+<input id="rate" type="range" min="0.5" max="5.5" step="0.01" value="4.25">
+<div class="chips" id="pre">
+<button type="button" data-v="1.63">2022년 1월 3일 1.63%</button>
+<button type="button" data-v="4.25">2022년 10월 24일 4.25%</button>
+</div>
+</div>
+<p class="s">이해를 돕는 단순한 계산이고 2022년의 실제 시세가 아니다. 금리가 1.63%일 때의 값을 모두 100으로 놓았고, 점선이 그 높이다. 국채는 이자를 1년에 한 번 1.63씩 받는 것으로 계산했다. 회사는 앞으로 벌 돈을 (금리 + 5%)로 나눠 지금 값으로 바꿨다. ‘지금 버는 회사’는 1~20년째에, ‘먼 훗날 버는 회사’는 11~30년째에 해마다 같은 돈을 번다고 놓았다.</p>
+</div>
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2 id="terms">먼저 알아 둘 용어</h2>
+<ul class="line">
+<li><b>정책금리</b><span>연방준비제도(연준)가 목표 범위를 정하는 하루짜리 금리다. 이 글의 그래프에는 범위의 위쪽 값을 썼다.</span></li>
+<li><b>10년물 금리</b><span>만기가 10년인 미국 국채의 금리다. 시장에서 날마다 바뀐다. 이 금리가 오르면 이미 발행된 채권의 값은 내린다.</span></li>
+<li><b>실질금리</b><span>금리에서 앞으로의 물가 상승률을 뺀 것이다. 이 글에서는 물가에 맞춰 원금이 늘어나는 국채(물가연동국채)의 10년 금리를 쓴다.</span></li>
+<li><b>기대 물가</b><span>10년물 금리에서 실질금리를 뺀 값이다. 시장이 내다보는 앞으로 10년의 평균 물가 상승률로 읽는다. 다만 위험에 대한 웃돈도 섞여 있어 순수한 예상과는 다를 수 있다.</span></li>
+<li><b>근원 물가</b><span>소비자물가에서 식품과 에너지를 뺀 것이다.</span></li>
+</ul>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="summary">숫자로 요약</h2>
+<div class="figs">
+<div><b>9.1%</b><span>2022년 6월 미국 소비자물가의 1년 상승률. 1981년 11월 뒤로 가장 높다. 휘발유는 6월 13일 주에 갤런당 5달러를 넘었다.</span></div>
+<div><b>4.25%p</b><span>2022년 3월부터 12월까지 일곱 번에 걸쳐 올린 정책금리. 그 가운데 네 번은 한 번에 0.75%p씩이었다.</span></div>
+<div><b>−25.4%</b><span>S&amp;P 500이 1월 3일 고점에서 10월 12일 저점까지 내린 폭. 고점은 2024년 1월에 되찾았다.</span></div>
+<div><b>−17.8%</b><span>미국 10년물 국채의 2022년 수익률(이자 포함). 1928년부터의 기록에서 가장 나쁘다.</span></div>
+</div>
+<p class="grp" style="margin-top:34px">2022년 한 해 동안의 수익률</p>
+<div class="div" style="margin-top:0" id="assets"></div>
+<p class="s" style="margin-top:12px">2021년 말부터 2022년 말까지. S&amp;P 500, 채권, 원자재는 배당과 이자를 더한 ETF(SPY, AGG, TLT, DBC) 기준이고 나스닥, 코스피, 금(선물), 달러 인덱스는 값만 견줬다. 현금은 3개월 만기 미국 국채다. 이 아홉 가지 가운데 오른 것은 원자재, 달러 인덱스, 현금 셋이다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="why">물가의 네 갈래는 차례로 정점을 찍었다</h2>
+<p>1년 상승률이 가장 높았던 달은 상품이 2022년 2월, 에너지가 6월, 식품이 8월, 서비스가 2023년 2월이다. 전체 물가 상승률은 2021년 6월부터 2023년 2월까지 21개월 내내 5%를 넘었다.</p>
+<figure>
+<svg class="chart" id="relay" role="img" aria-label="물가 네 갈래의 1년 상승률. 상품은 2022년 2월 12.5%, 에너지는 6월 41.5%, 식품은 8월 11.4%, 서비스는 2023년 2월 7.3%에서 정점을 찍었다."></svg>
+<p class="read" id="relayr"></p>
+<figcaption>1년 전과 견준 상승률(%). 그림마다 세로 눈금이 다르다. 상품은 식품과 에너지를 뺀 것이고, 서비스는 에너지를 뺀 것으로 집세가 들어 있다.</figcaption>
+</figure>
+<div class="cols">
+<div><h3>모자란 물건</h3>
+<p>버냉키와 블랑샤르는 2021~2022년 물가 상승의 대부분이 원자재 값 급등과 일부 품목의 품귀에서 왔다고 봤다. 코로나로 공급망이 막힌 때에 수요가 서비스에서 물건으로 크게 옮겨 간 것을 까닭으로 든다. 샌프란시스코 연준은 러시아의 우크라이나 침공 같은 식품과 에너지의 공급 차질을 꼽았다. 서부텍사스유는 2021년 12월 평균 72달러에서 2022년 6월 115달러로 올랐다.</p></div>
+<div><h3>늘어난 수요</h3>
+<p>샌프란시스코 연준의 2025년 글은 수요가 커진 뿌리를 코로나에 맞서 경기를 받친 재정 정책과 통화 정책에서 찾는다. 미국의 통화량(M2)은 2021년 2월에 1년 전보다 26.8% 많았다. 2022년 3월에는 실업자 한 명에 빈 일자리가 두 개꼴이었고, 시간당 임금은 1년 전보다 5.9% 높았다.</p></div>
+</div>
+<h3 style="margin-top:14px">공급 탓인가, 수요 탓인가</h3>
+<p>연구마다 답이 다르다. 샌프란시스코 연준의 2022년 6월 글은 높아진 물가의 절반쯤이 공급, 3분의 1쯤이 수요 때문이라고 봤다. 버냉키와 블랑샤르(2023)는 시작은 임금이 아니라 원자재와 품귀였고, 모자란 일손은 그 뒤에 더 큰 몫을 하기 시작했다고 봤다. 샌프란시스코 연준의 2025년 글은 기대 물가의 반응까지 넣어 계산한 뒤, 코로나 시기의 높은 물가는 주로 수요가 끌었고 공급의 몫도 상당했다고 적었다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="late">연준은 물가가 <span style="white-space:nowrap">7.9%일</span> 때 처음 올렸다</h2>
+<p>2021년 8월 파월 의장은 잭슨홀 연설에서 높은 물가가 “일시적인 것으로 드러날 가능성이 크다”고 했다. 그해 12월 연준 위원들이 내다본 2022년 말 정책금리의 중간값은 0.9%였다. 실제 목표 범위는 2022년 말에 4.25~4.50%가 됐다.</p>
+<figure>
+<svg class="chart" id="gap" height="330" role="img" aria-label="소비자물가 상승률과 연준 정책금리, 2021년부터 2024년. 물가가 8.5%이던 2022년 3월에 첫 인상이 있었고 2023년 봄에 금리가 물가를 넘어섰다."></svg>
+<p class="read" id="gapr"></p>
+<figcaption>칠한 곳은 물가 상승률이 정책금리보다 높던 때다. 2023년 4월부터는 정책금리가 더 높다. 첫 인상을 정한 2022년 3월 16일까지 나와 있던 물가는 2월 치 7.9%였다.</figcaption>
+</figure>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="scenes">2022년의 아홉 장면</h2>
+<p>그해 S&amp;P 500이 하루에 가장 많이 오른 날(11월 10일, +5.5%)과 가장 많이 내린 날(9월 13일, −4.3%)은 모두 소비자물가가 발표된 날이었다. 아홉 날을 골라 지수와 금리를 함께 본다.</p>
+<figure style="margin-top:14px"><svg class="chart" id="sp" height="300" role="img" aria-label="2022년 S&P 500 일별 종가와 아홉 장면의 위치"></svg></figure>
+<div class="nav"><button type="button" id="prev">← 이전</button><p id="where" aria-live="polite"></p><button type="button" id="next">다음 →</button></div>
+<div id="panel"></div>
+<div class="chips" id="jump" role="group" aria-label="장면 바로 가기"></div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="bond">물가가 높던 하락장에서는 채권도 함께 내렸다</h2>
+<p>주가가 내릴 때 채권 값이 늘 오르는 것은 아니다. 연준의 두 연구자(리, 욜다스, 2026)는 물가 상황에 따라 갈린다고 설명한다. 아래는 그 설명을 단순하게 그린 것이다.</p>
+<div class="road">
+<div style="--c:var(--down)"><h3>물가가 목표 가까이에서 안정돼 있을 때</h3><ol><li>경기에 나쁜 소식이 나와 주가가 내린다</li><li>중앙은행은 물가 걱정 없이 금리를 내릴 수 있다</li><li>금리가 내리면 이미 발행된 채권의 값은 오른다</li><li>주식 ↓ 채권 ↑ 채권이 받쳐 준다</li></ol></div>
+<div style="--c:var(--up)"><h3>물가 압력이 클 때</h3><ol><li>나쁜 소식이 나와 주가가 내린다</li><li>중앙은행은 물가를 잡으려고 금리를 높게 둬야 할 수 있다</li><li>금리가 오르면 이미 발행된 채권의 값은 내린다</li><li>주식 ↓ 채권 ↓ 함께 내릴 수 있다</li></ol></div>
+</div>
+<p class="grp" style="margin-top:32px">주가가 고점에서 저점까지 가는 동안 10년물 금리의 변화</p>
+<div class="div" style="margin-top:0" id="events"></div>
+<p class="s" style="margin-top:12px">1973년 뒤 S&amp;P 500이 20% 넘게 내린 일곱 번을 모두 넣었다. 일별 종가로 쟀고, 물가는 그 기간에 1년 상승률이 가장 높던 달의 값이다. 1987년에는 물가가 4.5%였는데도 10년물 금리가 조금 올랐다.</p>
+<figure>
+<h3>둘 다 잃은 해는 98년 가운데 다섯 번이다</h3>
+<svg class="chart" id="scat" height="420" role="img" aria-label="1928년부터 2025년까지 해마다의 S&P 500과 10년물 국채 수익률. 둘 다 마이너스인 해는 1931, 1941, 1969, 2018, 2022년이고 2022년이 채권 쪽으로 홀로 멀리 떨어져 있다."></svg>
+<p class="read" id="scatr"></p>
+<figcaption>점 하나가 한 해다. 칠한 왼쪽 아래가 주식과 채권을 모두 잃은 자리다. 주식이 내린 26개 해 가운데 다섯 해가 여기 있는데, 2018년은 채권이 −0.02%라 거의 본전이었다. 주식 60, 채권 40으로 나눠 해마다 비율을 맞췄다고 계산하면 2022년은 −18.0%로, 1931년(−27.3%)과 1937년(−20.7%) 다음으로 나쁘다.</figcaption>
+</figure>
+<h3 style="margin-top:28px">출발 금리가 낮아 이자로 메울 몫이 작았다</h3>
+<p>1.63%에 산 10년물은 1년 뒤 금리가 0.20%p만 올라 있어도 값이 내린 만큼이 그해 이자와 같아진다. 2022년 1월 3일부터 1년 동안 실제로 오른 폭은 2.16%p였다. 2026년 12월 30일의 5.06%에 샀다면 0.74%p까지 이자로 메울 수 있다. 1년 뒤 남은 만기를 9년으로 놓고 계산한 값이다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="real">10년물이 오른 몫은 거의 다 실질금리였다</h2>
+<p>1월 3일부터 10월 24일까지 10년물 금리는 2.62%p 올랐다. 그동안 실질금리는 2.63%p 올랐고, 기대 물가는 2.60%에서 2.59%로 제자리였다. 기대 물가는 중간에 4월 21일 3.02%까지 올랐다가 내려왔다. 앞의 두 연구자도 코로나 뒤의 물가를 낮추려면 실질금리가 크게 올라야 했고, 그래서 주식과 채권이 함께 내리는 일이 흔해졌다고 적었다.</p>
+<figure>
+<svg class="chart" id="rr" role="img" aria-label="2022년 10년물 금리, 실질금리, 기대 물가와 금값. 실질금리가 −1%에서 +1.7%로 오르는 동안 금은 3월 고점에서 11월 저점까지 20% 내렸다."></svg>
+<p class="read" id="rrr"></p>
+<figcaption>위는 10년물 금리와 그 안의 두 몫(연 %), 아래는 금 선물(온스당 달러).</figcaption>
+</figure>
+<div class="cols">
+<div><h3>금은 실질금리와 반대로 움직였다</h3><p>시카고 연준의 2021년 글은 금값이 장기 실질금리와 반대로 움직일 것으로 보고, 2001년 뒤의 자료에서 그런 움직임을 확인했다. 2022년에도 실질금리가 가장 낮던 3월 8일(−1.04%)에 금은 2,043달러로 가장 높았다. 금은 11월 3일에 1,631달러로 가장 낮았고, 같은 날 실질금리는 1.74%로 가장 높았다. 한 해로 보면 금은 −0.1%로 제자리다.</p></div>
+<div><h3>나스닥과 장기 국채는 비슷하게 내렸다</h3><p>2022년에 나스닥은 33.1%, 20년 넘게 남은 국채를 담은 ETF(TLT)는 31.2% 내렸다. 맨 위 그림에서 돈을 늦게 받는 쪽이 더 많이 내려오는 것과 방향이 같다. 다만 나스닥이 더 내린 까닭이 금리뿐인지는 이 글에서 확인하지 않았다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="world">미국 밖에서도 환율과 금리가 크게 움직였다</h2>
+<p>달러 인덱스는 9월 27일 114.1로 그해 가장 높게 마감했다. 연준의 9월 의사록은 달러가 세진 까닭으로 세계 경기에 대한 걱정과 미국·일본의 벌어진 금리 차이를 꼽았다.</p>
+<ol class="line">
+<li><b>한국<br>환율과 금리</b><span>원/달러 환율은 1월 3일 1,191원에서 9월 28일 1,440.5원으로 올랐다. 한국은행은 0.50%였던 기준금리를 2021년 8월부터 올려 2023년 1월 3.50%까지 높였다. 2022년 7월에는 처음으로 한 번에 0.50%p를 올렸다. 코스피는 그해 24.9% 내렸다.</span></li>
+<li><b>영국<br>9~10월</b><span>9월 23일 정부가 재정 계획을 발표한 뒤 30년물 국채 금리가 사흘 거래 만에 1.30%p 뛰었다. 빚을 얹어 국채를 들고 있던 연기금 투자 펀드(LDI)는 담보를 채우려고 국채를 팔아야 했고, 그 매물이 값을 더 끌어내렸다. 영란은행은 9월 28일부터 10월 14일까지 193억 파운드어치를 샀다가 이듬해 1월까지 모두 되팔았다.</span></li>
+<li><b>한국<br>9~10월</b><span>강원도가 지급을 보증한 레고랜드 관련 어음(ABCP) 2,050억 원이 만기에 갚이지 않아 부도 처리됐다. 신용등급이 높은 회사의 채권도 다 팔리지 않을 만큼 자금 시장이 얼었고, 정부는 10월 23일 50조 원이 넘는 유동성 공급 계획을 냈다.</span></li>
+<li><b>미국<br>2023년 3월</b><span>실리콘밸리은행은 금리가 아주 낮던 2019~2021년에 몰려든 예금을 주로 만기가 긴 증권에 넣었다. 금리가 오르자 증권의 평가 손실이 커졌다. 3월 8일 증권 210억 달러어치를 팔아 18억 달러를 손해 봤다고 밝혔고, 다음 날 하루에 예금 400억 달러 넘게가 빠져나가 10일에 무너졌다.</span></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="soft">2022년에 침체는 선언되지 않았다</h2>
+<p>걱정은 컸다. 필라델피아 연준이 2022년 4분기에 조사한 전문가들은 2023년의 각 분기에 경제가 줄어들 확률을 43.5~49.4%로 봤다. 연준 실무진도 11월 회의에서 1년 안에 침체가 올 가능성이 기본 전망과 거의 비슷하다고 봤다. 하지만 전미경제연구소(NBER)의 목록에서 마지막 침체는 2020년 2~4월이다.</p>
+<div class="figs">
+<div><b>+453만</b><span>2022년 한 해 동안 늘어난 미국의 일자리</span></div>
+<div><b>3.4%</b><span>2023년 4월의 실업률. 첫 인상이 있던 2022년 3월(3.7%)보다 낮다.</span></div>
+<div><b>3.0%</b><span>2023년 6월의 물가 상승률. 9.1%에서 1년 뒤다. 2%대는 2024년 7월(2.9%)에 처음 나왔다.</span></div>
+<div><b>−48.4%</b><span>장기 국채 ETF(TLT)가 2020년 8월 고점에서 2023년 10월까지 잃은 폭(이자 포함). 주식의 저점보다 1년 뒤다.</span></div>
+</div>
+<p style="margin-top:26px">2022년 1분기와 2분기 성장률은 7월 발표 때 −1.6%와 −0.9%였다. 뒤에 고쳐진 숫자는 −1.0%와 +0.6%다. 언론은 흔히 두 분기 연속 마이너스를 침체라고 부르지만, 전미경제연구소는 소득, 고용, 소비, 판매, 생산을 함께 보며 정해진 공식은 없다고 밝힌다.</p>
+<p>볼커 의장이 물가를 잡던 1980년대 초에는 달랐다. 1981년 7월부터 1982년 11월까지 침체였고 실업률은 10.8%까지 올랐다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="now">2026년 말, 연준은 다시 금리를 올리고 있다</h2>
+<p>물가 상승률은 2025년 4월 2.3%까지 내려왔다가 2026년 3월부터 에너지 값과 함께 다시 높아졌다. 연준은 9월과 12월에 0.25%p씩 올렸다. 12월 회의 의사록을 보면 연준 실무진은 물가가 1년 전보다 높은 까닭으로 앞선 관세 인상, 지정학 갈등에 따른 높은 에너지 값, 데이터센터 건설을 꼽았다.</p>
+<table class="cmp"><thead><tr><th></th><th>2022년 초</th><th>2026년 말</th></tr></thead><tbody id="cmp"></tbody></table>
+<p class="s" style="margin-top:12px">왼쪽은 물가 2월, 금리 1월 3일, 실업률 1월, 빈 일자리 3월 값이다. 오른쪽은 물가와 실업률 11월, 금리 12월 30일, 빈 일자리 10월 값이다. 정책금리는 첫 인상 직전(왼쪽)과 12월 회의 뒤(오른쪽)의 목표 범위다. 앞날을 말해 주는 숫자는 아니다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="invest">투자자의 눈으로 다시 보면</h2>
+<p>위의 기록과 중앙은행 자료에 나오는 것만 모았다. 한 번의 사건이라 법칙으로 쓸 수는 없다.</p>
+<div class="take">
+<div><h3>주가가 바닥일 때 물가는 아직 8%대였다</h3><p>10월 12일까지 나와 있던 가장 새로운 물가는 8월 치 8.3%였다. 연준은 그 뒤로도 2.25%p를 더 올려 2023년 7월에 5.50%에서 멈췄다. S&amp;P 500은 2022년 10월의 저점을 다시 깨지 않았다.</p></div>
+<div><h3>17.4% 오른 뒤에 저점이 다시 왔다</h3><p>6월 16일부터 8월 16일까지 두 달 동안 17.4% 올랐다. 그 뒤 10월 12일까지 16.9% 내려 6월의 저점보다 낮아졌다.</p></div>
+<div><h3>같은 미국 국채도 만기에 따라 달랐다</h3><p>2022년에 3개월 만기 국채는 2.1%를 벌었다. 10년물은 17.8%, 20년 넘게 남은 국채(TLT)는 31.2%를 잃었다.</p></div>
+<div><h3>함께 움직이면 위험을 작게 보기 쉽다</h3><p>유럽중앙은행은 2022년 11월, 주식과 채권이 전보다 더 함께 움직이면 투자자가 처음에는 포트폴리오의 위험을 실제보다 작게 볼 수 있다고 적었다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in cols" style="margin-top:0">
+<div>
+<h2 id="confuse">헷갈리기 쉬운 점</h2>
+<details><summary>2022년 S&amp;P 500은 얼마나 내렸나? 자료마다 다른데</summary><p>재는 법이 다르다. 일별 종가로 고점에서 저점까지는 −25.4%, 달마다 평균을 낸 값으로 1월에서 10월까지는 −18.5%다. 한 해 수익률은 −19.4%이고 배당을 더하면 −18.0%다. 다른 사건과 견줄 때는 같은 방법으로 잰 것끼리 놓아야 한다.</p></details>
+<details><summary>금은 2022년에 떨어졌나?</summary><p>3월 8일 고점에서 11월 3일 저점까지는 20.2% 내렸다. 한 해로 보면 −0.1%로 제자리다. 어느 날부터 재느냐에 따라 답이 달라진다.</p></details>
+<details><summary>물가 상승률이 내려가면 물건값도 내려가나?</summary><p>아니다. 내려간 것은 오르는 속도다. 미국 소비자물가지수는 2022년 6월 296.3에서 2026년 11월 336.0으로 13.4% 더 올랐다.</p></details>
+<details><summary>주식과 채권이 함께 내린 것은 처음인가?</summary><p>아니다. <a href="/history/1973-oil-shock/">오일쇼크</a>와 <a href="/history/1980-volcker-shock/">볼커 쇼크</a> 때도 주가가 내리는 동안 10년물 금리가 올랐다. 다만 출발 금리가 6.43%와 12.72%로 높았고, 이자를 더한 10년물의 한 해 수익률은 1973년 +3.7%, 1974년 +2.0%, 1981년 +8.2%로 플러스였다.</p></details>
+</div>
+<div>
+<h2 id="check">읽고 나서 떠올려 보기</h2>
+<details><summary>금리가 오르면 이미 발행된 채권의 값은 왜 내리나?</summary><p>새 채권이 이자를 더 주기 때문이다. 이자가 적은 옛 채권은 그만큼 값이 내려야 팔린다. 만기가 길수록 적은 이자를 오래 받으므로 더 많이 내린다.</p></details>
+<details><summary>물가의 네 갈래는 어떤 순서로 정점을 찍었나?</summary><p>상품(2022년 2월), 에너지(6월), 식품(8월), 서비스(2023년 2월)다.</p></details>
+<details><summary>연준 연구자들은 물가 압력이 클 때 왜 채권이 주식을 받쳐 주기 어렵다고 보나?</summary><p>중앙은행이 물가를 잡으려면 금리를 높게 둬야 할 수 있기 때문이다. 그러면 주가가 내릴 때 채권 값도 함께 내릴 수 있다.</p></details>
+<details><summary>10년물이 2.62%p 오를 때 기대 물가가 제자리였다는 것은 무슨 뜻인가?</summary><p>오른 몫이 거의 다 실질금리라는 뜻이다.</p></details>
+<details><summary>영국의 연기금 투자 펀드와 실리콘밸리은행에서 똑같이 일어난 일은?</summary><p>금리가 올라 들고 있던 채권의 값이 내렸고, 값이 내린 채권을 팔았다.</p></details>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2 id="differ">자료마다 다른 것과 확인하지 못한 것</h2>
+<ul class="src">
+<li><b>금값.</b> 이 글은 선물 가격을 썼다. 금 현물을 담은 ETF(GLD)로 재면 2022년은 −0.8%다.</li>
+<li><b>채권 수익률.</b> 10년물 국채 하나로 계산하면 −17.8%, 미국 채권 전체를 담은 ETF(AGG)로는 −13.0%다.</li>
+<li><b>장기 국채의 저점.</b> 이자를 더하면 2023년 10월이 저점이다. 이자를 빼고 값만 보면 TLT는 2026년 10월 5일에 더 낮았다(2020년 8월보다 −55.1%).</li>
+<li><b>성장률과 일자리.</b> 발표 뒤에 고쳐진다. 따로 적지 않은 것은 2026년 12월 31일과 2027년 1월 1일에 받은 숫자다.</li>
+<li><b>침체 없이 물가가 내려온 까닭.</b> 원자료로 확인하지 못해 쓰지 않았다.</li>
+<li><b>9.1%의 원문.</b> 미국 노동통계국 보도자료는 자동 접속을 막아 열지 못했다. 연준의 2022년 7월 의사록에 적힌 숫자와 물가지수로 계산한 값이 같은 것을 확인했다.</li>
+</ul>
+</div></footer>
+
+<script>
+{
+const D={"SP":[4797,4794,4701,4696,4677,4670,4713,4726,4659,4663,4577,4533,4483,4398,4410,4356,4350,4327,4432,4516,4547,4589,4477,4501,4484,4522,4587,4504,4419,4402,4471,4475,4380,4349,4305,4226,4289,4385,4374,4306,4387,4363,4329,4201,4171,4278,4260,4204,4173,4262,4358,4412,4463,4461,4512,4456,4520,4543,4576,4632,4602,4530,4546,4583,4525,4481,4500,4488,4413,4397,4447,4393,4392,4462,4459,4394,4272,4296,4175,4184,4288,4132,4155,4175,4300,4147,4123,3991,4001,3935,3930,4024,4008,4089,3924,3901,3901,3974,3941,3979,4058,4158,4132,4101,4177,4109,4121,4161,4116,4018,3901,3750,3735,3790,3667,3675,3765,3760,3796,3912,3900,3822,3819,3785,3825,3831,3845,3903,3899,3854,3819,3802,3790,3863,3831,3937,3960,3999,3962,3967,3921,4024,4072,4130,4119,4091,4155,4152,4145,4140,4122,4210,4207,4280,4297,4305,4274,4284,4228,4138,4129,4141,4199,4058,4031,3986,3955,3967,3924,3908,3980,4006,4067,4110,3933,3946,3901,3873,3900,3856,3790,3758,3693,3655,3647,3719,3640,3586,3678,3791,3783,3745,3640,3612,3589,3577,3670,3583,3678,3720,3695,3666,3753,3797,3859,3831,3807,3901,3872,3856,3760,3720,3771,3807,3828,3749,3956,3993,3957,3992,3959,3947,3965,3950,4004,4027,4026,3964,3958,4080,4077,4072,3999,3941,3934,3964,3934,3991,4020,3995,3896,3852,3818,3822,3878,3822,3845,3829,3783,3849,3840],"DAY":["01-03","01-04","01-05","01-06","01-07","01-10","01-11","01-12","01-13","01-14","01-18","01-19","01-20","01-21","01-24","01-25","01-26","01-27","01-28","01-31","02-01","02-02","02-03","02-04","02-07","02-08","02-09","02-10","02-11","02-14","02-15","02-16","02-17","02-18","02-22","02-23","02-24","02-25","02-28","03-01","03-02","03-03","03-04","03-07","03-08","03-09","03-10","03-11","03-14","03-15","03-16","03-17","03-18","03-21","03-22","03-23","03-24","03-25","03-28","03-29","03-30","03-31","04-01","04-04","04-05","04-06","04-07","04-08","04-11","04-12","04-13","04-14","04-18","04-19","04-20","04-21","04-22","04-25","04-26","04-27","04-28","04-29","05-02","05-03","05-04","05-05","05-06","05-09","05-10","05-11","05-12","05-13","05-16","05-17","05-18","05-19","05-20","05-23","05-24","05-25","05-26","05-27","05-31","06-01","06-02","06-03","06-06","06-07","06-08","06-09","06-10","06-13","06-14","06-15","06-16","06-17","06-21","06-22","06-23","06-24","06-27","06-28","06-29","06-30","07-01","07-05","07-06","07-07","07-08","07-11","07-12","07-13","07-14","07-15","07-18","07-19","07-20","07-21","07-22","07-25","07-26","07-27","07-28","07-29","08-01","08-02","08-03","08-04","08-05","08-08","08-09","08-10","08-11","08-12","08-15","08-16","08-17","08-18","08-19","08-22","08-23","08-24","08-25","08-26","08-29","08-30","08-31","09-01","09-02","09-06","09-07","09-08","09-09","09-12","09-13","09-14","09-15","09-16","09-19","09-20","09-21","09-22","09-23","09-26","09-27","09-28","09-29","09-30","10-03","10-04","10-05","10-06","10-07","10-10","10-11","10-12","10-13","10-14","10-17","10-18","10-19","10-20","10-21","10-24","10-25","10-26","10-27","10-28","10-31","11-01","11-02","11-03","11-04","11-07","11-08","11-09","11-10","11-11","11-14","11-15","11-16","11-17","11-18","11-21","11-22","11-23","11-25","11-28","11-29","11-30","12-01","12-02","12-05","12-06","12-07","12-08","12-09","12-12","12-13","12-14","12-15","12-16","12-19","12-20","12-21","12-22","12-23","12-27","12-28","12-29","12-30"],"goods":[1.7,1.3,1.7,4.4,6.5,8.6,8.3,7.5,7.2,8.5,9.5,10.7,11.8,12.5,11.8,9.8,8.5,7.1,6.8,6.9,6.6,5.1,3.7,2.1,1.3,0.9,1.5,2.0,2.0,1.4,0.9,0.4,-0.0,0.0,0.0,0.1,-0.3,-0.3,-0.6,-1.1,-1.7,-1.8,-1.7,-1.6,-1.2,-1.2,-0.7,-0.7],"en":[-3.5,2.3,13.9,24.5,27.7,23.8,23.2,24.5,24.7,29.9,33.9,30.3,27.2,25.6,32.0,30.0,34.5,41.5,32.9,23.9,19.9,17.7,13.0,6.9,8.3,4.9,-6.7,-4.9,-11.3,-16.6,-12.3,-3.7,-0.5,-4.4,-5.4,-1.9,-4.3,-1.9,2.1,2.4,3.6,0.9,1.0,-4.0,-6.8,-4.8,-3.1,-0.3],"food":[3.8,3.6,3.4,2.4,2.2,2.4,3.5,3.7,4.6,5.3,6.1,6.3,7.0,7.9,8.8,9.4,10.2,10.4,10.9,11.4,11.2,10.9,10.6,10.4,10.1,9.4,8.5,7.7,6.7,5.8,4.9,4.3,3.7,3.3,2.9,2.7,2.5,2.2,2.3,2.3,2.2,2.2,2.2,2.1,2.3,2.2,2.4,2.5],"svc":[1.3,1.3,1.6,2.5,2.9,3.0,2.8,2.7,2.9,3.3,3.4,3.7,4.1,4.4,4.7,4.9,5.2,5.5,5.6,6.1,6.7,6.7,6.8,7.0,7.2,7.3,7.1,6.8,6.6,6.2,6.1,5.9,5.7,5.5,5.5,5.3,5.4,5.2,5.4,5.3,5.2,5.0,4.9,4.9,4.8,4.8,4.6,4.4],"cpi":[1.4,1.7,2.6,4.2,5.0,5.4,5.4,5.3,5.4,6.2,6.8,7.0,7.5,7.9,8.5,8.3,8.6,9.1,8.5,8.3,8.2,7.7,7.1,6.5,6.4,6.0,5.0,4.9,4.0,3.0,3.2,3.7,3.7,3.2,3.1,3.4,3.1,3.2,3.5,3.4,3.3,3.0,2.9,2.5,2.4,2.6,2.7,2.9],"ff":[0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.5,0.5,1.0,1.75,2.5,2.5,3.25,3.25,4.0,4.5,4.5,4.75,5.0,5.0,5.25,5.25,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.0,5.0,4.75,4.5],"rr":[["01-03",1.63,-0.97,2.6,1800],["01-06",1.73,-0.73,2.46,1789],["01-11",1.75,-0.79,2.54,1818],["01-14",1.78,-0.66,2.44,1816],["01-20",1.83,-0.5,2.33,1843],["01-25",1.78,-0.63,2.41,1852],["01-28",1.78,-0.66,2.44,1785],["02-02",1.78,-0.63,2.41,1810],["02-07",1.92,-0.48,2.4,1822],["02-10",2.03,-0.42,2.45,1837],["02-15",2.05,-0.43,2.48,1856],["02-18",1.92,-0.49,2.41,1900],["02-24",1.96,-0.59,2.55,1926],["03-01",1.72,-0.9,2.62,1944],["03-04",1.74,-0.93,2.67,1967],["03-08",1.86,-1.04,2.9,2043],["03-09",1.94,-0.9,2.84,1988],["03-14",2.14,-0.79,2.93,1961],["03-17",2.2,-0.71,2.91,1943],["03-22",2.38,-0.53,2.91,1922],["03-25",2.48,-0.47,2.95,1954],["03-30",2.35,-0.51,2.86,1934],["04-04",2.42,-0.38,2.8,1934],["04-07",2.66,-0.16,2.82,1938],["04-12",2.72,-0.14,2.86,1976],["04-18",2.85,-0.07,2.92,1986],["04-21",2.9,-0.12,3.02,1948],["04-26",2.77,-0.08,2.85,1904],["04-29",2.89,0.01,2.88,1912],["05-04",2.93,0.07,2.86,1869],["05-09",3.05,0.3,2.75,1859],["05-12",2.84,0.25,2.59,1825],["05-17",2.98,0.27,2.71,1819],["05-20",2.78,0.23,2.55,1842],["05-25",2.75,0.19,2.56,1846],["05-31",2.85,0.21,2.64,1843],["06-03",2.96,0.22,2.74,1850],["06-08",3.03,0.28,2.75,1856],["06-13",3.43,0.69,2.74,1832],["06-16",3.28,0.66,2.62,1850],["06-22",3.16,0.62,2.54,1838],["06-27",3.2,0.65,2.55,1825],["06-30",2.98,0.65,2.33,1807],["07-06",2.93,0.64,2.29,1736],["07-11",2.99,0.67,2.32,1732],["07-14",2.96,0.62,2.34,1706],["07-19",3.01,0.62,2.39,1711],["07-22",2.77,0.43,2.34,1727],["07-27",2.78,0.36,2.42,1719],["08-01",2.6,0.09,2.51,1788],["08-04",2.68,0.22,2.46,1807],["08-09",2.8,0.33,2.47,1812],["08-12",2.84,0.37,2.47,1816],["08-17",2.89,0.43,2.46,1777],["08-22",3.03,0.46,2.57,1748],["08-25",3.03,0.43,2.6,1771],["08-30",3.11,0.56,2.55,1736],["09-02",3.2,0.73,2.47,1723],["09-08",3.29,0.88,2.41,1720],["09-13",3.42,0.98,2.44,1717],["09-16",3.45,1.07,2.38,1684],["09-21",3.51,1.13,2.38,1676],["09-26",3.88,1.56,2.32,1633],["09-29",3.76,1.57,2.19,1669],["10-04",3.62,1.38,2.24,1730],["10-07",3.89,1.62,2.27,1709],["10-13",3.97,1.63,2.34,1677],["10-18",4.01,1.6,2.41,1656],["10-21",4.21,1.69,2.52,1656],["10-26",4.04,1.6,2.44,1669],["10-31",4.1,1.58,2.52,1641],["11-02",4.1,1.57,2.53,1650],["11-03",4.14,1.74,2.4,1631],["11-08",4.14,1.64,2.5,1716],["11-14",3.88,1.51,2.37,1777],["11-17",3.77,1.49,2.28,1763],["11-22",3.76,1.44,2.32,1740],["11-28",3.69,1.43,2.26,1740],["12-01",3.53,1.17,2.36,1815],["12-06",3.51,1.2,2.31,1782],["12-09",3.57,1.31,2.26,1811],["12-14",3.49,1.3,2.19,1819],["12-19",3.57,1.42,2.15,1798],["12-22",3.67,1.48,2.19,1795],["12-28",3.88,1.6,2.28,1816]]};
+const SC=[[1928,43.8,0.8,26.6],[1929,-8.3,4.2,-3.3],[1930,-25.1,4.5,-13.3],[1931,-43.8,-2.6,-27.3],[1932,-8.6,8.8,-1.7],[1933,50.0,1.9,30.7],[1934,-1.2,8.0,2.5],[1935,46.7,4.5,29.8],[1936,31.9,5.0,21.2],[1937,-35.3,1.4,-20.7],[1938,29.3,4.2,19.3],[1939,-1.1,4.4,1.1],[1940,-10.7,5.4,-4.2],[1941,-12.8,-2.0,-8.5],[1942,19.2,2.3,12.4],[1943,25.1,2.5,16.0],[1944,19.0,2.6,12.5],[1945,35.8,3.8,23.0],[1946,-8.4,3.1,-3.8],[1947,5.2,0.9,3.5],[1948,5.7,1.9,4.2],[1949,18.3,4.7,12.8],[1950,30.8,0.4,18.7],[1951,23.7,-0.3,14.1],[1952,18.1,2.3,11.8],[1953,-1.2,4.1,0.9],[1954,52.6,3.3,32.9],[1955,32.6,-1.3,19.0],[1956,7.4,-2.3,3.6],[1957,-10.5,6.8,-3.6],[1958,43.7,-2.1,25.4],[1959,12.1,-2.6,6.2],[1960,0.3,11.6,4.9],[1961,26.6,2.1,16.8],[1962,-8.8,5.7,-3.0],[1963,22.6,1.7,14.2],[1964,16.4,3.7,11.3],[1965,12.4,0.7,7.7],[1966,-10.0,2.9,-4.8],[1967,23.8,-1.6,13.6],[1968,10.8,3.3,7.8],[1969,-8.2,-5.0,-6.9],[1970,3.6,16.8,8.8],[1971,14.2,9.8,12.4],[1972,18.8,2.8,12.4],[1973,-14.3,3.7,-7.1],[1974,-25.9,2.0,-14.7],[1975,37.0,3.6,23.6],[1976,23.8,16.0,20.7],[1977,-7.0,1.3,-3.7],[1978,6.5,-0.8,3.6],[1979,18.5,0.7,11.4],[1980,31.7,-3.0,17.8],[1981,-4.7,8.2,0.5],[1982,20.4,32.8,25.4],[1983,22.3,3.2,14.7],[1984,6.2,13.7,9.2],[1985,31.2,25.7,29.0],[1986,18.5,24.3,20.8],[1987,5.8,-5.0,1.5],[1988,16.5,8.2,13.2],[1989,31.5,17.7,26.0],[1990,-3.1,6.2,0.7],[1991,30.2,15.0,24.1],[1992,7.5,9.4,8.2],[1993,10.0,14.2,11.7],[1994,1.3,-8.0,-2.4],[1995,37.2,23.5,31.7],[1996,22.7,1.4,14.2],[1997,33.1,9.9,23.8],[1998,28.3,14.9,23.0],[1999,20.9,-8.2,9.2],[2000,-9.0,16.7,1.2],[2001,-11.8,5.6,-4.9],[2002,-22.0,15.1,-7.1],[2003,28.4,0.4,17.2],[2004,10.7,4.5,8.2],[2005,4.8,2.9,4.0],[2006,15.6,2.0,10.2],[2007,5.5,10.2,7.4],[2008,-36.5,20.1,-13.9],[2009,25.9,-11.1,11.1],[2010,14.8,8.5,12.3],[2011,2.1,16.0,7.7],[2012,15.9,3.0,10.7],[2013,32.1,-9.1,15.6],[2014,13.5,10.8,12.4],[2015,1.4,1.3,1.3],[2016,11.8,0.7,7.3],[2017,21.6,2.8,14.1],[2018,-4.2,-0.0,-2.5],[2019,31.2,9.6,22.6],[2020,18.0,11.3,15.3],[2021,28.5,-4.4,15.3],[2022,-18.0,-17.8,-18.0],[2023,26.1,3.9,17.2],[2024,24.9,-1.6,14.3],[2025,17.8,7.8,13.8]];
+const $=i=>document.getElementById(i),f1=v=>(v<0?'−':'')+Math.abs(v).toFixed(1),sg=(v,n=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(n);
+const hover=(svg,n,X,fn)=>{svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;for(let i=1;i<n;i++)if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i;fn(b)};svg.onpointerleave=()=>fn(-1)};
+const line=(pts,c,w=2.2)=>`<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}" fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linejoin="round"/>`;
+const vline=(cls,a,b)=>`<line class="${cls}" y1="${a}" y2="${b}" stroke="var(--soft)" stroke-width="1.5" visibility="hidden"/>`;
+const setV=(svg,cls,x)=>svg.querySelectorAll('.'+cls).forEach(l=>{l.setAttribute('visibility',x==null?'hidden':'visible');if(x!=null){l.setAttribute('x1',x);l.setAttribute('x2',x)}});
+
+/* ---------- 열기구 ---------- */
+const ann=(r,n)=>(1-(1+r)**(-n))/r,bond=(y,n)=>1.63*ann(y/100,n)+100*(1+y/100)**(-n);
+const co=(y,d)=>{const g=q=>ann(q,20)*(1+q)**(-d);return g((y+5)/100)/g(.0663)*100};
+const B=[['2년 국채','#ffffff','#0f1f2b',y=>bond(y,2)],['10년 국채','#ffc21a','#0f1f2b',y=>bond(y,10)],['30년 국채','#d2331b','#ffffff',y=>bond(y,30)],['지금 버는 회사','#2458b8','#ffffff',y=>co(y,0)],['먼 훗날 버는 회사','#f0803c','#0f1f2b',y=>co(y,10)]];
+$('names').innerHTML=B.map(b=>`<span>${b[0]}</span>`).join('');
+function air(){
+ const el=$('air'),W=el.clientWidth;if(!W)return;const H=W<600?330:430,y=+$('rate').value,cw=W/5,R=Math.min(cw*.43,62),G=H-26,top=R+8,hang=R*1.9;
+ el.setAttribute('height',H);const Y=p=>top+(128-Math.min(p,128))/(128-44)*(G-hang-top-6);
+ const bal=(b,i)=>{const p=b[3](y),x=cw*(i+.5),c=Y(p),k=R*.98,n=Math.round(y),bw=R*.52,by=c+R*1.62;
+  return `<g><path d="M${x} ${by+bw*.8}L${x} ${G}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>
+<path d="M${x-R*.36} ${c+R*.93}L${x-bw/2} ${by}M${x+R*.36} ${c+R*.93}L${x+bw/2} ${by}" stroke="var(--ink)" stroke-width="1.5"/>
+<path d="M${x} ${c-R}C${x+k*1.33} ${c-R} ${x+k*1.2} ${c+R*.45} ${x+R*.36} ${c+R*.98}H${x-R*.36}C${x-k*1.2} ${c+R*.45} ${x-k*1.33} ${c-R} ${x} ${c-R}Z" fill="${b[1]}"/>
+<path d="M${x} ${c-R}C${x+k*1.33} ${c-R} ${x+k*1.2} ${c+R*.45} ${x+R*.36} ${c+R*.98}H${x+R*.14}C${x+k*.62} ${c+R*.4} ${x+k*.66} ${c-R*.8} ${x} ${c-R}Z" fill="#000" opacity=".13"/>
+<rect x="${x-bw/2}" y="${by}" width="${bw}" height="${bw*.72}" rx="3" fill="#8a5a2c"/><rect x="${x-bw/2-1.5}" y="${by-1}" width="${bw+3}" height="4" rx="2" fill="#5f3b19"/>
+${[...Array(n)].map((_,j)=>`<rect x="${x-bw/2+(j+.5)*bw/n-R*.06}" y="${by+bw*.3}" width="${R*.12}" height="${bw*.72}" rx="${R*.05}" fill="#e9dcc0" stroke="#5f3b19" stroke-width=".8"/>`).join('')}
+<text x="${x}" y="${c+R*.12}" text-anchor="middle" font-size="${R*.6}" font-weight="700" fill="${b[2]}" style="font-variant-numeric:tabular-nums">${Math.round(p)}</text></g>`};
+ const y0=Y(100);
+ const cloud=(x,cy,s)=>`<g transform="translate(${x} ${cy}) scale(${s})" fill="light-dark(#ffffff,#1d4a6c)" opacity=".7"><circle r="20"/><circle cx="24" cy="-9" r="26"/><circle cx="52" cy="0" r="19"/><rect x="-2" y="2" width="56" height="18"/></g>`;
+ el.innerHTML=cloud(W*.08,H*.16,W/900)+cloud(W*.56,H*.1,W/760)+cloud(W*.83,H*.3,W/1100)+
+ `<rect x="0" y="${G}" width="${W}" height="26" rx="4" fill="var(--grass)"/>`+`<line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="7 6" opacity=".6"/>`+B.map(bal).join('');
+ $('ratev').textContent=y.toFixed(2)+'%';
+ document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.v-y)<.005));
+}
+$('rate').addEventListener('input',air);
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('rate').value=b.dataset.v;air()}});
+
+/* ---------- 오르내린 막대 ---------- */
+const bars=(id,rows,lo,hi,u,n)=>{const P=v=>(v-lo)/(hi-lo)*100;
+ $(id).innerHTML=rows.map(([a,b,v])=>{const r=v>0,z=P(0);return `<div class="r"><div>${a}${b?`<small>${b}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${v>0?`left:${z}%;width:${P(v)-z}%`:`left:${P(v)}%;width:${z-P(v)}%`};background:var(--${r?'up':'down'})"></i><b class="${r?'u':'d'}" style="${v>0?`left:calc(${P(v)}% + 8px)`:`right:calc(${100-P(v)}% + 8px)`}">${sg(v,n)}${u}</b></div></div>`}).join('')};
+bars('assets',[['원자재','',19.3],['달러 인덱스','',8.2],['현금','3개월 국채',2.1],['금','',-.1],['미국 채권 전체','',-13],['S&amp;P 500','',-18.2],['코스피','',-24.9],['미국 장기 국채','20년 넘게 남은 것',-31.2],['나스닥','',-33.1]],-46,32,'%',1);
+bars('events',[['1973~74년 오일쇼크','S&amp;P 500 −48.2%, 가장 높던 물가 12.1%',1.61],['1980~82년 볼커 쇼크','S&amp;P 500 −27.1%, 가장 높던 물가 12.6%',.83],['1987년 블랙먼데이','S&amp;P 500 −33.5%, 가장 높던 물가 4.5%',.21],['2000~02년 닷컴','S&amp;P 500 −49.1%, 가장 높던 물가 3.8%',-2.59],['2007~09년 금융위기','S&amp;P 500 −56.8%, 가장 높던 물가 5.6%',-1.78],['2020년 코로나','S&amp;P 500 −33.9%, 가장 높던 물가 2.3%',-.8],['2022년 긴축','S&amp;P 500 −25.4%, 가장 높던 물가 9.1%',2.28]],-4.4,4.2,'%p',2);
+
+/* ---------- 이어달리기 ---------- */
+const mon=i=>`${2021+Math.floor(i/12)}년 ${i%12+1}월`;
+const RL=[['상품','goods',14],['에너지','en',46],['식품','food',13],['서비스','svc',9]].map(([n,k,m])=>({n,k,m,v:D[k],p:D[k].indexOf(Math.max(...D[k]))}));
+function relay(){
+ const el=$('relay'),W=el.clientWidth;if(!W)return;const h=92,L=64,R=12,X=i=>L+i/47*(W-L-R);el.setAttribute('height',h*4+26);
+ el.innerHTML=RL.map((r,k)=>{const b=h*k+h-10,z=r.k==='en'?-18:r.k==='goods'?-3:0,Y=v=>b-(v-z)/(r.m-z)*(h-32),x=X(r.p),y=Y(r.v[r.p]);
+ return `<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--soft)" opacity=".6"/><path d="M${X(0)} ${Y(0)}${r.v.map((v,i)=>`L${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}L${X(47)} ${Y(0)}Z" fill="var(--up)" opacity=".16"/>`+line(r.v.map((v,i)=>[X(i),Y(v)]),'up')+
+ `<text x="0" y="${b-20}" font-weight="700" style="font-size:16px">${r.n}</text><circle cx="${x}" cy="${y}" r="5.5" fill="var(--up)" stroke="var(--pale)" stroke-width="2"/><text x="${x}" y="${y-11}" text-anchor="middle"><tspan font-weight="700">${r.v[r.p]}%</tspan> ${mon(r.p)}</text>`}).join('')+
+ [0,12,24,36].map(i=>`<text class="a" x="${X(i)}" y="${h*4+16}">${2021+i/12}</text>`).join('')+vline('h',8,h*4-6);
+ const show=i=>{setV(el,'h',i<0?null:X(i));$('relayr').textContent=i<0?'그래프를 가리키거나 누르면 그달의 네 값이 나온다.':`${mon(i)}: `+RL.map(r=>`${r.n} ${f1(r.v[i])}%`).join(', ')};
+ hover(el,48,X,show);show(-1);
+}
+
+/* ---------- 물가와 금리 ---------- */
+function gap(){
+ const el=$('gap'),W=el.clientWidth;if(!W)return;const L=26,R=10,T=30,Bt=292,X=i=>L+i/47*(W-L-R),Y=v=>Bt-v/9.8*(Bt-T);
+ const st=D.ff.flatMap((v,i)=>i?[[X(i),Y(D.ff[i-1])],[X(i),Y(v)]]:[[X(0),Y(v)]]),c=D.cpi.map((v,i)=>[X(i),Y(v)]);
+ const e=26,poly=[...c.slice(0,e+1),...st.filter(p=>p[0]<=X(e)+.1).reverse()];
+ el.innerHTML=`<polygon points="${poly.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}" fill="var(--sun)" opacity=".32"/>`+
+ [0,2,4,6,8].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text class="a" x="${L-7}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')+
+ [0,12,24,36].map(i=>`<text class="a" x="${X(i)}" y="${Bt+22}">${2021+i/12}</text>`).join('')+line(c,'up',2.6)+line(st,'down',2.6)+
+ `<text x="${X(17)}" y="${Y(9.1)-10}" text-anchor="middle" font-weight="700" style="fill:var(--up)">물가 9.1%</text><text x="${X(38)}" y="${Y(5.5)-10}" text-anchor="middle" font-weight="700" style="fill:var(--down)">정책금리 5.50%</text>
+<circle cx="${X(14)}" cy="${Y(.5)}" r="5" fill="var(--down)" stroke="var(--bg)" stroke-width="2"/><text x="${X(14)-8}" y="${Y(.5)-24}" text-anchor="end" font-weight="700">첫 인상</text><text x="${X(14)-8}" y="${Y(.5)-8}" text-anchor="end">2022년 3월</text>`+vline('h',T-10,Bt);
+ const show=i=>{setV(el,'h',i<0?null:X(i));$('gapr').textContent=i<0?'그래프를 가리키거나 누르면 그달의 값이 나온다.':`${mon(i)}: 물가 ${D.cpi[i].toFixed(1)}%, 정책금리 ${D.ff[i].toFixed(2)}%`};
+ hover(el,48,X,show);show(-1);
+}
+
+/* ---------- 아홉 장면 ---------- */
+const S=[
+['01-03','최고점','1월 3일','사상 최고치로 한 해를 열었다','종가는 4,796.56이었고, 이보다 높은 종가는 2024년 1월에야 나왔다. 이때 정책금리는 0~0.25%였다. 1월 12일에 발표된 2021년 12월 물가 상승률은 7.0%였다.','1.63%','0.25%'],
+['02-24','전쟁','2월 24일','러시아가 우크라이나를 침공했다','전날까지 이미 고점에서 11.9% 내려 있었고, 이날은 1.5% 올랐다. 서부텍사스유는 2월 평균 92달러에서 6월 115달러로 올랐다. 식품 물가 상승률은 2월 7.9%에서 8월 11.4%로 높아졌다.','1.96%','0.25%'],
+['03-16','첫 인상','3월 16일','3년 3개월 만에 금리를 올렸다','0.25%p를 올렸고 이날 주가는 2.2% 올랐다. 그 뒤 5월에 0.50%p, 6월부터는 네 번 이어서 0.75%p씩 올렸다.','2.19%','0.25→0.50%'],
+['06-13','20% 하락','6월 13일','고점에서 20% 넘게 내렸다','사흘 전 발표된 5월 물가는 8.6%로 예상보다 높았다. 연준 의사록을 보면 시장은 그 전까지 6월과 7월에 0.50%p씩 오를 것으로 봤다. 연준은 이틀 뒤 0.75%p를 올렸다. 한 번에 그만큼 올린 것은 1994년 11월 뒤 처음이다.','3.43%','1.00%'],
+['08-16','여름 반등','8월 16일','두 달 만에 17.4% 올랐다','6월 16일 저점부터 잰 값이다. 연준의 7월 의사록을 보면 시장 금리에는 정책금리가 3.4% 안팎까지 오른 뒤 내려간다는 예상이 담겨 있었다. 10년물 금리는 6월 14일 3.49%에서 이날 2.82%로 내려와 있었다.','2.82%','2.50%'],
+['08-26','잭슨홀','8월 26일','파월이 “고통”을 말했다','높은 금리와 느린 성장이 물가를 낮추겠지만 가계와 기업에 “어느 정도 고통”도 줄 것이고, 물가를 안정시키지 못하면 훨씬 큰 고통이 온다고 했다. 이날 주가는 3.4% 내렸다.','3.04%','2.50%'],
+['09-28','영국','9월 28일','영란은행이 국채를 사러 나섰다','영국 30년물 국채 금리가 사흘 거래 만에 1.30%p 뛴 뒤였다. 영란은행은 예정했던 국채 매각을 미루고 기한을 정해 국채를 샀다. S&amp;P 500은 이날 2.0% 올랐다가 다음 날 2.1% 내렸다.','3.72%','3.25%'],
+['10-12','최저점','10월 12일','그해 가장 낮은 종가였다','다음 날 발표된 9월 근원 물가 상승률은 6.6%로 1982년 8월 뒤 가장 높았다. 그날 주가는 2.6% 올랐다.','3.91%','3.25%'],
+['11-10','물가 둔화','11월 10일','하루에 5.5% 올랐다','이날 발표된 10월 물가 상승률은 7.7%로 예상보다 낮았다. 하루 상승폭으로는 2020년 4월 뒤 가장 컸다.','3.82%','4.00%']];
+S.forEach(s=>s.i=D.DAY.indexOf(s[0]));
+$('jump').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${i+1} ${s[1]}</button>`).join('');
+let at=-1;
+function sp(){
+ const el=$('sp'),W=el.clientWidth;if(!W)return;const L=40,R=12,T=22,Bt=264,n=D.SP.length,X=i=>L+i/(n-1)*(W-L-R),Y=v=>Bt-(v-3400)/(4900-3400)*(Bt-T);
+ const off=[-20,-20,-20,20,-20,-22,20,20,-20],dx=[8,0,0,-6,-4,14,-6,2,0];
+ el.innerHTML=[3500,4000,4500].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text class="a" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')+
+ ['01','04','07','10'].map(m=>`<text class="a" x="${X(D.DAY.findIndex(d=>d.startsWith(m)))}" y="${Bt+24}">${+m}월</text>`).join('')+line(D.SP.map((v,i)=>[X(i),Y(v)]),'soft',1.6)+
+ (at<0?line(D.SP.map((v,i)=>[X(i),Y(v)]),'ink',2):line(D.SP.slice(0,S[at].i+1).map((v,i)=>[X(i),Y(v)]),'ink',2.4))+
+ S.map((s,k)=>{const x=X(s.i)+dx[k],y=Y(D.SP[s.i]),on=k===at;return `<line x1="${X(s.i)}" y1="${y}" x2="${x}" y2="${y+off[k]*.6}" stroke="var(--ink)"/><circle cx="${X(s.i)}" cy="${y}" r="3" fill="var(--ink)"/><circle cx="${x}" cy="${y+off[k]}" r="${on?13:10.5}" fill="${on?'var(--up)':'var(--bg)'}" stroke="${on?'var(--up)':'var(--ink)'}" stroke-width="1.8"/><text x="${x}" y="${y+off[k]+4.5}" text-anchor="middle" font-weight="700" style="stroke:none;fill:${on?'light-dark(#fff,#0b151d)':'var(--ink)'}">${k+1}</text>`}).join('');
+}
+function step(){
+ $('prev').disabled=at<0;$('next').disabled=at===S.length-1;$('next').textContent=at<0?'첫 장면 보기 →':'다음 →';
+ $('where').innerHTML=at<0?'전체 흐름<small>S&amp;P 500, 2022년 일별 종가</small>':`${at+1} / ${S.length} · ${S[at][1]}<small>${S[at][2]}</small>`;
+ $('jump').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===at));
+ if(at<0)$('panel').innerHTML='<h3>내렸다가, 올랐다가, 다시 내렸다</h3><p>1월 3일 고점에서 6월 16일까지 23.6% 내렸고, 8월 16일까지 17.4% 올랐다가, 10월 12일까지 다시 16.9% 내렸다. 2021년 말부터 2022년 말까지 10년물 금리는 1.52%에서 3.88%로 올랐다.</p>';
+ else{const s=S[at],v=D.SP[s.i];$('panel').innerHTML=`<h3>${s[3]}</h3><p>${s[4]}</p><dl><div><dt>S&amp;P 500</dt><dd>${v.toLocaleString()}</dd></div><div><dt>고점과 견주면</dt><dd>${at?sg((v/4796.56-1)*100)+'%':'고점'}</dd></div><div><dt>10년물 금리</dt><dd>${s[5]}</dd></div><div><dt>정책금리 위쪽</dt><dd>${s[6]}</dd></div></dl>`}
+ sp();
+}
+const go=i=>{at=Math.max(-1,Math.min(S.length-1,i));step()};
+$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+$('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const r=$('sp').getBoundingClientRect(),q=$('panel').getBoundingClientRect();
+ if(q.bottom<0||r.top>innerHeight)return;go(at+(e.key==='ArrowRight'?1:-1))});
+
+/* ---------- 98년의 점 ---------- */
+function scat(){
+ const el=$('scat'),W=el.clientWidth;if(!W)return;const L=38,R=12,T=14,Bt=376,X=v=>L+(v+48)/(104)*(W-L-R),Y=v=>Bt-(v+21)/(56)*(Bt-T);
+ const neg=SC.filter(s=>s[1]<0&&(s[2]<0||s[0]===2018)),lab={1931:[0,20,'middle'],1941:[-8,-6,'end'],1969:[0,20,'middle'],2022:[13,6,'start'],2008:[0,-10,'middle'],1974:[0,-10,'middle'],1982:[0,-10,'middle'],1954:[0,-10,'middle'],2018:[8,14,'start']};
+ el.innerHTML=`<rect x="${L}" y="${Y(0)}" width="${X(0)-L}" height="${Bt-Y(0)}" fill="var(--up)" opacity=".13"/><text x="${L+8}" y="${Y(-12)}" font-weight="700" style="stroke:none;fill:var(--up)">둘 다 잃은 해</text>`+
+ [-20,-10,0,10,20,30].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v?'line':'soft'})"/><text class="a" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v<0?'−'+-v:v}</text>`).join('')+
+ [-40,-20,0,20,40].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${Bt}" stroke="var(--${v?'line':'soft'})"/><text class="a" x="${X(v)}" y="${Bt+18}" text-anchor="middle">${v<0?'−'+-v:v}</text>`).join('')+
+ `<text class="a" x="${W-R}" y="${Bt+38}" text-anchor="end">S&amp;P 500 수익률(%) →</text><text class="a" x="${L+6}" y="${T+8}">↑ 10년물 국채 수익률(%)</text>`+
+ SC.map(s=>`<circle cx="${X(s[1])}" cy="${Y(s[2])}" r="${s[0]===2022?8:neg.includes(s)?5.5:4}" fill="var(--${neg.includes(s)?'up':'soft'})" opacity="${neg.includes(s)?1:.5}"/>`).join('')+
+ SC.filter(s=>lab[s[0]]).map(s=>{const l=lab[s[0]];return `<text x="${X(s[1])+l[0]}" y="${Y(s[2])+l[1]}" text-anchor="${l[2]}" font-weight="${s[0]===2022?700:400}"${s[0]===2022?' style="font-size:16px"':''}>${s[0]}</text>`}).join('')+`<circle class="hh" r="9" fill="none" stroke="var(--ink)" stroke-width="2" visibility="hidden"/>`;
+ const c=el.querySelector('.hh'),show=s=>{c.setAttribute('visibility',s?'visible':'hidden');if(s){c.setAttribute('cx',X(s[1]));c.setAttribute('cy',Y(s[2]))}
+ $('scatr').textContent=s?`${s[0]}년: S&P 500 ${sg(s[1])}%, 10년물 국채 ${s[0]===2018?'−0.02':sg(s[2])}%, 60 대 40은 ${sg(s[3])}%`:'점을 가리키거나 누르면 그해의 값이 나온다.'};
+ el.onpointermove=el.onpointerdown=e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=SC[0],m=1e9;for(const s of SC){const q=(X(s[1])-x)**2+(Y(s[2])-y)**2;if(q<m){m=q;b=s}}show(b)};el.onpointerleave=()=>show();show();
+}
+
+/* ---------- 실질금리와 금 ---------- */
+function rr(){
+ const el=$('rr'),W=el.clientWidth;if(!W)return;const L=40,R=W<600?74:92,n=D.rr.length,X=i=>L+i/(n-1)*(W-L-R),T=14,b1=238,T2=290,b2=400,Y=v=>b1-(v+1.3)/(5.8)*(b1-T),Z=v=>b2-(v-1580)/(500)*(b2-T2);
+ el.setAttribute('height',428);const g=j=>D.rr.map((r,i)=>[X(i),Y(r[j])]),e=D.rr[n-1],hi=D.rr.reduce((a,r,i)=>r[4]>D.rr[a][4]?i:a,0),lo=D.rr.reduce((a,r,i)=>r[4]<D.rr[a][4]?i:a,0);
+ el.innerHTML=[-1,0,1,2,3,4].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v?'line':'soft'})"/><text class="a" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v<0?'−'+-v:v}</text>`).join('')+line(g(1),'ink',2)+line(g(3),'sun',2.6)+line(g(2),'up',2.8)+
+ `<text x="${W-R+8}" y="${Y(e[1])+4}" font-weight="700">10년물</text><text x="${W-R+8}" y="${Y(e[3])+2}" font-weight="700">기대 물가</text><text x="${W-R+8}" y="${Y(e[2])+10}" font-weight="700" style="fill:var(--up)">실질금리</text>`+
+ [1600,1800,2000].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Z(v)}" y2="${Z(v)}" stroke="var(--line)"/><text class="a" x="${L-6}" y="${Z(v)+4}" text-anchor="end">${v}</text>`).join('')+line(D.rr.map((r,i)=>[X(i),Z(r[4])]),'ink',2)+
+ `<text x="${W-R+8}" y="${Z(e[4])+4}" font-weight="700">금</text><text x="${X(hi)}" y="${Z(D.rr[hi][4])-9}" text-anchor="middle" font-weight="700">3월 고점</text><text x="${X(lo)}" y="${Z(D.rr[lo][4])+18}" text-anchor="middle" font-weight="700">11월 저점</text>`+
+ ['01','04','07','10'].map(m=>`<text class="a" x="${X(D.rr.findIndex(d=>d[0].startsWith(m)))}" y="${b2+26}">${+m}월</text>`).join('')+vline('h',T,b2);
+ const show=i=>{setV(el,'h',i<0?null:X(i));const r=D.rr[i];$('rrr').textContent=i<0?'그래프를 가리키거나 누르면 그날의 값이 나온다.':`${+r[0].slice(0,2)}월 ${+r[0].slice(3)}일: 10년물 ${r[1].toFixed(2)}%, 실질금리 ${f2(r[2])}%, 기대 물가 ${r[3].toFixed(2)}%, 금 ${r[4].toLocaleString()}달러`};
+ hover(el,n,X,show);show(-1);
+}
+const f2=v=>(v<0?'−':'')+Math.abs(v).toFixed(2);
+$('cmp').innerHTML=[['물가 상승률','7.9%','3.7%'],['정책금리','0~0.25%','4.00~4.25%'],['10년물 금리','1.63%','5.06%'],['실질금리(10년)','−0.97%','2.90%'],['10년물 이자가 1년에 메울 수 있는 금리 상승','0.20%p','0.74%p'],['실업률','4.0%','4.0%'],['실업자 한 명당 빈 일자리','2.0개','1.1개']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const draw=()=>{air();relay();gap();sp();scat();rr()};
+let last=0;const ro=new ResizeObserver(()=>{const w=$('gap').clientWidth;if(w!==last){last=w;draw()}});ro.observe($('gap'));step();draw();
+}
+</script>
+</body>
+</html>

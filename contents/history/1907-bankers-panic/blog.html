@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1907년 은행 공황</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14120c);--ink:light-dark(#17140c,#f4eedd);--soft:light-dark(#5c5647,#b9b09a);
+--sun:light-dark(#ffd24a,#3d3007);--pale:light-dark(#fff3c9,#231d0b);--line:light-dark(#ddd6c2,#40392a);
+--run:light-dark(#c22d14,#ff8066);--cash:light-dark(#b87400,#c98a1c);--lend:light-dark(#2a63c4,#5b8fe8);
+--stone:light-dark(#fffdf6,#6b6047);--shade:light-dark(#e2d8bd,#4d442f);--crowd:light-dark(#17140c,#0c0a05);
+--head:var(--font-sans,var(--body));--body:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.72 var(--font-sans,var(--body));word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.band{padding-block:clamp(38px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin-inline:auto}
+.sun{background:var(--sun)}.pale{background:var(--pale)}
+/* 블로그 안에서는 블로그의 색과 각진 모서리를 쓴다. --blog-* 는 빌드가 넣은 스크립트가 넘긴다 */
+html[data-framed]{background:none;--bg:var(--blog-background);--ink:var(--blog-foreground);--soft:var(--blog-muted-foreground);--line:var(--blog-border);--sun:var(--blog-muted);--pale:var(--blog-muted);
+--stone:light-dark(#ffffff,#56616d);--shade:light-dark(#c3cbd4,#38424c)}
+[data-framed] body{background:none}
+[data-framed] .band{padding-inline:0;padding-block:clamp(28px,4vw,46px)}
+[data-framed] .sun,[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px)}
+[data-framed] .sun+.pale{margin-top:24px}
+[data-framed] :is(.ctl,.chips button,.nav button,.flow li,.bar i,.key i){border-radius:0}
+[data-framed] .pale :is(.line li,details,.bars .r){border-color:var(--line)}
+h2{font-family:var(--head);letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(25px,3.3vw,36px);line-height:1.3;margin:0 0 14px;font-weight:700}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:42em}
+small,.s{font-size:14px;line-height:1.6;color:var(--soft)}
+.sun small,.sun .s{color:var(--ink)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lend);outline-offset:3px}
+figure{margin:26px 0 0}figcaption{font-size:14px;line-height:1.6;color:var(--soft);margin-top:8px;max-width:54em}
+
+/* 금고 실험 */
+.lab{margin-top:26px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(12px,4vw,48px)}
+.house svg{display:block;width:100%;height:auto}
+.house h3{margin:10px 0 2px;font-size:clamp(17px,2.2vw,21px)}
+.house p{margin:0;font-size:16px;line-height:1.55}
+.house b.v{color:var(--ink)}
+.ctl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px clamp(20px,4vw,48px);margin-top:22px;padding:18px clamp(14px,2.5vw,26px);background:var(--bg);border-radius:10px;align-items:start}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--run)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.nav button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:6px;background:none;font-size:15px;line-height:1.35;text-align:start}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl .chips+*{margin-top:6px}
+.cap{font-weight:600;margin:0 0 8px}
+
+/* 큰 숫자 */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(16px,3vw,40px);margin:26px 0 0}
+.figs div{border-top:3px solid var(--ink);padding-top:12px}
+.figs b{display:block;font:700 clamp(27px,3.8vw,44px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;margin-bottom:6px}
+.figs span{font-size:15px;line-height:1.55;display:block}
+
+/* 화살표로 이어지는 순서 */
+.flow{list-style:none;margin:20px 0 22px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:26px}
+.flow li{position:relative;background:var(--pale);border-radius:8px;padding:14px 14px 15px;font-size:15px;line-height:1.55}
+.pale .flow li{background:var(--bg)}
+.flow b{display:block;font-size:16px;margin-bottom:3px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:11px solid var(--ink);border-right:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,64px);margin-top:26px}
+
+/* 번진 순서 */
+.track{isolation:isolate;list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.track li{position:relative;text-align:center}
+.track li:not(:first-child)::before{content:"";position:absolute;top:21px;right:50%;width:100%;height:3px;background:var(--line);z-index:-1}
+.track li.on:not(:first-child)::before{background:var(--run)}
+.track button{position:relative;border:0;background:none;padding:0 3px;width:100%;font-size:15px;line-height:1.4;font-weight:600}
+.track i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--bg);border:3px solid var(--soft);font-weight:700}
+.track .on i{border-color:var(--run)}
+.track .now i{background:var(--run);border-color:var(--run);color:light-dark(#fff,#14120c)}
+.track em{font-style:normal;display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:18px;padding-block:10px;border-block:1.5px solid var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav p{margin:0;text-align:center;font-weight:700;line-height:1.4;max-width:none}
+.nav small{display:block;font-weight:400}
+#panel{padding-top:18px;min-height:252px}
+#panel h3{font-size:clamp(20px,2.6vw,25px);font-family:var(--head)}
+#panel dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 18px;margin:12px 0 0}
+#panel dt{font-weight:600;color:var(--soft)}#panel dd{margin:0;max-width:42em}
+.bad{color:var(--run);font-weight:700}.ok{color:var(--lend);font-weight:700}
+
+/* 막대 */
+.bars{margin-top:20px}
+.bars .r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:11px 0;border-top:1px solid var(--line);align-items:center}
+.bars .n{line-height:1.45}.bars .n small{display:block}
+.bar{display:flex;align-items:center;gap:10px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar i{display:block;height:22px;border-radius:0 4px 4px 0;background:var(--soft);flex:none}
+.bar+.bar{margin-top:4px}.bar span{font-weight:400;font-size:14px}
+.pair .bar i{max-width:62%}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin:0 0 4px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.chart text{font-size:13px;fill:var(--ink);font-family:inherit;paint-order:stroke;stroke:var(--ground,var(--bg));stroke-width:4px;stroke-linejoin:round}
+.chart .ax{fill:var(--soft)}
+.read{min-height:24px;font-size:14px;margin:6px 0 0;font-variant-numeric:tabular-nums;max-width:none}
+.mult h3{font-size:16px;margin:20px 0 2px}
+
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:16px}
+thead th{border-bottom:2px solid var(--ink)}
+.cmp th:first-child{width:9em}
+.data td,.data th{font-size:14px;padding:7px 12px 7px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+.line{list-style:none;margin:22px 0 0;padding:0}
+.line li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px solid var(--line)}
+.pale .line li,.pale details,.pale .bars .r{border-color:light-dark(#dccb8d,#4a3f20)}
+.line b{font-variant-numeric:tabular-nums}
+
+.terms p:last-child{margin-bottom:0}.terms li>b{font-size:18px}
+
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px);margin-top:20px}
+.take div{border-top:3px solid var(--ink);padding-top:14px}
+.take p{margin-bottom:0}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:13px 36px 13px 0;font-weight:600;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:26px}
+details p{padding-bottom:4px}
+
+ul.src{padding-left:20px;margin:0}ul.src li{margin-bottom:7px;font-size:16px;max-width:42em}
+
+@media(max-width:760px){
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctl,.cols,.take{grid-template-columns:minmax(0,1fr)}
+.flow{grid-auto-flow:row;gap:24px}
+.flow li:not(:last-child)::after{right:auto;left:22px;top:auto;bottom:-18px;margin:0;border:8px solid transparent;border-top:11px solid var(--ink);border-bottom:0}
+.track button span{display:none}.track i{width:36px;height:36px;margin-bottom:0}.track button{min-height:44px}
+.track li:not(:first-child)::before{top:17px}
+.nav{gap:8px}.nav button{padding-inline:10px}
+#panel{min-height:505px}
+#panel dl{grid-template-columns:minmax(0,1fr);gap:0}#panel dd{margin-bottom:10px}
+.bars .r{grid-template-columns:minmax(0,1fr)}
+.line li{grid-template-columns:minmax(0,1fr)}
+.cmp thead{display:none}.cmp tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+.cmp th,.cmp td{display:block;border:0;padding:2px 0;width:auto!important}
+.cmp td{padding-left:4em}.cmp td::before{content:attr(data-l);float:left;margin-left:-4em;font-weight:600;color:var(--soft)}
+}
+</style>
+</head>
+<body>
+
+<header class="band sun"><div class="in">
+<p>1907년 10월, 뉴욕에서 가장 빨리 크던 금융회사들이 며칠 만에 현금이 말랐다. 예금은 똑같이 언제든 찾아갈 수 있는데 금고에 둔 현금은 은행의 5분의 1이었고, 급할 때 돈을 빌릴 곳도 없었다. 아래에서 예금자를 줄 세워 보면 왜 신탁회사부터 무너졌는지 보인다.</p>
+<div class="lab">
+<div class="two" id="houses"></div>
+<div class="ctl">
+<div>
+<label for="pull"><span>예금 100달러 가운데 찾아간 돈</span><output id="pullv" for="pull"></output></label>
+<input id="pull" type="range" min="0" max="40" step="1" value="12">
+<div class="chips" id="pre">
+<button type="button" data-v="24">24달러: 아메리카 신탁의 이틀</button>
+<button type="button" data-v="36">36달러: 뉴욕 신탁회사 전체의 넉 달</button>
+</div>
+</div>
+<div>
+<p class="cap" id="modecap">신탁회사가 급할 때 빌릴 곳</p>
+<div class="chips" id="mode" role="group" aria-labelledby="modecap">
+<button type="button" data-m="0" aria-pressed="true">1907년: 없다</button>
+<button type="button" data-m="1" aria-pressed="false">있었다면</button>
+</div>
+<p class="s" style="margin:10px 0 0">금고 현금은 은행 25달러, 신탁회사 5달러로 놓았다. 당시 규정의 비율로 단순하게 만든 그림이고, 실제 회사의 장부가 아니다.</p>
+</div>
+</div>
+</div>
+</div></header>
+
+
+<section class="band pale"><div class="in">
+<h2 id="terms">먼저 알아 둘 용어</h2>
+<ul class="line terms">
+<li><b>신탁회사</b><div>
+<p>원래는 남의 재산을 맡아 관리해 주던 회사다. 유산을 관리하고 증권을 보관했다.</p>
+<p>1907년 뉴욕에서는 예금을 받고 대출도 해서 은행과 거의 같았다. 그러면서 규제는 훨씬 느슨했다. 은행에는 막혀 있거나 제한된 부동산 투자도 할 수 있었고, 금고에 둘 현금은 예금의 5%면 됐다. 은행은 25%였다. 자세한 비교는 <a href="#trust">왜 신탁회사였나</a>에 있다.</p></div></li>
+<li><b>청산소</b><div><p>은행끼리 수표를 맞바꿔 정산하는 민간 모임이다. 위기 때는 회원 은행끼리 서로 도왔다. 1907년 뉴욕 청산소의 회원 53곳은 모두 은행이었고 신탁회사는 없었다.</p></div></li>
+<li><b>영란은행</b><div><p>영국의 중앙은행이다. 1694년에 세워졌고, 1907년에는 주주가 있는 민간 은행이었다. 파운드를 정해진 값에 금으로 바꿔 주는 약속을 지키는 것이 첫째 임무였다.</p></div></li>
+<li><b>대출증서</b><div><p>위기 때 청산소가 회원 은행에 내준 증서다. 은행끼리 정산할 때 현금 대신 썼다.</p></div></li>
+<li><b>콜론</b><div><p>주식을 담보로 하루씩 빌리는 돈이다. 빌려준 쪽이 언제든 돌려 달라고 할 수 있다.</p></div></li>
+<li><b>현금 웃돈</b><div><p>은행이 예금을 현금으로 잘 내주지 않자, 같은 금액이라도 현금이 예금보다 비싸게 거래됐다. 그 차이를 말한다.</p></div></li>
+</ul>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="summary">숫자로 요약</h2>
+<p>공황 자체는 3주 만에 큰 고비를 넘겼다. 하지만 주가는 그 1년 전부터 빠지고 있었고, 현금이 정상으로 돌기까지는 두 달이 넘게 걸렸다.</p>
+<div class="figs">
+<div><b>−37.7%</b><span>S&amp;P 500이 1906년 9월 고점에서 1907년 11월 저점까지 내린 폭(월평균). 다우지수는 일별로 103에서 53까지, 약 −48.5%였다.</span></div>
+<div><b>3시간</b><span>니커보커 신탁회사에서 800만 달러가 빠져나가고 창구가 닫히기까지 걸린 시간</span></div>
+<div><b>100%</b><span>10월 24일 증권사가 하루짜리 돈을 빌릴 때의 연이율. 그 값에도 돈이 없던 때가 있었다.</span></div>
+<div><b>13개월</b><span>1907년 5월부터 1908년 6월까지 이어진 경기 수축. 1908년 산업생산은 17%, 실질 GNP는 12% 줄었다.</span></div>
+</div>
+<figure>
+<svg class="chart" id="spx" height="330" role="img" aria-label="1906년 1월부터 1909년 12월까지 S&P 500 월평균. 1906년 9월 10.03에서 1907년 11월 6.25까지 내린 뒤 1909년 8월 10.18로 고점을 되찾았다."></svg>
+<p class="read" id="spxr"></p>
+<figcaption>S&amp;P 500 월평균. 색칠한 띠는 경기 수축 기간이다. 500종목 지수가 된 것은 1957년이고, 1907년 값은 로버트 실러 교수가 공개한 1871년부터의 월별 주가 자료다.</figcaption>
+</figure>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="before">왜 하필 1907년 가을이었나</h2>
+<p>10월의 방아쇠는 구리회사 주식을 둘러싼 작은 투기 실패였다. 경제학자 톨먼과 모엔은 경기가 좋은 때였다면 공황까지 가지 않았을 것이라고 본다. 그때 뉴욕은 이미 현금이 모자랐다. 세 가지가 겹쳤다.</p>
+<h3>1. 지진 보험금이 런던의 금을 끌어갔다</h3>
+<ol class="flow">
+<li><b>1906년 4월</b>샌프란시스코에 큰 지진이 난다</li>
+<li><b>1906년 가을</b>영국 보험사가 치르는 보험금이 금으로 런던에서 미국으로 건너간다</li>
+<li><b>1906년 말</b>영란은행이 금을 지키려고 금리를 올리고 미국 어음을 꺼린다</li>
+<li><b>1907년 여름</b>금이 거꾸로 미국에서 런던으로 3,000만 달러 빠져나간다</li>
+<li><b>1907년 가을</b>뉴욕은 금이 평소보다 적은 채로 바쁜 철을 맞는다</li>
+</ol>
+<h3 id="why-rate">금을 지키려는데 왜 금리를 올렸나</h3>
+<p>그때 파운드는 정해진 값에 금으로 바꿀 수 있는 돈이었다. 영란은행의 첫째 임무는 이 약속을 지키는 것이었다. 금이 계속 나가면 바꿔 줄 금이 모자라진다. 그래서 금이 줄면 금리를 올렸다.</p>
+<ol class="flow">
+<li><b>금이 줄어든다</b>파운드를 금으로 바꿔 줄 여력이 작아진다</li>
+<li><b>금리를 올린다</b>런던에 돈을 두면 이자를 더 받는다</li>
+<li><b>돈이 런던으로 온다</b>외국 돈이 들어오고, 나가려던 돈도 줄어든다</li>
+<li><b>금이 다시 찬다</b>대신 돈이 빠져나간 뉴욕은 금이 줄어든다</li>
+</ol>
+<p>당시 미국 돈의 양은 나라 안에 있는 금에 크게 달려 있었다. 그래서 금이 나가면 돈이 빠듯해졌다. 경제사학자 오델과 바이덴미어는 이 흐름이 미국을 침체로 밀고 공황의 무대를 깔았다고 본다. 영란은행이 금을 빼앗긴 데에는 미국 재무부가 1906년 봄 금 수입에 보조금을 준 탓도 있었다는 연구도 있다.</p>
+<div class="cols">
+<div><h3>2. 가을마다 돈이 모자랐다</h3>
+<p>수확철이면 중서부에서 곡물을 사들이고 나르느라 뉴욕의 현금이 농촌으로 빠졌다. 지금은 중앙은행이 이런 계절 수요에 맞춰 돈을 늘리지만, 그때 미국에는 중앙은행이 없었다. 그래서 가을마다 금리가 튀었다.</p></div>
+<div><h3>3. 경기와 주가가 이미 꺾여 있었다</h3>
+<p>경기 수축은 5월에 시작됐고, 주가는 1년째 내리고 있었다. 니커보커가 문을 닫은 10월의 월평균 주가는 이미 고점보다 34% 낮았다. 공황은 하락의 시작이 아니라 마지막 구간이었다.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="spread">3주 동안 일곱 곳으로 번졌다</h2>
+<p>투기꾼 한 사람의 실패가 은행으로, 신탁회사로, 거래소로, 시청으로 옮겨 갔다. 앞의 것과 무엇으로 이어져 있었는지 보면서 넘겨 보자.</p>
+<ol class="track" id="track"></ol>
+<div class="nav"><button type="button" id="prev">← 이전</button><p id="where" aria-live="polite"></p><button type="button" id="next">다음 →</button></div>
+<div id="panel"></div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="trust">신탁회사는 은행처럼 일하면서 은행의 안전장치는 없었다</h2>
+<p>신탁회사는 원래 남의 재산을 맡아 굴리는 얌전한 회사였다. 1907년에는 예금을 받고 대출을 하며 은행과 거의 같은 일을 했다. 규제가 느슨해 더 위험한 곳에도 돈을 댈 수 있었고, 그래서 더 빨리 컸다.</p>
+<div class="bars pair" id="pair"></div>
+<p class="s" style="margin-top:12px">수표 결제량은 은행을 100으로 놓은 값이다. 연준 역사 글은 결제가 적었기 때문에 현금 비율도 낮았다고 설명한다. 예일대 자료를 보면, 1903년 뉴욕 청산소가 준비금을 요구하려 하자 회원이던 신탁회사들이 모두 나갔다.</p>
+<h3 style="margin-top:30px">신탁회사가 흔들리면 주식시장이 멈추는 까닭</h3>
+<p>증권사는 먼저 신탁회사에서 담보 없이 빌린 돈으로 주식을 샀다. 전국 은행은 법 때문에 담보 없이는 빌려줄 수 없었다.</p>
+<ol class="flow">
+<li><b>빌린다</b>신탁회사가 증권사에 담보 없이 돈을 빌려준다</li>
+<li><b>산다</b>증권사가 그 돈으로 주식을 산다</li>
+<li><b>맡긴다</b>산 주식을 담보로 은행에서 콜론을 빌린다</li>
+<li><b>갚는다</b>그날 영업이 끝나기 전에 콜론으로 받은 돈을 신탁회사에 갚는다</li>
+</ol>
+<p><b>콜론</b>은 주식을 담보로 하루씩 빌리고, 빌려준 쪽이 언제든 돌려 달라고 할 수 있는 대출이다. 예금 인출에 몰린 신탁회사가 빌려준 돈을 거둬들이자 첫 칸이 사라졌다. 증권사는 돈을 구하지 못했고, 콜론 금리는 10월 22일 하루에 9.5%에서 70%로 뛰었다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="end">모건이 모은 돈보다 증서와 금이 훨씬 컸다</h2>
+<p>J.P. 모건은 은행장들을 서재에 모아 돈을 내게 했다. 들어간 돈의 크기를 나란히 놓으면 청산소 증서와 금이 그보다 훨씬 컸다. 연준 역사 글은 뉴욕 금융시장이 회복하는 데 들어온 금이 중요한 역할을 한 것으로 본다.</p>
+<div class="bars" id="money"></div>
+<p class="s" style="margin-top:12px">서로 더하면 안 된다. 의회 증언을 보면 재무부가 은행에 맡긴 돈이 모건의 거래소 자금으로 쓰인 것으로 보인다. 금은 10월 12일부터 1908년 2월 1일까지 뉴욕에 순수하게 들어온 누계다.</p>
+<div class="cols" style="margin-top:28px">
+<div><h3>청산소 대출증서</h3>
+<p>청산소는 은행끼리 수표를 맞바꿔 정산하는 민간 모임이다. 회원 은행이 채권이나 어음을 맡기면 증서를 내줬고, 은행끼리는 현금 대신 이 증서로 정산했다. 그만큼 현금이 남아 예금자에게 줄 수 있었다. 지금의 중앙은행 대출과 닮았다. 10월 26일에야 시작해 너무 늦었다는 비판을 받는다.</p></div>
+<div><h3>현금 지급 제한</h3>
+<p>같은 날 은행들은 예금을 현금으로 바꿔 주는 것도 제한했다. 당시 법에 어긋나는 일이었다. 그러자 같은 100달러라도 현금이 예금보다 비싸졌다. 이 차이가 <b>현금 웃돈</b>이다. 미국에서 현금이 귀해지자 유럽의 금이 들어왔다.</p></div>
+</div>
+<figure class="mult">
+<h3>거래소가 먼저 풀렸다: 콜론 금리(주중 최고, 연 %)</h3>
+<svg class="chart" id="c1" height="120" role="img" aria-label="콜론 금리 주중 최고치. 10월 26일 주 125%에서 11월 16일 주 15%로 내렸다."></svg>
+<h3>현금은 1월에야 정상이 됐다: 현금 웃돈(주중 최고, %)</h3>
+<svg class="chart" id="c2" height="110" role="img" aria-label="현금 웃돈 주중 최고치. 11월 초와 중순 4%, 1월 11일 주 0%."></svg>
+<h3>12월 28일 주에 금이 증서를 넘어섰다(백만 달러)</h3>
+<div class="key"><span><i style="background:var(--cash)"></i>들어온 금(누계)</span><span><i style="background:var(--lend)"></i>남아 있는 증서</span></div>
+<svg class="chart" id="c3" height="210" role="img" aria-label="들어온 금 누계와 청산소 대출증서 잔액. 12월 28일 주에 금 8,870만 달러가 증서 8,650만 달러를 넘어섰다."></svg>
+<p class="read" id="wkr"></p>
+<figcaption>뉴욕, 1907년 10월 19일 주부터 1908년 2월 1일 주까지. 톨먼과 모엔은 증서를 금이 도착할 때까지 이어 준 다리에 빗댄다. 주간 최고치 자료에는 콜론 금리가 125%까지 나온다.</figcaption>
+<details style="margin-top:12px"><summary>주별 숫자를 표로 보기</summary><div class="scroll"><table class="data" id="tbl"></table></div></details>
+</figure>
+<p style="margin-top:26px">뉴욕이 현금을 묶자 전국이 따라 했다. 인구 2만 5천 명이 넘는 도시 가운데 3분의 2에서 현금 지급이 제한됐고, 다른 청산소 71곳도 증서 같은 대용 화폐를 찍었다. 현금 지급 제한이 이미 시작된 침체를 더 길게 만들었다는 연구가 있다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="fed">“모건이 늘 있어 주지는 않을 것이다”</h2>
+<p>상원의원 넬슨 올드리치가 공황을 겪고 한 말이다. 원문은 “은행 위기가 왔을 때 피어폰트 모건이 늘 우리 곁에 있지는 않을지 모른다”이고, 그 앞에 “뭔가 해야 한다”고 했다. 모건은 연방준비법이 통과된 1913년에 죽었다.</p>
+<ol class="line">
+<li><b>1908년 5월</b><span>올드리치-브리랜드법이 통과된다. 은행이 비상 화폐를 찍을 수 있게 하고, 제도를 연구할 국가통화위원회를 만든다.</span></li>
+<li><b>1910년 11월</b><span>올드리치를 포함한 여섯 명이 오리 사냥을 핑계로 조지아주 지킬섬에 모여 중앙은행 안을 몰래 쓴다. 이들은 이 모임을 1930년대까지 인정하지 않았다.</span></li>
+<li><b>1912년</b><span>올드리치 안이 의회에 올라가지만 큰 은행이 지나친 영향력을 가질 수 있다는 반대에 막힌다. 대통령 선거에서는 민주당의 우드로 윌슨이 이긴다.</span></li>
+<li><b>1913년 3월</b><span>J.P. 모건이 로마에서 세상을 떠난다.</span></li>
+<li><b>1913년 12월</b><span>윌슨이 연방준비법에 서명한다. 기술적인 내용은 올드리치 안과 비슷했고, 다스리는 방식이 달랐다. 은행가의 몫을 줄이고 워싱턴에 정부가 임명하는 위원회를 뒀다.</span></li>
+<li><b>1914년 8월</b><span>1차 세계대전으로 다시 공황이 올 뻔한다. 연준은 아직 문을 열기 전이라 1908년 법의 비상 화폐 약 3억 8,600만 달러를 풀어 넘긴다.</span></li>
+<li><b>1914년 11월</b><span>지역 연방준비은행 열두 곳이 문을 연다. 니커보커의 장부를 봤던 벤저민 스트롱이 뉴욕 연준의 첫 수장이 된다.</span></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="then">2008년, 2023년과 나란히 놓으면</h2>
+<p>1907년과 <a href="/history/2008-financial-crisis/">2008년</a>이 닮았다는 것은 연준 역사 글의 비교다. 두 번 모두 위기가 큰 은행 바깥, 마지막에 돈을 빌려줄 곳과 직접 이어지지 않은 회사들에서 시작됐다. 2023년 칸은 연준과 미국 회계감사원 보고서의 사실을 옆에 놓은 것이고, 1907년과 비교한 자료를 찾은 것은 아니다.</p>
+<table class="cmp"><thead><tr><th></th><th>1907년</th><th>2008년</th><th>2023년</th></tr></thead><tbody>
+<tr><th>돈이 빠진 곳</th><td data-l="1907">신탁회사</td><td data-l="2008">투자은행 같은 그림자 금융</td><td data-l="2023">실리콘밸리은행</td></tr>
+<tr><th>빼 간 사람</th><td data-l="1907">창구에 줄 선 예금자</td><td data-l="2008">하루짜리 돈을 대던 헤지펀드와 머니마켓펀드</td><td data-l="2023">예금 보험 한도를 넘긴 벤처와 기술 기업</td></tr>
+<tr><th>안전망</th><td data-l="1907">청산소 회원이 아니어서 밖에 있었다</td><td data-l="2008">연준에서 직접 빌릴 수 없어 밖에 있었다</td><td data-l="2023">연준이 감독하는 은행이었다</td></tr>
+<tr><th>고비</th><td data-l="1907">니커보커 영업 중단. 세 시간에 800만 달러</td><td data-l="2008">리먼 브러더스 파산</td><td data-l="2023">하루에 400억 달러 넘게 이탈</td></tr>
+<tr><th>막은 방법</th><td data-l="1907">모건의 모금, 재무부 예치, 청산소 증서, 금</td><td data-l="2008">베어스턴스는 연준 대출로 JP모건체이스에 넘겼고, 리먼은 그러지 않았다</td><td data-l="2023">연준이 사흘 뒤 은행에 최장 1년까지 빌려주는 창구를 열었다</td></tr>
+</tbody></table>
+<p style="margin-top:20px">연준 보고서는 2023년에 소셜미디어가 인출을 부추겼고, 예금이 빠지는 속도가 전례 없이 빨랐다고 적었다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="invest">투자자의 눈으로 다시 보면</h2>
+<p>주가 기록과 연준 연구자들의 글에 나오는 것만 모았다. 한 번의 사건이라 법칙으로 쓸 수는 없다.</p>
+<div class="take">
+<div><h3>니커보커가 멈췄을 때 주가는 이미 34% 내려 있었다</h3><p>다음 달에 6% 더 내린 뒤 바닥을 쳤다. 1년 뒤인 1908년 10월에는 25% 올라 있었다. 고점을 되찾기까지는 고점부터 35개월이 걸렸다. 모두 월평균으로 잰 값이다.</p></div>
+<div><h3>콜론 금리는 첫 신호 가운데 하나였다</h3><p>모엔과 톨먼은 콜론 금리가 뛴 것을 위기의 첫 신호 가운데 하나로 꼽는다. 1907년과 2008년을 견주면, 하루짜리 돈을 빌리는 시장의 문제가 경제를 흔드는 첫 계기가 될 수 있다고도 적었다.</p></div>
+<div><h3>멈춘 것과 망한 것은 달랐다</h3><p>스트롱은 주어진 시간 안에 니커보커가 빚을 갚을 수 있는지 판단하지 못했고, 모건은 돕지 않았다. 니커보커는 새 자본 240만 달러를 받아 1908년 3월 다시 문을 열었다.</p></div>
+<div><h3>규제가 느슨한 쪽에 위험한 자산이 쏠렸다</h3><p>신탁회사 자산은 10년 동안 244% 늘어 은행(97%)을 크게 앞섰다. 톨먼과 모엔은 규제가 고르지 않아 위험한 자산이 신탁회사에 몰렸고, 그래서 이곳이 공황의 중심이 됐다고 본다.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in cols">
+<div>
+<h2 id="confuse">헷갈리기 쉬운 점</h2>
+<details><summary>니커보커는 파산했나?</summary><p>아니다. 10월 22일 영업을 멈췄고 다섯 달 뒤 다시 열었다. 자료에 따라 “실패했다”고 적기도 하지만, 청산된 리먼과는 다르다.</p></details>
+<details><summary>지진 때문에 금이 미국에서 빠져나갔나?</summary><p>처음에는 반대였다. 영국 보험사가 보험금을 보내 금이 미국으로 들어왔다. 영국이 금리를 올려 맞선 뒤에야 미국에서 금이 나갔다.</p></details>
+<details><summary>모건은 처음부터 나섰나?</summary><p>아니다. 구리 주식이 무너질 때 모건은 버지니아주 리치먼드의 교회 모임에 있었고 10월 19일 밤에 뉴욕으로 돌아왔다. 니커보커는 돕지 않았다. 니커보커가 멈추고 다른 신탁회사로 번지자 생각을 바꿨다.</p></details>
+<details><summary>연준이 생겨서 은행 공황이 사라졌나?</summary><p>아니다. 연준이 있던 대공황 초기에도 은행 공황이 일어났고, 연준이 서투르게 대응했다는 평가를 받는다. 그 이야기는 <a href="/history/1929-great-depression/">대공황</a>에서 이어진다.</p></details>
+</div>
+<div>
+<h2 id="check">읽고 나서 떠올려 보기</h2>
+<details><summary>맨 위 금고 그림에서 예금이 똑같이 24% 빠질 때 은행은 버티고 신탁회사는 못 버틴 이유는?</summary><p>금고 현금이 은행은 예금의 25%, 신탁회사는 5% 안팎이었다. 모자란 만큼은 빌려준 돈을 거둬들여야 했다.</p></details>
+<details><summary>청산소가 니커보커를 돕지 않은 이유는?</summary><p>회원이 아니었기 때문이다. 청산소의 돈은 회원 은행을 위한 것이었다.</p></details>
+<details><summary>신탁회사의 뱅크런이 콜론 금리를 올린 경로는?</summary><p>신탁회사가 증권사에 담보 없이 대던 하루짜리 대출이 끊겼다. 증권사는 주식을 살 첫 자금을 잃었고, 거래소에 빌릴 돈이 모자라 금리가 뛰었다.</p></details>
+<details><summary>청산소 대출증서는 왜 현금을 늘린 효과를 냈나?</summary><p>은행끼리 정산할 때 현금 대신 증서를 썼다. 그만큼 남은 현금을 예금자에게 줄 수 있었다.</p></details>
+<details><summary>금융시장이 공황 전으로 돌아간 것은 무엇이 갖춰진 뒤였나?</summary><p>톨먼과 모엔은 세 가지를 든다. 들어온 금이 1억 달러를 넘었고, 현금 지급 제한이 풀렸고, 청산소 대출증서가 대부분 회수됐다. 현금 웃돈도 1908년 1월 11일 주에 0이 됐다.</p></details>
+</div>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="in">
+<h2 id="differ">자료마다 다른 것</h2>
+<ul class="src">
+<li><b>영란은행의 금리 인상.</b> 미국의 위기를 불렀다는 것이 널리 알려진 설명이다. 2018년 영란은행 연구 논문은 1884~1913년 자료를 분석해, 금리를 올려 금을 끌어온 것은 맞지만 미국의 위기를 일으키거나 키운 것은 아니라고 봤다.</li>
+<li><b>구리회사 주가.</b> 최고가는 52~62달러, 마감가는 10~15달러로 자료마다 다르다.</li>
+<li><b>1908년에 줄어든 생산과 소득.</b> 추정치라 자료마다 다르다. 실질 GDP가 10% 넘게 줄었다는 추정도 있다.</li>
+<li><b>재무부 예치금.</b> 3,600만 달러로 적은 자료도 있다.</li>
+<li><b>10월 24일 콜론 금리.</b> 100%와 125%로 갈린다.</li>
+<li><b>니커보커의 순위.</b> 뉴욕 3위로 적은 자료가 많지만 뉴욕 연준 글은 미국 2위라고 썼다.</li>
+<li><b>신탁회사와 청산소.</b> 1903년에 청산소를 나갔다는 자료(예일대)와, 가입할 수 있었는데 하지 않았다는 자료(고턴, 톨먼)가 있다.</li>
+</ul>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- 금고 실험 ---------- */
+const H=[{k:'bank',n:'은행',sign:'은 행',c:25},{k:'trust',n:'신탁회사',sign:'신탁회사',c:5}];
+const man=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})" fill="var(--crowd)"><path d="M-9 0L-11 -30Q-11 -42 0 -42Q11 -42 11 -30L9 0Z"/><circle cx="0" cy="-49" r="7" fill="light-dark(#e9b98f,#b98a63)"/><path d="M-11 -52H11V-54H7Q7 -62 0 -62Q-7 -62 -7 -54H-11Z"/></g>`;
+let mode=0;
+function house(h,w){
+ const left=Math.max(0,h.c-w),gap=Math.max(0,w-h.c),helped=h.k==='bank'||mode===1,shut=gap>0&&!helped;
+ const T=112,B=248,full=B-T,ch=left/25*full,lh=helped?Math.min(gap,25)/25*full:0;
+ const cols=[62,134,206,278,350].map(x=>`<rect x="${x-11}" y="${T-6}" width="22" height="${full+6}" fill="var(--stone)"/><rect x="${x+3}" y="${T-6}" width="8" height="${full+6}" fill="var(--shade)"/><rect x="${x-15}" y="${T-12}" width="30" height="8" fill="var(--stone)"/><rect x="${x-15}" y="${B-6}" width="30" height="8" fill="var(--stone)"/>`).join('');
+ const n=Math.round(w/40*20),ppl=[...Array(n)].map((_,i)=>{const a=i%2,x=206+(a?1:-1)*(14+Math.floor(i/2)*19);return man(x,a?296:290,.92+(i%3)*.05,a?1:-1)}).join('');
+ const bars=[...Array(11)].map((_,i)=>`<rect x="51" y="${T+i*12.4}" width="310" height="10" fill="light-dark(#7a705a,#57503d)"/>`).join('');
+ return `<svg viewBox="0 0 412 304" role="img" aria-label="${h.n}. 예금 100달러 가운데 ${w}달러가 빠지고 금고 현금은 ${left}달러 남았다.">
+<path d="M20 96L206 18L392 96Z" fill="var(--stone)"/><path d="M206 18L392 96H206Z" fill="var(--shade)" opacity=".55"/>
+<rect x="28" y="94" width="356" height="8" fill="var(--shade)"/>
+<text x="206" y="82" text-anchor="middle" font-size="27" font-weight="700" fill="var(--ink)" style="font-family:var(--head)">${h.sign}</text>
+<rect x="40" y="${T-10}" width="332" height="${full+10}" fill="light-dark(#4a4231,#1b170c)"/>
+<rect x="40" y="${B-ch}" width="332" height="${ch}" fill="light-dark(#e59a00,#c98a1c)"/>
+<rect x="40" y="${B-ch-lh}" width="332" height="${lh}" fill="var(--lend)"/>
+${shut?bars:''}${cols}
+<rect x="28" y="${B}" width="356" height="10" fill="var(--stone)"/><rect x="16" y="${B+10}" width="380" height="12" fill="var(--shade)"/><rect x="4" y="${B+22}" width="404" height="34" fill="var(--stone)" opacity=".45"/>
+${shut?`<g transform="rotate(-4 206 176)"><rect x="112" y="150" width="188" height="52" rx="4" fill="var(--bg)" stroke="var(--run)" stroke-width="5"/><text x="206" y="186" text-anchor="middle" font-size="28" font-weight="700" fill="var(--run)">지급 정지</text></g>`:''}
+${ppl}</svg>
+<h3>${h.n}: ${gap===0?'버틴다':helped?'빌려서 버틴다':'문을 닫는다'}</h3>
+<p>${gap===0?`금고에 현금 ${left}달러가 남았다.`:helped?`현금이 바닥나 ${gap}달러를 ${h.k==='bank'?'청산소에서':'중앙은행 같은 곳에서'} 빌렸다.`:`현금 ${h.c}달러를 다 주고도 ${gap}달러가 모자란다. 빌려준 돈을 급히 거둬야 한다.`}</p>`;
+}
+const boxes=H.map(()=>{const d=document.createElement('div');d.className='house';$('houses').append(d);return d});
+function lab(){const w=+$('pull').value;$('pullv').textContent=w+'달러';H.forEach((h,i)=>boxes[i].innerHTML=house(h,w));
+ document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===w));
+ document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===mode))}
+$('pull').addEventListener('input',lab);
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('pull').value=b.dataset.v;lab()}});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=+b.dataset.m;lab()}});
+lab();
+
+/* ---------- 번진 순서 ---------- */
+const S=[
+{n:'구리회사 주식',d:'10월 14~16일',t:'구리회사 주식 매점이 실패했다',how:'시작점. 오거스터스 하인츠 형제가 유나이티드 코퍼 주식을 사들여, 주식을 빌려 판 사람들에게 비싸게 되팔려고 했다. 그런데 시장에 주식이 예상보다 많았다.',num:'39달러이던 주가가 월요일에 60달러 안팎까지 뛰었다가 수요일에 10달러로 떨어졌다.',who:'읽은 자료에는 도운 곳이 나오지 않는다. 거래를 맡은 증권사가 영업을 멈췄고, 오토 하인츠의 회사도 문을 닫았다.',r:0},
+{n:'하인츠의 은행',d:'10월 16~20일',t:'하인츠와 모스가 거느린 은행에서 예금이 빠졌다',how:'하인츠는 머컨타일 내셔널 은행의 은행장이었고, 동료 찰스 모스는 뉴욕 은행 일곱 곳의 이사였다.',num:'청산소가 1,000만 달러의 지원 자금을 약속했다.',who:'뉴욕 청산소. 장부를 보고 갚을 힘이 있다고 발표했다. 대신 두 사람을 은행에서 내보냈다. 청산소 회원이 받는 혜택이었다.',r:1},
+{n:'니커보커 신탁',d:'10월 18~22일',t:'뉴욕 3위 신탁회사가 문을 닫았다',how:'사장 찰스 바니가 모스와 가깝다는 소식이 퍼졌다. 21일에는 수표 정산을 맡아 주던 은행도 손을 뗐다.',num:'22일 세 시간 만에 800만 달러가 빠졌다.',who:'청산소는 회원이 아니라며 거절했다. 모건은 스트롱에게 장부를 보게 했지만 시간 안에 판단이 서지 않아 거절했다.',r:0},
+{n:'아메리카 신탁',d:'10월 22일~11월 초',t:'2위 신탁회사로 줄이 옮겨 갔다',how:'바니가 이 회사의 이사였다. 신문이 이곳을 지금 가장 아픈 곳이라고 쓰면서 줄이 더 길어졌다.',num:'이틀 동안 예금 약 6,000만 달러 가운데 1,450만 달러가, 2주 동안 4,750만 달러가 나갔다.',who:'모건. 밤새 장부를 본 스트롱이 건전하다고 보고하자 23일 오후 마감 직전에 약 300만 달러를 넣었다. 다른 신탁회사들도 돈을 모았다.',r:1},
+{n:'증권거래소',d:'10월 24~25일',t:'증권사가 하루 빌릴 돈이 사라졌다',how:'예금 인출에 몰린 신탁회사가 증권사에 빌려준 돈을 거둬들였다.',num:'콜론 금리가 100%까지 올랐다. 24일 하루에 1,895만 달러가 거래소로 들어갔다.',who:'모건과 큰 은행들. 거래소 이사장이 일찍 문을 닫아야겠다고 하자 약 2,500만 달러를 모아 거래소로 보냈다. 다음 날도 약 1,000만 달러를 더 모았다.',r:1},
+{n:'뉴욕시',d:'10월 28~29일',t:'뉴욕시가 채권을 팔지 못했다',how:'시장이 얼어 시가 빚을 새로 낼 수 없었다. 단기 빚의 만기는 다가오고 있었다.',num:'필요한 돈은 3,000만 달러였다.',who:'모건, 스틸먼, 베이커. 연 6% 채권 3,000만 달러어치를 떠안았다. 대금은 청산소 대출증서로 치렀다.',r:1},
+{n:'증권사 한 곳',d:'11월 2~4일',t:'큰 증권사 무어 앤드 슐리가 넘어갈 뻔했다',how:'한 철강회사(TC&amp;I) 주식을 담보로 큰돈을 빌렸는데, 그 주식이 팔려 나오면 값이 무너질 판이었다.',num:'빚이 2,500만 달러였다.',who:'US스틸이 그 철강회사를 채권으로 사들였다. 현금이 들지 않는 방법이었다. 루스벨트 대통령은 독점 문제를 삼지 않기로 했다. 같은 때 신탁회사들도 약한 두 곳에 2,500만 달러를 대기로 했다.',r:1}];
+$('track').innerHTML=S.map((s,i)=>`<li><button type="button" data-i="${i}" aria-label="${i+1}단계 ${s.n}"><i>${i+1}</i><span>${s.n}<em>${s.d}</em></span></button></li>`).join('');
+let at=-1;
+function step(){
+ [...$('track').children].forEach((l,i)=>{l.className=(at<0||i<=at?'on':'')+(i===at?' now':'')});
+ $('prev').disabled=at<0;$('next').disabled=at===S.length-1;$('next').textContent=at<0?'1단계부터 보기 →':'다음 →';
+ $('where').innerHTML=at<0?'전체 흐름<small>10월 14일부터 11월 4일까지</small>':`${at+1} / ${S.length} · ${S[at].n}<small>${S[at].d}</small>`;
+ $('panel').innerHTML=at<0?`<h3>막은 곳과 못 막은 곳의 차이</h3><p>일곱 곳 가운데 두 곳은 막지 못했다. 처음의 구리회사 주식과 세 번째 니커보커다. 두 번째인 하인츠의 은행들은 청산소 회원이라 주말 사이에 진정됐다. 니커보커는 회원이 아니었고, 그곳이 멈추면서 투기꾼 몇 사람의 사고가 금융 전체의 공황이 됐다.</p><p>네 번째부터는 모건과 큰 은행들이 매번 돈을 모아 막았다. 미리 정해 둔 제도가 아니라 그때그때 만든 모금이었다.</p>`
+ :`<h3>${S[at].t}</h3><dl><dt>어떻게 번졌나</dt><dd>${S[at].how}</dd><dt>얼마나</dt><dd>${S[at].num}</dd><dt>누가 나섰나</dt><dd>${S[at].who}</dd><dt>결과</dt><dd class="${S[at].r?'ok':'bad'}">${S[at].r?'막았다':'막지 못했다'}</dd></dl>`;
+}
+const go=i=>{at=Math.max(-1,Math.min(S.length-1,i));step()};
+$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+$('track').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const r=$('track').getBoundingClientRect(),q=$('panel').getBoundingClientRect();
+ if(q.bottom<0||r.top>innerHeight||!$('track').closest('section').contains(document.activeElement))return;go(at+(e.key==='ArrowRight'?1:-1))});
+step();
+
+/* ---------- 막대 ---------- */
+$('pair').innerHTML='<div class="key"><span><i style="background:var(--soft)"></i>은행</span><span><i style="background:var(--run)"></i>신탁회사</span></div>'+
+[['금고 현금','예금에 견준 비율',25,5,'%'],['10년 동안 자산 증가','1907년까지, 뉴욕',97,244,'%'],['수표 결제량','은행을 100으로',100,7,'']].map(([n,s,a,b,u])=>{const m=Math.max(a,b),bar=(v,c)=>`<div class="bar"><i style="width:${v/m*62}%;background:var(--${c})"></i>${v}${u}</div>`;return `<div class="r"><div class="n">${n}<small>${s}</small></div><div>${bar(a,'soft')}${bar(b,'run')}</div></div>`}).join('');
+$('money').innerHTML=[['뉴욕에 들어온 금','유럽에서, 석 달 반 누계',10310,'cash'],['청산소 대출증서','12월 중순 최고 잔액',8800,'lend'],['재무부 예치금','10월 21~31일',3760],['모건의 거래소 자금','10월 24일에 약속한 돈',2500],['신탁회사 공동 자금','11월 4일',2500],['록펠러 예금','10월 하순',1000]].map(([n,s,v,c])=>`<div class="r"><div class="n">${n}<small>${s}</small></div><div class="bar"><i style="width:${v/10310*64}%;background:var(--${c||'soft'})"></i>${v>=10000?'1억 '+(v-10000)+'만':v.toLocaleString()+'만'} 달러</div></div>`).join('');
+
+/* ---------- 그래프 ---------- */
+const P=[9.87,9.8,9.56,9.43,9.18,9.3,9.06,9.73,10.03,9.73,9.93,9.84,9.56,9.26,8.35,8.39,8.1,7.84,8.14,7.53,7.45,6.64,6.25,6.57,6.85,6.6,6.87,7.24,7.63,7.64,7.92,8.26,8.17,8.27,8.83,9.03,9.06,8.8,8.92,9.32,9.63,9.8,9.94,10.18,10.19,10.23,10.18,10.3];
+const mon=i=>`${1906+Math.floor(i/12)}년 ${i%12+1}월`;
+const hover=(svg,n,X,fn)=>{svg.onpointermove=svg.onpointerdown=e=>{const r=svg.getBoundingClientRect(),x=e.clientX-r.left;let b=0;for(let i=1;i<n;i++)if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i;fn(b)};svg.onpointerleave=()=>fn(-1)};
+function spx(){
+ const el=$('spx'),W=el.clientWidth;if(!W)return;const L=26,R=10,T=34,B=292,X=i=>L+i/(P.length-1)*(W-L-R),Y=v=>B-(v-5.5)/(10.6-5.5)*(B-T);
+ const dot=i=>`<circle cx="${X(i)}" cy="${Y(P[i])}" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`;
+ const tx=(i,dx,dy,a,s)=>s.map((t,k)=>`<text x="${X(i)+dx}" y="${Y(P[i])+dy+k*17}" text-anchor="${a}"${k?'':' font-weight="700"'}>${t}</text>`).join('');
+ el.innerHTML=`<rect x="${X(16)}" y="${T-6}" width="${X(29)-X(16)}" height="${B-T+6}" fill="var(--pale)"/>`+
+ [6,7,8,9,10].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text class="ax" x="${L-7}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')+
+ [0,12,24,36].map(i=>`<text class="ax" x="${X(i)}" y="${B+22}">${1906+i/12}</text>`).join('')+
+ `<polyline points="${P.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`+
+ [3,8,21,22,43].map(dot).join('')+
+ tx(3,-4,38,'start',['4월 지진'])+tx(8,0,-14,'middle',['고점 10.03'])+tx(21,-11,-4,'end',['니커보커','10월'])+tx(22,2,24,'start',['저점 6.25'])+tx(43,4,-14,'middle',['고점 회복'])+
+ `<line id="spxh" y1="${T}" y2="${B}" stroke="var(--run)" stroke-width="1.5" visibility="hidden"/>`;
+ const show=i=>{const l=$('spxh');if(i<0){l.setAttribute('visibility','hidden');$('spxr').textContent='그래프를 가리키거나 누르면 그달의 값이 나온다.';return}
+ l.setAttribute('x1',X(i));l.setAttribute('x2',X(i));l.setAttribute('visibility','visible');const d=(P[i]/10.03-1)*100;$('spxr').textContent=`${mon(i)}: ${P[i].toFixed(2)}, 1906년 9월 고점과 견주면 ${d>0?'+':d<0?'−':''}${Math.abs(d).toFixed(1)}%`};
+ hover(el,P.length,X,show);show(-1);
+}
+const K=[['10/19',10,0,0.018,1.3],['10/26',125,0,-1.285,16.61],['11/2',75,3,-1.765,57.235],['11/9',25,4,5.508,72.095],['11/16',15,4,26.619,80.185],['11/23',15,3.5,39.032,84.885],['11/30',12,1.75,55.578,84.595],['12/7',13,2,69.389,86.97],['12/14',25,1.5,78.856,87.32],['12/21',17,1.25,84.56,87.865],['12/28',25,1.25,88.675,86.495],['1/4',20,.375,97.763,80.815],['1/11',9,0,101.39,68.345],['1/18',6,0,101.938,24.12],['1/25',3,0,102.313,6.65],['2/1',2,0,103.095,5.555]];
+function weeks(){
+ const W=$('c1').clientWidth;if(!W)return;const L=34,R=14,st=(W-L-R)/K.length,X=i=>L+st*(i+.5),bw=Math.min(24,st-2);
+ const xs=y=>K.map((k,i)=>i%(W<560?3:2)===0?`<text class="ax" x="${X(i)}" y="${y}" text-anchor="middle">${k[0]}</text>`:'').join('');
+ const bars=(id,j,max,B,lab)=>{const T=20,Y=v=>B-v/max*(B-T);$(id).innerHTML=`<line x1="${L}" x2="${W-R}" y1="${B}" y2="${B}" stroke="var(--soft)"/>`+K.map((k,i)=>k[j]?`<rect x="${X(i)-bw/2}" y="${Y(k[j])}" width="${bw}" height="${B-Y(k[j])}" rx="${Math.min(4,bw/3)}" fill="var(--soft)"/>`:'').join('')+lab.map(i=>`<text x="${X(i)}" y="${Y(K[i][j])-6}" text-anchor="middle" font-weight="700">${K[i][j]}</text>`).join('')+`<line class="h" y1="${T-10}" y2="${B}" stroke="var(--run)" stroke-width="1.5" visibility="hidden"/>`};
+ bars('c1',1,125,112,[0,1,2,4,10,13]);bars('c2',2,4,102,[2,4,7,10,12]);
+ const T=16,B=180,Y=v=>B-v/110*(B-T),ln=(j,c)=>`<polyline points="${K.map((k,i)=>X(i)+','+Y(Math.max(0,k[j]))).join(' ')}" fill="none" stroke="var(--${c})" stroke-width="2.5" stroke-linejoin="round"/>`;
+ $('c3').innerHTML=[0,50,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text class="ax" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')+ln(3,'cash')+ln(4,'lend')+
+ `<circle cx="${X(10)}" cy="${Y(88)}" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="${X(10)}" x2="${X(10)}" y1="${Y(88)+7}" y2="${Y(34)}" stroke="var(--ink)"/><text x="${X(9.2)}" y="${Y(24)}" text-anchor="middle" font-weight="700">12월 28일 주에 역전</text>`+xs(B+22)+`<line class="h" y1="${T-8}" y2="${B}" stroke="var(--run)" stroke-width="1.5" visibility="hidden"/>`;
+ const hs=document.querySelectorAll('.mult .h');
+ const show=i=>{hs.forEach(l=>{l.setAttribute('visibility',i<0?'hidden':'visible');if(i>=0){l.setAttribute('x1',X(i));l.setAttribute('x2',X(i))}});
+ $('wkr').textContent=i<0?'세 그래프는 같은 주끼리 세로로 맞췄다. 가리키거나 누르면 그 주의 값이 나온다.':`${K[i][0]} 주: 콜론 금리 최고 ${K[i][1]}%, 현금 웃돈 최고 ${K[i][2]}%, 금 누계 ${K[i][3].toFixed(1)}, 증서 ${K[i][4].toFixed(1)}`};
+ ['c1','c2','c3'].forEach(c=>hover($(c),K.length,X,show));show(-1);
+}
+$('tbl').innerHTML='<thead><tr><th>주</th><th>콜론 최고(%)</th><th>웃돈 최고(%)</th><th>금 누계</th><th>증서 잔액</th></tr></thead><tbody>'+K.map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td><td>${k[3].toFixed(1).replace('-','−')}</td><td>${k[4].toFixed(1)}</td></tr>`).join('')+'</tbody>';
+let lastW=0;const ro=new ResizeObserver(()=>{const w=$('spx').clientWidth;if(w!==lastW){lastW=w;spx();weeks()}});ro.observe($('spx'));spx();weeks();
+}
+</script>
+</body>
+</html>

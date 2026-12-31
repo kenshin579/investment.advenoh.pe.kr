@@ -1,11 +1,13 @@
 ---
-title: "1907년 은행 공황 - 연방준비제도를 만든 신용 경색"
-description: "최종 대부자가 없던 시절 벌어진 1907년 은행 공황과 신용 경색이 연방준비제도 설립으로 이어진 과정을 정리한다."
+title: "1907년 은행 공황 - 구해 줄 곳이 없던 위기"
+description: "1907년 뉴욕의 신탁회사는 왜 은행보다 먼저 무너졌고, 공황은 무엇으로 멈췄을까. 번진 순서와 주별 금리·금·청산소 증서 기록, 연방준비제도가 생긴 과정을 정리한다."
 date: 2026-08-01
+update: 2026-12-31
 category: History
 tags:
   - 은행공황
   - 연방준비제도
+  - 뱅크런
 event:
   kind: drawdown
   peak: 1906-09
@@ -15,63 +17,19 @@ event:
 stub: false
 ---
 
-# 1. 숫자로 본 1907년 은행 공황
+<!-- blog html -->
 
-1906년 9월 고점에서 1907년 11월 저점까지, S&P 500은 **37.69%** 빠졌다. 14개월에 걸친 하락이다.
+# 참고 자료
 
-이 사건의 배지에는 다른 글에는 다 있는 칸 하나가 비어 있다. 정책금리다. 대공황도, 금융위기도, 코로나도 이 자리에 연준이 무엇을 했는지 적혀 있는데 이 사건만 비어 있다. 이유는 단순하다. 연준이 아직 없었다. 연방준비제도는 1913년에야 태어났고, 이 공황이 바로 그 탄생의 계기다. 배지의 빈칸 자체가 이 글의 주제다.
-
-물가는 배지에 **4.44%** 오른 것으로 적혀 있는데, 이건 14개월 누적치다. 전년 동월 대비로 보면 1907년 11월 기준 **+1.0%에** 불과했다. 디플레이션도 인플레이션도 아닌 평온한 물가 위에서 신용만 얼어붙은 사건이었다.
-
-금은 온스당 **20.67달러**에 고정돼 있었다. [금본위법](https://en.wikipedia.org/wiki/Gold_Standard_Act)(1900)이 정한 법정 가격이라 이 구간에서 움직일 수 없었다.
-
-S&P 500이 고점을 되찾은 건 **1909년 8월**, 2.9년(35개월) 만이다. [대공황](/history/1929-great-depression)의 25년이나 [금융위기](/history/2008-financial-crisis)의 5.4년과 비교하면 훨씬 짧다.
-
-# 2. 하락은 공황보다 1년 먼저 시작됐다
-
-"1907년 10월 니커보커 신탁회사 사태"로 이 사건을 기억하는 사람이 많다. 하지만 지수의 고점은 그보다 1년 이른 **1906년 9월**이다. 공황이 터진 1907년 10월, S&P 500은 이미 고점 대비 **34%** 빠져 있었다(10.03 → 6.64). 공황은 하락의 시작이 아니라 마무리였다.
-
-## 2.1 방아쇠는 지진이었다
-
-무엇이 1906년 9월부터 시장을 끌어내렸을까. [NBER 연구](https://www.nber.org/papers/w9176)(Odell·Weidenmier, 2004)는 그해 4월 샌프란시스코 지진을 지목한다. 영국 보험사들이 그해 가을 샌프란시스코 보험금을 본국 자금으로 지급하면서 금이 미국 밖으로 흘러나갔고, 이 유출에 영란은행이 금리를 올리고 미국 어음을 차별하는 방식으로 대응했다. 영국의 긴축이 미국을 침체로 밀어넣었고, 그 침체가 1907년 공황의 무대를 깔았다는 것이다.
-
-```mermaid
-graph LR
-    A["1906년 4월 샌프란시스코 지진"] --> B["보험금 지급용 금, 미국 밖으로 유출"]
-    B --> C["영란은행 금리 인상"]
-    C --> D["미국 신용 긴축, 주가 하락 시작"]
-    D --> E["1907년 10월 니커보커 신탁 파산"]
-```
-
-## 2.2 니커보커 신탁회사, 1907년 10월
-
-[연준 사료](https://www.federalreservehistory.org/essays/panic-of-1907)가 기록한 순서는 이렇다. **10월 16일** 헤인즈와 모스가 구리회사 유나이티드 코퍼 주식 매점에 실패했고, 이들과 얽힌 은행에서 예금 인출이 시작됐다. **10월 18일** 니커보커 신탁회사 이사장 바니가 모스와 연루돼 있다는 소식이 퍼지며 니커보커에 뱅크런이 붙었다. **10월 21일** 뉴욕 청산소는 니커보커가 회원사가 아니라는 이유로 대출을 거절했고, J.P. 모건은 벤저민 스트롱(훗날 뉴욕 연은 초대 총재)에게 장부를 조사시켰지만 짧은 시간 안에 지급능력을 확인할 수 없었다. 모건은 지원을 거절했다. **10월 22일** 니커보커는 약 800만 달러가 빠져나간 뒤 영업을 중단했고, 콜론 금리는 연 9.5%에서 70%로, 이틀 뒤 100%로 치솟았다. 모건은 대형 금융·산업 기관에서 현금을 모아 거래소 대출 창구로 직접 보내 뉴욕증권거래소가 문을 닫지 않게 했다. 이 소동이 벌어지는 동안 지수는 이미 1년 전 고점에서 3분의 1 넘게 빠진 상태였다.
-
-# 3. 최종 대부자가 없다는 것
-
-가장 근본적인 차이는 이거다. 2008년 [금융위기](/history/2008-financial-crisis) 때는 연준과 재무부가 개입했고, 1997년 [외환위기](/history/1997-asian-financial-crisis) 때는 IMF가 최종 대부자 역할을 했다. 1907년에는 그 자리에 아무도 없었다. 대신 J.P. 모건이라는 개인과 뉴욕 청산소라는 민간 조직이 즉흥적으로 그 역할을 떠맡았다.
-
-청산소는 회원 은행끼리는 대출증서로 유동성을 나눌 수 있었지만, 회원이 아닌 신탁회사를 도와줄 근거는 없었다. [연준 사료](https://www.federalreservehistory.org/essays/panic-of-1907)는 이 공황이 청산소 소속 은행가들에게 중앙은행의 필요성을 처음으로 절감하게 만든 사건이었다고 적는다.
-
-실물 경제도 크게 흔들렸다. 1908년 산업생산은 **17%**, 실질 GNP는 **12%** 줄었다. 대공황을 빼면 가장 심한 수축이다. [NBER](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) 기준 경기 수축은 1907년 5월부터 1908년 6월까지 13개월이었다. 다만 실물은 대공황이나 2008년과 달리 1년 남짓 만에 빠르게 회복됐다.
-
-# 4. 공황이 낳은 연방준비제도
-
-의회는 1908년 올드리치-브리랜드법으로 국가통화위원회를 만들어 재발 방지책을 연구하게 했다. [연준 사료](https://www.federalreservehistory.org/essays/jekyll-island-conference)에 따르면 **1910년 11월** 넬슨 올드리치 상원의원을 포함한 여섯 명이 조지아 지킬섬에 모여 중앙은행 설계안을 비밀리에 작성했고, 이 안이 뼈대가 되어 **1913년 12월** 연방준비법이 의회를 통과했다.
-
-이 경로 위에서도 금은 여전히 법이었다. 금본위제가 끝나는 건 이보다 훨씬 뒤, [닉슨 쇼크](/history/1971-nixon-shock) 편에서다.
-
-# 5. 마무리
-
-1907년은 이 타임라인에서 가장 오래된 사건이자 유일하게 정책금리 칸이 빈 사건이다. 그 빈칸이 하는 말은 명확하다. 최종 대부자가 없으면 개인과 민간 조직이 그 역할을 대신 떠맡아야 하고, 그 대응은 운과 인맥에 좌우된다. J.P. 모건이 마침 뉴욕에 있었고, 마침 움직이기로 했다.
-
-또 하나는 공황과 하락을 혼동하지 말라는 것이다. 뉴스가 된 사건(1907년 10월)과 시장이 실제로 꺾인 시점(1906년 9월) 사이에는 1년의 간격이 있었다. 헤드라인이 붙는 순간과 추세가 바뀌는 순간은 다를 때가 많다.
-
-# 6. 참고 자료
-
-- [연준 사료 — The Panic of 1907](https://www.federalreservehistory.org/essays/panic-of-1907) — 니커보커 신탁회사 사태 일지, 청산소의 역할, 산업생산·실질 GNP 감소폭
-- [연준 사료 — The Meeting at Jekyll Island](https://www.federalreservehistory.org/essays/jekyll-island-conference) — 1908년 올드리치-브리랜드법, 1910년 11월 지킬섬 회동, 1913년 12월 연방준비법 통과
-- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 1907-05 ~ 1908-06, 13개월 수축
-- Kerry A. Odell, Marc D. Weidenmier, [Real Shock, Monetary Aftershock: The San Francisco Earthquake and the Panic of 1907](https://www.nber.org/papers/w9176), NBER Working Paper 9176 (2004년 Journal of Economic History 게재)
-- Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가·장기금리 데이터
-- [금본위법(1900)](https://en.wikipedia.org/wiki/Gold_Standard_Act) — 금 1온스 20.67달러 법정 고정가의 근거
+- [연준 역사: The Panic of 1907](https://www.federalreservehistory.org/essays/panic-of-1907) (Moen, Tallman). 준비금 5%와 25%, 콜론 금리, 니커보커, 예금 36% 이탈, 2008년 비교
+- [Lessons from the Panic of 1907](https://fraser.stlouisfed.org/files/docs/meltzer/talles90.pdf) (Tallman, Moen, 1990). 날짜별 경과, 금 흐름, 재무부 예치금, 자산 증가율
+- [청산소 대출증서 연구](https://www2.oberlin.edu/faculty/rmedia/etallman/ClearingHouseLoanCertificates.pdf) (Tallman, Moen). 주별 콜론 금리, 현금 웃돈, 금, 증서(표 3)
+- [예일대 New Bagehot: 뉴욕 청산소, 1907년](https://newbagehot.yale.edu/docs/united-states-new-york-clearing-house-association-panic-1907). 증서 규모, 신탁회사의 청산소 탈퇴, 전국 확산
+- [Real Shock, Monetary Aftershock](https://www.nber.org/papers/w9176) (Odell, Weidenmier). 지진과 금(초록)
+- [세계금협회: The Classical Gold Standard](https://www.gold.org/history-gold/the-classical-gold-standard), [위키백과: Bank of England](https://en.wikipedia.org/wiki/Bank_of_England), [영란은행 연구 논문 718호](https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2018/monetary-policy-spillovers-in-the-first-age-of-financial-globalisation) (Green, 2018). 금을 지키려고 금리를 올린 까닭, 영란은행이 하던 일
+- [뉴욕 연준: The Panic of 1907 and the Birth of the Fed](https://libertystreeteconomics.newyorkfed.org/2016/11/the-final-crisis-chronicle-the-panic-of-1907-and-the-birth-of-the-fed/). 금이 움직인 방향, 가을 자금난
+- [보스턴 연준: The Panic of 1907](https://www.bostonfed.org/about/pubs/panicof1.pdf). 올드리치의 말, 당시 신문 기사
+- [연준 역사: 지킬섬 회의](https://www.federalreservehistory.org/essays/jekyll-island-conference), [예일대: 1914년 비상 화폐](https://newbagehot.yale.edu/docs/united-states-aldrich-vreeland-emergency-currency-during-crisis-1914)
+- [연준: 실리콘밸리은행 검토 보고서 요약](https://www.federalreserve.gov/publications/2023-april-svb-executive-summary.htm), [미국 회계감사원 보고서](https://www.gao.gov/products/gao-23-106736)
+- [로버트 실러 온라인 자료](http://www.econ.yale.edu/~shiller/data.htm), [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions), [위키백과: Panic of 1907](https://en.wikipedia.org/wiki/Panic_of_1907)(다우지수, 모건의 행적), [J. P. Morgan](https://en.wikipedia.org/wiki/J._P._Morgan)(사망), [S&P 500](https://en.wikipedia.org/wiki/S%26P_500)(1957년)
+- [How Did Pre-Fed Banking Panics End?](https://www.nber.org/papers/w22036) (Gorton, Tallman). 1903년 청산소와 신탁회사

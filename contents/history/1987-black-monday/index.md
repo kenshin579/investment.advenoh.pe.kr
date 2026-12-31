@@ -2,6 +2,7 @@
 title: "블랙먼데이 - 다우존스 하루 22.6%와 프로그램 매매"
 description: "다우존스가 하루 22.6% 빠진 1987년 블랙먼데이와, 경기 침체로 이어지지 않은 그 뒤를 정리한다."
 date: 2026-08-01
+update: 2027-01-01
 category: History
 tags:
   - 블랙먼데이
@@ -63,7 +64,7 @@ graph LR
 
 전 연준 부의장 도널드 콘은 이렇게 정리한다. "이전의 다른 금융위기들과 달리 1987년 주가 하락은 예금 인출 사태나 은행권의 다른 문제와 연결되지 않았다." 사상 최대 하루 낙폭이 실물 경제로 번지지 않은 건 규모가 작아서가 아니라, 연준이 유동성을 빠르게 공급해 금융 시스템 자체가 무너지지 않았기 때문이라는 뜻이다.
 
-[2022 긴축](/history/2022-inflation-tightening) 편은 "자산 가격의 하락과 실물 경제의 침체가 항상 같이 오지는 않는다"고 썼다. 블랙먼데이는 이 문장의 더 극단적인 버전이다. 하루 낙폭은 역대 최대인데 침체는 없었다.
+[2022 긴축](/history/2022-inflation-tightening) 때도 S&P 500이 25.4% 빠졌지만 침체는 선언되지 않았다. 블랙먼데이는 더 극단적이다. 하루 낙폭은 역대 최대인데 침체는 없었다.
 
 # 5. 한국은 오히려 올랐다
 
@@ -79,15 +80,15 @@ graph LR
 
 하나는 **하루 낙폭과 이 페이지의 배지가 서로 다른 걸 잴 수 있다는 것이다.** 다우 -22.6%, S&P 500 하루 약 -20%, 이 페이지 배지 -33.5%는 세 가지 다른 질문에 대한 답이다. 어떤 지수를, 어떤 기간으로 잴 것인지에 따라 숫자는 크게 갈린다.
 
-다른 하나는 **낙폭의 크기가 곧 침체의 크기는 아니라는 것이다.**
+다른 하나는 **낙폭의 크기가 곧 침체의 크기는 아니라는 것이다.** 아래 낙폭은 모두 하루 종가로 쟀다. 월평균으로 재면 대공황은 84.8%, 볼커 쇼크는 19.4%로 얕게 나온다.
 
-| 사건 | 지수 낙폭 | 침체 | 회복 |
+| 사건 | 지수 낙폭(일간 종가) | 침체 | 회복 |
 |---|---|---|---|
-| [대공황](/history/1929-great-depression) | -84.8% | 43개월 | 25년 |
-| [볼커 쇼크](/history/1980-volcker-shock) | -19.4% | 두 번, 6+16개월 | 2.0년 |
+| [대공황](/history/1929-great-depression) | -86.2% | 43개월 | 25년 |
+| [볼커 쇼크](/history/1980-volcker-shock) | -27.1% | 두 번, 6+16개월 | 2.0년 |
 | [코로나](/history/2020-covid-pandemic) | -33.9% | 2개월(사상 최단) | 6개월 |
-| [2022 긴축](/history/2022-inflation-tightening) | -18.5% | 없음 | - |
-| **블랙먼데이** | **-33.5%(일간)** | **없음** | **1.9년** |
+| [2022 긴축](/history/2022-inflation-tightening) | -25.4% | 없음 | 2.0년 |
+| **블랙먼데이** | **-33.5%** | **없음** | **1.9년** |
 
 블랙먼데이의 하루 낙폭은 이 페이지에서 가장 극적이지만 침체 칸은 비어 있다. 낙폭이 아니라 금융 시스템이 버텼는지가 실물 경제로 번지는지를 갈랐다. 이 페이지가 지수 하나가 아니라 침체 여부와 회복 기간을 같이 적는 이유다.
 
@@ -97,6 +98,7 @@ graph LR
 - Mark Carlson, [A Brief History of the 1987 Stock Market Crash](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf) (연준 이사회, 2006) — S&P 500 하루 약 -20%, 마진콜·프로그램 매매·연준 대응 상세
 - [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 1982-11 ~ 1990-07 확장기, 1987년 10월은 침체 아님
 - Yardeni Research, [S&P 500 Bull & Bear Markets](https://old.yardeni.com/wp-content/uploads/BullBearTables.pdf) (Standard & Poor's 데이터) — 일간 종가 1987-08-25 336.77 → 1987-12-04 223.92, -33.5%, 회복 1989-07-26
+- Yahoo Finance — [S&P 500 일별 시세](https://finance.yahoo.com/quote/%5EGSPC/history/) — 마무리 표의 일간 종가. 1929-09-16 31.86 → 1932-06-01 4.40, 1980-11-28 140.52 → 1982-08-12 102.42, 2022-01-03 4796.56 → 2022-10-12 3577.03, 회복 2024-01-19
 - Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가 데이터
 - FRED — [나스닥 종합](https://fred.stlouisfed.org/series/NASDAQCOM), [미 10년물](https://fred.stlouisfed.org/series/DGS10), [정책금리](https://fred.stlouisfed.org/series/FEDFUNDS), [한국 주가지수](https://fred.stlouisfed.org/series/SPASTT01KRM661N)
 - [LBMA 금 현물](https://www.lbma.org.uk/prices-and-data/precious-metal-prices)

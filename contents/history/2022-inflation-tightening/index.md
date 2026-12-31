@@ -2,6 +2,7 @@
 title: "인플레이션과 긴축 - 40년 만의 물가 상승과 급격한 금리 인상"
 description: "40년 만의 물가 상승에 맞서 급격한 긴축을 단행하며 주식과 채권이 동시에 하락한 2022년을 정리한다."
 date: 2026-08-01
+update: 2027-01-01
 category: History
 tags:
   - 인플레이션
@@ -13,112 +14,27 @@ event:
   trough: 2022-10
   label: 인플레이션·긴축
   summary: 40년 만의 물가 상승에 맞선 급격한 긴축으로, 주식과 채권이 동시에 하락했다.
+  headlineDrawdown: -25.4   # 일간 종가 2022-01-03 4796.56 → 2022-10-12 3577.03 (Yahoo Finance ^GSPC)
 stub: false
 ---
 
-# 1. 40년 만에 전부 같이 빠졌다
+2022년 한 해에 미국 주식은 18%, 10년물 국채는 17.8% 잃었다. 1928년부터의 기록에서 둘이 함께 손실을 낸 해는 다섯 번뿐이고, 국채가 그만큼 잃은 해는 없었다. 그동안 물가와 금리, 채권과 금이 어떻게 움직였는지 날마다의 시세와 연준 자료로 따라가 본다.
 
-2022년의 낙폭은 이 타임라인에서 얕은 축에 든다. S&P 500이 **18.5%다.** 대공황의 -84.8%, 금융위기의 -56.8%와는 비교가 안 된다.
+<!-- blog html -->
 
-그런데 이 사건이 중요한 이유는 낙폭이 아니다. **무엇이 함께 빠졌는가**다.
+# 참고 자료
 
-| | 지수 | 美10년물 | 금 |
-|---|---|---|---|
-| [오일쇼크](/history/1973-oil-shock) (1973–74) | -41.4% | **+1.25%p** | +153.0% |
-| [볼커 쇼크](/history/1980-volcker-shock) (1980–82) | -19.4% | **+0.96%p** | **-44.7%** |
-| 닷컴 (2000–02) | -49.1% | **-2.10%p** | +14.5% |
-| 금융위기 (2007–09) | -56.8% | **-1.77%p** | +16.1% |
-| 코로나 (2020) | -33.9% | **-0.43%p** | -0.1% |
-| **인플레이션·긴축 (2022)** | **-18.5%** | **+2.31%p** | **-8.7%** |
-
-2000년 이후 세 번의 위기에서는 10년물 금리가 **내렸다**. 금리가 내렸다는 건 채권 가격이 올랐다는 뜻이다. 주식에서 빠져나온 돈이 채권으로 갔고, 둘을 나눠 가진 사람은 한쪽이 다른 쪽을 받쳐줬다.
-
-2022년은 반대다. 금리가 **2.31%p 올랐다.** 채권도 같이 빠졌다. 금까지 8.7% 빠졌다. 숨을 곳이 없었다.
-
-처음 있는 일은 아니다. 표의 맨 위 두 사건이 같은 모양이고, 특히 [볼커 쇼크](/history/1980-volcker-shock)는 주식·채권·금이 전부 빠졌다는 점까지 같다. 세 사건의 공통점은 하나다. **원인이 물가였다는 것.** 이 조합은 40년에 한 번씩 돌아왔다.
-
-# 2. 원인이 달랐기 때문이다
-
-## 2.1 물가가 40년 만에 최고였다
-
-2022년 6월 미국 소비자물가는 전년 대비 **9.1%** 올랐다. [BLS](https://www.bls.gov/opub/ted/2022/consumer-prices-up-9-1-percent-over-the-year-ended-june-2022-largest-increase-in-40-years.htm) 기준 **1981년 11월 이후 가장 큰 상승폭**이다.
-
-앞선 세 사건에서 물가는 문제가 아니었다. 대공황은 오히려 27% 디플레이션이었고, 닷컴은 5.9% 상승, 코로나는 사실상 정지 상태였다. 물가가 조용하면 중앙은행은 시장을 받쳐주는 쪽으로 움직일 수 있다.
-
-2022년에는 그 여지가 없었다.
-
-## 2.2 그래서 연준이 반대로 움직였다
-
-[코로나](/history/2020-covid-pandemic) 편에서 연준이 2주 만에 제로 금리로 갔다고 썼다. 2022년은 그 반대 방향이다.
-
-연준은 2022년 한 해에 **일곱 번** 금리를 올렸고, 그중 **네 번이 연속 75bp**였다. 6월 16일, 7월 28일, 9월 22일, 11월 3일이다. 목표 범위는 사실상 제로에서 **4.25~4.50%까지** 올라갔다. 아홉 달 만에 4.25%p다.
-
-우리 데이터의 월평균으로도 2022년 1월 0.08%에서 10월 3.08%, 12월 4.10%로 절벽처럼 올라간다. 이 글 위 금리 차트에서 정책금리 선이 위로 치솟는 게 그 구간이다.
-
-앞선 사건들과 나란히 놓으면 이렇게 된다.
-
-- **1931년**: 붕괴 한복판에서 **인상** — 금본위제를 지키려고
-- **1973년 · 1980년**: 하락장 중에 **인상** — 물가를 잡으려고
-- **2001년 · 2008년 · 2020년**: **인하** — 시장을 받치려고
-- **2022년**: **인상** — 물가를 잡으려고
-
-주가가 빠지는 동안 중앙은행이 금리를 올린 건 처음이 아니다. [오일쇼크](/history/1973-oil-shock)와 [볼커 쇼크](/history/1980-volcker-shock) 때도 그랬고, 이유까지 지금과 같은 물가였다. 1931년만 이유가 달랐다. 시장에 완충이 없었다는 결과는 넷 다 같았다.
-
-# 3. 분산이 작동하지 않았다
-
-## 3.1 채권이 완충하지 못했다
-
-[코로나](/history/2020-covid-pandemic) 편 끝에서 이 문제를 예고했다. 2020년 2월의 10년물은 이미 1.13%였고 내려갈 자리가 별로 없었다.
-
-2022년 1월의 출발점은 **1.76%였다.** 여기서 금리가 오르기 시작하면 채권은 완충이 아니라 손실원이 된다. 금리가 2.31%p 오르는 동안 장기채 보유자는 주식과 함께 손실을 봤다.
-
-[금융위기](/history/2008-financial-crisis) 편에서 "주식과 채권을 나눠 갖는 전통적 분산이 제 몫을 한 사건"이라고 썼다. 그 문장에는 조건이 붙어 있었던 셈이다. **금리가 내려갈 자리가 있을 때만** 그렇다.
-
-## 3.2 금도 도움이 되지 않았다
-
-금은 **8.7%** 빠졌다. 닷컴 +14.5%, 금융위기 +16.1%와 정반대다.
-
-금은 이자를 주지 않는다. 그래서 금리가 오르면 금을 드는 기회비용이 커진다. 2022년처럼 금리가 빠르게 올라가는 국면은 금에 가장 불리한 환경이다.
-
-"금은 인플레이션 헤지"라는 말을 자주 듣지만 40년 만의 인플레이션이 온 그해에 금은 빠졌다. 정확히는 인플레이션이 아니라 **인플레이션에 대한 대응**이 금값을 눌렀다.
-
-그 40년 전에도 같았다. [볼커 쇼크](/history/1980-volcker-shock) 구간에서 금은 **44.7% 빠졌다.** 정책금리가 19%까지 올라가는 동안 물가 상승률은 이미 꺾이고 있었으니, 금을 드는 기회비용이 그 어느 때보다 컸다. 반대로 [오일쇼크](/history/1973-oil-shock) 때는 금이 153% 올랐다. 그때는 물가가 계속 오르는데도 금리가 오르내리기만 했다. 금을 가르는 건 물가 자체가 아니라 **금리가 물가를 확실히 앞질렀는지**다.
-
-# 4. 침체가 아니었다
-
-한 가지 더 특이한 점이 있다. **[NBER](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions)은 2022년에 침체를 선언하지 않았다.** 이 기관의 침체 목록은 2020년 2월부터 4월까지가 마지막이다.
-
-이 타임라인의 다른 사건들은 대부분 침체를 동반했다. 대공황 43개월, 금융위기 18개월, 코로나 2개월이 전부 NBER 공식 기록이다. 2022년은 주가가 18.5% 빠지고 채권이 무너졌는데도 경기 침체로 분류되지 않았다.
-
-자산 가격의 하락과 실물 경제의 침체가 항상 같이 오지는 않는다는 뜻이다.
-
-# 5. 마무리
-
-사건들을 나란히 놓으면 이 페이지가 하려던 이야기가 완성된다.
-
-| 사건 | 중앙은행 | 채권 | 금 |
-|---|---|---|---|
-| [대공황](/history/1929-great-depression) | 인상 | 거의 무반응 | 고정가 |
-| [오일쇼크](/history/1973-oil-shock) | 인상 | 동반 하락 | 상승 |
-| [볼커 쇼크](/history/1980-volcker-shock) | 인상 | 동반 하락 | 하락 |
-| [닷컴](/history/2000-dotcom-bubble) | 인하 | 완충 | 상승 |
-| [금융위기](/history/2008-financial-crisis) | 인하 + 자산 매입 | 완충 | 상승 |
-| [코로나](/history/2020-covid-pandemic) | 2주 만에 제로 + 재정 | 약한 완충 | 제자리 |
-| **인플레이션·긴축** | **인상** | **동반 하락** | **하락** |
-
-가져갈 건 두 가지다.
-
-하나는 **분산이 조건부**라는 것이다. 주식과 채권을 나눠 갖는 조합은 2008년에 잘 작동했고 2022년에 작동하지 않았다. 조합이 나빠진 게 아니라 환경이 달랐다. 금리가 4.5%에서 시작하면 내려갈 자리가 있고 0%에서 시작하면 없다.
-
-다른 하나는 **낙폭이 사건의 크기를 다 말해주지 않는다**는 것이다. 2022년은 이 목록에서 얕은 하락이지만, 주식과 채권과 금이 함께 빠졌다. 이 목록에서 셋이 동시에 빠진 사건은 [볼커 쇼크](/history/1980-volcker-shock)와 2022년 둘뿐이고, 두 사건 다 낙폭 자체는 20%를 넘지 않는다. 지수 하나만 보면 놓치는 것이 여기에 있다.
-
-이 페이지가 지수 차트와 금리 차트를 함께 그리는 이유이기도 하다.
-
-# 6. 참고 자료
-
-- [BLS — 2022년 6월 소비자물가 9.1%](https://www.bls.gov/opub/ted/2022/consumer-prices-up-9-1-percent-over-the-year-ended-june-2022-largest-increase-in-40-years.htm) — 1981년 11월 이후 최대 상승폭
-- [연준 공개시장조작 기록](https://www.federalreserve.gov/monetarypolicy/openmarket.htm) — 2022년 인상 7회, 75bp 4회 연속, 제로 금리에서 4.25~4.50%로
-- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 2022년은 침체로 분류되지 않았다
-- Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가 데이터
-- FRED — [나스닥 종합](https://fred.stlouisfed.org/series/NASDAQCOM), [미 10년물](https://fred.stlouisfed.org/series/DGS10), [정책금리](https://fred.stlouisfed.org/series/FEDFUNDS), [한국 주가지수](https://fred.stlouisfed.org/series/SPASTT01KRM661N)
-- [LBMA 금 현물](https://www.lbma.org.uk/prices-and-data/precious-metal-prices)
+- FRED: [소비자물가](https://fred.stlouisfed.org/series/CPIAUCNS), [근원 물가](https://fred.stlouisfed.org/series/CPILFESL), [상품](https://fred.stlouisfed.org/series/CUSR0000SACL1E), [에너지](https://fred.stlouisfed.org/series/CPIENGSL), [식품](https://fred.stlouisfed.org/series/CPIUFDSL), [서비스](https://fred.stlouisfed.org/series/CUSR0000SASLE), [휘발유](https://fred.stlouisfed.org/series/GASREGW), [서부텍사스유](https://fred.stlouisfed.org/series/WTISPLC). 물가 발표일은 [ALFRED](https://alfred.stlouisfed.org/series?seid=CPIAUCNS)의 날짜별 기록으로 확인했다
+- FRED: [정책금리 목표 범위](https://fred.stlouisfed.org/series/DFEDTARU), [10년물](https://fred.stlouisfed.org/series/DGS10), [실질금리](https://fred.stlouisfed.org/series/DFII10), [기대 물가](https://fred.stlouisfed.org/series/T10YIE), [통화량(M2)](https://fred.stlouisfed.org/series/M2SL), [원/달러](https://fred.stlouisfed.org/series/DEXKOUS)
+- FRED: [실업률](https://fred.stlouisfed.org/series/UNRATE), [실업자 수](https://fred.stlouisfed.org/series/UNEMPLOY), [빈 일자리](https://fred.stlouisfed.org/series/JTSJOL), [일자리 수](https://fred.stlouisfed.org/series/PAYEMS), [시간당 임금](https://fred.stlouisfed.org/series/CES0500000003), [성장률](https://fred.stlouisfed.org/series/A191RL1Q225SBEA)
+- Yahoo Finance 일별 시세: [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/), [나스닥](https://finance.yahoo.com/quote/%5EIXIC/history/), [코스피](https://finance.yahoo.com/quote/%5EKS11/history/), [금 선물](https://finance.yahoo.com/quote/GC%3DF/history/), [달러 인덱스](https://finance.yahoo.com/quote/DX-Y.NYB/history/), ETF(SPY, AGG, TLT, DBC, GLD)
+- [다모다란 교수: 1928년부터의 자산별 연 수익률](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html). 주식, 10년물, 3개월 국채
+- 연준: [정책금리 변경 기록](https://www.federalreserve.gov/monetarypolicy/openmarket.htm)과 [2002년까지의 기록](https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm), [2021년 12월 전망표](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20211215.htm)
+- 연준 의사록: 2022년 [6월](https://www.federalreserve.gov/monetarypolicy/fomcminutes20220615.htm), [7월](https://www.federalreserve.gov/monetarypolicy/fomcminutes20220727.htm), [9월](https://www.federalreserve.gov/monetarypolicy/fomcminutes20220921.htm), [11월](https://www.federalreserve.gov/monetarypolicy/fomcminutes20221102.htm), [12월](https://www.federalreserve.gov/monetarypolicy/fomcminutes20221214.htm), [2026년 12월](https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm)
+- 파월 의장의 잭슨홀 연설: [2021년](https://www.federalreserve.gov/newsevents/speech/powell20210827a.htm), [2022년](https://www.federalreserve.gov/newsevents/speech/powell20220826a.htm)
+- 물가의 원인: 샌프란시스코 연준 [2022년 글](https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/06/how-much-do-supply-and-demand-drive-inflation/)과 [2025년 글](https://www.frbsf.org/research-and-insights/publications/economic-letter/2025/06/is-demand-or-supply-more-important-for-inflation/), [버냉키·블랑샤르(2023) 요약](https://www.brookings.edu/articles/what-caused-the-u-s-pandemic-era-inflation)
+- 주식과 채권: [연준 연구자의 글](https://www.federalreserve.gov/econres/notes/feds-notes/government-bonds-safe-haven-property-and-inflationary-pressures-20261016.html) (Li, Yoldas, 2026), [유럽중앙은행 금융안정보고서](https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2022/html/ecb.fsrbox202211_02~7abb48e333.en.html) (2022년 11월)
+- 금: [시카고 연준: What Drives Gold Prices?](https://www.chicagofed.org/publications/chicago-fed-letter/2021/464) (2021)
+- 영국: [영란은행: 2022년 국채 시장 개입](https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/financial-stability-buy-sell-tools-a-gilt-market-case-study). 실리콘밸리은행: [연준 검토 보고서 요약](https://www.federalreserve.gov/publications/2023-april-svb-executive-summary.htm)
+- 한국: [한국은행 기준금리 추이](https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643), [서울신문: 첫 0.50%p 인상](https://m.seoul.co.kr/news/economy/2022/07/13/20220713500037), [이코노미스트: 레고랜드 어음 부도](https://economist.co.kr/article/view/ecn202210260033), [서울신문: 50조 원 유동성 공급](https://m.seoul.co.kr/news/2022/10/23/20221023500062)
+- 침체: [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions)과 [정하는 방법](https://www.nber.org/research/business-cycle-dating/business-cycle-dating-procedure-frequently-asked-questions), [필라델피아 연준 전문가 조사](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2022) (2022년 4분기), [미국 경제분석국: 2022년 2분기 첫 발표](https://www.bea.gov/news/2022/gross-domestic-product-second-quarter-2022-advance-estimate)

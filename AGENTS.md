@@ -158,7 +158,9 @@ TypeScript 경로 해석:
 - `home/`: 홈 화면. S&P 500 그래프(`market-history.tsx`), 퀴즈 한 문제, 권하는 시리즈(손으로 고른 목록), 주간 정리 단추
 - `posts/`: 글 목록 한 줄(`post-row.tsx`)과 목록 화면(`post-archive.tsx`). 홈, `/posts/`, 분류 목록, 검색, 글 끝의 "이어서 읽기"가 함께 쓴다
 - `article/`: 글 화면. 머리(`article-lead.tsx`), 차례(`article-toc.tsx`), 본문(`rich-text.tsx`), 투자 역사 그래프(`event-chart.tsx`)
+- `timeline/`: 투자 역사 화면. 사건 이름을 모두 적은 S&P 500 그래프(`history-chart.tsx`)와 사건별 지표 표(`event-table.tsx`)
 - `mermaid-diagram.tsx` / `quiz/` / `blog-html-embed.tsx`: 본문 안의 다이어그램, 퀴즈, HTML 본문
+- `hash-history.tsx`: 화면 안 링크(`<a href="#...">`)를 누른 뒤에도 브라우저의 "뒤로"가 제대로 돌아오게 한다. 모든 화면에 들어 있다
 - `search/`: `/search/?q=` 결과
 - `blog-post-card.tsx`: 시리즈와 태그 화면의 글 카드
 - `series-navigation.tsx`: 시리즈 글 네비게이션
@@ -190,7 +192,8 @@ TypeScript 경로 해석:
 - `post-document.ts`: 본문 마크다운을 머리말과 구역으로 나누고 차례를 만든다
 - `related-posts.ts`: "이어서 읽기"에 넣을 글 고르기
 - `event-chart.ts`: 투자 역사 글의 그래프에 넣을 값
-- `market-history.ts` / `weekly.ts`: 홈의 그래프와 주간 정리 단추에 쓰는 계산
+- `market-history.ts`: 홈과 투자 역사의 S&P 500 그래프에 넣을 값. `timeline-view.ts` 는 투자 역사 그래프의 이름표 자리와 표에 넣을 값
+- `weekly.ts`: 홈의 주간 정리 단추에 쓰는 계산
 - `theme.ts` (`src/hooks/use-theme.ts`와 짝): 밝은 화면과 어두운 화면
 - `markdown.ts`: remark/rehype를 사용한 마크다운 처리
 - `json-ld-schema.ts`: SEO용 구조화 데이터
@@ -403,7 +406,7 @@ npm run check:content
 
 ## 화면 디자인
 
-이름은 "시세표"다. 홈, 글 목록, 글 화면까지 바꿨다. 투자 역사 목록, 시리즈, 퀴즈 목록, 태그 화면은 아직 예전 배치에 새 색과 글꼴만 입은 상태다.
+이름은 "시세표"다. 홈, 글 목록, 글 화면, 투자 역사까지 바꿨다. 시리즈, 퀴즈 목록, 태그 화면은 아직 예전 배치에 새 색과 글꼴만 입은 상태다.
 
 - 색은 `src/app/globals.css` 의 변수로만 정한다. `text-gray-500` 같은 Tailwind 기본색을 쓰면 어두운 화면에서 어긋난다
 - 색이 `var()` 라 `bg-primary/90` 같은 투명도 표기는 듣지 않는다
@@ -595,6 +598,11 @@ SITE_URL=https://investment.advenoh.pe.kr # SEO/사이트맵 생성에 사용 (�
 3. 시리즈 데이터는 `public/data/series.json`에 생성
 4. `src/lib/blog-server.ts`를 통해 접근
 5. 홈의 "이어서 읽기"는 `src/components/home/series-picks.tsx`에서 손으로 고른다. 시리즈 이름을 바꾸면 여기도 고친다
+
+### 투자 역사 수치 새로 받기
+1. 그래프와 지표의 값은 커밋된 `data/timeline/series.json` 이고 빌드해도 바뀌지 않는다. `npm run timeline:fetch` 로 새로 받는다
+2. 받지 못한 계열은 옛 값을 그대로 두고 경고를 낸다. 2027-01-01 에는 금(LBMA)이 403 으로 막혀 2026년 7월 값에 머물러 있다
+3. `npm test` 로 그래프의 이름표가 겹치지 않는지 보고 `series.json` 과 `sources.json` 을 커밋한다
 
 ### 정적 데이터 구조 업데이트
 1. `scripts/generateStaticData.ts` 수정

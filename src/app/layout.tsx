@@ -2,6 +2,7 @@ import { IBM_Plex_Sans_Condensed, IBM_Plex_Sans_KR } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { HashHistory } from '@/components/hash-history'
 import React from 'react'
 import { Metadata } from 'next'
 import { generateWebSiteSchema } from '@/lib/json-ld-schema'
@@ -99,6 +100,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <HashHistory />
       </body>
     </html>
   )

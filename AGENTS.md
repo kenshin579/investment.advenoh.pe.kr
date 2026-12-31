@@ -34,6 +34,7 @@ npm run lint
 npm test                 # vitest
 npm run check:content    # 글 검사 (남은 마크다운 기호, 없는 그림, 큰 숫자, 퀴즈, 투자 역사)
 npm run timeline:fetch   # 투자 역사 그래프의 값 새로 받기. series.json 과 sources.json 을 함께 커밋한다
+                         # 받은 뒤 npm test 로 그래프의 사건 이름이 겹치지 않는지 본다
 ```
 
 - **빌드는 타입 오류를 무시한다**(`ignoreBuildErrors`). 커밋하기 전에 `npm run check` 를 돌린다.

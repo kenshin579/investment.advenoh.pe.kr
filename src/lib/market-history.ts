@@ -1,6 +1,7 @@
 /**
- * 홈의 S&P 500 그래프에 넣을 값을 만든다.
- * 서버 컴포넌트가 빌드할 때 한 번 부르고, 그리는 일은 components/home/market-history.tsx 가 한다.
+ * 홈과 투자 역사 화면의 S&P 500 그래프에 넣을 값을 만든다.
+ * 서버 컴포넌트가 빌드할 때 부르고, 그리는 일은 components/home/market-history.tsx 와
+ * components/timeline/history-chart.tsx 가 한다.
  */
 import type { Indicator, Point, SeriesKey, TimelineEvent } from '@/components/timeline/types';
 
@@ -42,7 +43,8 @@ export interface MarketHistory {
   events: HistoryEvent[];
 }
 
-const FIGURES: { key: SeriesKey; label: string }[] = [
+/** 사건마다 보여 주는 지표와 순서 */
+export const FIGURES: { key: SeriesKey; label: string }[] = [
   { key: 'sp500', label: 'S&P 500' },
   { key: 'nasdaq', label: '나스닥' },
   { key: 'gold', label: '금' },
@@ -73,7 +75,15 @@ export function readableNote(note: string): string {
     .replace(/^(\d{4}년) 이후$/, '$1부터 집계');
 }
 
-function toFigure(label: string, indicator: Indicator): EventFigure {
+/** 사건을 잰 기간. "1929.09 – 1932.06" 또는 "1971.08 앞뒤 1년" */
+export function eventPeriod(event: TimelineEvent): string {
+  const dot = (ym: string) => ym.replace('-', '.');
+  return event.kind === 'drawdown'
+    ? `${dot(event.peak)} – ${dot(event.trough)}`
+    : `${dot(event.markerAt)} 앞뒤 1년`;
+}
+
+export function toFigure(label: string, indicator: Indicator): EventFigure {
   if (indicator.kind === 'fixed' || indicator.kind === 'unavailable') {
     return { label, text: readableNote(indicator.note), tone: 'note' };
   }
@@ -112,16 +122,13 @@ export function buildMarketHistory(series: Point[], events: TimelineEvent[]): Ma
     events: events.map((event) => {
       const from = indexOf(event.peak);
       const to = indexOf(event.trough);
-      const dot = (ym: string) => ym.replace('-', '.');
       const isDrawdown = event.kind === 'drawdown';
       return {
         slug: event.slug,
         // 연도는 따로 보이므로 "1937 불황" 에서 앞의 연도를 뗀다
         name: event.label.replace(/^\d{4}년?\s+/, ''),
         year: (isDrawdown ? event.peak : event.markerAt).slice(0, 4),
-        period: isDrawdown
-          ? `${dot(event.peak)} – ${dot(event.trough)}`
-          : `${dot(event.markerAt)} 앞뒤 1년`,
+        period: eventPeriod(event),
         summary: event.summary,
         href: `${event.href}/`,
         from,

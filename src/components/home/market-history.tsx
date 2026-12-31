@@ -2,13 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
-import {
-  CHART_HEIGHT,
-  clearHeight,
-  linePath,
-  type EventFigure,
-  type MarketHistory as MarketHistoryData,
-} from '@/lib/market-history';
+import { TONE_CLASS } from '@/components/timeline/tone';
+import { CHART_HEIGHT, clearHeight, linePath, type MarketHistory as MarketHistoryData } from '@/lib/market-history';
 import { scrollToCenter } from '@/lib/utils';
 
 /** 처음 보여 줄 사건 */
@@ -22,13 +17,6 @@ const DEFAULT_WIDTH = 1264;
 
 /** 가로 눈금선이 시작하는 자리. 넓은 화면에서 제목과 겹치지 않게 오른쪽만 긋는다 */
 const GRID_START = ['55%', '78%'];
-
-const TONE: Record<EventFigure['tone'], string> = {
-  up: 'text-up',
-  down: 'text-down',
-  flat: '',
-  note: 'text-muted-foreground',
-};
 
 /** S&P 500 그래프에서 사건을 고르면 그때의 숫자를 보여 준다. children 은 그래프 위에 얹는 제목이다 */
 export function MarketHistory({ history, children }: { history: MarketHistoryData; children: ReactNode }) {
@@ -109,7 +97,7 @@ export function MarketHistory({ history, children }: { history: MarketHistoryDat
                   stroke="currentColor"
                   strokeWidth="6"
                   vectorEffect="non-scaling-stroke"
-                  className={TONE[move.tone]}
+                  className={TONE_CLASS[move.tone]}
                 />
               </g>
             </svg>
@@ -129,7 +117,7 @@ export function MarketHistory({ history, children }: { history: MarketHistoryDat
               style={{ left: `${chipX * 100}%`, bottom: `${chipBottom}%` }}
               className="absolute mb-3 -translate-x-1/2 whitespace-nowrap text-[15px] font-semibold leading-[1.3] max-wide:hidden"
             >
-              {event.name} <span className={`font-number text-lg leading-none ${TONE[move.tone]}`}>{move.text}</span>
+              {event.name} <span className={`font-number text-lg leading-none ${TONE_CLASS[move.tone]}`}>{move.text}</span>
             </p>
 
             {/* 고른 사건이 끝에 있으면 이름표와 겹치므로 그쪽 설명을 뺀다 */}
@@ -188,7 +176,7 @@ export function MarketHistory({ history, children }: { history: MarketHistoryDat
               <div key={label} className="min-w-0 border-t border-foreground pt-[7px]">
                 <dt className="text-[13px] leading-[1.3] text-muted-foreground">{label}</dt>
                 <dd
-                  className={`flex min-h-[34px] items-center ${TONE[tone]} ${
+                  className={`flex min-h-[34px] items-center ${TONE_CLASS[tone]} ${
                     tone === 'note'
                       ? 'text-[13px] leading-[1.3]'
                       : 'whitespace-nowrap font-number text-[clamp(22px,7cqw,29px)] font-semibold leading-none'

@@ -64,7 +64,7 @@ describe('buildEvent', () => {
     );
     expect(e.drawdown).toBe(-86);
     expect(e.drawdownSource).toBe('daily');
-    // 카드 배지도 같은 값을 말해야 한다
+    // 화면에 보이는 지표도 같은 값을 말해야 한다
     expect(e.indicators.sp500).toEqual({ kind: 'change', value: -86 });
     // 나머지 지표는 그대로 자동 계산이다
     expect(e.indicators.ust10y).toEqual({ kind: 'delta', value: 0.14, unit: '%p' });

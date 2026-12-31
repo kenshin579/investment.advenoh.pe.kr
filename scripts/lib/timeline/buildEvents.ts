@@ -128,8 +128,8 @@ export function buildEvent(
 
   const computed = indicators.sp500.kind === 'change' ? indicators.sp500.value : null;
 
-  // 손으로 넣은 값이 있으면 배지에 보이는 지수 지표도 그 값으로 맞춘다.
-  // 그러지 않으면 카드의 배지(-19%)와 drawdown 필드(-34%)가 서로 다른 숫자를 말하게 된다.
+  // 손으로 넣은 값이 있으면 화면에 보이는 지수 지표도 그 값으로 맞춘다.
+  // 그러지 않으면 지표(-19%)와 drawdown 필드(-34%)가 서로 다른 숫자를 말하게 된다.
   if (fm.headlineDrawdown !== undefined) {
     indicators.sp500 = { kind: 'change', value: fm.headlineDrawdown };
   }

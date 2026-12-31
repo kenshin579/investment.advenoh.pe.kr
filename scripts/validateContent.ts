@@ -77,32 +77,32 @@ function monthsBetween(a: string, b: string): number {
 }
 
 // ---------------------------------------------------------------------------
-// 규칙 1 — frontmatter 의 summary 에 쓴 퍼센트가 그 사건 배지와 어긋나면 안 된다
+// 규칙 1 — frontmatter 의 summary 에 쓴 퍼센트가 그 사건의 지표와 어긋나면 안 된다
 //
-// 실제 사고: 닷컴 summary 가 "나스닥 78% 하락" 인데 배지는 -70.9% 였다.
-//            IMF summary 는 "한국 60% 가까이" 인데 배지는 -42.1% 였다.
-//            summary 와 배지는 사건 카드에서 위아래로 붙어 나오므로,
+// 실제 사고: 닷컴 summary 가 "나스닥 78% 하락" 인데 지표는 -70.9% 였다.
+//            IMF summary 는 "한국 60% 가까이" 인데 지표는 -42.1% 였다.
+//            summary 는 투자 역사 표와 글 맨 위에서 지표 바로 옆에 나오므로,
 //            어긋나면 독자가 같은 화면에서 다른 숫자 두 개를 본다.
 //
 // 본문 전체를 훑지 않는 이유: 본문은 다른 사건 수치(대공황 -84.8%),
 // 다른 출처(다우 -89%), 다른 기간(NBER 18개월)을 정당하게 인용한다.
 // 전부 대조하면 오탐만 쏟아진다. summary 는 이 사건만 말하는 자리라 안전하다.
 // ---------------------------------------------------------------------------
-function checkSummaryAgainstBadges(slug: string, summary: string, event: TimelineEvent) {
-  const badge = Object.values(event.indicators)
+function checkSummaryAgainstFigures(slug: string, summary: string, event: TimelineEvent) {
+  const figures = Object.values(event.indicators)
     .filter((i) => typeof i.value === 'number')
     .map((i) => Math.abs(i.value as number));
-  if (event.drawdown !== null) badge.push(Math.abs(event.drawdown));
-  if (badge.length === 0) return;
+  if (event.drawdown !== null) figures.push(Math.abs(event.drawdown));
+  if (figures.length === 0) return;
 
   for (const m of summary.matchAll(/(\d+(?:\.\d+)?)\s*%/g)) {
     const n = Number(m[1]);
-    const near = badge.some((b) => Math.abs(b - n) < 1.5);
+    const near = figures.some((b) => Math.abs(b - n) < 1.5);
     if (!near) {
       add(
         slug,
-        'summary 숫자가 배지와 불일치',
-        `summary 의 "${n}%" 와 가까운 배지 값이 없다 (배지: ${badge
+        'summary 숫자가 지표와 불일치',
+        `summary 의 "${n}%" 와 가까운 지표가 없다 (지표: ${figures
           .map((b) => b.toFixed(1))
           .join(', ')}) — "${summary.trim()}"`,
       );
@@ -329,7 +329,7 @@ async function main(): Promise<void> {
 
     checked += 1;
     const summary = (front.match(/^\s*summary:\s*(.+)$/m) || [, ''])[1];
-    checkSummaryAgainstBadges(slug, summary, event);
+    checkSummaryAgainstFigures(slug, summary, event);
     checkParenInLinkUrl(slug, body);
     checkReferenceLinks(slug, body);
     checkRepoRules(slug, body);

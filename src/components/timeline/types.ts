@@ -42,13 +42,3 @@ export interface TimelineSeriesFile {
   meta: { generatedAt: string; resolution: string; from: string };
   series: Record<SeriesKey, SeriesData>;
 }
-
-export const SERIES_LABEL: Record<SeriesKey, string> = {
-  sp500: '지수',
-  nasdaq: '나스닥',
-  gold: '금',
-  ust10y: '美10년물',
-  policyRate: '기준금리',
-  cpi: '물가',
-  kospi: '한국',
-};

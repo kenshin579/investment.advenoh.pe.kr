@@ -2,6 +2,7 @@
 title: "IMF 외환위기 - 아시아 통화 위기와 구제금융"
 description: "아시아 통화가 연쇄적으로 무너지며 한국이 IMF 구제금융을 받게 된 1997년 외환위기를 정리한다."
 date: 2026-08-01
+update: 2027-01-01
 category: History
 tags:
   - IMF외환위기
@@ -23,6 +24,8 @@ stub: false
 이 타임라인에서 한국과 미국의 부호가 갈리는 사건은 하나 더 있다. [블랙먼데이](/history/1987-black-monday)다. 다만 그때 한국은 **+0.97%로** 사실상 제자리였다. 두 시장이 반대 방향으로, 그것도 이만한 폭으로 벌어진 건 1997년뿐이다.
 
 ## 1.1 같은 시기, 다른 세상
+
+1997년은 두 열 모두 월 단위 지수로 잰 값이다. 나머지 사건은 한국은 월 단위 지수, S&P 500은 하루 종가로 잰 낙폭이다. 재는 방법이 달라 크기보다 부호를 보는 표다.
 
 | 사건 | 한국 | S&P 500 |
 |---|---|---|
@@ -102,6 +105,7 @@ IMF의 조건은 통화 긴축과 금융 구조조정이었다. 콜금리는 **1
 - FOMC 성명 — [09-29](https://www.federalreserve.gov/boarddocs/press/general/1998/19980929/default.htm), [10-15](https://www.federalreserve.gov/boarddocs/press/general/1998/19981015/), [11-17](https://www.federalreserve.gov/boarddocs/press/general/1998/19981117/default.htm) — 1998년 세 차례 0.75%p 인하
 - [연준 H.10 환율 통계](https://www.federalreserve.gov/releases/H10/hist/dat96_ko.htm) — 원/달러, 1997-07-01 890원 → 1997-12-23 1,960원
 - [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 1991-03 ~ 2001-03 확장기, 미국은 이 시기 침체 아님
+- Yahoo Finance — [S&P 500 일별 시세](https://finance.yahoo.com/quote/%5EGSPC/history/) — 1.1절 표에서 1997년을 뺀 S&P 500 낙폭의 일간 종가
 - Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가·10년물 데이터
 - FRED — [나스닥 종합](https://fred.stlouisfed.org/series/NASDAQCOM), [미 10년물](https://fred.stlouisfed.org/series/DGS10), [정책금리](https://fred.stlouisfed.org/series/FEDFUNDS), [한국 주가지수](https://fred.stlouisfed.org/series/SPASTT01KRM661N)
 - [LBMA 금 현물](https://www.lbma.org.uk/prices-and-data/precious-metal-prices)

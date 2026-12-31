@@ -41,7 +41,7 @@ tags:
 
 # 2. 마무리
 
-`TradingView`를 사용하고 있다면,  `CPI`, `PPI`는 제 [Watch List](에서 `CPI`, `PPI`는https://www.tradingview.com/watchlists/96826365/)에서 확인할 수 있다.
+`TradingView`를 사용하고 있다면,  `CPI`, `PPI`는 제 [Watch List](https://www.tradingview.com/watchlists/96826365/)에서 확인할 수 있다.
 
 - CPI
     - `CPIAUCSL`
@@ -53,8 +53,6 @@ tags:
 
 
 ![한국 CPI, PPI](image-20230219140840409.png)
-
-![US CPI, PPI](image-20230219140941255.png)
 
 # 3. 참고
 

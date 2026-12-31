@@ -42,7 +42,7 @@ tags:
 # 2. 참고
 
 - [롯데케미칼,GS,넷마블 등 11개사 MSCI 한국 지수서 편출](https://news.nate.com/view/20250212n05939)
-- [MSCI 지수](https://namu.wiki/w/MSCI 지수)
+- [MSCI 지수](https://namu.wiki/w/MSCI%20지수)
 - [MSCI 2월 리뷰, 편입 종목 없고, 11종목 편출](https://m.joseilbo.com/news/view.htm?newsid=536604#_enliple)
 - [MSCI Korea Index](https://www.msci.com/indexes/index/941000)
 - [Kodex MSCI Korea](https://www.samsungfund.com/etf/product/view.do?id=2ETF36)

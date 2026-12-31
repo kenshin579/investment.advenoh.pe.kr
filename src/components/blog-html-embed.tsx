@@ -15,7 +15,7 @@ interface BlogHtmlEmbedProps {
  *
  * - 높이: 내용 높이에 맞춰 늘려 iframe 안에서 따로 스크롤되지 않게 한다
  * - 테마: 블로그의 라이트/다크 값을 <html data-theme> 로 넘긴다
- * - 글꼴: 블로그가 쓰는 글꼴 이름을 --font-sans 로 넘긴다
+ * - 글꼴: 블로그가 쓰는 글꼴을 iframe 안에서도 불러오게 하고 이름을 --font-sans 로 넘긴다
  * - 목차: 보이지 않는 앵커 제목을 iframe 안 실제 제목 높이에 둔다. 목차는 이 앵커를 본다
  * - 링크: #링크는 바깥 페이지를 스크롤하고, 그 밖의 링크는 바깥 창에서 연다
  *
@@ -48,8 +48,7 @@ export function BlogHtmlEmbed({ src, title, headings }: BlogHtmlEmbedProps) {
   }, [src, theme]);
 
   return (
-    <div className="not-prose relative">
-      {/* 자리를 잡기 전에는 맨 아래에 둔다. 위에 겹쳐 두면 목차가 마지막 항목을 현재 위치로 본다 */}
+    <div className="relative">
       <div ref={anchorsRef} aria-hidden="true">
         {headings.map(({ id, text, level }) => {
           const Tag = level === 2 ? 'h2' : 'h3';
@@ -57,7 +56,7 @@ export function BlogHtmlEmbed({ src, title, headings }: BlogHtmlEmbedProps) {
             <Tag
               key={id}
               id={id}
-              className="pointer-events-none absolute left-0 top-full h-px w-px scroll-mt-8 overflow-hidden opacity-0"
+              className="pointer-events-none absolute left-0 top-0 h-px w-px scroll-mt-8 overflow-hidden opacity-0"
             >
               {text}
             </Tag>
@@ -76,6 +75,28 @@ export function BlogHtmlEmbed({ src, title, headings }: BlogHtmlEmbedProps) {
   );
 }
 
+const FONT_STYLE_ID = 'blog-fonts';
+
+/** 글꼴은 문서마다 따로 불러야 한다. 이 화면의 @font-face 를 iframe 에 옮긴다 */
+function shareFonts(doc: Document) {
+  if (doc.getElementById(FONT_STYLE_ID)) return;
+  const style = doc.createElement('style');
+  style.id = FONT_STYLE_ID;
+  style.textContent = Array.from(document.styleSheets)
+    // 다른 사이트의 스타일시트는 읽을 수 없다
+    .filter(({ href }) => !href || href.startsWith(location.origin))
+    .flatMap((sheet) =>
+      Array.from(sheet.cssRules)
+        .filter((rule) => rule instanceof CSSFontFaceRule)
+        // 스타일시트를 기준으로 적힌 주소를 온전한 주소로 바꾼다
+        .map((rule) =>
+          rule.cssText.replace(/url\("?([^")]+)"?\)/g, (_, url) => `url("${new URL(url, sheet.href ?? location.href)}")`),
+        ),
+    )
+    .join('\n');
+  doc.head.append(style);
+}
+
 /** 제목으로 갈 때 위에 남기는 여백. 앵커의 scroll-mt-8 과 같다 */
 const HEADING_OFFSET = 32;
 
@@ -86,6 +107,7 @@ function attach(frame: HTMLIFrameElement, anchors: HTMLElement[], theme: string)
 
   root.setAttribute('data-theme', theme);
   root.style.setProperty('--font-sans', getComputedStyle(document.body).fontFamily);
+  shareFonts(doc);
 
   const sync = () => {
     const height = Math.ceil(root.getBoundingClientRect().height);

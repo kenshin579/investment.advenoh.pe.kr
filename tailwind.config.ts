@@ -13,6 +13,8 @@ export default {
       screens: {
         // 홈 그래프 위에 제목과 숫자 판을 겹쳐 놓을 수 있는 폭. 이보다 좁으면 위아래로 쌓는다
         wide: "1081px",
+        // 글 화면에서 왼쪽에 제목(290px), 오른쪽에 본문(560px 이상)을 나란히 놓을 수 있는 폭
+        split: "961px",
       },
       fontFamily: {
         sans: ["var(--font-plex-kr)", "Apple SD Gothic Neo", "Malgun Gothic", "sans-serif"],
@@ -118,5 +120,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
+  plugins: [require("tailwindcss-animate")],
 } satisfies Config;

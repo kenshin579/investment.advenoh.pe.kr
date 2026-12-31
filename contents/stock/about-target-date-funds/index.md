@@ -101,4 +101,4 @@ tags:
 - [연금 대표 미래에셋 TDF](https://investments.miraeasset.com/annuity/tdf/miraeasset.do)
 - [Target Date Fund란](https://www.fundguide.net/Fund/TDF)
 - [TDF란 무엇일까? TDF의 개념과 장점, 단점](https://toalmotexit.com/concepts/tdf/)
-- [[현명한 ETF투자:위험/안전자산 배분전략\] 닮은꼴 아버지와 아들도 다르게 구성하는 ETF](https://www.kcie.or.kr/mobile/guide/3/18/web_view?series_idx=&content_idx=623)
+- [\[현명한 ETF투자:위험/안전자산 배분전략\] 닮은꼴 아버지와 아들도 다르게 구성하는 ETF](https://www.kcie.or.kr/mobile/guide/3/18/web_view?series_idx=&content_idx=623)

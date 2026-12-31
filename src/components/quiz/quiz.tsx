@@ -1,10 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { isBlankCorrect, type QuizQuestion } from '@/lib/quiz';
 
 interface QuizProps {
@@ -78,12 +76,7 @@ export function Quiz({ questions, id }: QuizProps) {
   };
 
   return (
-    // 바탕을 한 단계 달리해 "여기부터 퀴즈" 를 알린다
-    <div
-      id={id}
-      ref={rootRef}
-      className="not-prose my-8 scroll-mt-8 space-y-4 border bg-muted p-4 md:p-6"
-    >
+    <div id={id} ref={rootRef} className="max-w-[720px] scroll-mt-8 border-t-2 border-foreground">
       {questions.map((question, i) => (
         <QuestionCard
           key={`${resetKey}-${i}`}
@@ -95,18 +88,20 @@ export function Quiz({ questions, id }: QuizProps) {
       ))}
 
       {finished && (
-        <div className="rounded-lg border border-border bg-background p-6 text-center">
-          <p className="text-lg font-semibold text-foreground">
-            {score} / {questions.length} 맞았습니다
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 bg-panel px-6 py-5 text-panel-foreground [&_:focus-visible]:outline-white">
+          <p className="text-[21px] font-bold">
+            {questions.length}문제 가운데 {score}문제를 맞혔다
           </p>
-          <Button variant="outline" size="sm" className="mt-3" onClick={reset}>
+          <button type="button" onClick={reset} className={cn(BUTTON, 'border-2 border-white hover:bg-white/10')}>
             다시 풀기
-          </Button>
+          </button>
         </div>
       )}
     </div>
   );
 }
+
+const BUTTON = 'min-h-11 px-5 py-2 font-semibold';
 
 interface QuestionCardProps {
   index: number;
@@ -119,15 +114,14 @@ function QuestionCard({ index, question, answer, onSubmit }: QuestionCardProps) 
   const done = answer !== null;
 
   return (
-    // 배경 클래스가 없으면 투명이라 섹션의 바탕이 카드 안까지 비친다
-    <div className="rounded-lg border border-border bg-background p-5">
-      <p className="font-medium text-foreground">
-        <span className="mr-2 text-muted-foreground">Q{index + 1}.</span>
-        {question.q}
+    <div className="border-b py-7">
+      <p className="flex gap-3 text-[19px] font-semibold leading-[1.5]">
+        <span className="shrink-0 tabular-nums text-muted-foreground">{index + 1}</span>
+        <span>{question.q}</span>
       </p>
 
       {question.type === 'case' && (
-        <ul className="mt-3 space-y-1 rounded-md border border-border bg-muted p-4 text-sm text-foreground">
+        <ul className="mt-4 bg-muted px-6 py-[18px] text-base">
           {question.given.map((line, i) => (
             <li key={i}>{line}</li>
           ))}
@@ -165,36 +159,28 @@ function QuestionCard({ index, question, answer, onSubmit }: QuestionCardProps) 
         )}
       </div>
 
-      {done && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={cn(
-            'mt-4 rounded-md border p-3 text-sm text-foreground',
-            answer.correct
-              ? 'border-green-600/40 bg-green-500/10 dark:border-green-500/40'
-              : 'border-red-600/40 bg-red-500/10 dark:border-red-500/40'
-          )}
-        >
-          <p className="flex items-center gap-1.5 font-semibold">
-            {answer.correct ? (
-              <>
-                <CheckCircle2 className="h-4 w-4 text-green-600 dark:text-green-400" /> 정답
-              </>
-            ) : (
-              <>
-                <XCircle className="h-4 w-4 text-red-600 dark:text-red-400" /> 오답
-              </>
-            )}
-          </p>
-          {!answer.correct && question.type === 'blank' && (
-            <p className="mt-1 text-muted-foreground">정답: {question.answer[0]}</p>
-          )}
-          <p className="mt-1.5">{question.explain}</p>
-        </div>
-      )}
+      <div aria-live="polite">
+        {done && (
+          <div className="mt-4 border-l-4 border-foreground pl-5 text-base">
+            <p className="font-bold">{answer.correct ? '맞았다' : `틀렸다. 답은 ${answerText(question)}`}</p>
+            <p className="mt-1">{question.explain}</p>
+          </div>
+        )}
+      </div>
     </div>
   );
+}
+
+/** "틀렸다. 답은" 뒤에 붙는 말 */
+function answerText(question: QuizQuestion): string {
+  switch (question.type) {
+    case 'ox':
+      return `${question.answer ? 'O' : 'X'}다`;
+    case 'blank':
+      return `"${question.answer[0]}"`;
+    default:
+      return `${question.answer + 1}번이다`;
+  }
 }
 
 interface ChoiceListProps {
@@ -210,21 +196,10 @@ interface ChoiceListProps {
 function ChoiceList({ choices, correctIndex, selected, onSelect, row, numbered }: ChoiceListProps) {
   const done = selected !== null;
   return (
-    <div className={cn('gap-2', row ? 'flex' : 'flex flex-col')}>
+    <div className={cn('flex gap-2', !row && 'flex-col')}>
       {choices.map((choice, i) => {
         const isCorrect = done && i === correctIndex;
         const isWrongPick = done && i === selected && i !== correctIndex;
-        const label = (
-          <>
-            {choice}
-            {isCorrect && (
-              <>
-                <CheckCircle2 className="ml-1 inline h-3.5 w-3.5" />
-                <span className="sr-only">(정답)</span>
-              </>
-            )}
-          </>
-        );
         return (
           <button
             key={i}
@@ -234,23 +209,29 @@ function ChoiceList({ choices, correctIndex, selected, onSelect, row, numbered }
               if (!done) onSelect(i);
             }}
             className={cn(
-              'rounded-md border border-border bg-background px-4 py-2 text-left text-sm text-foreground transition-colors',
-              row && 'min-w-16 text-center font-semibold',
+              'flex min-h-11 items-start gap-2.5 border border-faint px-4 py-2 text-left text-base',
+              row && 'h-14 w-24 items-center justify-center text-[22px] font-bold',
               !done && 'hover:border-foreground hover:bg-accent',
-              isCorrect && 'border-green-600 bg-green-500/10 dark:border-green-500',
-              isWrongPick && 'border-red-600 bg-red-500/10 dark:border-red-500',
-              done && !isCorrect && !isWrongPick && 'opacity-60',
-              done && 'cursor-default'
+              done && 'cursor-default',
+              isCorrect && 'border-primary bg-primary font-semibold text-primary-foreground',
+              isWrongPick && 'border-foreground line-through',
+              done && !isCorrect && !isWrongPick && 'border-border text-muted-foreground'
             )}
           >
-            {numbered ? (
-              // 보기가 두 줄로 접힐 때 둘째 줄이 번호 아래로 흐르지 않도록 flex 로 건다
-              <span className="flex items-start gap-2">
-                <span className="shrink-0 tabular-nums text-muted-foreground">{i + 1}.</span>
-                <span>{label}</span>
+            {/* 보기가 두 줄로 접힐 때 둘째 줄이 번호 아래로 흐르지 않는다 */}
+            {numbered && <span className="shrink-0 tabular-nums">{i + 1}.</span>}
+            <span>{choice}</span>
+            {isCorrect && (
+              <span className="ml-auto flex h-[1.7em] items-center">
+                <Check aria-hidden="true" className="size-5" />
+                <span className="sr-only">(정답)</span>
               </span>
-            ) : (
-              label
+            )}
+            {isWrongPick && (
+              <span className="ml-auto flex h-[1.7em] items-center">
+                <X aria-hidden="true" className="size-5" />
+                <span className="sr-only">(고른 답)</span>
+              </span>
             )}
           </button>
         );
@@ -275,21 +256,24 @@ function BlankInput({ label, done, value, onSubmit }: BlankInputProps) {
   };
   return (
     <div className="flex gap-2">
-      <Input
+      <input
         value={done ? value : input}
         readOnly={done}
         aria-label={label}
         placeholder="답을 입력하세요"
-        className={cn('max-w-64', done && 'cursor-default bg-muted text-foreground')}
+        className={cn(
+          'min-h-11 w-full max-w-64 border border-faint bg-transparent px-4 text-base placeholder:text-faint',
+          done && 'cursor-default border-border'
+        )}
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Enter') submit();
         }}
       />
       {!done && (
-        <Button variant="secondary" size="sm" onClick={submit}>
+        <button type="button" onClick={submit} className={cn(BUTTON, 'bg-primary text-primary-foreground')}>
           확인
-        </Button>
+        </button>
       )}
     </div>
   );

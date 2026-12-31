@@ -66,4 +66,4 @@ tags:
 
 # 4. 참고
 
-• [주린이가 가장 알고 싶은 최다질문 TOP 77](https://ridibooks.com/books/236000504?_s=search&_q=주린이가&_rdt_sid=SearchBookList)
+- [주린이가 가장 알고 싶은 최다질문 TOP 77](https://ridibooks.com/books/236000504?_s=search&_q=주린이가&_rdt_sid=SearchBookList)

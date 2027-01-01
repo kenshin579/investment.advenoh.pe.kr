@@ -20,6 +20,7 @@ AI 코딩 도구(Claude Code, Antigravity, Codex 등)가 이 저장소에서 작
 | 글 → JSON, 사이트맵, RSS, robots 생성 | `scripts/generate*.ts` |
 | 글 검사 규칙 | `scripts/validateContent.ts` |
 | 투자 역사 그래프의 값 | `data/timeline/series.json` (커밋한 파일. 빌드해도 바뀌지 않는다) |
+| 광고가 나오는 자리 | `src/lib/ads.ts` (애드센스의 자동 광고 설정은 다른 사이트와 함께 쓰므로 여기서 정한다) |
 | 응답 머리글, 옛 주소를 새 주소로 넘기기 | `cloudflare/_headers`, `cloudflare/_redirects` (`next.config.ts` 의 headers·redirects 는 정적 내보내기에 듣지 않는다) |
 | 투자 역사 글을 쓰는 절차 | `.claude/skills/history-article/SKILL.md` |
 | 투자 역사 글의 문장마다의 근거 | `docs/history-sources/{slug}.md` (사이트에는 나오지 않는다) |
@@ -95,6 +96,7 @@ figureNote: "비과세 한도를 넘긴 순이익에 붙는 세율. 일반 계�
 - 제목·날짜·태그·차례는 넣지 않는다. `id` 가 붙은 `h2`/`h3` 가 블로그 차례에 오른다
 - `<html data-theme="light|dark">` 두 값에 `color-scheme` 과 자기 색을 정한다. `html[data-framed]` 일 때는 배경을 비우고 블로그 색(`--blog-background`, `--blog-foreground`, `--blog-muted`, `--blog-muted-foreground`, `--blog-border`, `--blog-up`, `--blog-down`)을 쓴다
 - `html`/`body` 에 `height:100%` 나 `vh` 를 쓰지 않는다. 높이 자동 맞춤이 깨진다
+- 글 중간의 광고는 `body` 바로 아래 구역과 구역 사이에 들어간다. 구역을 다른 태그로 한 번 더 감싸면 자리를 찾지 못해 글 아래에 나온다
 - `next dev` 는 임베드를 서빙하지 않는다. `npm run build && npm run start` 로 확인한다
 
 ### 퀴즈 (선택)

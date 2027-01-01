@@ -194,6 +194,11 @@
     margin-top: 34px;
   }
 
+  /* 글 중간의 광고. 아래 여백은 다음 제목의 위 여백이 맡는다 */
+  .article-text > .article-ad {
+    margin-top: 40px;
+  }
+
   .article-text :is(h4, h5, h6) {
     font-weight: 700;
     line-height: 1.6;

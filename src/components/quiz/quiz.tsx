@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { isBlankCorrect, type QuizQuestion } from '@/lib/quiz';
+import { isCorrect, verdict, type QuizAnswer, type QuizQuestion } from '@/lib/quiz';
 
 interface QuizProps {
   questions: QuizQuestion[];
-  /** 글의 첫 퀴즈에만 'quiz' 가 들어온다. /quiz 목록 카드의 앵커 대상 */
+  /** 글의 첫 퀴즈에만 'quiz' 가 들어온다. 주소 끝의 #quiz 가 이 자리로 온다 */
   id?: string;
 }
 
@@ -17,7 +17,7 @@ interface QuizProps {
  * blank → string). submit 호출부가 항상 문항 유형에 맞는 값을 넣는다는
  * 불변식에 기대며, QuestionCard 의 `as number` / `as boolean` 캐스팅이 이를 전제한다.
  */
-type Answer = { value: number | boolean | string; correct: boolean } | null;
+type Answer = { value: QuizAnswer; correct: boolean } | null;
 
 export function Quiz({ questions, id }: QuizProps) {
   const [answers, setAnswers] = useState<Answer[]>(() => questions.map(() => null));
@@ -61,11 +61,11 @@ export function Quiz({ questions, id }: QuizProps) {
   const score = answers.filter((a) => a?.correct).length;
   const finished = answeredCount === questions.length;
 
-  const submit = (index: number, value: number | boolean | string, correct: boolean) => {
+  const submit = (index: number, value: QuizAnswer) => {
     setAnswers((prev) => {
       if (prev[index] !== null) return prev; // 답 변경 불가
       const next = [...prev];
-      next[index] = { value, correct };
+      next[index] = { value, correct: isCorrect(questions[index], value) };
       return next;
     });
   };
@@ -107,7 +107,7 @@ interface QuestionCardProps {
   index: number;
   question: QuizQuestion;
   answer: Answer;
-  onSubmit: (index: number, value: number | boolean | string, correct: boolean) => void;
+  onSubmit: (index: number, value: QuizAnswer) => void;
 }
 
 function QuestionCard({ index, question, answer, onSubmit }: QuestionCardProps) {
@@ -134,7 +134,7 @@ function QuestionCard({ index, question, answer, onSubmit }: QuestionCardProps) 
             choices={question.choices}
             correctIndex={question.answer}
             selected={done ? (answer.value as number) : null}
-            onSelect={(choice) => onSubmit(index, choice, choice === question.answer)}
+            onSelect={(choice) => onSubmit(index, choice)}
             numbered
           />
         )}
@@ -144,7 +144,7 @@ function QuestionCard({ index, question, answer, onSubmit }: QuestionCardProps) 
             choices={['O', 'X']}
             correctIndex={question.answer ? 0 : 1}
             selected={done ? ((answer.value as boolean) ? 0 : 1) : null}
-            onSelect={(choice) => onSubmit(index, choice === 0, (choice === 0) === question.answer)}
+            onSelect={(choice) => onSubmit(index, choice === 0)}
             row
           />
         )}
@@ -154,7 +154,7 @@ function QuestionCard({ index, question, answer, onSubmit }: QuestionCardProps) 
             label={question.q}
             done={done}
             value={done ? String(answer.value) : ''}
-            onSubmit={(input) => onSubmit(index, input, isBlankCorrect(input, question.answer))}
+            onSubmit={(input) => onSubmit(index, input)}
           />
         )}
       </div>
@@ -162,25 +162,13 @@ function QuestionCard({ index, question, answer, onSubmit }: QuestionCardProps) 
       <div aria-live="polite">
         {done && (
           <div className="mt-4 border-l-4 border-foreground pl-5 text-base">
-            <p className="font-bold">{answer.correct ? '맞았다' : `틀렸다. 답은 ${answerText(question)}`}</p>
+            <p className="font-bold">{verdict(question, answer.correct)}</p>
             <p className="mt-1">{question.explain}</p>
           </div>
         )}
       </div>
     </div>
   );
-}
-
-/** "틀렸다. 답은" 뒤에 붙는 말 */
-function answerText(question: QuizQuestion): string {
-  switch (question.type) {
-    case 'ox':
-      return `${question.answer ? 'O' : 'X'}다`;
-    case 'blank':
-      return `"${question.answer[0]}"`;
-    default:
-      return `${question.answer + 1}번이다`;
-  }
 }
 
 interface ChoiceListProps {

@@ -5,8 +5,7 @@ export type { BlogPost } from '@/types/blog'
 export {
   getAllBlogPostsServer as getAllBlogPosts,
   getAllCategoriesServer as getAllCategories,
-  getBlogPostBySlugServer as getBlogPostBySlug,
-  getPostsInSeriesServer as getPostsInSeries
+  getBlogPostBySlugServer as getBlogPostBySlug
 } from './blog-server'
 
 // Simple wrapper for getBlogPostBySlug

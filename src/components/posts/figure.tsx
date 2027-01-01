@@ -6,6 +6,13 @@ const SPACING: Record<FigurePart['kind'], string> = {
   unit: 'ml-[0.27em] font-sans tracking-[-0.02em]',
 };
 
+const SIZE: Record<FigurePart['kind'], string | undefined> = {
+  number: undefined,
+  percent: `${FIGURE_SCALE.percent}em`,
+  // 숫자를 작게 그리는 곳에서도 한글 단위는 읽힌다
+  unit: `max(${FIGURE_SCALE.unit}em, 17px)`,
+};
+
 const TONE = { up: 'text-up', down: 'text-down' };
 
 /** "1,500만 원" 을 큰 숫자와 작은 단위로 그린다. 글자 크기는 감싸는 쪽이 정한다 */
@@ -18,7 +25,7 @@ export function Figure({ value }: { value: string }) {
         <span
           key={index}
           className={index > 0 ? SPACING[kind] : undefined}
-          style={kind === 'number' ? undefined : { fontSize: `${FIGURE_SCALE[kind]}em` }}
+          style={{ fontSize: SIZE[kind] }}
         >
           {text}
         </span>

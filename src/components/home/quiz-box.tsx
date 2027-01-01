@@ -2,25 +2,17 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import type { OxQuestion } from '@/lib/quiz';
+import { verdict, type OxQuestion } from '@/lib/quiz';
 
 interface QuizBoxProps {
   question: OxQuestion;
-  /** 이 문제가 나온 글의 퀴즈 자리 */
-  href: string;
-  /** 그 글의 문제 수 */
+  /** 퀴즈 화면에 있는 문제 수 */
   total: number;
-  /** 퀴즈가 있는 글 수 */
-  postCount: number;
 }
 
-const LINK = 'inline-block self-start py-2.5 font-semibold underline underline-offset-[5px] hover:decoration-2';
-
 /** 글에 붙은 O/X 문제 하나를 홈에서 바로 풀어 본다 */
-export function QuizBox({ question, href, total, postCount }: QuizBoxProps) {
+export function QuizBox({ question, total }: QuizBoxProps) {
   const [picked, setPicked] = useState<boolean | null>(null);
-  // 풀이 끝의 "(4.3절)" 은 글 안에서만 통하는 안내다
-  const explain = question.explain.replace(/\s*\([^()]*절[^()]*\)$/, '');
 
   return (
     <section className="flex min-w-0 flex-[1_1_460px] flex-col bg-panel p-[clamp(24px,3vw,40px)] text-panel-foreground [&_:focus-visible]:outline-white">
@@ -49,18 +41,16 @@ export function QuizBox({ question, href, total, postCount }: QuizBoxProps) {
           <p className="text-panel-muted">고르면 바로 풀이가 나온다.</p>
         ) : (
           <>
-            <p className="text-[19px] font-bold">
-              {picked === question.answer ? '맞았다' : `틀렸다. 답은 ${question.answer ? 'O' : 'X'}다`}
-            </p>
-            <p className="mt-1.5">{explain}</p>
-            <Link href={href} className={LINK}>
-              나머지 {total - 1}문제 풀기
-            </Link>
+            <p className="text-[19px] font-bold">{verdict(question, picked === question.answer)}</p>
+            <p className="mt-1.5">{question.explain}</p>
           </>
         )}
       </div>
-      <Link href="/quiz/" className={`${LINK} mt-auto`}>
-        퀴즈가 있는 글 {postCount}편 보기
+      <Link
+        href="/quiz/"
+        className="mt-auto inline-block self-start py-2.5 font-semibold underline underline-offset-[5px] hover:decoration-2"
+      >
+        퀴즈 {total}문제 모두 풀기
       </Link>
     </section>
   );

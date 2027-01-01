@@ -1,126 +1,72 @@
-import { Metadata } from 'next'
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { getAllBlogPosts } from '@/lib/blog'
-import { generateStructuredData } from '@/lib/structured-data'
-import { BlogPostCard } from '@/components/blog-post-card'
-import { Breadcrumb } from '@/components/breadcrumb'
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { PageHead } from '@/components/page-head';
+import { PostRow } from '@/components/posts/post-row';
+import { getAllBlogPosts } from '@/lib/blog';
+import { postHref } from '@/lib/post-view';
+import { groupSeries, readingMinutes } from '@/lib/series';
+import type { Series } from '@/types/blog';
 
-interface SeriesDetailPageProps {
-  params: Promise<{
-    seriesName: string
-  }>
+interface SeriesPageProps {
+  params: Promise<{ seriesName: string }>;
+}
+
+async function getAllSeries(): Promise<Series[]> {
+  const { picks, rest } = groupSeries(await getAllBlogPosts());
+  return [...picks, ...rest];
+}
+
+async function findSeries(params: SeriesPageProps['params']): Promise<Series | undefined> {
+  const name = decodeURIComponent((await params).seriesName);
+  return (await getAllSeries()).find((series) => series.name === name);
 }
 
 export async function generateStaticParams() {
-  const posts = await getAllBlogPosts()
-  const seriesSet = new Set<string>()
-
-  posts.forEach(post => {
-    if (post.series) {
-      seriesSet.add(post.series)
-    }
-  })
-
-  return Array.from(seriesSet).map((series) => ({
-    seriesName: series,  // Next.js automatically handles URL encoding
-  }))
+  return (await getAllSeries()).map(({ name }) => ({ seriesName: name }));
 }
 
-export async function generateMetadata({ params }: SeriesDetailPageProps): Promise<Metadata> {
-  const { seriesName: rawSeriesName } = await params
-  const seriesName = decodeURIComponent(rawSeriesName)
-  const posts = await getAllBlogPosts()
-  const seriesPosts = posts.filter(post => post.series === seriesName)
-  
-  if (seriesPosts.length === 0) {
-    return {}
-  }
-
+export async function generateMetadata({ params }: SeriesPageProps): Promise<Metadata> {
+  const series = await findSeries(params);
+  if (!series) return {};
+  const { name, note, posts } = series;
   return {
-    title: `${seriesName} 시리즈`,
-    description: `${seriesName} 시리즈의 모든 포스트를 확인해보세요. 총 ${seriesPosts.length}개의 포스트가 있습니다.`,
-  }
+    title: `${name} 시리즈`,
+    description: `${note ? `${note}. ` : ''}시리즈의 글 ${posts.length}편을 먼저 쓴 글부터 모았습니다.`,
+  };
 }
 
-export default async function SeriesDetailPage({ params }: SeriesDetailPageProps) {
-  const { seriesName: rawSeriesName } = await params
-  const seriesName = decodeURIComponent(rawSeriesName)
-  const posts = await getAllBlogPosts()
-  const seriesPosts = posts.filter(post => post.series === seriesName)
-  
-  if (seriesPosts.length === 0) {
-    notFound()
-  }
-
-  // Sort by series order if available, otherwise by date
-  seriesPosts.sort((a, b) => {
-    if (a.seriesOrder && b.seriesOrder) {
-      return a.seriesOrder - b.seriesOrder
-    }
-    return new Date(b.date).getTime() - new Date(a.date).getTime()
-  })
-
-  const structuredData = generateStructuredData('website', {
-    name: `${seriesName} 시리즈`,
-    description: `${seriesName} 시리즈의 모든 포스트`,
-    url: process.env.SITE_URL + `/series/${encodeURIComponent(seriesName)}`
-  })
+export default async function SeriesPage({ params }: SeriesPageProps) {
+  const series = await findSeries(params);
+  if (!series) notFound();
+  const { name, note, posts } = series;
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-      
-      <div className="container mx-auto px-4 py-8">
-        <Breadcrumb
-          items={[
-            { label: '홈', href: '/' },
-            { label: '시리즈', href: '/series' },
-            { label: seriesName, href: `/series/${encodeURIComponent(seriesName)}` }
-          ]}
-        />
-        
-        <header className="mb-12">
-          <h1 className="text-4xl font-bold mb-4">{seriesName}</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 mb-6">
-            총 {seriesPosts.length}개의 포스트
-          </p>
-          
-          {/* Series description from first post if available */}
-          {seriesPosts[0]?.excerpt && (
-            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
-              <p className="text-gray-700 dark:text-gray-300">
-                {seriesPosts[0].excerpt}
-              </p>
-            </div>
-          )}
-        </header>
-
-        <div className="space-y-6">
-          {seriesPosts.map((post, index) => (
-            <div key={post.slug} className="flex items-start space-x-4">
-              <div className="flex-shrink-0 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-semibold text-sm">
-                {post.seriesOrder || index + 1}
-              </div>
-              <div className="flex-1">
-                <BlogPostCard post={post} />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Link
-            href="/series"
-            className="inline-flex items-center text-primary hover:underline font-medium"
-          >
-            ← 다른 시리즈 보기
-          </Link>
-        </div>
-      </div>
-    </>
-  )
+    <div className="mx-auto w-full max-w-page px-gutter pt-11">
+      <p className="mb-2.5">
+        <Link
+          href="/series/"
+          className="-my-2.5 inline-block py-2.5 font-semibold underline underline-offset-[5px] hover:decoration-2"
+        >
+          시리즈
+        </Link>
+      </p>
+      <PageHead title={name}>
+        {note && `${note}. `}글 {posts.length}편을 다 읽는 데 {readingMinutes(posts)}분.
+      </PageHead>
+      {posts.length > 1 && (
+        <Link
+          href={postHref(posts[0])}
+          className="mt-6 inline-flex min-h-12 items-center bg-primary px-[22px] font-semibold text-primary-foreground decoration-2 underline-offset-[5px] hover:underline"
+        >
+          처음부터 읽기
+        </Link>
+      )}
+      <section className="mt-12 border-t-2 border-foreground">
+        {posts.map((post, index) => (
+          <PostRow key={post.slug} post={post} order={index + 1} />
+        ))}
+      </section>
+    </div>
+  );
 }

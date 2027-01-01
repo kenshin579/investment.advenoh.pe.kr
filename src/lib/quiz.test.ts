@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extractQuizBlocks, isBlankCorrect } from './quiz';
+import { extractQuizBlocks, isBlankCorrect, isCorrect, rightAnswer, verdict, type QuizQuestion } from './quiz';
 
 describe('isBlankCorrect', () => {
   it('앞뒤 공백과 대소문자를 무시한다', () => {
@@ -8,6 +8,26 @@ describe('isBlankCorrect', () => {
 
   it('허용 답에 없으면 오답이다', () => {
     expect(isBlankCorrect('양적긴축', ['양적완화', 'QE'])).toBe(false);
+  });
+});
+
+describe('isCorrect, rightAnswer, verdict', () => {
+  const mcq: QuizQuestion = { type: 'mcq', q: '한도는?', choices: ['600만 원', '900만 원'], answer: 1, explain: '-' };
+  const ox: QuizQuestion = { type: 'ox', q: 'QT 는 매각뿐이다', answer: false, explain: '-' };
+  const blank: QuizQuestion = { type: 'blank', q: '___', answer: ['양적완화', 'QE'], explain: '-' };
+
+  it('유형마다 정답을 가린다', () => {
+    expect([isCorrect(mcq, 1), isCorrect(mcq, 0)]).toEqual([true, false]);
+    expect([isCorrect(ox, false), isCorrect(ox, true)]).toEqual([true, false]);
+    expect([isCorrect(blank, ' qe '), isCorrect(blank, '양적긴축')]).toEqual([true, false]);
+  });
+
+  it('틀리면 정답을 알려 준다. 보기 번호는 1부터 센다', () => {
+    expect([mcq, ox, blank].map(rightAnswer)).toEqual(['900만 원', 'X', '양적완화']);
+    expect(verdict(mcq, true)).toBe('맞았다');
+    expect(verdict(mcq, false)).toBe('틀렸다. 답은 2번이다');
+    expect(verdict(ox, false)).toBe('틀렸다. 답은 X다');
+    expect(verdict(blank, false)).toBe('틀렸다. 답은 "양적완화"');
   });
 });
 

@@ -20,11 +20,8 @@ export interface BlogPost {
   featuredImage?: string;
   readingTime: number;
   series?: string;
+  /** 같은 날 올린 시리즈 글 가운데 몇째인가. 적지 않은 글은 뒤에 온다 */
   seriesOrder?: number;
-  views?: number;
-  likes?: number;
-  /** 본문에 유효 문항이 1개 이상 있는가. false 면 필드 자체를 생략한다 */
-  hasQuiz?: boolean;
   /** 본문의 모든 quiz 블록을 합친 유효 문항 수. 0 이면 필드 자체를 생략한다 */
   quizCount?: number;
   /**
@@ -48,11 +45,13 @@ export interface Category {
   count: number;
 }
 
-// Series interface
+/** 이어서 읽는 글 묶음 (src/lib/series.ts) */
 export interface Series {
   name: string;
+  /** 한 줄 소개 */
+  note?: string;
+  /** 먼저 쓴 글부터 */
   posts: BlogPost[];
-  totalPosts: number;
 }
 
 // Search and filter interfaces

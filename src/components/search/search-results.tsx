@@ -3,8 +3,11 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { PostRow } from '@/components/posts/post-row';
+import { SearchForm } from '@/components/search/search-form';
+import { TagTable } from '@/components/search/tag-table';
 import { SectionHead } from '@/components/section-head';
 import { searchPosts } from '@/lib/post-search';
+import { hasTag, type TagCount } from '@/lib/tags';
 import type { BlogPost } from '@/types/blog';
 
 async function fetchPosts(): Promise<BlogPost[]> {
@@ -14,9 +17,19 @@ async function fetchPosts(): Promise<BlogPost[]> {
   return posts.filter((post) => !post.stub).sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/** /search/?q=… 의 결과. 글 전체가 든 posts.json 은 찾는 말이 있을 때만 받는다 */
-export function SearchResults() {
-  const query = useSearchParams().get('q')?.trim() ?? '';
+interface SearchResultsProps {
+  /** 찾는 말이 없을 때 고르게 하는 태그 */
+  tags: TagCount[];
+}
+
+/**
+ * /search/?q=… 는 낱말로, /search/?tag=… 는 태그로 찾은 글이다. 둘 다 없으면 태그를 보여 준다.
+ * 글 전체가 든 posts.json 은 찾을 때만 받는다.
+ */
+export function SearchResults({ tags }: SearchResultsProps) {
+  const params = useSearchParams();
+  const tag = params.get('tag')?.trim() ?? '';
+  const query = tag || (params.get('q')?.trim() ?? '');
   const [posts, setPosts] = useState<BlogPost[] | null>(null);
   const [failed, setFailed] = useState(false);
   const waiting = query !== '' && !posts && !failed;
@@ -33,45 +46,41 @@ export function SearchResults() {
     };
   }, [waiting]);
 
-  const found = posts ? searchPosts(posts, query) : [];
+  const found = posts ? (tag ? posts.filter((post) => hasTag(post, tag)) : searchPosts(posts, query)) : [];
+  const what = tag ? `‘${tag}’ 태그가 붙은 글` : `‘${query}’ 글`;
 
   return (
     <>
-      <form action="/search/" role="search" className="mt-7 flex max-w-[640px]">
-        <input
-          key={query}
-          type="search"
-          name="q"
-          required
-          defaultValue={query}
-          aria-label="찾는 말"
-          placeholder="종목이나 키워드"
-          className="h-14 min-w-0 flex-1 border-2 border-r-0 border-foreground bg-transparent px-4 text-xl text-foreground placeholder:text-faint"
-        />
-        <button type="submit" className="h-14 shrink-0 bg-primary px-6 font-semibold text-primary-foreground">
-          찾기
-        </button>
-      </form>
+      <SearchForm key={query} query={query} />
 
-      <div aria-live="polite" className="pt-14">
-        {query === '' && <p className="text-muted-foreground">제목과 본문, 태그에서 찾는다. 낱말을 여러 개 적으면 모두 들어 있는 글만 보인다.</p>}
-        {waiting && <p className="text-muted-foreground">글을 찾고 있다.</p>}
-        {failed && (
-          <p>
-            글을 받아 오지 못했다.{' '}
-            <button
-              type="button"
-              onClick={() => setFailed(false)}
-              className="py-2.5 font-semibold underline underline-offset-[5px] hover:decoration-2"
-            >
-              다시 받기
-            </button>
-          </p>
-        )}
-        {posts && query !== '' && (
-          <SectionHead title={found.length > 0 ? `‘${query}’ 글 ${found.length}편` : `‘${query}’ 글이 없다`} />
-        )}
-      </div>
+      {query === '' ? (
+        <section className="pt-14">
+          <SectionHead title="자주 쓴 태그" />
+          <TagTable tags={tags} />
+        </section>
+      ) : (
+        <div aria-live="polite" className="pt-14">
+          {waiting && <p className="text-muted-foreground">글을 찾고 있다.</p>}
+          {failed && (
+            <p>
+              글을 받아 오지 못했다.{' '}
+              <button
+                type="button"
+                onClick={() => setFailed(false)}
+                className="py-2.5 font-semibold underline underline-offset-[5px] hover:decoration-2"
+              >
+                다시 받기
+              </button>
+            </p>
+          )}
+          {posts && (
+            <SectionHead
+              title={found.length > 0 ? `${what} ${found.length}편` : `${what}이 없다`}
+              more={{ href: '/search/', label: tag ? '태그 다시 고르기' : '태그에서 고르기' }}
+            />
+          )}
+        </div>
+      )}
       {found.map((post) => (
         <PostRow key={post.slug} post={post} />
       ))}

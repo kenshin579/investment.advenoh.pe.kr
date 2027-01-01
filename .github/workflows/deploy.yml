@@ -25,7 +25,7 @@ jobs:
       - run: npm run build
       # public/ 은 빌드 때 만들어지는 폴더라 Cloudflare 설정 파일은 cloudflare/ 에 두고 여기서 복사한다
       - name: Copy Cloudflare config files
-        run: cp cloudflare/_headers out/
+        run: cp cloudflare/_headers cloudflare/_redirects out/
       - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

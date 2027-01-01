@@ -19,3 +19,24 @@ export function parseWeek(slug: string): WeekLabel | null {
   if (month === 0) return null;
   return { year: Number(match[1]), month, week: Number(match[3]) };
 }
+
+export interface WeeklyMonth<T> {
+  year: number;
+  month: number;
+  weeks: { week: number; post: T }[];
+}
+
+/** 주간 정리를 달마다 묶는다. 달도 주도 앞선 것부터다 */
+export function groupByMonth<T extends { slug: string }>(posts: T[]): WeeklyMonth<T>[] {
+  const weeks = posts
+    .flatMap((post) => {
+      const label = parseWeek(post.slug);
+      return label ? [{ ...label, post }] : [];
+    })
+    .sort((a, b) => a.year - b.year || a.month - b.month || a.week - b.week);
+  return [...Map.groupBy(weeks, ({ year, month }) => `${year}-${month}`).values()].map((items) => ({
+    year: items[0].year,
+    month: items[0].month,
+    weeks: items.map(({ week, post }) => ({ week, post })),
+  }));
+}

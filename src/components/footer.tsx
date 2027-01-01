@@ -1,5 +1,5 @@
 const LINKS = [
-  { href: '/tags/', label: '태그' },
+  { href: '/search/', label: '검색' },
   { href: '/rss.xml', label: 'RSS' },
   { href: '/sitemap.xml', label: '사이트맵' },
   { href: 'https://blog.advenoh.pe.kr/', label: 'IT 블로그' },

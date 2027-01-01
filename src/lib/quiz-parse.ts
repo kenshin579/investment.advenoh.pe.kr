@@ -9,7 +9,12 @@
  * 다시 번들에 실린다.
  */
 import { parse } from 'yaml';
-import { isValidQuestion, type QuizQuestion } from './quiz';
+import type { BlogPost } from '@/types/blog';
+import { postHref, splitTitle } from './post-view';
+import { extractQuizBlocks, isValidQuestion, type QuizQuestion, type QuizSet } from './quiz';
+
+/** 풀이 끝의 "(4.3절)", "(4.2절, 6장)". 글 안에서만 통하는 안내다 */
+const SECTION_REF = /\s*\([^()]*\d[절장][^()]*\)$/;
 
 /**
  * quiz 코드펜스의 YAML 원문을 배열 그대로 파싱한다.
@@ -50,4 +55,21 @@ export function parseQuiz(source: string): QuizQuestion[] {
     }
   });
   return valid;
+}
+
+/** 퀴즈가 있는 글과 그 문제. 받은 글의 순서를 지킨다 */
+export function quizSets(posts: BlogPost[]): QuizSet[] {
+  return posts
+    .filter((post) => post.quizCount)
+    .map((post) => {
+      const { main: title } = splitTitle(post.title);
+      return {
+        name: post.tags[0] ?? title,
+        title,
+        href: postHref(post),
+        questions: extractQuizBlocks(post.content)
+          .flatMap((block) => parseQuiz(block))
+          .map((question) => ({ ...question, explain: question.explain.replace(SECTION_REF, '') })),
+      };
+    });
 }

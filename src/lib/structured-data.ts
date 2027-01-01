@@ -19,7 +19,7 @@ export function generateBlogSchema(baseUrl: string) {
       "name": "투자 인사이트 블로그",
       "logo": {
         "@type": "ImageObject",
-        "url": `${baseUrl}/logo.png`
+        "url": `${baseUrl}/apple-icon.png`
       }
     }
   };
@@ -63,7 +63,7 @@ export function generateOrganizationSchema(baseUrl: string) {
     "url": baseUrl,
     "logo": {
       "@type": "ImageObject",
-      "url": `${baseUrl}/logo.png`
+      "url": `${baseUrl}/apple-icon.png`
     },
     "description": "국내외 주식, ETF, 채권, 펀드에 대한 전문적인 투자 정보와 분석을 제공하는 개인 블로그",
     "sameAs": [

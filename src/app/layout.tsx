@@ -45,13 +45,6 @@ export const metadata: Metadata = {
     url: baseUrl,
     siteName: "Frank's Investment Blog",
   },
-  icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.png', type: 'image/png', sizes: '192x192' }
-    ],
-    apple: { url: '/apple-touch-icon.png', sizes: '180x180' }
-  },
   robots: {
     index: true,
     follow: true,
@@ -70,7 +63,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta name="naver-site-verification" content="531df30d4cd2fb3d7c5735bf081e668dca05794c" />
         <meta name="msvalidate.01" content="6B5D48FAB4AC7D1E78A51352B904624B" />
-        <link rel="icon" href="/favicon.ico" />
 
         {/* Google AdSense */}
         <GoogleAdsense />

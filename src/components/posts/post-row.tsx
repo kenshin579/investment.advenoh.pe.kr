@@ -7,10 +7,12 @@ interface PostRowProps {
   post: ListedPost;
   /** 지금 읽는 글과의 사이. 설명 앞에 붙는다. "같은 시리즈의 첫 글" */
   relation?: string;
+  /** 시리즈의 몇째 글인가. 제목 앞에 붙는다 */
+  order?: number;
 }
 
 /** 목록 한 줄. 왼쪽에 그 글의 숫자, 오른쪽에 제목과 숫자 설명 */
-export function PostRow({ post, relation }: PostRowProps) {
+export function PostRow({ post, relation, order }: PostRowProps) {
   return (
     <article className="flex flex-wrap items-center gap-x-10 gap-y-1.5 border-b py-[26px]">
       <p className="w-[290px] max-w-full text-[64px] leading-none tracking-[-0.03em]">
@@ -21,7 +23,8 @@ export function PostRow({ post, relation }: PostRowProps) {
         )}
       </p>
       <div className="min-w-0 flex-[1_1_420px]">
-        <h3 className="text-[21px] font-semibold leading-[1.4] tracking-[-0.015em]">
+        <h3 className="flex gap-3 text-[21px] font-semibold leading-[1.4] tracking-[-0.015em]">
+          {order !== undefined && <span className="shrink-0 tabular-nums text-faint">{order}</span>}
           {/* 화면에 보이는 글마다 미리 받으면 데이터를 많이 쓴다 */}
           <Link
             href={postHref(post)}

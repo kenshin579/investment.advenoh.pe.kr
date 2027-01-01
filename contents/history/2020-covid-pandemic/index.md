@@ -1,7 +1,8 @@
 ---
-title: "코로나 팬데믹 - 33일 만의 폭락과 그보다 빠른 회복"
-description: "2020년 코로나 팬데믹에서 S&P 500이 33일 만에 34% 하락한 뒤 회복하는 동안 금·금리·채권이 어떻게 움직였는지 정리한다."
+title: "코로나 팬데믹 - 33일의 폭락과 148일의 회복"
+description: "2020년 봄 S&P 500이 33일 만에 33.9% 내리고 저점에서 148일 만에 고점을 되찾는 동안 국채, 금, 원유, 원/달러, 업종별 주식이 어떻게 움직였는지 정리한다."
 date: 2026-08-01
+update: 2027-01-01
 category: History
 tags:
   - 코로나
@@ -12,111 +13,42 @@ event:
   peak: 2020-02
   trough: 2020-03
   label: 코로나
-  summary: 팬데믹 봉쇄로 33일 만에 34% 하락했으나, 전례 없는 통화·재정 대응으로 반년 만에 고점을 되찾았다.
-  headlineDrawdown: -33.9   # 일간 종가 2020-02-19 3386.15 → 2020-03-23 2237.40
+  summary: 코로나19가 번지면서 S&P 500이 33일 만에 33.9% 내렸다. 3월 중순에는 국채와 금까지 함께 팔렸고, 연준과 정부의 조치가 잇달아 나왔다. 고점을 되찾은 것은 저점에서 148일 뒤다.
+  headlineDrawdown: -33.9   # 일별 종가 2020-02-19 3386.15 → 2020-03-23 2237.40 = -33.92%
 stub: false
 ---
 
-# 1. 숫자로 본 코로나 폭락
+2020년 2월 19일 사상 최고치였던 S&P 500은 33일 뒤인 3월 23일까지 33.9% 내렸다. 3월에만 거래가 네 번 중단됐고, 연준이 정책금리를 0~0.25%로 내린 다음 날 하루에 12.0% 내렸다. 3월 중순에는 안전하다고 여기던 국채와 금까지 함께 팔렸다. 미국의 침체는 두 달로 끝났고 S&P 500은 저점에서 148일 만에 고점을 되찾았지만, 일자리를 되찾기까지는 2년이 넘게 걸렸다. 배당이 몇 해 끊기는 것만으로 이만큼 내릴 수 있는지, 연준의 어떤 조치가 시장에 닿았는지, 한국의 주가와 원/달러는 어땠는지를 일별 자료와 연구로 따라가 본다.
 
-S&P 500은 2020년 2월 19일 고점에서 3월 23일 저점까지 **33일** 만에 **33.9%** 빠졌다.
+<!-- blog html -->
 
-이 타임라인의 다른 사건들과 시간 축이 아예 다르다. 대공황은 33개월, 닷컴은 31개월, 금융위기는 17개월에 걸쳐 무너졌다. 코로나는 **한 달 남짓**이다.
+# 참고 자료
 
-회복도 마찬가지였다. 고점을 되찾은 건 2020년 8월이다. 고점에서 세면 6개월, 저점에서 세면 5개월이다.
-
-# 2. 가장 긴 침체와 가장 짧은 침체
-
-[금융위기](/history/2008-financial-crisis) 편에서 NBER 기준 18개월이 전후 최장 침체라고 썼다. 코로나는 그 반대쪽 끝에 있다.
-
-NBER이 기록한 코로나 침체는 **2020년 2월부터 4월까지 2개월**이다. **미국 역사상 가장 짧다.** 그 전 최단 기록이 1980년 상반기의 6개월이었으니 기록을 3분의 1로 줄였다.
-
-| | 침체 기간 | 주가 낙폭 | 회복 |
-|---|---|---|---|
-| 대공황 | 43개월 | -84.8% | 25년 |
-| 금융위기 | **18개월** (전후 최장) | -56.8% | 5.4년 |
-| 코로나 | **2개월** (사상 최단) | -33.9% | 6개월 |
-
-같은 표에 놓으면 코로나가 얼마나 다른 사건이었는지가 분명해진다. 낙폭도 얕았지만, 정말 다른 건 **시간**이다.
-
-# 3. 무엇이 달랐나
-
-## 3.1 속도
-
-연준은 정기 회의를 기다리지 않았다. **3월 3일과 3월 15일 두 차례 임시 회의**를 열어 정책금리를 합쳐 1.5%p 내렸다. 3월 15일 하루에만 100bp를 내려 **0~0.25%에** 도달했다.
-
-우리 데이터의 월평균으로도 2월 1.58%에서 4월 0.05%로 두 달 만에 바닥에 닿는다. 이 글 위 금리 차트에서 정책금리 선이 절벽처럼 떨어지는 게 그 구간이다.
-
-세 사건의 대응 속도를 나란히 놓으면 이렇다.
-
-- **1931년**: 붕괴 한복판에서 금리를 **올렸다** (일주일 만에 2%p 인상)
-- **2008년**: 5.25%에서 제로까지 **15개월** (2007-09 → 2008-12)
-- **2020년**: 1.5%에서 제로까지 **2주** (3월 3일 → 3월 15일)
-
-내린 폭 자체는 2008년이 훨씬 크다. 2020년은 애초에 1.5%에서 시작했으니 갈 거리가 짧았다.
-다른 건 폭이 아니라 **머뭇거림이 없었다는 점**이다.
-
-## 3.2 규모
-
-금리만이 아니었다. 3월 15일 같은 날 연준은 국채를 최소 5,000억 달러, 기관 MBS를 최소 2,000억 달러 사겠다고 발표했다. 합쳐서 **7,000억 달러**다. 2008년 QE1이 1조 7,500억 달러였으니 규모 자체가 압도적이진 않지만, 그때는 리먼 파산 6개월 뒤에 나온 조치였고 이번에는 폭락과 **동시**였다.
-
-재정도 붙었다. **3월 27일 CARES Act**가 서명됐다. **2조 달러가 넘는** 규모로, 통화와 재정이 같은 달에 함께 움직였다.
-
-# 4. 그때 다른 자산은 어땠나
-
-## 4.1 금이 움직이지 않았다
-
-이번 사건에서 가장 의외인 숫자다. 금은 사건 구간에서 **-0.06%**, 사실상 제자리였다.
-
-| | 금 |
-|---|---|
-| 닷컴 (2000–02) | +14.5% |
-| 금융위기 (2007–09) | +16.1% |
-| **코로나 (2020)** | **-0.1%** |
-
-앞선 두 위기에서 금은 올랐는데 이번엔 아니었다. [금융위기](/history/2008-financial-crisis) 편에서 유동성 위기의 정점에는 금도 팔린다고 썼는데, 코로나는 폭락 자체가 한 달이라 **그 "정점" 구간만 잘라낸 셈**이 됐다.
-
-조금만 시야를 넓히면 그림이 다르다. 위 차트에서 금 선은 2020년 8월에 122까지 올라간다. 금은 늦게 움직였을 뿐 안 움직인 게 아니다. 사건 구간을 어떻게 자르느냐에 따라 같은 자산이 다르게 보인다는 걸 이 숫자가 보여준다.
-
-## 4.2 채권은 조용했다
-
-미 10년물은 1.13%에서 0.70%로 **0.43%p** 내렸다. 방향은 2008년과 같지만 폭이 훨씬 작다. 2008년에는 1.77%p였다.
-
-내려갈 자리가 별로 없었기 때문이다. 2020년 2월의 10년물은 이미 1.13%였다. 2007년 10월의 4.48%와는 출발점이 달랐다. 금리가 낮은 상태에서 위기를 맞으면 채권이 완충해 줄 여력도 그만큼 줄어든다.
-
-이 문제가 정면으로 드러나는 게 2022년이다. 그때는 채권이 완충은커녕 주식과 함께 빠진다.
-
-## 4.3 나스닥은 덜 빠지고 더 올랐다
-
-나스닥 낙폭은 **-10.1%로** S&P 500(-19.1%, 월간 기준)의 절반 수준이었다.
-
-[닷컴](/history/2000-dotcom-bubble) 때 나스닥이 S&P보다 22%p 더 빠졌던 것과 정반대다. 봉쇄가 오프라인 경제를 멈추는 동안 소프트웨어와 이커머스는 오히려 수요가 늘었기 때문이다.
-
-회복 국면에서는 격차가 더 벌어졌다. 사건 시작을 100으로 놓으면 1년 뒤인 2021년 3월에 나스닥은 **155**, S&P 500은 119다. 같은 위기에서 같은 시장의 두 지수가 36%p 차이로 갈렸다.
-
-# 5. 마무리
-
-코로나에서 가져갈 건 "위기는 짧다"가 아니다. 이 사건이 짧았던 건 위기의 성질이 순해서가 아니라 **대응이 빨랐기 때문**이다. 1931년에는 같은 상황에서 금리를 올렸고 그 결과가 25년이었다.
-
-네 사건을 나란히 놓으면 한 줄로 정리된다.
-
-| 사건 | 대응 | 회복 |
-|---|---|---|
-| 대공황 | 금리 인상 | 25년 |
-| 닷컴 | 금리 인하 | 6.9년 (나스닥 14년) |
-| 금융위기 | 제로 금리 + 자산 매입 | 5.4년 |
-| 코로나 | 2주 만에 제로 금리 + 자산 매입 + 재정 | 6개월 |
-
-낙폭의 깊이보다 대응의 속도가 회복 기간을 더 잘 설명한다.
-
-다만 이 표에는 다음 장면이 빠져 있다. 2020년에 쏟아부은 유동성은 **2022년의 물가**로 돌아온다. 그때는 금리를 올려야 했고, 주식과 채권이 함께 빠졌다. 이 타임라인의 마지막 사건이 그것이다.
-
-# 6. 참고 자료
-
-- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 2020-02 ~ 2020-04, 2개월. 미국 사상 최단 침체 (이전 최단은 1980년 상반기 6개월)
-- [FOMC 성명 2020-03-15](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm) — 100bp 인하로 0~0.25% 도달, 국채 5,000억·MBS 2,000억 달러 매입
-- [연준 신용 지원 조치 2020-03-15](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315b.htm) — 재할인율 인하, 지급준비율 폐지
-- [미 재무부 — CARES Act](https://home.treasury.gov/policy-issues/coronavirus/about-the-cares-act) — 2020-03-27 서명, 2조 달러 이상
-- Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가 데이터
-- FRED — [나스닥 종합](https://fred.stlouisfed.org/series/NASDAQCOM), [미 10년물](https://fred.stlouisfed.org/series/DGS10), [정책금리](https://fred.stlouisfed.org/series/FEDFUNDS), [한국 주가지수](https://fred.stlouisfed.org/series/SPASTT01KRM661N)
-- [LBMA 금 현물](https://www.lbma.org.uk/prices-and-data/precious-metal-prices)
+- 시장 동요를 정리한 보고서: [금융안정위원회 2020년 11월](https://www.fsb.org/wp-content/uploads/P171120-2.pdf), [연준 금융안정보고서 2020년 5월](https://www.federalreserve.gov/publications/files/financial-stability-report-20200515.pdf)
+- 거래 중단 네 번: [시장 전체 거래 중단 실무단 보고서](https://www.nyse.com/publicdocs/nyse/markets/nyse/Report_of_the_Market-Wide_Circuit_Breaker_Working_Group.pdf) (뉴욕증권거래소)
+- 연준 발표: [3월 3일](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm), [3월 15일 금리](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm), [3월 17일 기업어음](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200317a.htm), [3월 17일 증권사](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200317b.htm), [3월 18일 머니마켓펀드](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200318a.htm), [3월 19일 통화스와프](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200319b.htm), [3월 23일 매입](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm), [3월 23일 회사채](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323b.htm), [4월 9일](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200409a.htm)
+- 연준의 2020년 회의와 통화스와프 설명: [2020년 회의 목록](https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm), [중앙은행 통화스와프](https://www.federalreserve.gov/monetarypolicy/bst_liquidityswaps.htm)
+- 첫 그림과 배당 선물: [Gormsen, Koijen: Coronavirus](https://www.nber.org/system/files/working_papers/w27387/w27387.pdf) (2020)
+- 위험 프리미엄과 실질금리로 나눈 2020년 주가: [Knox, Vissing-Jorgensen](https://www.federalreserve.gov/econres/feds/files/2022014pap.pdf) (2022)
+- 분석가의 이익 전망과 할인율: [Landier, Thesmar](https://www.nber.org/system/files/working_papers/w27160/w27160.pdf) (2020)
+- 연준의 발표와 주가: [Cox, Greenwald, Ludvigson](https://www.nber.org/system/files/working_papers/w27784/w27784.pdf) (2020)
+- 회사채 시장과 연준: [Haddad, Moreira, Muir](https://www.nber.org/system/files/working_papers/w27168/w27168.pdf) (2020)
+- 2020년 봄의 국채 시장: [Vissing-Jorgensen](https://www.nber.org/system/files/working_papers/w29128/w29128.pdf) (2021)
+- 신문이 적은 급등락의 까닭: [Baker 등](https://www.nber.org/system/files/working_papers/w26945/w26945.pdf) (2020)
+- 침체 기간: [NBER 2021년 7월 19일 발표](https://www.nber.org/news/business-cycle-dating-committee-announcement-july-19-2021)
+- 세계보건기구: [코로나19 대응 연표](https://www.who.int/news/item/29-06-2020-covidtimeline), [1월 30일 비상사태 선언](https://www.who.int/news/item/30-01-2020-statement-on-the-second-meeting-of-the-international-health-regulations-%282005%29-emergency-committee-regarding-the-outbreak-of-novel-coronavirus-%282019-ncov%29), [3월 11일 발언](https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020)
+- 미국의 유럽발 입국 제한: [대통령 포고 9993호, 2020년 3월 11일](https://www.federalregister.gov/documents/2020/03/16/2020-05578/suspension-of-entry-as-immigrants-and-nonimmigrants-of-certain-additional-persons-who-pose-a-risk-of)
+- 미국 고용과 재정: [노동통계국 2020년 4월 고용 상황](https://www.bls.gov/news.release/archives/empsit_05082020.htm), [노동부 3월 26일 실업수당 발표](https://oui.doleta.gov/press/2020/032620.pdf), [의회예산국의 CARES 법 추산](https://www.cbo.gov/publication/56334) (바로잡은 1조 7천억 달러), [그 글의 보관된 사본](https://web.archive.org/web/2020/https://www.cbo.gov/publication/56334), [4월 16일의 첫 추산](https://legistorm.com/reports/view/cbo/19187/CARES_Act_Public_Law_116_136.html) (1조 8천억 달러. 레지스톰이 옮겨 둔 요약)
+- 원유 선물: [상품선물거래위원회 직원 중간 보고서](https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download) (2020)
+- 한국은행: [3월 16일 기준금리 인하](https://www.bok.or.kr/eng/bbs/E0000634/view.do?nttId=10057026&menuNo=400069), [5월 28일 기준금리 인하](https://www.bok.or.kr/eng/bbs/B0000308/view.do?nttId=10058439&menuNo=400380)
+- 서울 외환시장의 원/달러 종가: [한국은행 경제통계시스템](https://ecos.bok.or.kr/) (통계표 3.1.1.3, 원/달러 종가 15:30)
+- 금융위원회: [3월 13일 공매도 금지](https://www.fsc.go.kr/no010101/74200)
+- 한국 시장 기사: [뉴시스 3월 16일 기준금리](https://www.newsis.com/view/NISX20200316_0000957725), [뉴시스 3월 19일 거래 중단](https://mobile.newsis.com/view/NISX20200319_0000962201), [머니투데이 3월 19일 통화스와프](https://www.mt.co.kr/economy/2020/03/19/2020031922462010005), [매일신문 3월 20일 원/달러](https://www.imaeil.com/page/view/2020032022025247391), [뉴시스 3월 23일](https://www.newsis.com/view/NISX20200323_0000965871), [YTN 3월 23일](https://www.ytn.co.kr/_ln/0102_202003232155210131)
+- 변동성 지수 설명: [시카고옵션거래소](https://www.cboe.com/tradable_products/vix/)
+- FRED 금리와 연준: [10년물 국채](https://fred.stlouisfed.org/series/DGS10), [목표 범위 위쪽](https://fred.stlouisfed.org/series/DFEDTARU), [목표 범위 아래쪽](https://fred.stlouisfed.org/series/DFEDTARL), [연준 총자산](https://fred.stlouisfed.org/series/WALCL)
+- FRED 경기와 물가: [신규 실업수당 청구](https://fred.stlouisfed.org/series/ICSA), [실업률](https://fred.stlouisfed.org/series/UNRATE), [일자리](https://fred.stlouisfed.org/series/PAYEMS), [실질 국내총생산](https://fred.stlouisfed.org/series/GDPC1), [성장률(연율)](https://fred.stlouisfed.org/series/A191RL1Q225SBEA), [소비자물가](https://fred.stlouisfed.org/series/CPIAUCSL)
+- FRED 환율과 원유: [원/달러](https://fred.stlouisfed.org/series/DEXKOUS), [서부텍사스유 현물](https://fred.stlouisfed.org/series/DCOILWTICO)
+- 지수 시세: Yahoo Finance 일별 종가 [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/), [나스닥](https://finance.yahoo.com/quote/%5EIXIC/history/), [다우](https://finance.yahoo.com/quote/%5EDJI/history/), [코스피](https://finance.yahoo.com/quote/%5EKS11/history/), [VIX](https://finance.yahoo.com/quote/%5EVIX/history/), [달러지수](https://finance.yahoo.com/quote/DX-Y.NYB/history/), [금 선물](https://finance.yahoo.com/quote/GC%3DF/history/)
+- 1929년의 고점과 거래일: [Yardeni Research: S&P 500 약세장 표](https://archive.yardeni.com/pub/sp500corrbeartables.pdf) (1929년 9월 7일 31.92), [MeasuringWorth: Daily Closing Value of the Dow Jones Average](https://www.measuringworth.com/datasets/DJA/) (토요일이 들어 있다)
+- 펀드 시세: Yahoo Finance 일별 값 [SPY](https://finance.yahoo.com/quote/SPY/history/), [TLT](https://finance.yahoo.com/quote/TLT/history/), [LQD](https://finance.yahoo.com/quote/LQD/history/), [HYG](https://finance.yahoo.com/quote/HYG/history/)
+- 업종별 펀드: [XLK](https://finance.yahoo.com/quote/XLK/history/), [XLV](https://finance.yahoo.com/quote/XLV/history/), [XLY](https://finance.yahoo.com/quote/XLY/history/), [XLC](https://finance.yahoo.com/quote/XLC/history/), [XLP](https://finance.yahoo.com/quote/XLP/history/), [XLB](https://finance.yahoo.com/quote/XLB/history/), [XLI](https://finance.yahoo.com/quote/XLI/history/), [XLF](https://finance.yahoo.com/quote/XLF/history/), [XLRE](https://finance.yahoo.com/quote/XLRE/history/), [XLU](https://finance.yahoo.com/quote/XLU/history/), [XLE](https://finance.yahoo.com/quote/XLE/history/)

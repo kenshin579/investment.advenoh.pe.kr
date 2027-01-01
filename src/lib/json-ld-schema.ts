@@ -121,7 +121,7 @@ class JSONLDSchemaGenerator {
         name: this.organizationName,
         logo: {
           '@type': 'ImageObject',
-          url: `${this.baseUrl}/logo.png`,
+          url: `${this.baseUrl}/apple-icon.png`,
         },
       },
       datePublished,
@@ -154,7 +154,7 @@ class JSONLDSchemaGenerator {
         name: "Frank's Investment Blog",
         logo: {
           '@type': 'ImageObject',
-          url: `${this.baseUrl}/logo.png`,
+          url: `${this.baseUrl}/apple-icon.png`,
         },
       },
     };
@@ -170,7 +170,7 @@ class JSONLDSchemaGenerator {
       url: this.baseUrl,
       logo: {
         '@type': 'ImageObject',
-        url: `${this.baseUrl}/logo.png`,
+        url: `${this.baseUrl}/apple-icon.png`,
       },
       sameAs: [
         'https://github.com/advenoh',

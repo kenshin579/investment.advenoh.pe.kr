@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1973년 오일쇼크</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b151d);--ink:light-dark(#0f1f2b,#e9f3f9);--soft:light-dark(#4c5f6c,#a3b7c4);
+--pale:light-dark(#e9eef2,#141d25);--line:light-dark(#cfdde5,#294050);
+--up:light-dark(#d2331b,#ff8468);--down:light-dark(#1b5fc9,#74aefc);--c1:light-dark(#6a4ce2,#9887ef);--c2:light-dark(#b86e00,#d28e05);--c3:light-dark(#008a6e,#00a888);--c4:light-dark(#8e0b62,#c229a8);--sun:light-dark(#ffc21a,#e0a91b);
+--head:var(--font-sans,var(--body));--body:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.72 var(--font-sans,var(--body));word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.band{padding-block:clamp(38px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin-inline:auto}
+.pale{background:var(--pale);--ground:var(--pale)}
+/* 블로그 안에서는 블로그의 색과 각진 모서리를 쓴다. --blog-* 는 빌드가 넣은 스크립트가 넘긴다 */
+html[data-framed]{background:none;--bg:var(--blog-background);--ink:var(--blog-foreground);--soft:var(--blog-muted-foreground);--line:var(--blog-border);--pale:var(--blog-muted);--up:var(--blog-up);--down:var(--blog-down)}
+[data-framed] body{background:none}
+[data-framed] .band{padding-inline:0;padding-block:clamp(28px,4vw,46px)}
+[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px)}
+[data-framed] :is(.ctl,.chips button,.nav button,.road>div){border-radius:0}
+h2{font-family:var(--head);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(25px,3.3vw,36px);line-height:1.32;margin:0 0 14px}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:42em}
+.s{font-size:14px;line-height:1.6;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--down);outline-offset:3px}
+figure{margin:26px 0 0}figcaption{font-size:14px;line-height:1.6;color:var(--soft);margin-top:8px;max-width:54em}
+
+/* 움직여 보는 그림: 그림은 .lab 안의 svg.hero, 조작은 .ctl */
+.lab{margin-top:20px}
+.hero{display:block;width:100%;overflow:visible}
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px clamp(20px,4vw,48px);margin-top:20px;padding:18px clamp(14px,2.5vw,26px);background:var(--bg);border-radius:10px;align-items:start}
+.ctl .s{color:var(--soft);margin:0}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--up)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.nav button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:6px;background:none;font-size:15px;line-height:1.35;text-align:start}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(16px,3vw,40px);margin:26px 0 0}
+.figs div{border-top:3px solid var(--ink);padding-top:12px}
+.figs b{display:block;font:700 clamp(27px,3.8vw,42px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;margin-bottom:6px}
+.figs span{font-size:15px;line-height:1.55;display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,64px);margin-top:26px}
+
+/* 오르내린 막대 */
+.div{margin-top:22px}
+.div .r{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:2px 18px;padding:9px 0;border-top:1px solid var(--line);align-items:center;line-height:1.4}
+.div small{display:block;font-size:14px;color:var(--soft)}
+.ax{position:relative;height:26px}
+.ax i{position:absolute;top:2px;height:22px}
+.ax b{position:absolute;top:0;line-height:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax::before{content:"";position:absolute;top:-9px;bottom:-9px;left:var(--z);width:1.5px;background:var(--ink)}
+.u{color:var(--up)}.d{color:var(--down)}
+.grp{font-weight:700;margin:22px 0 6px}
+
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.chart text{font-size:13px;fill:var(--ink);font-family:inherit;paint-order:stroke;stroke:var(--ground,var(--bg));stroke-width:4px;stroke-linejoin:round}
+.chart .a{fill:var(--soft)}
+.read{min-height:24px;font-size:14px;margin:6px 0 0;font-variant-numeric:tabular-nums;max-width:none}
+
+.chart .t{stroke:none}
+.nav,.pick{font-variant-numeric:tabular-nums}
+
+/* 장면 넘기기 */
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;padding-block:10px;border-block:1.5px solid var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav p{margin:0;text-align:center;font-weight:700;line-height:1.4;max-width:none}
+.nav small{display:block;font-weight:400;font-size:14px}
+#panel{padding-top:18px}
+#panel dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin:14px 0 0}
+#panel dt{font-size:14px;color:var(--soft)}#panel dd{margin:0;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3}
+#jump{margin-top:14px}#jump button{font-size:14px;padding:6px 10px;border-width:1px;border-color:var(--soft)}
+
+/* 두 갈래 길 */
+.road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(18px,3vw,36px);margin-top:22px}
+.road>div{background:var(--bg);border-radius:10px;padding:18px clamp(14px,2vw,22px)}
+.road ol{list-style:none;margin:12px 0 0;padding:0}
+.road li{position:relative;padding:0 0 18px 28px;line-height:1.55}
+.road li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.road li:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;bottom:-4px;width:2px;background:var(--c)}
+.road li:last-child{font-weight:700;padding-bottom:0}
+
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:16px}
+thead th{border-bottom:2px solid var(--ink)}
+.cmp th:first-child{width:12em}.cmp td{font-variant-numeric:tabular-nums}
+.line{list-style:none;margin:22px 0 0;padding:0}
+.line li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px solid var(--line)}
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px);margin-top:20px}
+.take div{border-top:3px solid var(--ink);padding-top:14px}.take p{margin-bottom:0}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:13px 36px 13px 0;font-weight:600;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:26px}
+ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:7px;font-size:16px;line-height:1.65;max-width:46em}
+
+@media(max-width:760px){
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctl,.cols,.take,.road{grid-template-columns:minmax(0,1fr)}
+.div .r,.line li{grid-template-columns:minmax(0,1fr)}.ax{margin-inline:36px}.ax::before{top:-1px}
+.nav{gap:8px}.nav button{padding-inline:10px}
+#panel dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp th:first-child{width:7em}.cmp th,.cmp td{font-size:15px;padding-right:10px}
+}
+#assets .ax{margin-right:14px}
+@media(max-width:760px){#assets .ax{margin-right:46px}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+<p>1973년과 1974년 미국의 물가는 1년에 평균 10.5%씩 올랐다. 돈이 불어도 물가가 더 빨리 오르면 살 수 있는 것은 줄어든다. 1972년 말에 100씩 넣은 네 가지가 2년 뒤 얼마가 됐는지, 물가를 바꿔 가며 보자.</p>
+<div class="lab">
+<svg id="real" class="hero" role="img" aria-label="10년물 국채, 3개월 국채, S&P 500, 금에 100씩 넣은 2년 뒤의 값. 점선은 손에 쥔 돈, 색칠한 막대는 물가를 뺀 값이다."></svg>
+<div class="ctl">
+<div>
+<label for="inf"><span>물가가 1년에 오른 폭</span><output id="infv" for="inf"></output></label>
+<input id="inf" type="range" min="0" max="15" step="0.1" value="10.5">
+<div class="chips" id="eras"></div>
+</div>
+<p class="s">점선은 손에 쥔 돈, 색칠한 막대는 1972년 말의 물가로 친 값이다. 손에 쥔 돈은 1973~74년의 실제 수익률(배당과 이자 포함)로 계산했다. 물가가 달랐다면 수익률도 달랐겠지만 그것은 셈하지 않은 단순한 그림이다. 물가가 1년에 2.8%를 넘게 오르면 10년물 국채가, 7.4%를 넘게 오르면 3개월 국채가 본전을 밑돈다.</p>
+</div>
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2 id="terms">먼저 알아 둘 용어</h2>
+<ul class="line">
+<li><b>금수 조치</b><span>어떤 나라에 물건을 팔지 못하게 막는 것이다. 1973년 가을 아랍 산유국들은 미국과 네덜란드 등에 석유를 보내지 않았다.</span></li>
+<li><b>공시 가격</b><span>산유국에 낼 세금과 이용료를 계산하는 기준 값이다. 실제로 사고판 값은 대개 이보다 낮았다. 이 글의 유가는 따로 적지 않으면 사우디아라비아 기름(아라비안 라이트)의 공시 가격이다.</span></li>
+<li><b>스태그플레이션</b><span>경기는 나빠지는데 물가는 오르는 상태다.</span></li>
+<li><b>정책금리</b><span>미국 은행들이 서로 하루 동안 돈을 빌려줄 때의 금리(연방기금금리)다. 중앙은행인 연방준비제도(연준)의 정책에 따라 움직인다. 이 글에서는 달마다 낸 평균을 쓴다.</span></li>
+<li><b>근원 물가</b><span>소비자물가에서 식품과 에너지를 뺀 것이다.</span></li>
+<li><b>주가수익비율</b><span>주가를 한 주당 이익으로 나눈 것이다. 회사가 1년에 버는 1달러에 시장이 몇 달러를 매기는지를 보여 준다.</span></li>
+</ul>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="summary">숫자로 요약</h2>
+<div class="figs">
+<div><b>−48.2%</b><span>S&amp;P 500이 1973년 1월 11일(120.24)에서 1974년 10월 3일(62.28)까지 내린 폭. 일별 종가로 쟀다.</span></div>
+<div><b>3.9배</b><span>유가가 오른 폭. 공시 가격이 1973년 10월 초 3.01달러에서 1974년 1월 1일 11.65달러가 됐다.</span></div>
+<div><b>12.3%</b><span>1974년 12월 미국 소비자물가의 1년 상승률. 1947년 9월 뒤 27년 만에 가장 높았다.</span></div>
+<div><b>9.0%</b><span>1975년 5월 미국의 실업률. 1973년 10월에는 4.6%였다.</span></div>
+</div>
+<p class="grp" style="margin-top:34px">1973년과 1974년, 두 해 동안의 수익률</p>
+<div id="assets" style="margin-top:0"></div>
+<p class="s" style="margin-top:12px">다모다란 교수의 연 수익률을 이어 계산했다. 소비자물가는 1972년 12월부터 1974년 12월까지다. 물가보다 많이 오른 것은 이 가운데 금뿐이다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="before">물가는 금수 조치보다 먼저 오르고 있었다</h2>
+<p>금수 조치가 나오기 한 달 전인 1973년 9월, 소비자물가는 이미 1년 전보다 7.4% 올라 있었다. 1월에는 3.6%였다. 식료품은 1973년 한 해에 20.3% 올랐다. 연준 의장이던 아서 번스는 이듬해 11월 의회에서, 1973년 중반에 벌써 공산품의 도매가격이 1년에 10% 넘는 속도로 오르고 공장은 거의 쉴 틈 없이 돌고 있었다고 말했다. 1973년 6월 8일 뉴욕타임스는 정부 조사를 인용해, 기름이 없어 문을 닫은 주유소가 천 곳이 넘는다고 전했다.</p>
+<figure>
+<svg class="chart" id="infl" role="img" aria-label="소비자물가와 근원 물가의 1년 상승률. 소비자물가는 금수 조치 전인 1973년 9월에 이미 7.4%였고 1974년 12월 12.3%까지 오른다."></svg>
+<p class="read" id="inflr"></p>
+<figcaption>1년 전과 견준 상승률(%). 옅게 칠한 곳은 미국에 대한 금수 조치가 있던 1973년 10월부터 1974년 3월까지다.</figcaption>
+</figure>
+<div class="cols">
+<div><h3>달러의 값이 두 번 깎였다</h3><p>1971년 8월 <a href="/history/1971-nixon-shock/">닉슨 대통령은 달러를 금으로 바꿔 주는 일을 멈췄다</a>. 미국은 금 1온스의 공식 값을 35달러에서 그해 12월 38달러로, 1973년 2월 12일에는 42달러로 올렸다. 그만큼 달러의 값을 내린 것이다. 석유는 달러로 값을 매겼으므로 산유국이 받는 돈의 값도 줄었다.</p></div>
+<div><h3>눌러 둔 값이 풀리고 있었다</h3><p>미국 정부는 1971년 8월 15일부터 임금과 물건값을 통제했다. 1973년 여름에 물건값을 한 번 더 동결했다가, 그 뒤 조금씩 풀어 1974년 4월 30일에 끝냈다. 근원 물가의 상승률은 1973년 1월부터 8월까지 3% 안팎이었고, 통제를 풀기 시작한 뒤 빨라져 1975년 2월에 11.9%가 됐다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="oil">유가는 두 번에 나눠 네 배 가까이 올랐다</h2>
+<p>1973년 10월 6일 이집트와 시리아가 이스라엘을 공격하면서 전쟁이 시작됐다. 14일부터는 무기를 실은 미국 수송기가 이스라엘에 내렸다. 흔히 금수 조치가 유가를 네 배로 올렸다고 말하지만, 값을 올린 결정과 석유를 줄인 결정은 따로 나왔다.</p>
+<figure>
+<svg class="chart" id="post" role="img" aria-label="아라비안 라이트의 공시 가격. 1971년 6월 2.29달러, 1973년 2월 2.90달러, 10월 8일 3.01달러, 10월 16일 5.12달러, 1974년 1월 1일 11.65달러."></svg>
+<figcaption>아라비안 라이트의 공시 가격, 1배럴에 달러. 자료에서 날짜와 값을 확인한 다섯 때만 그렸다.</figcaption>
+</figure>
+<ol class="line">
+<li><b>1973년 10월 16일</b><span>석유수출국기구(OPEC)에 든 페르시아만 여섯 나라가 공시 가격을 3.01달러에서 5.12달러로 70% 올렸다. 아랍 나라가 아닌 이란도 함께했다. 값을 다시 정하는 협상은 전쟁이 난 이틀 뒤인 8일에 시작했는데, 석유 회사들이 시간을 끌자 산유국들끼리 정했다.</span></li>
+<li><b>10월 17일</b><span>아랍석유수출국기구(OAPEC)가 생산을 바로 5% 줄이고 달마다 5%씩 더 줄이겠다고 했다. 이어 나라마다 미국으로 가는 석유를 막았다. 해밀턴의 계산으로 11월 아랍 산유국의 생산은 9월보다 하루 440만 배럴 줄었다. 세계 생산의 7.5%다.</span></li>
+<li><b>12월 23일</b><span>페르시아만 산유국들이 테헤란에 모여 값을 다시 두 배 넘게 올렸다. 1974년 1월 1일부터 11.65달러였다. 미국 국무부의 기록을 보면 사우디아라비아는 사흘 뒤 미국 쪽에, 자기들은 강하게 반대했지만 이란 국왕이 이끄는 나머지 회원국이 모두 10~14달러를 원했다고 말했다.</span></li>
+<li><b>1974년 3월 18일</b><span>미국에 대한 금수 조치가 풀렸다. 오른 유가는 그대로 남았다.</span></li>
+</ol>
+<p style="margin-top:20px">미국 안에서 오른 폭은 이보다 작았다. 정부는 오래된 유전에서 나는 미국산 원유의 값에 상한을 두고 있었다. 미국 정유사가 국산과 수입 원유를 섞어 사들이는 값은 두 배가 됐고, 자동차 기름의 소비자가격은 1973년 9월부터 1974년 5월까지 40.5% 올랐다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="scenes">고점에서 반등까지 열 장면</h2>
+<p>전쟁이 나고 금수 조치가 나온 1973년 10월 중순에 주가는 고점보다 8%쯤 낮았을 뿐이다. 그 뒤가 길었다.</p>
+<figure style="margin-top:14px"><svg class="chart" id="sp" role="img" aria-label="1973년 1월부터 1975년 7월까지 S&P 500 일별 종가와 열 장면의 위치"></svg></figure>
+<div class="nav"><button type="button" id="prev">← 이전</button><p id="where" aria-live="polite"></p><button type="button" id="next">다음 →</button></div>
+<div id="panel"></div>
+<div class="chips" id="jump" role="group" aria-label="장면 바로 가기"></div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="stag">물가와 실업률이 함께 올랐다</h2>
+<p>전미경제연구소(NBER)는 1973년 11월부터 1975년 3월까지 16개월을 침체로 본다. 미국의 실질 국내총생산은 1973년 4분기에서 1975년 1분기까지 3.1% 줄었다. 경기가 꺾인 뒤에도 물가 상승률은 1년 넘게 더 높아졌다.</p>
+<figure>
+<svg class="chart" id="trio" role="img" aria-label="소비자물가의 1년 상승률, 정책금리, 실업률. 1974년에 물가와 실업률이 함께 오르고, 정책금리는 1974년 7월 12.92%까지 올랐다가 1975년 5%대로 내려간다."></svg>
+<p class="read" id="trior"></p>
+<figcaption>달마다의 값(%). 옅게 칠한 곳은 침체 기간이다.</figcaption>
+</figure>
+<div class="cols">
+<div><h3>금리는 세 번 방향을 바꿨다</h3><p>정책금리는 1973년 1월 5.94%에서 9월 10.78%까지 올랐다. 금수 조치 뒤에는 1974년 2월 8.97%로 내렸다가 7월 12.92%까지 다시 올랐고, 1975년 5월에는 5.22%였다. 1975년의 대통령 경제보고서는 금수 조치의 영향이 불확실해서 1973년 말과 1974년 초에는 통화정책이 잠시 원래 목표에서 벗어나게 두었다고 적었다.</p></div>
+<div><h3>금리로 둘을 한꺼번에 막기는 어렵다</h3><p>버냉키는 연준 이사이던 2004년 강연에서 이렇게 설명했다. 유가가 오를 때 금리를 내리면 물가를 더 밀어 올릴 수 있고, 물가를 잡을 만큼 올리면 경기가 더 나빠질 수 있다. 번스는 1979년에 연준이 1974년 같은 때 브레이크를 세게 밟기는 했지만 물가 상승을 끝낼 만큼 오래 버티지는 않았다고 돌아봤다. 1974년 9월부터 1976년 10월까지 정책금리는 줄곧 물가 상승률보다 낮았다.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="cause">석유가 물가를 얼마나 올렸나</h2>
+<p>경제학자 블라인더와 러드는 1973~74년에 물가 상승률이 4%쯤에서 10%쯤으로 높아진 까닭을 나눠 계산했다. 이 계산에서는 식료품의 몫이 에너지보다 크고, 가격 통제가 풀린 몫도 에너지 못지않다.</p>
+<div id="blame"></div>
+<p class="s" style="margin-top:12px">물가 상승률을 몇 %p 끌어올렸는지를 저자들이 두 가지 물가지수를 대략 평균 내어 어림한 값이다. 합이 7.5%p로 실제로 오른 6%p보다 크다. 저자들은 수요를 따로 셈하지 않아도 물가가 오른 것이 설명되고도 남는다고 적었다.</p>
+<div class="road" style="margin-top:26px">
+<div style="--c:var(--c2)"><h3>공급이 막혀서 올랐다 (블라인더, 러드)</h3><ol><li>유가와 식료품값이 뛰고 가격 통제가 풀린 일이 겹쳤다</li><li>유가는 전쟁이 나자 바로 올랐고, 그 뒤 생산은 늘지 않고 줄었다. 수요보다 공급의 문제로 보인다</li><li>1973~75년 침체에서 실업률이 오른 폭의 60%쯤도 이런 충격에서 나왔다</li><li>통화정책과 수요는 조연이었다</li></ol></div>
+<div style="--c:var(--c1)"><h3>돈이 먼저 풀렸다 (바스키, 킬리언)</h3><ol><li>달러를 금에 묶어 둔 브레턴우즈 체제가 무너지면서 통화정책이 느슨해졌다</li><li>고철, 목재 같은 원자재의 값이 유가보다 먼저, 1972년부터 올랐다</li><li>유가는 계약에 묶여 뒤처져 있었고, 10월의 인상은 늘어난 수요를 따라잡은 것이다</li><li>유가는 흔히 생각하는 만큼 핵심 원인은 아니었다</li></ol></div>
+</div>
+<p class="s" style="margin-top:14px">왼쪽은 2013년에 책으로 나온 논문, 오른쪽은 2001년 학회에서 발표한 논문을 줄인 것이다. 두 쪽 모두 유가 인상이 소비자물가를 한때 끌어올렸다는 데는 뜻이 같다. 다투는 것은 그 몫의 크기와 무엇이 먼저였느냐다. 유가의 역사를 정리한 해밀턴은 경제 여건을 함께 봐야 하지만 감산의 때와 크기와 성격은 지정학 사건과 밀접했다고 결론 냈다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="profit">이익은 늘었는데 주가는 40% 넘게 내렸다</h2>
+<p>1973년 1월부터 1974년 10월까지 S&amp;P 500 회사들의 한 주당 이익은 38% 늘었다. 물가를 빼도 15% 늘었다. 같은 동안 주가는 월평균으로 41% 내렸다. 시장이 이익 1달러에 매긴 값이 18.1달러에서 7.7달러로 줄어든 셈이다.</p>
+<figure>
+<svg class="chart" id="pe" role="img" aria-label="1973년 1월을 100으로 놓은 S&P 500의 이익과 주가. 1974년 10월에 이익은 138, 주가는 59다."></svg>
+<p class="read" id="per"></p>
+<figcaption>1973년 1월 = 100. 실러 교수의 월별 자료다. 이익은 지난 1년 치를 더한 것으로, 분기마다 나온 값 사이를 고르게 이어 달마다의 값으로 만든 것이다.</figcaption>
+</figure>
+<p style="margin-top:20px">1975년의 대통령 경제보고서는 주가를 믿을 만하게 설명하는 이론은 없다고 전제하고, 1974년의 하락에는 아마 두 가지가 얽혀 있을 것이라고 적었다. 하나는 높은 금리다. 다른 하나는 이익의 질이다. 물가가 오를 때는 싸게 사 둔 재고를 비싸게 파는 것만으로도 장부의 이익이 부푼다. 그런 몫을 빼면 기업의 이익은 한동안 좋지 않았다는 것이다.</p>
+<p>물가가 오를 때 왜 주가가 싸지는지를 두고 캠벨과 부올테나호는 2004년 논문에서 세 가지 설명을 견줬다.</p>
+<ol class="line">
+<li><b>이익이 상한다</b><span>물가 상승이나 그에 맞선 통화정책이 경제와 기업의 이익을 해친다.</span></li>
+<li><b>겁이 많아진다</b><span>물가가 오르면 투자자가 위험을 더 꺼려 주식에 더 높은 수익률을 바란다.</span></li>
+<li><b>셈을 틀린다</b><span>물가를 따라 오른 금리로 주식의 값을 매기면서, 앞으로 받을 배당도 물가만큼 더 늘 수 있다는 것은 놓친다. 모딜리아니와 콘이 1979년에 내놓은 주장이고, 두 저자의 분석 결과는 이쪽과 맞았다.</span></li>
+</ol>
+<h3 style="margin-top:28px">비싸던 성장주 50개</h3>
+<p>제록스, 폴라로이드, 코카콜라처럼 기관투자자가 몰린 성장주 50개를 ‘니프티 피프티’라고 불렀다. 시걸 교수의 계산으로 1972년에 이 주식들의 주가수익비율은 평균 41.9배, S&amp;P 500은 18.9배였다. 1973~74년의 하락은 이 주식들 대부분의 값을 크게 깎았다. 그래도 1972년 12월 고점에 50개를 똑같이 나눠 사서 달마다 비중을 다시 맞추며 1998년 8월까지 가졌다면 수익률은 1년에 12.5%였다. 시걸은 이것이 S&amp;P 500에 거의 맞먹는다고 적었다. 50개 가운데 가장 비쌌던 25개의 그 뒤 수익률은 덜 비쌌던 25개의 절반쯤이었다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="gold">금은 물가를 이겼지만 미국인은 자유롭게 살 수 없었다</h2>
+<p>금 1온스의 값은 1972년 말 64.90달러에서 1974년 말 186.50달러로 2.9배가 됐다. 줄곧 오른 것은 아니다. 1973년 6월 말부터 10월 말까지는 20.5% 내렸다.</p>
+<figure>
+<svg class="chart" id="au" role="img" aria-label="월말 금값. 1971년 40달러 안팎에서 1974년 12월 186.50달러까지 오른 뒤 1976년 8월 104달러로 내린다."></svg>
+<p class="read" id="aur"></p>
+<figcaption>런던 금 시장의 월말 값, 1온스에 달러. 옅게 칠한 곳은 미국 사람이 금을 사고팔고 가지는 것을 막는 규정이 남아 있던 때다.</figcaption>
+</figure>
+<div class="cols">
+<div><h3>막던 규정은 꼭대기에서 풀렸다</h3><p>1930년대부터 있던 금 거래 규정은 1974년 8월 14일에 서명한 법으로 그해 12월 31일에 없어졌다. 월말 값으로는 바로 그달이 그때까지 가장 높았다. 금값은 1976년 8월 말 104달러까지 44.2% 내렸다.</p></div>
+<div><h3>국채는 이자를 더해야 본전을 넘었다</h3><p>10년물 국채의 금리는 1973년 1월 11일 6.43%에서 1974년 10월 3일 8.04%로 올랐다. 금리가 오르면 이미 나온 채권의 값은 내린다. 이자를 더한 두 해의 수익률은 5.7%였고, 물가를 빼면 −13.4%였다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="korea">한국은 1974년에 물가가 24% 올랐다</h2>
+<p>한국 정부는 1973년 12월 4일 석유류 값을 30% 올리고 전기와 사료, 비료, 설탕 값도 함께 올렸다. 8기통 이상인 고급 승용차와 공휴일의 승용차 운행을 막았고, 1974년 1월 14일에는 대통령 긴급조치 제3호로 사치성 소비를 억제하고 자원을 아끼는 조치를 냈다.</p>
+<table class="cmp">
+<thead><tr><th>소비자물가 상승률</th><th>미국</th><th>일본</th><th>한국</th></tr></thead>
+<tbody>
+<tr><th>1972년</th><td>3.3%</td><td>4.8%</td><td>11.7%</td></tr>
+<tr><th>1973년</th><td>6.2%</td><td>11.6%</td><td>3.2%</td></tr>
+<tr><th>1974년</th><td>11.1%</td><td>23.2%</td><td>24.3%</td></tr>
+<tr><th>1975년</th><td>9.1%</td><td>11.7%</td><td>25.2%</td></tr>
+<tr><th>1976년</th><td>5.7%</td><td>9.4%</td><td>15.3%</td></tr>
+</tbody></table>
+<p class="s" style="margin-top:12px">세계은행의 연평균 자료다. 12월끼리 견준 위의 숫자(미국 1974년 12.3%)와는 재는 방법이 다르다.</p>
+<p style="margin-top:18px">콜린스와 박원암이 1989년에 정리한 기록으로는 한국의 성장률이 1973년 14.1%에서 1974년 8.5%로 낮아졌다. 경상수지 적자는 국민총생산의 2.3%에서 10.8%로 커졌다. 그해 늘어난 수입액에서 석유가 차지한 몫은 26%였고, 기계 같은 자본재도 26%였다. 두 사람은 한국이 경제를 움츠리는 대신 빚을 내어 중화학공업 투자를 이어 갔다고 적었다. 1974년 12월에는 환율이 1달러에 400원에서 484원이 됐다.</p>
+<p>일본의 닛케이 평균주가는 1973년 1월 24일 5,359.74에서 1974년 10월 9일 3,355.13까지 37.4% 내렸다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="recover">본전까지 7년 반, 물가까지 셈하면 12년</h2>
+<p>S&amp;P 500의 값이 1973년 1월로 돌아온 것은 1980년 7월이다. 배당을 받아 다시 샀다고 계산하면 1976년 7월에 본전이다. 그런데 그 사이 오른 물가까지 셈하면 1985년 1월이 되어야 한다. <a href="/history/1929-great-depression/">대공황</a> 때는 물가가 내려서 물가까지 셈하면 본전이 더 빨랐는데, 이때는 반대였다.</p>
+<div class="chips" id="recpick" role="group" aria-label="재는 방법" style="margin-top:18px"></div>
+<figure style="margin-top:10px">
+<svg class="chart" id="rec" role="img" aria-label="1973년 1월을 100으로 놓은 세 가지 본전 그래프. 배당을 더하면 1976년, 값만 재면 1980년, 배당과 물가를 모두 셈하면 1985년에 100을 넘는다."></svg>
+<p class="read" id="recr"></p>
+<figcaption>1973년 1월 = 100. 실러 교수의 월평균 자료로 계산했고 세금과 수수료는 뺐다. 배당까지 더한 선은 1976년 7월에 본전을 넘은 뒤 다시 밑돌기도 했고, 100을 밑돈 마지막 달은 1978년 4월이다. 값만 잰 선도 1980년 7월 뒤에 다시 밑돌았고, 마지막 달은 1982년 8월이다.</figcaption>
+</figure>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="invest">투자자의 눈으로 다시 보면</h2>
+<p>위에 적은 기록에서 나온 것만 모았다. 한 번의 사건이라 법칙으로 쓸 수는 없다.</p>
+<div class="take">
+<div><h3>금수가 풀린 뒤에 더 많이 내렸다</h3><p>고점에서 금수 조치가 풀린 1974년 3월 18일까지 18.5% 내렸고, 그날부터 10월 3일까지 36.5%를 더 내렸다. 사건의 이름이 된 일이 끝난 것과 주가의 바닥은 여섯 달 반 떨어져 있었다.</p></div>
+<div><h3>이자를 받아도 물가에 졌다</h3><p>3개월 국채는 두 해에 15.4%를 벌었지만 물가는 22.1% 올랐다. 10년물 국채와 회사채, 주식은 물가와 더 멀었다.</p></div>
+<div><h3>이익이 늘어도 주가는 내릴 수 있었다</h3><p>한 주당 이익이 38% 느는 동안 이익 1달러에 매긴 값은 18.1달러에서 7.7달러로 줄었다.</p></div>
+<div><h3>주가는 실업률보다 먼저 돌아섰다</h3><p>주가가 가장 낮았던 1974년 10월의 실업률은 6.0%였다. 실업률이 9.0%로 가장 높았던 것은 일곱 달 뒤인 1975년 5월이다.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in cols" style="margin-top:0">
+<div>
+<h2 id="confuse">헷갈리기 쉬운 점</h2>
+<details><summary>금수 조치가 유가를 네 배로 올렸나?</summary><p>3.01달러에서 5.12달러가 된 첫 인상은 감산을 정하기 하루 전에 나왔고, 이란처럼 금수에 들지 않은 나라도 함께 정했다. 5.12달러에서 11.65달러가 된 두 번째 인상이 금수 기간에 나왔다.</p></details>
+<details><summary>오일쇼크 때문에 물가가 오르기 시작했나?</summary><p>아니다. 1973년 9월에 이미 7.4%였다. 유가는 오르던 물가를 더 밀어 올렸다. 얼마나 밀어 올렸는지는 연구자마다 다르다.</p></details>
+<details><summary>얼마나 내렸나? 41%와 48%가 다 나오는데</summary><p>S&amp;P 500을 달마다 평균 내면 1973년 1월에서 1974년 10월까지 −41.4%, 일별 종가로는 −48.2%다. 나스닥은 같은 두 날짜 사이에 136.84에서 54.87로 59.9% 내렸다.</p></details>
+<details><summary>제2차 오일쇼크는?</summary><p>1978~79년 이란 혁명 무렵에 시작된 일이다. 유가는 1979년 4월부터 이듬해 4월까지 두 배 넘게 올랐고, 1979년 8월에 연준 의장이 된 폴 볼커가 물가를 잡으려고 금리를 크게 올렸다. <a href="/history/1980-volcker-shock/">볼커 쇼크</a>에서 다룬다.</p></details>
+</div>
+<div>
+<h2 id="check">읽고 나서 떠올려 보기</h2>
+<details><summary>두 해 동안 15.4%를 번 3개월 국채가 왜 손해였나?</summary><p>같은 동안 물가가 22.1% 올랐다. 물가를 빼면 살 수 있는 것이 5.5% 줄었다.</p></details>
+<details><summary>1973년 10월 16일과 17일에는 각각 무엇이 정해졌나?</summary><p>16일에는 페르시아만의 여섯 산유국이 공시 가격을 70% 올렸다. 17일에는 아랍 산유국들이 생산을 달마다 5%씩 줄이기로 했다.</p></details>
+<details><summary>블라인더와 러드가 꼽은 세 가지 충격은?</summary><p>에너지값, 식료품값, 그리고 가격 통제가 풀린 것이다.</p></details>
+<details><summary>바스키와 킬리언은 왜 돈이 먼저라고 봤나?</summary><p>유가가 뛰기 전인 1972년부터 여러 원자재의 값이 한꺼번에 올랐기 때문이다. 어느 한 물건의 공급이 막힌 것으로는 설명하기 어렵다고 봤다.</p></details>
+<details><summary>배당을 더하면 본전이 1976년인데 왜 1985년이라고도 하나?</summary><p>1985년은 그동안 오른 물가까지 셈한 것이다. 물가가 오르면 같은 돈으로 살 수 있는 것이 줄어든다.</p></details>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2 id="differ">자료마다 다른 것과 확인하지 못한 것</h2>
+<ul class="notes">
+<li><b>금수 조치의 날짜.</b> 연준의 역사 자료는 1973년 10월 19일이라고 적었다. 미국 국무부의 기록은 17일에 감산을 정했고 그 무렵 리비아, 아부다비, 쿠웨이트, 사우디아라비아가 금수를 발표하거나 그러겠다고 위협했다고 적었다. 나라마다 날이 달라 이 글에서는 17일의 감산과 그 뒤의 금수로 나눠 적었다.</li>
+<li><b>첫 인상의 폭.</b> 한국 국가기록원의 글은 10월 16일의 인상을 17%(3.02달러에서 3.65달러)로 적었다. 이 글은 미국 국무부 기록의 70%(3.01달러에서 5.12달러)를 썼다. 영국 의회 기록에는 10월 26일의 값이 5.18달러로 나온다. 두 번째 인상 뒤의 값도 국무부 문서에는 11.60달러, 영국 의회 기록과 연준의 역사 자료에는 11.65달러로 나온다.</li>
+<li><b>줄어든 생산.</b> 440만 배럴은 1973년 9월과 11월을 견준 값이다. 킬리언은 9월에 사우디아라비아와 쿠웨이트의 생산이 유난히 많았으므로 금수 조치의 영향이 실제보다 크게 잡힌다고 봤다.</li>
+<li><b>네 배라는 말.</b> 공시 가격으로 잰 것이다. 흔히 쓰는 서부텍사스유의 통계도 1982년 전은 공시 가격이고, 월별로 1973년 12월 4.31달러에서 1974년 1월 10.11달러가 됐다.</li>
+<li><b>물가.</b> 이 글의 상승률은 그때 발표한 방식을 이은 지수로 계산했다. 블라인더와 러드는 지금의 방식으로 다시 잰 지수를 함께 써서 1974년을 10.9%로 적었다.</li>
+<li><b>한국의 1975년 물가.</b> 세계은행은 25.2%, 국가기록원의 글은 24.7%로 적었다.</li>
+<li><b>금값.</b> 월말 값만 구했다. 달 안의 가장 높은 값과 날짜는 적지 못했다.</li>
+<li><b>한국의 주가.</b> 이 타임라인이 쓰는 한국 주가지수 자료는 1981년부터라 그때의 국내 주가는 다루지 못했다.</li>
+</ul>
+</div></footer>
+
+<script>
+/* ---------- 공통: 숫자 ---------- */
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const nf=(v,n=0)=>{const r=+(+v).toFixed(n);return (r<0?'−':'')+Math.abs(r).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})};
+const sg=(v,n=1)=>{const r=+(+v).toFixed(n);return (r>0?'+':'')+nf(r,n)};
+/* ---------- 공통: '15%였다' 가 '15%' 와 '였다' 로 갈라져 줄이 바뀌지 않게 한다 ---------- */
+const glue=t=>t.replace(/([%)”])(?=[가-힣])/g,'$1\u2060');
+(w=>{for(let n;n=w.nextNode();)if(!n.parentElement.closest('script,style,svg'))n.data=glue(n.data)})(document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT));
+/* ---------- 공통: 다시 그리기 ---------- */
+const DR=[],draw=f=>{DR.push(f);f()};let LW=0;
+new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==LW){LW=w;DR.forEach(f=>f())}}).observe(document.body);
+/* 글자 폭 어림(13px 기준) */
+const tw=(t,z=13)=>[...String(t)].reduce((a,c)=>a+(c.charCodeAt(0)>255?z*.98:z*.6),0);
+/* ---------- 공통: 선 그래프 ----------
+chart('id',{x:['1929년 9월',…],ticks:[[0,'1929'],…],series:[{v:[…],c:'ink',name:'S&P 500',n:1,u:'%',w:2.2,step:false,fill:false,dash:false,end:true}],
+ lo,hi,log:false,grid:[[값,'글자'],…],h:300,L:44,R:0,marks:[{i,s:0,t:'고점',dy:-12,dx:0,a:'middle',c:'ink'}],shade:[{a,b,t}],read:'idr',hint:'그래프를 가리키거나 누르면 그달의 값이 나온다.'})
+ 달마다 막대로 그리려면 계열에 bar:true, 진하게 할 자리는 hot:[i,…] (나머지는 옅게). 막대와 선을 함께 둘 수 있다
+ 값이 없는 달은 null. name 은 선 끝에 적는다(end:false 면 적지 않는다). 글자에 & 를 그대로 써도 된다 */
+function chart(id,o){draw(()=>paint(id,o))}
+function paint(id,o){
+ const el=$(id),W=el.clientWidth;if(!W)return null;
+ const nar=W<600,H=(nar&&o.hn)||o.h||300,L=o.L??44,named=o.series.filter(s=>s.name&&s.end!==false),R=o.R??(named.length?Math.max(...named.map(s=>tw(s.name,13.6)))+14:10);
+ const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,X=i=>L+i/(n-1)*(W-L-R),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
+ el.setAttribute('height',H);
+ const seg=s=>{const out=[];let c=[];s.v.forEach((v,i)=>{if(v==null){if(c.length)out.push(c);c=[]}else{if(s.step&&c.length)c.push([X(i),c[c.length-1][1]]);c.push([X(i),Y(v)])}});if(c.length)out.push(c);return out};
+ const P=p=>p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+ let h=(o.shade||[]).map(s=>`<rect x="${X(s.a)}" y="${T}" width="${Math.max(X(s.b)-X(s.a),1)}" height="${B-T}" fill="var(--${s.c||'soft'})" opacity=".14"/>${s.t?`<text class="a" x="${(X(s.a)+X(s.b))/2}" y="${T-8}" text-anchor="middle">${esc(s.t)}</text>`:''}`).join('');
+ h+=o.grid.map(([v,t])=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v===0&&o.lo<0?'soft':'line'})"/><text class="a" x="${L-7}" y="${Y(v)+4}" text-anchor="end">${esc(t??nf(v))}</text>`).join('');
+ /* 눈금 글자가 겹치면 하나 건너, 둘 건너 식으로 고르게 솎는다 */
+ const tk=o.ticks.map(([i,t])=>{const w=tw(t),x=X(i),a=i===0||x-w/2<0?'start':i>=n-1||x+w/2>W?'end':'middle';return {x,t,a,l:a==='start'?x:a==='end'?x-w:x-w/2,r:a==='start'?x+w:a==='end'?x:x+w/2}});
+ let sk=1;while(sk<tk.length&&tk.filter((_,k)=>k%sk===0).some((q,k,z)=>k&&q.l<z[k-1].r+7))sk++;
+ h+=tk.filter((_,k)=>k%sk===0).map(q=>`<text class="a" x="${q.x}" y="${B+21}" text-anchor="${q.a}">${esc(q.t)}</text>`).join('');
+ h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${Math.max(L,X(i)-w/2)}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
+ h+=o.series.filter(s=>!s.bar).map(s=>seg(s).map(p=>(s.fill?`<path d="M${p[0][0]} ${Y(Math.max(o.lo,0))}L${P(p)}L${p[p.length-1][0]} ${Y(Math.max(o.lo,0))}Z" fill="var(--${s.c||'ink'})" opacity=".14"/>`:'')+`<path d="M${P(p)}" fill="none" stroke="var(--${s.c||'ink'})" stroke-width="${s.w??2.2}" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 5"':''}/>`).join('')).join('');
+ const ends=named.map(s=>{let i=n-1;while(i>0&&s.v[i]==null)i--;return {s,y:Y(s.v[i])+4}}).sort((a,b)=>a.y-b.y);
+ for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<17)ends[k].y=ends[k-1].y+17;
+ const over=ends.length?ends[ends.length-1].y-(B+4):0;if(over>0)for(let k=ends.length-1,lim=B+4;k>=0;k--){ends[k].y=Math.min(ends[k].y,lim);lim=ends[k].y-17}
+ h+=ends.map(e=>`<text x="${W-R+8}" y="${e.y}" font-weight="700" style="fill:var(--${e.s.c||'ink'})">${esc(e.s.name)}</text>`).join('');
+ h+=(o.marks||[]).filter(m=>!(nar&&m.wide)).map(m=>{const v=o.series[m.s||0].v[m.i],c=m.c||o.series[m.s||0].c||'ink';return `${o.series[m.s||0].bar?'':`<circle cx="${X(m.i)}" cy="${Y(v)}" r="4.5" fill="var(--${c})" stroke="var(--ground,var(--bg))" stroke-width="2"/>`}${m.t?(()=>{const w=tw(m.t,13.6),x=X(m.i)+((nar?m.dxn:null)??m.dx??0),l=m.a==='end'?x-w:m.a==='start'?x:x-w/2;return `<text x="${Math.max(2,Math.min(W-w-2,l))}" y="${Y(v)+((nar?m.dyn:null)??m.dy??-12)}" font-weight="700">${esc(m.t)}</text>`})():''}`}).join('');
+ h+=`<line class="hv" y1="${T}" y2="${B}" stroke="var(--soft)" stroke-width="1.5" visibility="hidden"/>`;
+ el.innerHTML=h;
+ if(o.read){const hv=el.querySelector('.hv'),show=i=>{hv.setAttribute('visibility',i<0?'hidden':'visible');if(i>=0){hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i))}
+   $(o.read).textContent=i<0?(o.hint||'그래프를 가리키거나 누르면 그때의 값이 나온다.'):`${o.x[i]}: `+(o.say?o.say(i):o.series.filter(s=>s.v[i]!=null&&(s.name||s.say)).map(s=>`${s.say||s.name} ${s.sign?sg(s.v[i],s.n??1):nf(s.v[i],s.n??1)}${s.u||''}`).join(', '))};
+  hover(el,n,X,show);show(-1)}
+ return {X,Y,W,L,R,T,B,nar};
+}
+const hover=(svg,n,X,fn)=>{svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;for(let i=1;i<n;i++)if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i;fn(b)};svg.onpointerleave=()=>fn(-1)};
+/* ---------- 공통: 오르내린 막대 ----------
+bars('id',[['이름','작은 글자',값],…],{u:'%',n:1})  오른 값은 빨강, 내린 값은 파랑 */
+function bars(id,rows,{u='%',n=1}={}){
+ const v=rows.map(r=>r[2]),sp=Math.max(...v,0)-Math.min(...v,0),lo=Math.min(...v,0)<0?Math.min(...v,0)-sp*.24:0,hi=Math.max(...v,0)>0?Math.max(...v,0)+sp*.24:0,P=x=>(x-lo)/(hi-lo)*100,z=P(0);
+ $(id).classList.add('div');
+ $(id).innerHTML=rows.map(([a,b,x])=>`<div class="r"><div>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${x>0?`left:${z}%;width:${P(x)-z}%`:`left:${P(x)}%;width:${z-P(x)}%`};background:var(--${x>0?'up':'down'})"></i><b class="${x>0?'u':'d'}" style="${x>0?`left:calc(${P(x)}% + 8px)`:`right:calc(${100-P(x)}% + 8px)`}">${sg(x,n)}${u}</b></div></div>`).join('')}
+/* ---------- 공통: 장면 넘기기 ----------
+steps({chart:{chart()와 같은 설정, 첫 계열이 따라가는 선},intro:{where:'전체 흐름',sub:'S&P 500, 일별 종가',h:'제목',p:'글(HTML)'},
+ scenes:[{i:자리,name:'짧은 이름',date:'10월 24일',h:'제목',p:'글(HTML)',facts:[['S&P 500','261.84'],…],dy:-20,dx:0,dyn,dxn}]})
+ HTML 에는 svg#sp, #prev #next #where #panel #jump 가 있어야 한다(본보기 참고) */
+function steps(o){
+ let at=-1;const S=o.scenes,N=S.length;
+ $('jump').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${i+1} ${esc(s.name)}</button>`).join('');
+ const pic=()=>{const c=o.chart,m=c.series[0],full={...c,series:[{...m,c:'soft',w:1.6,end:false},{...m,v:at<0?m.v:m.v.map((v,i)=>i<=S[at].i?v:null),end:false,w:at<0?2:2.6},...c.series.slice(1)]};
+  const q=paint('sp',full);if(!q)return;const {X,Y,nar}=q;
+  $('sp').insertAdjacentHTML('beforeend',S.map((s,k)=>{const x0=X(s.i),y=Y(m.v[s.i]),x=x0+((nar?s.dxn:null)??s.dx??0),y1=y+((nar?s.dyn:null)??s.dy??-22),on=k===at;return `<line x1="${x0}" y1="${y}" x2="${x}" y2="${y1}" stroke="var(--ink)"/><circle cx="${x0}" cy="${y}" r="3" fill="var(--ink)"/><circle class="no" cx="${x}" cy="${y1}" r="${on?13:10.5}" fill="var(--${on?'ink':'bg'})" stroke="var(--ink)" stroke-width="1.8"/><text class="t" x="${x}" y="${y1+4.5}" text-anchor="middle" font-weight="700" style="fill:var(--${on?'bg':'ink'})">${k+1}</text>`}).join(''))};
+ const html=i=>glue(i<0?`<h3>${o.intro.h}</h3><p>${o.intro.p}</p>`:`<h3>${S[i].h}</h3><p>${S[i].p}</p>${S[i].facts?`<dl>${S[i].facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`:''}`);
+ const step=()=>{$('prev').disabled=at<0;$('next').disabled=at===N-1;$('next').textContent=at<0?'첫 장면 보기 →':'다음 →';
+  $('where').innerHTML=at<0?`${esc(o.intro.where||'전체 흐름')}<small>${esc(o.intro.sub||'')}</small>`:`${at+1} / ${N} · ${esc(S[at].name)}<small>${esc(S[at].date)}</small>`;
+  $('jump').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===at));$('panel').style.minHeight=at<0?'0':mh+'px';$('panel').innerHTML=html(at);pic()};
+ /* 설명 칸은 가장 긴 장면에 맞춰 높이를 고정한다. 넘길 때 아래가 흔들리지 않는다. 첫 화면은 제 높이대로 둔다 */
+ let mh=0;const fit=()=>{const p=$('panel');p.style.minHeight='0';mh=0;for(let i=0;i<N;i++){p.innerHTML=html(i);mh=Math.max(mh,p.offsetHeight)}};
+ const go=i=>{at=Math.max(-1,Math.min(N-1,i));step()};
+ $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+ $('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
+  const r=$('sp').getBoundingClientRect(),q=$('panel').getBoundingClientRect();if(q.bottom<0||r.top>innerHeight)return;go(at+(e.key==='ArrowRight'?1:-1))});
+ draw(()=>{fit();step()});
+}
+/* ---------- 공통: 고르는 단추 ----------
+pick('id',[['글자',값],…],값=>…,처음 고를 자리) */
+function pick(id,items,fn,first=0){const el=$(id);el.innerHTML=items.map((t,i)=>`<button type="button" data-i="${i}">${esc(t[0])}</button>`).join('');
+ const set=i=>{el.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));fn(items[i][1],i)};el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});set(first)}
+/* ---------- 이 글의 자료 ---------- */
+const D={"sp":{"x":["1973년 1월 2일","1973년 1월 3일","1973년 1월 4일","1973년 1월 5일","1973년 1월 8일","1973년 1월 9일","1973년 1월 10일","1973년 1월 11일","1973년 1월 12일","1973년 1월 15일","1973년 1월 16일","1973년 1월 17일","1973년 1월 18일","1973년 1월 19일","1973년 1월 22일","1973년 1월 23일","1973년 1월 24일","1973년 1월 26일","1973년 1월 29일","1973년 1월 30일","1973년 1월 31일","1973년 2월 1일","1973년 2월 2일","1973년 2월 5일","1973년 2월 6일","1973년 2월 7일","1973년 2월 8일","1973년 2월 9일","1973년 2월 12일","1973년 2월 13일","1973년 2월 14일","1973년 2월 15일","1973년 2월 16일","1973년 2월 20일","1973년 2월 21일","1973년 2월 22일","1973년 2월 23일","1973년 2월 26일","1973년 2월 27일","1973년 2월 28일","1973년 3월 1일","1973년 3월 2일","1973년 3월 5일","1973년 3월 6일","1973년 3월 7일","1973년 3월 8일","1973년 3월 9일","1973년 3월 12일","1973년 3월 13일","1973년 3월 14일","1973년 3월 15일","1973년 3월 16일","1973년 3월 19일","1973년 3월 20일","1973년 3월 21일","1973년 3월 22일","1973년 3월 23일","1973년 3월 26일","1973년 3월 27일","1973년 3월 28일","1973년 3월 29일","1973년 3월 30일","1973년 4월 2일","1973년 4월 3일","1973년 4월 4일","1973년 4월 5일","1973년 4월 6일","1973년 4월 9일","1973년 4월 10일","1973년 4월 11일","1973년 4월 12일","1973년 4월 13일","1973년 4월 16일","1973년 4월 17일","1973년 4월 18일","1973년 4월 19일","1973년 4월 23일","1973년 4월 24일","1973년 4월 25일","1973년 4월 26일","1973년 4월 27일","1973년 4월 30일","1973년 5월 1일","1973년 5월 2일","1973년 5월 3일","1973년 5월 4일","1973년 5월 7일","1973년 5월 8일","1973년 5월 9일","1973년 5월 10일","1973년 5월 11일","1973년 5월 14일","1973년 5월 15일","1973년 5월 16일","1973년 5월 17일","1973년 5월 18일","1973년 5월 21일","1973년 5월 22일","1973년 5월 23일","1973년 5월 24일","1973년 5월 25일","1973년 5월 29일","1973년 5월 30일","1973년 5월 31일","1973년 6월 1일","1973년 6월 4일","1973년 6월 5일","1973년 6월 6일","1973년 6월 7일","1973년 6월 8일","1973년 6월 11일","1973년 6월 12일","1973년 6월 13일","1973년 6월 14일","1973년 6월 15일","1973년 6월 18일","1973년 6월 19일","1973년 6월 20일","1973년 6월 21일","1973년 6월 22일","1973년 6월 25일","1973년 6월 26일","1973년 6월 27일","1973년 6월 28일","1973년 6월 29일","1973년 7월 2일","1973년 7월 3일","1973년 7월 5일","1973년 7월 6일","1973년 7월 9일","1973년 7월 10일","1973년 7월 11일","1973년 7월 12일","1973년 7월 13일","1973년 7월 16일","1973년 7월 17일","1973년 7월 18일","1973년 7월 19일","1973년 7월 20일","1973년 7월 23일","1973년 7월 24일","1973년 7월 25일","1973년 7월 26일","1973년 7월 27일","1973년 7월 30일","1973년 7월 31일","1973년 8월 1일","1973년 8월 2일","1973년 8월 3일","1973년 8월 6일","1973년 8월 7일","1973년 8월 8일","1973년 8월 9일","1973년 8월 10일","1973년 8월 13일","1973년 8월 14일","1973년 8월 15일","1973년 8월 16일","1973년 8월 17일","1973년 8월 20일","1973년 8월 21일","1973년 8월 22일","1973년 8월 23일","1973년 8월 24일","1973년 8월 27일","1973년 8월 28일","1973년 8월 29일","1973년 8월 30일","1973년 8월 31일","1973년 9월 4일","1973년 9월 5일","1973년 9월 6일","1973년 9월 7일","1973년 9월 10일","1973년 9월 11일","1973년 9월 12일","1973년 9월 13일","1973년 9월 14일","1973년 9월 17일","1973년 9월 18일","1973년 9월 19일","1973년 9월 20일","1973년 9월 21일","1973년 9월 24일","1973년 9월 25일","1973년 9월 26일","1973년 9월 27일","1973년 9월 28일","1973년 10월 1일","1973년 10월 2일","1973년 10월 3일","1973년 10월 4일","1973년 10월 5일","1973년 10월 8일","1973년 10월 9일","1973년 10월 10일","1973년 10월 11일","1973년 10월 12일","1973년 10월 15일","1973년 10월 16일","1973년 10월 17일","1973년 10월 18일","1973년 10월 19일","1973년 10월 22일","1973년 10월 23일","1973년 10월 24일","1973년 10월 25일","1973년 10월 26일","1973년 10월 29일","1973년 10월 30일","1973년 10월 31일","1973년 11월 1일","1973년 11월 2일","1973년 11월 5일","1973년 11월 6일","1973년 11월 7일","1973년 11월 8일","1973년 11월 9일","1973년 11월 12일","1973년 11월 13일","1973년 11월 14일","1973년 11월 15일","1973년 11월 16일","1973년 11월 19일","1973년 11월 20일","1973년 11월 21일","1973년 11월 23일","1973년 11월 26일","1973년 11월 27일","1973년 11월 28일","1973년 11월 29일","1973년 11월 30일","1973년 12월 3일","1973년 12월 4일","1973년 12월 5일","1973년 12월 6일","1973년 12월 7일","1973년 12월 10일","1973년 12월 11일","1973년 12월 12일","1973년 12월 13일","1973년 12월 14일","1973년 12월 17일","1973년 12월 18일","1973년 12월 19일","1973년 12월 20일","1973년 12월 21일","1973년 12월 24일","1973년 12월 26일","1973년 12월 27일","1973년 12월 28일","1973년 12월 31일","1974년 1월 2일","1974년 1월 3일","1974년 1월 4일","1974년 1월 7일","1974년 1월 8일","1974년 1월 9일","1974년 1월 10일","1974년 1월 11일","1974년 1월 14일","1974년 1월 15일","1974년 1월 16일","1974년 1월 17일","1974년 1월 18일","1974년 1월 21일","1974년 1월 22일","1974년 1월 23일","1974년 1월 24일","1974년 1월 25일","1974년 1월 28일","1974년 1월 29일","1974년 1월 30일","1974년 1월 31일","1974년 2월 1일","1974년 2월 4일","1974년 2월 5일","1974년 2월 6일","1974년 2월 7일","1974년 2월 8일","1974년 2월 11일","1974년 2월 12일","1974년 2월 13일","1974년 2월 14일","1974년 2월 15일","1974년 2월 19일","1974년 2월 20일","1974년 2월 21일","1974년 2월 22일","1974년 2월 25일","1974년 2월 26일","1974년 2월 27일","1974년 2월 28일","1974년 3월 1일","1974년 3월 4일","1974년 3월 5일","1974년 3월 6일","1974년 3월 7일","1974년 3월 8일","1974년 3월 11일","1974년 3월 12일","1974년 3월 13일","1974년 3월 14일","1974년 3월 15일","1974년 3월 18일","1974년 3월 19일","1974년 3월 20일","1974년 3월 21일","1974년 3월 22일","1974년 3월 25일","1974년 3월 26일","1974년 3월 27일","1974년 3월 28일","1974년 3월 29일","1974년 4월 1일","1974년 4월 2일","1974년 4월 3일","1974년 4월 4일","1974년 4월 5일","1974년 4월 8일","1974년 4월 9일","1974년 4월 10일","1974년 4월 11일","1974년 4월 15일","1974년 4월 16일","1974년 4월 17일","1974년 4월 18일","1974년 4월 19일","1974년 4월 22일","1974년 4월 23일","1974년 4월 24일","1974년 4월 25일","1974년 4월 26일","1974년 4월 29일","1974년 4월 30일","1974년 5월 1일","1974년 5월 2일","1974년 5월 3일","1974년 5월 6일","1974년 5월 7일","1974년 5월 8일","1974년 5월 9일","1974년 5월 10일","1974년 5월 13일","1974년 5월 14일","1974년 5월 15일","1974년 5월 16일","1974년 5월 17일","1974년 5월 20일","1974년 5월 21일","1974년 5월 22일","1974년 5월 23일","1974년 5월 24일","1974년 5월 28일","1974년 5월 29일","1974년 5월 30일","1974년 5월 31일","1974년 6월 3일","1974년 6월 4일","1974년 6월 5일","1974년 6월 6일","1974년 6월 7일","1974년 6월 10일","1974년 6월 11일","1974년 6월 12일","1974년 6월 13일","1974년 6월 14일","1974년 6월 17일","1974년 6월 18일","1974년 6월 19일","1974년 6월 20일","1974년 6월 21일","1974년 6월 24일","1974년 6월 25일","1974년 6월 26일","1974년 6월 27일","1974년 6월 28일","1974년 7월 1일","1974년 7월 2일","1974년 7월 3일","1974년 7월 5일","1974년 7월 8일","1974년 7월 9일","1974년 7월 10일","1974년 7월 11일","1974년 7월 12일","1974년 7월 15일","1974년 7월 16일","1974년 7월 17일","1974년 7월 18일","1974년 7월 19일","1974년 7월 22일","1974년 7월 23일","1974년 7월 24일","1974년 7월 25일","1974년 7월 26일","1974년 7월 29일","1974년 7월 30일","1974년 7월 31일","1974년 8월 1일","1974년 8월 2일","1974년 8월 5일","1974년 8월 6일","1974년 8월 7일","1974년 8월 8일","1974년 8월 9일","1974년 8월 12일","1974년 8월 13일","1974년 8월 14일","1974년 8월 15일","1974년 8월 16일","1974년 8월 19일","1974년 8월 20일","1974년 8월 21일","1974년 8월 22일","1974년 8월 23일","1974년 8월 26일","1974년 8월 27일","1974년 8월 28일","1974년 8월 29일","1974년 8월 30일","1974년 9월 3일","1974년 9월 4일","1974년 9월 5일","1974년 9월 6일","1974년 9월 9일","1974년 9월 10일","1974년 9월 11일","1974년 9월 12일","1974년 9월 13일","1974년 9월 16일","1974년 9월 17일","1974년 9월 18일","1974년 9월 19일","1974년 9월 20일","1974년 9월 23일","1974년 9월 24일","1974년 9월 25일","1974년 9월 26일","1974년 9월 27일","1974년 9월 30일","1974년 10월 1일","1974년 10월 2일","1974년 10월 3일","1974년 10월 4일","1974년 10월 7일","1974년 10월 8일","1974년 10월 9일","1974년 10월 10일","1974년 10월 11일","1974년 10월 14일","1974년 10월 15일","1974년 10월 16일","1974년 10월 17일","1974년 10월 18일","1974년 10월 21일","1974년 10월 22일","1974년 10월 23일","1974년 10월 24일","1974년 10월 25일","1974년 10월 28일","1974년 10월 29일","1974년 10월 30일","1974년 10월 31일","1974년 11월 1일","1974년 11월 4일","1974년 11월 5일","1974년 11월 6일","1974년 11월 7일","1974년 11월 8일","1974년 11월 11일","1974년 11월 12일","1974년 11월 13일","1974년 11월 14일","1974년 11월 15일","1974년 11월 18일","1974년 11월 19일","1974년 11월 20일","1974년 11월 21일","1974년 11월 22일","1974년 11월 25일","1974년 11월 26일","1974년 11월 27일","1974년 11월 29일","1974년 12월 2일","1974년 12월 3일","1974년 12월 4일","1974년 12월 5일","1974년 12월 6일","1974년 12월 9일","1974년 12월 10일","1974년 12월 11일","1974년 12월 12일","1974년 12월 13일","1974년 12월 16일","1974년 12월 17일","1974년 12월 18일","1974년 12월 19일","1974년 12월 20일","1974년 12월 23일","1974년 12월 24일","1974년 12월 26일","1974년 12월 27일","1974년 12월 30일","1974년 12월 31일","1975년 1월 2일","1975년 1월 3일","1975년 1월 6일","1975년 1월 7일","1975년 1월 8일","1975년 1월 9일","1975년 1월 10일","1975년 1월 13일","1975년 1월 14일","1975년 1월 15일","1975년 1월 16일","1975년 1월 17일","1975년 1월 20일","1975년 1월 21일","1975년 1월 22일","1975년 1월 23일","1975년 1월 24일","1975년 1월 27일","1975년 1월 28일","1975년 1월 29일","1975년 1월 30일","1975년 1월 31일","1975년 2월 3일","1975년 2월 4일","1975년 2월 5일","1975년 2월 6일","1975년 2월 7일","1975년 2월 10일","1975년 2월 11일","1975년 2월 12일","1975년 2월 13일","1975년 2월 14일","1975년 2월 18일","1975년 2월 19일","1975년 2월 20일","1975년 2월 21일","1975년 2월 24일","1975년 2월 25일","1975년 2월 26일","1975년 2월 27일","1975년 2월 28일","1975년 3월 3일","1975년 3월 4일","1975년 3월 5일","1975년 3월 6일","1975년 3월 7일","1975년 3월 10일","1975년 3월 11일","1975년 3월 12일","1975년 3월 13일","1975년 3월 14일","1975년 3월 17일","1975년 3월 18일","1975년 3월 19일","1975년 3월 20일","1975년 3월 21일","1975년 3월 24일","1975년 3월 25일","1975년 3월 26일","1975년 3월 27일","1975년 3월 31일","1975년 4월 1일","1975년 4월 2일","1975년 4월 3일","1975년 4월 4일","1975년 4월 7일","1975년 4월 8일","1975년 4월 9일","1975년 4월 10일","1975년 4월 11일","1975년 4월 14일","1975년 4월 15일","1975년 4월 16일","1975년 4월 17일","1975년 4월 18일","1975년 4월 21일","1975년 4월 22일","1975년 4월 23일","1975년 4월 24일","1975년 4월 25일","1975년 4월 28일","1975년 4월 29일","1975년 4월 30일","1975년 5월 1일","1975년 5월 2일","1975년 5월 5일","1975년 5월 6일","1975년 5월 7일","1975년 5월 8일","1975년 5월 9일","1975년 5월 12일","1975년 5월 13일","1975년 5월 14일","1975년 5월 15일","1975년 5월 16일","1975년 5월 19일","1975년 5월 20일","1975년 5월 21일","1975년 5월 22일","1975년 5월 23일","1975년 5월 27일","1975년 5월 28일","1975년 5월 29일","1975년 5월 30일","1975년 6월 2일","1975년 6월 3일","1975년 6월 4일","1975년 6월 5일","1975년 6월 6일","1975년 6월 9일","1975년 6월 10일","1975년 6월 11일","1975년 6월 12일","1975년 6월 13일","1975년 6월 16일","1975년 6월 17일","1975년 6월 18일","1975년 6월 19일","1975년 6월 20일","1975년 6월 23일","1975년 6월 24일","1975년 6월 25일","1975년 6월 26일","1975년 6월 27일","1975년 6월 30일","1975년 7월 1일","1975년 7월 2일","1975년 7월 3일","1975년 7월 7일","1975년 7월 8일","1975년 7월 9일","1975년 7월 10일","1975년 7월 11일","1975년 7월 14일","1975년 7월 15일","1975년 7월 16일","1975년 7월 17일","1975년 7월 18일","1975년 7월 21일","1975년 7월 22일","1975년 7월 23일","1975년 7월 24일","1975년 7월 25일","1975년 7월 28일","1975년 7월 29일","1975년 7월 30일","1975년 7월 31일"],"v":[119.1,119.57,119.4,119.87,119.85,119.73,119.43,120.24,119.3,118.44,118.14,118.68,118.85,118.78,118.21,118.22,116.73,116.45,116.01,115.83,116.03,114.76,114.35,114.23,114.45,113.66,113.16,114.68,116.06,116.78,115.1,114.45,114.98,115.4,114.69,114.44,113.16,112.19,110.9,111.68,111.05,112.28,112.68,114.1,114.45,114.23,113.79,113.86,114.48,114.98,114.12,113.54,112.17,111.95,110.49,108.84,108.88,109.84,111.56,111.62,112.71,111.52,110.18,109.24,108.77,108.52,109.28,110.86,112.21,112.68,112.58,112.08,111.44,110.94,111.54,112.17,111.57,109.99,108.34,108.89,107.23,106.97,107.1,108.43,110.22,111.0,110.53,111.25,110.44,109.54,108.17,105.9,106.57,106.43,105.56,103.86,102.73,103.58,104.07,107.14,107.94,107.51,105.91,104.95,103.93,102.97,104.62,104.31,105.84,107.03,106.7,108.29,107.6,106.4,105.1,103.6,103.99,104.44,103.21,103.7,102.25,103.3,103.62,104.69,104.26,102.9,101.87,101.78,101.28,102.14,103.52,105.8,105.5,104.09,105.67,105.72,106.35,106.55,107.14,107.52,108.14,109.64,109.85,109.59,109.25,108.22,106.83,106.67,106.49,106.73,106.55,105.55,105.61,104.77,103.71,102.71,103.01,102.29,102.31,101.61,100.89,100.53,101.91,101.62,102.42,103.02,104.03,103.88,104.25,104.51,104.64,105.15,104.76,103.85,103.22,103.06,103.36,104.44,104.15,103.77,105.88,106.76,107.2,107.36,108.05,108.83,109.08,108.43,108.21,108.79,108.78,108.41,109.85,110.23,110.13,109.22,111.09,111.44,110.05,110.19,109.97,110.01,110.22,109.16,109.75,110.27,110.5,111.38,111.15,109.33,108.29,107.69,107.07,105.52,104.96,105.8,107.02,105.3,104.44,104.36,102.45,102.43,103.88,100.71,98.66,99.76,99.44,96.58,95.7,97.65,97.31,95.96,93.9,93.59,92.16,94.42,96.51,97.95,96.04,93.57,92.38,93.29,92.75,94.74,94.82,94.55,93.54,92.9,95.74,97.74,97.54,97.55,97.68,99.8,98.9,98.07,96.12,93.42,92.39,93.66,93.42,94.23,95.67,97.3,95.56,95.4,96.55,97.07,96.82,96.63,96.09,96.01,97.06,96.57,95.32,93.29,93.0,93.26,93.3,92.33,90.66,90.94,90.98,90.95,92.27,92.12,93.44,94.71,95.39,95.03,96.0,96.4,96.22,95.53,95.53,97.32,97.98,96.94,97.78,98.88,99.15,99.74,99.65,99.28,98.05,97.23,97.57,97.34,97.27,97.64,97.95,96.59,94.82,93.98,93.25,93.35,94.33,94.33,93.01,92.03,92.61,92.4,92.12,92.05,93.66,94.36,94.78,93.75,93.38,91.81,90.3,89.57,90.18,90.0,90.31,92.22,92.09,91.29,91.12,91.46,91.64,92.96,91.47,90.66,90.69,90.45,89.72,88.21,87.86,87.91,87.09,87.29,88.58,88.37,86.89,87.43,87.28,89.1,90.14,90.31,91.96,92.55,93.1,92.28,92.06,92.34,91.3,90.04,89.45,88.84,88.21,87.46,87.69,88.98,87.61,86.31,86.0,86.02,84.3,84.25,83.66,81.09,81.48,79.99,79.89,83.15,83.78,82.81,83.7,83.78,83.54,83.81,84.65,84.99,83.98,82.4,80.94,80.5,79.31,78.75,78.59,79.29,80.52,82.65,81.57,80.86,79.75,78.49,76.73,76.3,75.67,74.57,74.95,73.51,72.8,71.55,72.16,70.94,70.76,69.99,72.15,70.52,68.69,70.87,71.42,69.72,69.24,68.55,66.71,65.2,66.26,67.38,67.72,70.09,70.14,69.42,68.02,67.57,66.46,64.94,63.54,63.39,63.38,62.28,62.34,64.95,64.84,67.82,69.79,71.14,72.74,71.44,70.33,71.17,72.28,73.5,73.13,71.03,70.22,70.12,70.09,72.83,74.31,73.9,73.88,73.08,75.11,74.75,75.21,74.91,75.15,73.67,73.35,73.06,71.91,69.27,68.2,67.9,68.18,68.9,68.83,69.47,69.94,69.97,68.11,67.17,67.41,66.13,65.01,65.6,67.28,67.67,67.45,67.07,66.46,67.58,67.9,67.65,66.91,65.96,66.88,67.44,67.14,67.16,68.56,70.23,70.71,71.07,71.02,70.04,71.17,72.61,72.31,71.68,72.14,72.05,70.96,71.08,70.7,71.74,72.07,72.98,75.37,76.03,77.26,76.21,76.98,77.82,77.61,78.95,78.56,78.63,78.36,78.58,79.92,81.01,81.5,80.93,81.44,82.21,82.62,81.44,79.53,80.37,80.77,81.59,83.03,83.56,83.9,83.69,84.3,84.95,84.36,83.59,83.74,84.76,86.01,85.13,84.34,83.61,83.39,81.42,82.06,83.59,83.85,83.36,82.64,82.43,81.51,80.88,80.35,80.99,82.84,83.77,84.18,85.6,86.3,86.6,87.25,86.3,87.23,87.09,86.12,86.04,86.62,86.23,85.64,87.3,88.1,89.22,90.08,88.64,89.08,89.56,90.53,90.61,91.58,92.27,91.41,90.43,90.53,90.07,89.06,89.39,90.58,90.34,89.71,89.68,91.15,92.58,92.89,92.6,92.69,92.48,91.21,90.44,90.55,90.08,90.52,91.46,90.58,90.39,92.02,92.61,93.62,94.19,94.62,94.81,94.81,95.19,94.85,94.18,94.36,93.54,93.39,94.8,94.81,94.66,95.19,95.61,94.61,93.63,93.2,92.44,91.45,90.18,90.07,89.29,88.69,88.19,88.83,88.75],"t":[[0,"1973년"],[125,"7월"],[252,"1974년"],[377,"7월"],[505,"1975년"],[630,"7월"]],"i":{"1973-01-11":7,"1973-06-13":112,"1973-10-17":200,"1973-12-05":234,"1974-03-18":304,"1974-04-30":334,"1974-08-09":405,"1974-10-03":443,"1974-12-06":488,"1975-07-15":639}},"m":{"x":["1972년 1월","1972년 2월","1972년 3월","1972년 4월","1972년 5월","1972년 6월","1972년 7월","1972년 8월","1972년 9월","1972년 10월","1972년 11월","1972년 12월","1973년 1월","1973년 2월","1973년 3월","1973년 4월","1973년 5월","1973년 6월","1973년 7월","1973년 8월","1973년 9월","1973년 10월","1973년 11월","1973년 12월","1974년 1월","1974년 2월","1974년 3월","1974년 4월","1974년 5월","1974년 6월","1974년 7월","1974년 8월","1974년 9월","1974년 10월","1974년 11월","1974년 12월","1975년 1월","1975년 2월","1975년 3월","1975년 4월","1975년 5월","1975년 6월","1975년 7월","1975년 8월","1975년 9월","1975년 10월","1975년 11월","1975년 12월","1976년 1월","1976년 2월","1976년 3월","1976년 4월","1976년 5월","1976년 6월","1976년 7월","1976년 8월","1976년 9월","1976년 10월","1976년 11월","1976년 12월"],"t":[[0,"1972년"],[12,"1973년"],[24,"1974년"],[36,"1975년"],[48,"1976년"]],"cpi":[3.27,3.51,3.5,3.49,3.23,2.71,2.95,2.94,3.19,3.42,3.67,3.41,3.65,3.87,4.59,5.06,5.53,6.0,5.73,7.38,7.36,7.8,8.25,8.71,9.39,10.02,10.39,10.09,10.71,10.86,11.51,10.86,11.95,12.06,12.2,12.34,11.8,11.23,10.25,10.21,9.47,9.39,9.72,8.6,7.91,7.44,7.38,6.94,6.72,6.29,6.07,6.05,6.2,5.97,5.35,5.71,5.49,5.46,4.88,4.86],"core":[3.33,3.32,3.32,3.3,3.05,2.8,2.8,3.02,3.02,3.02,2.78,3.0,2.53,2.75,3.21,2.97,3.19,3.18,3.17,3.16,3.84,4.28,4.73,4.71,5.16,5.36,5.78,6.21,7.06,7.93,8.79,9.85,10.22,10.58,10.97,11.35,11.51,11.86,11.34,11.27,10.31,9.8,9.09,7.97,7.5,7.03,6.98,6.73,6.88,6.44,6.6,6.38,6.54,6.32,6.67,6.83,6.79,6.75,6.34,6.13],"ff":[3.51,3.3,3.83,4.17,4.27,4.46,4.55,4.81,4.87,5.05,5.06,5.33,5.94,6.58,7.09,7.12,7.84,8.49,10.4,10.5,10.78,10.01,10.03,9.95,9.65,8.97,9.35,10.51,11.31,11.93,12.92,12.01,11.34,10.06,9.45,8.53,7.13,6.24,5.54,5.49,5.22,5.55,6.1,6.14,6.24,5.82,5.22,5.2,4.87,4.77,4.84,4.82,5.29,5.48,5.31,5.29,5.25,5.02,4.95,4.65],"u":[5.8,5.7,5.8,5.7,5.7,5.7,5.6,5.6,5.5,5.6,5.3,5.2,4.9,5.0,4.9,5.0,4.9,4.9,4.8,4.8,4.8,4.6,4.8,4.9,5.1,5.2,5.1,5.1,5.1,5.4,5.5,5.5,5.9,6.0,6.6,7.2,8.1,8.1,8.6,8.8,9.0,8.8,8.6,8.4,8.4,8.4,8.3,8.2,7.9,7.7,7.6,7.7,7.4,7.6,7.8,7.8,7.6,7.7,7.8,7.8],"i":{"1972-01":0,"1972-02":1,"1972-03":2,"1972-04":3,"1972-05":4,"1972-06":5,"1972-07":6,"1972-08":7,"1972-09":8,"1972-10":9,"1972-11":10,"1972-12":11,"1973-01":12,"1973-02":13,"1973-03":14,"1973-04":15,"1973-05":16,"1973-06":17,"1973-07":18,"1973-08":19,"1973-09":20,"1973-10":21,"1973-11":22,"1973-12":23,"1974-01":24,"1974-02":25,"1974-03":26,"1974-04":27,"1974-05":28,"1974-06":29,"1974-07":30,"1974-08":31,"1974-09":32,"1974-10":33,"1974-11":34,"1974-12":35,"1975-01":36,"1975-02":37,"1975-03":38,"1975-04":39,"1975-05":40,"1975-06":41,"1975-07":42,"1975-08":43,"1975-09":44,"1975-10":45,"1975-11":46,"1975-12":47,"1976-01":48,"1976-02":49,"1976-03":50,"1976-04":51,"1976-05":52,"1976-06":53,"1976-07":54,"1976-08":55,"1976-09":56,"1976-10":57,"1976-11":58,"1976-12":59}},"two":{"S&P 500":63.5,"소형주":44.74,"3개월 국채":115.44,"10년물":105.72,"Baa":99.75,"부동산":113.83,"금":287.37},"inf":10.51,"e":{"x":["1972년 1월","1972년 2월","1972년 3월","1972년 4월","1972년 5월","1972년 6월","1972년 7월","1972년 8월","1972년 9월","1972년 10월","1972년 11월","1972년 12월","1973년 1월","1973년 2월","1973년 3월","1973년 4월","1973년 5월","1973년 6월","1973년 7월","1973년 8월","1973년 9월","1973년 10월","1973년 11월","1973년 12월","1974년 1월","1974년 2월","1974년 3월","1974년 4월","1974년 5월","1974년 6월","1974년 7월","1974년 8월","1974년 9월","1974년 10월","1974년 11월","1974년 12월","1975년 1월","1975년 2월","1975년 3월","1975년 4월","1975년 5월","1975년 6월","1975년 7월","1975년 8월","1975년 9월","1975년 10월","1975년 11월","1975년 12월","1976년 1월","1976년 2월","1976년 3월","1976년 4월","1976년 5월","1976년 6월","1976년 7월","1976년 8월","1976년 9월","1976년 10월","1976년 11월","1976년 12월"],"t":[[0,"1972년"],[12,"1973년"],[24,"1974년"],[36,"1975년"],[48,"1976년"]],"p":[87.2,88.9,91.0,91.9,91.0,91.2,90.5,93.8,92.4,92.6,97.2,99.2,100.0,96.5,94.9,93.2,90.5,88.5,89.4,87.7,89.2,92.7,86.1,80.1,81.2,78.9,82.3,78.1,75.7,75.8,67.0,64.2,57.5,58.6,60.6,56.6,61.3,67.7,70.8,71.6,76.1,78.0,78.1,72.4,71.5,74.8,76.1,74.9,81.8,85.0,85.4,86.1,85.5,86.0,88.0,87.2,89.1,86.1,85.5,88.4],"e":[87.6,88.2,88.7,89.6,90.4,91.2,92.1,92.9,93.8,95.2,96.6,98.1,100.0,101.9,103.9,106.1,108.2,110.4,112.8,115.1,117.5,119.9,122.3,124.6,125.7,126.7,127.7,129.6,131.6,133.5,135.4,137.3,139.2,138.0,136.9,135.8,133.6,131.3,129.1,126.6,124.1,121.6,120.6,119.6,118.5,119.6,120.6,121.6,125.2,128.7,132.3,135.3,138.3,141.3,142.8,144.3,145.9,147.7,149.5,151.4],"pe":[18.0,18.2,18.5,18.6,18.2,18.1,17.8,18.2,17.8,17.6,18.2,18.3,18.1,17.1,16.5,15.9,15.1,14.5,14.3,13.8,13.7,14.0,12.7,11.6,11.7,11.3,11.7,10.9,10.4,10.3,8.9,8.5,7.5,7.7,8.0,7.5,8.3,9.3,9.9,10.2,11.1,11.6,11.7,11.0,10.9,11.3,11.4,11.1,11.8,11.9,11.7,11.5,11.2,11.0,11.1,10.9,11.0,10.5,10.3,10.6],"i":{"1972-01":0,"1972-02":1,"1972-03":2,"1972-04":3,"1972-05":4,"1972-06":5,"1972-07":6,"1972-08":7,"1972-09":8,"1972-10":9,"1972-11":10,"1972-12":11,"1973-01":12,"1973-02":13,"1973-03":14,"1973-04":15,"1973-05":16,"1973-06":17,"1973-07":18,"1973-08":19,"1973-09":20,"1973-10":21,"1973-11":22,"1973-12":23,"1974-01":24,"1974-02":25,"1974-03":26,"1974-04":27,"1974-05":28,"1974-06":29,"1974-07":30,"1974-08":31,"1974-09":32,"1974-10":33,"1974-11":34,"1974-12":35,"1975-01":36,"1975-02":37,"1975-03":38,"1975-04":39,"1975-05":40,"1975-06":41,"1975-07":42,"1975-08":43,"1975-09":44,"1975-10":45,"1975-11":46,"1975-12":47,"1976-01":48,"1976-02":49,"1976-03":50,"1976-04":51,"1976-05":52,"1976-06":53,"1976-07":54,"1976-08":55,"1976-09":56,"1976-10":57,"1976-11":58,"1976-12":59}},"g":{"x":["1971년 1월 말","1971년 2월 말","1971년 3월 말","1971년 4월 말","1971년 5월 말","1971년 6월 말","1971년 7월 말","1971년 8월 말","1971년 9월 말","1971년 10월 말","1971년 11월 말","1971년 12월 말","1972년 1월 말","1972년 2월 말","1972년 3월 말","1972년 4월 말","1972년 5월 말","1972년 6월 말","1972년 7월 말","1972년 8월 말","1972년 9월 말","1972년 10월 말","1972년 11월 말","1972년 12월 말","1973년 1월 말","1973년 2월 말","1973년 3월 말","1973년 4월 말","1973년 5월 말","1973년 6월 말","1973년 7월 말","1973년 8월 말","1973년 9월 말","1973년 10월 말","1973년 11월 말","1973년 12월 말","1974년 1월 말","1974년 2월 말","1974년 3월 말","1974년 4월 말","1974년 5월 말","1974년 6월 말","1974년 7월 말","1974년 8월 말","1974년 9월 말","1974년 10월 말","1974년 11월 말","1974년 12월 말","1975년 1월 말","1975년 2월 말","1975년 3월 말","1975년 4월 말","1975년 5월 말","1975년 6월 말","1975년 7월 말","1975년 8월 말","1975년 9월 말","1975년 10월 말","1975년 11월 말","1975년 12월 말","1976년 1월 말","1976년 2월 말","1976년 3월 말","1976년 4월 말","1976년 5월 말","1976년 6월 말","1976년 7월 말","1976년 8월 말","1976년 9월 말","1976년 10월 말","1976년 11월 말","1976년 12월 말"],"t":[[0,"1971년"],[12,"1972년"],[24,"1973년"],[36,"1974년"],[48,"1975년"],[60,"1976년"]],"v":[38.05,38.8,38.88,39.7,40.84,40.1,42.4,40.65,42.6,42.34,43.6,43.63,47.15,48.2,48.38,49.6,59.45,64.65,68.3,66.88,64.2,64.39,63.6,64.9,66,85,90,90.73,114.75,123.25,115.6,103.5,100,98,101,112.25,132.5,162.5,173,169.25,156.75,144.25,156,156,151.25,167,184,186.5,175.8,181.75,177.25,167,167,166.25,166.7,159.8,141.25,142.9,138.15,140.25,128.15,132.3,129.6,128.4,125.5,123.8,112.5,104,116,123.15,130.25,134.5],"i":{"1971-01":0,"1971-02":1,"1971-03":2,"1971-04":3,"1971-05":4,"1971-06":5,"1971-07":6,"1971-08":7,"1971-09":8,"1971-10":9,"1971-11":10,"1971-12":11,"1972-01":12,"1972-02":13,"1972-03":14,"1972-04":15,"1972-05":16,"1972-06":17,"1972-07":18,"1972-08":19,"1972-09":20,"1972-10":21,"1972-11":22,"1972-12":23,"1973-01":24,"1973-02":25,"1973-03":26,"1973-04":27,"1973-05":28,"1973-06":29,"1973-07":30,"1973-08":31,"1973-09":32,"1973-10":33,"1973-11":34,"1973-12":35,"1974-01":36,"1974-02":37,"1974-03":38,"1974-04":39,"1974-05":40,"1974-06":41,"1974-07":42,"1974-08":43,"1974-09":44,"1974-10":45,"1974-11":46,"1974-12":47,"1975-01":48,"1975-02":49,"1975-03":50,"1975-04":51,"1975-05":52,"1975-06":53,"1975-07":54,"1975-08":55,"1975-09":56,"1975-10":57,"1975-11":58,"1975-12":59,"1976-01":60,"1976-02":61,"1976-03":62,"1976-04":63,"1976-05":64,"1976-06":65,"1976-07":66,"1976-08":67,"1976-09":68,"1976-10":69,"1976-11":70,"1976-12":71}},"rec":{"x":["1973년 1월","1973년 2월","1973년 3월","1973년 4월","1973년 5월","1973년 6월","1973년 7월","1973년 8월","1973년 9월","1973년 10월","1973년 11월","1973년 12월","1974년 1월","1974년 2월","1974년 3월","1974년 4월","1974년 5월","1974년 6월","1974년 7월","1974년 8월","1974년 9월","1974년 10월","1974년 11월","1974년 12월","1975년 1월","1975년 2월","1975년 3월","1975년 4월","1975년 5월","1975년 6월","1975년 7월","1975년 8월","1975년 9월","1975년 10월","1975년 11월","1975년 12월","1976년 1월","1976년 2월","1976년 3월","1976년 4월","1976년 5월","1976년 6월","1976년 7월","1976년 8월","1976년 9월","1976년 10월","1976년 11월","1976년 12월","1977년 1월","1977년 2월","1977년 3월","1977년 4월","1977년 5월","1977년 6월","1977년 7월","1977년 8월","1977년 9월","1977년 10월","1977년 11월","1977년 12월","1978년 1월","1978년 2월","1978년 3월","1978년 4월","1978년 5월","1978년 6월","1978년 7월","1978년 8월","1978년 9월","1978년 10월","1978년 11월","1978년 12월","1979년 1월","1979년 2월","1979년 3월","1979년 4월","1979년 5월","1979년 6월","1979년 7월","1979년 8월","1979년 9월","1979년 10월","1979년 11월","1979년 12월","1980년 1월","1980년 2월","1980년 3월","1980년 4월","1980년 5월","1980년 6월","1980년 7월","1980년 8월","1980년 9월","1980년 10월","1980년 11월","1980년 12월","1981년 1월","1981년 2월","1981년 3월","1981년 4월","1981년 5월","1981년 6월","1981년 7월","1981년 8월","1981년 9월","1981년 10월","1981년 11월","1981년 12월","1982년 1월","1982년 2월","1982년 3월","1982년 4월","1982년 5월","1982년 6월","1982년 7월","1982년 8월","1982년 9월","1982년 10월","1982년 11월","1982년 12월","1983년 1월","1983년 2월","1983년 3월","1983년 4월","1983년 5월","1983년 6월","1983년 7월","1983년 8월","1983년 9월","1983년 10월","1983년 11월","1983년 12월","1984년 1월","1984년 2월","1984년 3월","1984년 4월","1984년 5월","1984년 6월","1984년 7월","1984년 8월","1984년 9월","1984년 10월","1984년 11월","1984년 12월","1985년 1월","1985년 2월","1985년 3월","1985년 4월","1985년 5월","1985년 6월","1985년 7월","1985년 8월","1985년 9월","1985년 10월","1985년 11월","1985년 12월","1986년 1월","1986년 2월","1986년 3월","1986년 4월","1986년 5월","1986년 6월","1986년 7월","1986년 8월","1986년 9월","1986년 10월","1986년 11월","1986년 12월","1987년 1월","1987년 2월","1987년 3월","1987년 4월","1987년 5월","1987년 6월","1987년 7월","1987년 8월","1987년 9월","1987년 10월","1987년 11월","1987년 12월"],"t":[[0,"1973년"],[24,"1975년"],[48,"1977년"],[72,"1979년"],[96,"1981년"],[120,"1983년"],[144,"1985년"],[168,"1987년"]],"p":[100.0,96.5,94.9,93.2,90.5,88.5,89.4,87.7,89.2,92.7,86.1,80.1,81.2,78.9,82.3,78.1,75.7,75.8,67.0,64.2,57.5,58.6,60.6,56.6,61.3,67.7,70.8,71.6,76.1,78.0,78.1,72.4,71.5,74.8,76.1,74.9,81.8,85.0,85.4,86.1,85.5,86.0,88.0,87.2,89.1,86.1,85.5,88.4,87.7,85.3,85.0,83.7,83.4,83.9,84.6,82.6,81.3,79.2,79.6,79.2,76.2,75.2,75.0,78.3,82.3,82.5,82.1,87.8,87.8,85.0,80.0,81.2,84.2,83.0,84.5,86.2,84.2,85.9,86.7,90.7,91.7,88.3,87.6,91.0,93.7,97.4,88.4,87.0,91.0,96.8,101.2,104.3,106.8,110.0,114.6,112.8,112.3,108.4,112.5,113.5,111.2,111.7,109.0,109.5,99.9,101.2,103.8,104.6,99.1,96.7,93.6,98.2,98.3,92.7,92.4,92.7,103.4,112.1,116.6,117.7,121.9,124.0,128.3,133.2,138.6,140.5,141.0,137.2,141.2,141.6,139.5,138.9,140.5,132.9,132.9,133.1,132.3,129.3,127.6,138.9,140.3,139.2,140.5,138.9,144.9,152.8,151.5,152.5,156.2,159.5,162.6,159.0,155.5,157.3,166.8,175.1,175.8,185.3,196.2,201.0,201.4,207.2,202.9,206.9,201.3,200.5,207.0,210.0,223.4,237.2,247.0,244.3,244.2,254.6,261.9,278.2,269.2,236.7,206.9,203.5],"d":[100,96.7,95.4,93.8,91.4,89.6,90.7,89.2,91.0,94.8,88.3,82.3,83.7,81.7,85.4,81.3,79.1,79.4,70.4,67.8,61.0,62.5,64.8,60.8,66.1,73.2,76.9,78.0,83.3,85.7,86.1,80.0,79.3,83.3,85.0,84.0,92.0,95.9,96.6,97.7,97.3,98.2,100.8,100.2,102.7,99.5,99.1,102.9,102.4,99.9,99.9,98.7,98.8,99.7,100.9,98.8,97.7,95.5,96.5,96.4,93.1,92.2,92.5,97.0,102.3,103.0,102.9,110.5,110.9,107.9,102.0,104.0,108.3,107.2,109.7,112.4,110.2,112.9,114.5,120.3,122.1,118.0,117.6,122.8,126.9,132.5,120.9,119.5,125.5,134.1,140.8,145.7,149.8,154.8,162.0,160.0,160.0,155.1,161.5,163.6,161.0,162.3,159.1,160.4,147.0,149.6,154.1,156.0,148.5,145.6,141.6,149.4,150.2,142.3,142.7,143.8,161.2,175.5,183.4,185.9,193.2,197.3,205.0,213.6,223.0,226.9,228.5,223.0,230.4,231.9,229.3,229.0,232.6,220.7,221.7,222.8,222.3,218.2,216.2,236.1,239.4,238.4,241.5,239.8,251.1,265.6,264.4,267.1,274.4,281.3,287.6,282.3,277.0,281.1,299.2,315.0,317.4,335.5,356.2,366.0,367.8,379.3,372.5,381.0,371.6,371.3,384.4,391.0,417.1,444.0,463.5,459.5,460.3,481.0,496.1,528.1,512.1,451.4,395.9,390.6],"r":[100.0,96.0,93.8,91.7,88.7,86.3,87.2,84.3,85.7,88.6,82.0,75.9,76.5,73.7,76.1,72.1,69.3,69.1,60.7,57.8,51.4,52.1,53.6,49.9,54.0,59.4,62.2,62.8,66.7,68.1,67.6,62.8,61.9,64.6,65.5,64.5,70.5,73.2,73.6,74.2,73.4,73.6,75.2,74.4,75.9,73.2,72.8,75.3,74.5,72.0,71.5,70.1,69.8,69.9,70.5,68.8,67.8,66.1,66.4,66.1,63.5,62.5,62.2,64.6,67.6,67.3,66.7,71.3,71.1,68.5,64.5,65.4,67.6,66.1,66.9,67.8,65.7,66.5,66.7,69.4,69.7,66.9,66.0,68.2,69.5,71.5,64.3,62.8,65.4,69.1,72.5,74.5,76.0,77.8,80.7,79.0,78.3,75.2,77.7,78.2,76.4,76.3,74.0,74.0,67.2,68.2,70.1,70.7,67.1,65.6,63.9,67.1,66.8,62.5,62.3,62.7,70.2,76.1,79.7,81.1,84.2,85.9,89.2,92.3,95.8,97.2,97.5,94.8,97.5,97.8,96.5,96.3,97.2,91.8,92.1,92.1,91.6,89.6,88.5,96.2,97.1,96.5,97.7,97.0,101.4,106.7,105.8,106.4,108.9,111.4,113.7,111.3,108.9,110.2,116.9,122.8,123.4,130.8,139.5,143.6,143.9,147.6,144.9,147.9,143.7,143.4,148.3,150.7,159.8,169.5,176.1,173.7,173.4,180.5,185.7,196.6,189.7,166.8,146.1,144.2]}};
+/* 두 해 뒤의 100 */
+let inf=10.5;
+const A=[['10년물 국채','10년물'],['3개월 국채','3개월 국채'],['S&P 500','S&P 500'],['금','금']];
+const real=()=>{const el=$('real'),W=el.clientWidth;if(!W)return;const nar=W<560,L=nar?0:112,R=nar?0:150,top=nar?34:38,rh=nar?66:52,bh=nar?26:30,H=top+rh*A.length+(nar?8:4),w=W-L-R,px=v=>v/300*w,f=(1+inf/100)**2;el.setAttribute('height',H);
+ let h=`<text x="${W}" y="14" text-anchor="end" style="font-size:13px;fill:var(--soft)">손에 쥔 돈 → 물가를 빼면</text>`;
+ const x1=L+px(100);
+ h+=A.map(([t,k],i)=>{const n=D.two[k],r=n/f,y=top+i*rh+(nar?24:8),c=r>=100?'up':'down',ty=nar?y-8:y+bh/2+5;return `<text x="0" y="${ty}" font-weight="700" style="font-size:15px;fill:var(--ink)">${esc(t)}</text><rect x="${L}" y="${y}" width="${px(r)}" height="${bh}" fill="var(--${c})"/><rect x="${L+.75}" y="${y+.75}" width="${px(n)-1.5}" height="${bh-1.5}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${W}" y="${ty}" text-anchor="end" style="font-size:15px;fill:var(--ink);font-variant-numeric:tabular-nums">${nf(n,1)} → <tspan font-weight="700" style="fill:var(--${c})">${nf(r,1)}</tspan></text>`}).join('');
+ h+=`<line x1="${x1}" x2="${x1}" y1="${top-8}" y2="${H}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x1}" y="14" text-anchor="middle" font-weight="700" style="font-size:13px;fill:var(--ink)">본전 100</text>`;
+ el.innerHTML=h;$('infv').textContent=nf(inf,1)+'%'};
+draw(real);
+$('inf').addEventListener('input',e=>{inf=+e.target.value;real();$('eras').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false))});
+pick('eras',[['실제 1973~74년 10.5%',10.5],['1971~72년 3.3%',3.3],['1961~65년 1.3%',1.3]],v=>{inf=v;$('inf').value=v;real()});
+
+bars('assets',[['금','미국인은 1974년 말까지 자유롭게 살 수 없었다',187.4],['소비자물가','',22.1],['3개월 만기 국채','현금처럼 들고 있을 때',15.4],['미국 10년물 국채','이자 포함',5.7],['Baa 회사채','신용등급이 낮은 편, 이자 포함',-0.2],['S&P 500','배당 포함',-36.5]]);
+
+const M=D.m.i;
+chart('infl',{x:D.m.x,ticks:D.m.t,lo:0,hi:14,grid:[[0,'0%'],[4,'4%'],[8,'8%'],[12,'12%']],h:300,hn:270,L:40,read:'inflr',shade:[{a:M['1973-10'],b:M['1974-03'],t:'금수 조치'}],series:[{v:D.m.cpi,c:'c2',name:'소비자물가',n:1,u:'%',w:2.6},{v:D.m.core,c:'c1',name:'근원 물가',n:1,u:'%'}],marks:[{i:M['1973-09'],t:'9월 7.4',a:'end',dx:-8,dy:-6},{i:M['1974-12'],t:'12.3',dy:-11}]});
+
+/* 공시 가격 */
+const PO=[['1971년','6월',2.29],['1973년','2월',2.90],['1973년','10월 8일',3.01],['1973년','10월 16일',5.12,'+70%'],['1974년','1월 1일',11.65,'+128%']];
+draw(()=>{const el=$('post'),W=el.clientWidth;if(!W)return;const nar=W<600,H=nar?280:300,T=44,B=H-46,cw=W/PO.length,bw=Math.min(cw*.62,96),Y=v=>B-v/11.65*(B-T);el.setAttribute('height',H);
+ el.innerHTML=`<line x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="var(--ink)" stroke-width="1.5"/>`+PO.map(([y,d,v,c],i)=>{const x=cw*(i+.5);return `<rect x="${x-bw/2}" y="${Y(v)}" width="${bw}" height="${B-Y(v)}" fill="var(--c2)" opacity="${c?1:.5}"/><text x="${x}" y="${Y(v)-9}" text-anchor="middle" font-weight="700" style="font-size:15px">${v.toFixed(2)}</text>${c?`<text x="${x}" y="${Y(v)-28}" text-anchor="middle" font-weight="700" style="fill:var(--up)">${c}</text>`:''}<text class="a" x="${x}" y="${B+19}" text-anchor="middle">${y}</text><text class="a" x="${x}" y="${B+37}" text-anchor="middle">${d}</text>`}).join('')});
+
+const I=D.sp.i;
+steps({chart:{x:D.sp.x,ticks:D.sp.t,series:[{v:D.sp.v,c:'ink'}],log:true,lo:56,hi:132,grid:[[60],[80],[100],[120]],h:330,hn:300,L:34,R:12},
+ intro:{where:'전체 흐름',sub:'S&P 500 일별 종가, 1973년 1월~1975년 7월',h:'1년 9개월에 걸쳐 내려갔다',p:'주가는 전쟁과 금수 조치보다 먼저 내리기 시작했다. 1973년 8월 22일에 이미 고점보다 16.4% 낮았다. 저점까지 가는 동안 10% 넘는 반등이 두 번 있었고, 20%를 넘긴 반등은 없었다.'},
+ scenes:[
+ {i:I['1973-01-11'],name:'고점',date:'1973년 1월 11일',dy:-20,dxn:10,h:'S&P 500이 120.24로 그때까지 가장 높게 마감했다',p:'이날 닉슨 대통령은 임금과 가격의 통제를 스스로 지키게 하는 쪽으로 바꿨다. 한 달 뒤인 2월 12일 미국은 달러의 값을 금에 견줘 10% 더 내렸고, 그 뒤 한 달 안에 주요 통화가 거의 모두 환율을 시장에 맡겼다.',facts:[['S&P 500','120.24'],['물가(1년 전보다)','+3.6%'],['정책금리(1월)','5.94%'],['실업률','4.9%']]},
+ {i:I['1973-06-13'],name:'가격 동결',date:'1973년 6월 13일',dy:30,dx:-10,h:'정부가 물건값을 두 달 동안 묶었다',p:'물가 상승률은 1월 3.6%에서 6월 6.0%가 됐다. 동결은 8월 12일까지였고, 풀린 8월의 상승률은 7.4%였다. 연준은 금리를 올리고 있었다. 1월에 5.94%였던 정책금리가 6월에는 8.49%였다.',facts:[['S&P 500','107.60'],['고점에서','−10.5%'],['물가(1년 전보다)','+6.0%'],['정책금리(6월)','8.49%']]},
+ {i:I['1973-10-17'],name:'감산 발표',date:'1973년 10월 17일',dy:-26,dx:-4,h:'아랍 산유국들이 석유를 줄이기로 했다',p:'주가는 바로 내리지 않았다. 전쟁 전날인 10월 5일 109.85였던 S&P 500은 19일에도 110.22였다. 미국 중앙정보국(CIA)은 19일의 보고서에서 미국이 받을 영향은 비교적 작고, 첫 달이 지나면 유럽과 일본이 감산을 주로 떠안을 것으로 봤다.',facts:[['S&P 500','109.97'],['고점에서','−8.5%'],['물가(1년 전보다)','+7.8%'],['실업률','4.6%']]},
+ {i:I['1973-12-05'],name:'첫 바닥',date:'1973년 12월 5일',dy:32,dx:-10,h:'두 달이 안 되어 17.3% 내렸다',p:'10월 12일의 111.44에서 잰 것이다. 11월 아랍 산유국의 생산은 9월보다 하루 440만 배럴 줄어 있었다. 전미경제연구소는 경기가 그해 11월에 꺾였다고 본다. 12월 23일에는 유가가 다시 두 배 넘게 오른다.',facts:[['S&P 500','92.16'],['고점에서','−23.4%'],['물가(1년 전보다)','+8.7%'],['실업률','4.9%']]},
+ {i:I['1974-03-18'],name:'금수 해제',date:'1974년 3월 18일',dy:-28,dx:6,h:'금수 조치가 풀렸지만 유가는 내려오지 않았다',p:'1월 18일 이집트와 이스라엘이 군대를 떼어 놓기로 합의했고, 시리아와 이스라엘도 협상할 전망이 보이자 산유국들이 금수를 풀었다. 주가는 여기서 10월까지 36.5% 더 내린다.',facts:[['S&P 500','98.05'],['고점에서','−18.5%'],['물가(1년 전보다)','+10.4%'],['10년물 금리','7.23%']]},
+ {i:I['1974-04-30'],name:'통제 끝',date:'1974년 4월 30일',dy:34,dx:-8,h:'임금과 가격 통제가 2년 8개월 만에 끝났다',p:'식품과 에너지를 뺀 근원 물가의 상승률은 4월 6.2%에서 10월 10.6%가 됐다. 블라인더와 러드는 근원 물가가 빨라진 폭의 3분의 2 넘게를 통제가 걸렸다가 풀린 일로 설명한다. 연준은 금리를 다시 올려 7월의 정책금리는 12.92%였다.',facts:[['S&P 500','90.31'],['고점에서','−24.9%'],['근원 물가(1년 전보다)','+6.2%'],['정책금리(4월)','10.51%']]},
+ {i:I['1974-08-09'],name:'닉슨 사임',date:'1974년 8월 9일',dy:-34,dx:16,h:'대통령이 바뀌었다',p:'워터게이트 사건으로 의회의 지지를 잃은 닉슨은 전날 연설에서 이튿날 정오에 물러나겠다고 했고, 부통령 포드가 뒤를 이었다. S&P 500은 이날부터 10월 3일까지 23.0% 더 내렸다.',facts:[['S&P 500','80.86'],['고점에서','−32.8%'],['물가(1년 전보다)','+10.9%'],['10년물 금리','8.03%']]},
+ {i:I['1974-10-03'],name:'저점',date:'1974년 10월 3일',dy:16,dx:-26,dyn:14,dxn:-24,h:'S&P 500이 62.28까지 내렸다',p:'고점에서 1년 9개월 만이다. 나스닥은 같은 날 54.87로 고점보다 59.9% 낮았다. 닷새 뒤 포드 대통령은 의회에서 물가를 “공공의 적 1호”라고 부르고 절약 운동을 벌였다. 연준의 역사 자료는 이 운동이 실패했다고 적었다.',facts:[['S&P 500','62.28'],['고점에서','−48.2%'],['물가(1년 전보다)','+12.1%'],['10년물 금리','8.04%']]},
+ {i:I['1974-12-06'],name:'다시 바닥',date:'1974년 12월 6일',dy:16,dx:26,dyn:14,dxn:24,h:'한 달 만에 반등의 5분의 4쯤을 내줬다',p:'11월 7일 75.21까지 20.8% 올랐다가 저점보다 4.4% 높은 곳까지 내려왔다. 12월의 물가 상승률 12.3%는 1947년 9월 뒤 27년 만에 가장 높았다. 금리는 내려가고 있었다.',facts:[['S&P 500','65.01'],['고점에서','−45.9%'],['정책금리(12월)','8.53%'],['실업률','7.2%']]},
+ {i:I['1975-07-15'],name:'반등',date:'1975년 7월 15일',dy:-28,dx:-14,h:'저점에서 53.5% 올랐다',p:'침체는 3월에 끝났고, 실업률은 5월 9.0%가 가장 높았다. 물가 상승률은 9.7%로 낮아졌지만 1973년 가을보다 여전히 높았다. 120.24를 되찾은 것은 1980년 7월 17일이다.',facts:[['S&P 500','95.61'],['고점에서','−20.5%'],['물가(1년 전보다)','+9.7%'],['정책금리(7월)','6.10%']]}]});
+
+chart('trio',{x:D.m.x,ticks:D.m.t,lo:0,hi:14,grid:[[0,'0%'],[4,'4%'],[8,'8%'],[12,'12%']],h:320,hn:290,L:40,read:'trior',shade:[{a:M['1973-11'],b:M['1975-03'],t:'침체'}],series:[{v:D.m.cpi,c:'c2',name:'물가',n:1,u:'%',w:2.4},{v:D.m.ff,c:'c1',name:'정책금리',n:2,u:'%',w:2.4},{v:D.m.u,c:'c3',name:'실업률',n:1,u:'%',w:2.4}]});
+bars('blame',[['식료품값','',2.5],['가격 통제가 풀린 것','',2],['에너지값','',1.5],['다른 값으로 번진 것','식료품과 에너지에서',1.5]],{u:'%p'});
+const E=D.e.i;
+chart('pe',{x:D.e.x,ticks:D.e.t,lo:50,hi:160,grid:[[50],[75],[100],[125],[150]],h:300,hn:270,L:36,read:'per',series:[{v:D.e.e,c:'c3',name:'이익',n:0,w:2.4},{v:D.e.p,c:'ink',name:'주가',n:0,w:2.4}],say:i=>`이익 ${nf(D.e.e[i],0)}, 주가 ${nf(D.e.p[i],0)}, 이익 1달러에 ${nf(D.e.pe[i],1)}달러`,marks:[{s:0,i:E['1974-10'],t:'138',dy:-12},{s:1,i:E['1974-10'],t:'59',dy:-12,dx:12}]});
+const G=D.g.i;
+chart('au',{x:D.g.x,ticks:D.g.t,lo:0,hi:200,grid:[[0],[50],[100],[150],[200]],h:300,hn:270,L:36,R:12,read:'aur',shade:[{a:0,b:G['1974-12'],t:'미국인은 금을 자유롭게 사고팔 수 없었다'}],series:[{v:D.g.v,c:'c2',name:'',say:'1온스에',n:2,u:'달러',w:2.6,end:false}],marks:[{i:G['1973-06'],t:'123.25',dy:-12,dx:-8},{i:G['1974-12'],t:'186.50',a:'start',dx:9,dy:3},{i:G['1976-08'],t:'104.00',dy:24}]});
+/* 본전 */
+const RW=[['값만',{k:'p',c:'ink',t:'1980년 7월, 7년 6개월',i:90,a:'middle',dy:-66}],['배당을 다시 투자',{k:'d',c:'c1',t:'1976년 7월, 3년 6개월',i:42,a:'middle'}],['배당과 물가까지',{k:'r',c:'c3',t:'1985년 1월, 12년',i:144,a:'end',dy:30}]];let rw=RW[0][1];
+const rec=()=>{const q=paint('rec',{x:D.rec.x,ticks:D.rec.t,log:true,lo:44,hi:460,grid:[[50],[100,'본전'],[200],[400]],h:320,hn:300,L:40,R:12,read:'recr',hint:'단추로 재는 방법을 바꾼다. 그래프를 가리키면 그달의 값이 나온다.',
+ series:[...RW.filter(r=>r[1]!==rw).map(r=>({v:D.rec[r[1].k],c:'soft',w:1.2,end:false})),{v:D.rec[rw.k],c:rw.c,w:2.8,end:false}],say:i=>RW.map(r=>`${r[0]} ${nf(D.rec[r[1].k][i],0)}`).join(', '),marks:[{s:2,i:rw.i,t:rw.t,dy:rw.dy||-18,a:rw.a,dx:rw.a==='end'?10:0,c:rw.c}]});
+ /* 글자를 점에서 멀리 놓은 것만 줄로 잇는다 */
+ if(q&&rw.dy<0){const x=q.X(rw.i),y=q.Y(D.rec[rw.k][rw.i]);$('rec').insertAdjacentHTML('beforeend',`<line x1="${x}" x2="${x}" y1="${y-7}" y2="${y+rw.dy+6}" stroke="var(--${rw.c})"/>`)}};
+draw(rec);pick('recpick',RW,v=>{rw=v;rec()});
+</script>
+</body>
+</html>

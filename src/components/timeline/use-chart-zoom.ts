@@ -20,6 +20,13 @@ interface Frame {
 
 type Change = { size: Size } | { move: (view: View) => View };
 
+/** 사파리에만 있어 타입스크립트가 모르는 이벤트. scale 은 벌리기 시작했을 때를 1로 본 배율이다 */
+interface GestureEvent extends UIEvent {
+  clientX: number;
+  clientY: number;
+  scale: number;
+}
+
 /** 휠 한 번에 보이는 길이를 몇 배로 할까 */
 function wheelFactor(event: WheelEvent): number {
   // 파이어폭스는 px 이 아니라 줄 수로 준다
@@ -35,7 +42,7 @@ function anchorAt(clientX: number, { left, width }: DOMRect): number {
 }
 
 /**
- * 그래프에서 보이는 기간을 ⌘(Ctrl)+휠, 끌기, 두 손가락, 단추, 화살표 키로 바꾼다.
+ * 그래프에서 보이는 기간을 ⌘(Ctrl)+휠, 트랙패드 벌리기, 끌기, 두 손가락, 단추, 화살표 키로 바꾼다.
  * 그냥 굴린 휠은 페이지가 쓰게 두고 안내만 띄운다.
  *
  * full 은 전체를 볼 때 이름표 자리를 잡는 크기다. 정적 HTML 과 자리가 같아야 화면이 열릴 때 이름표가 뛰지 않는다.
@@ -99,18 +106,22 @@ export function useChartZoom(line: Line, events: ChartEvent[], wide: Size) {
     const target = wheelRef.current;
     const area = areaRef.current;
     if (!target || !area) return;
+    // 좁은 화면에서는 제목이 그래프 위쪽에 따로 있다
+    const isAbove = (event: { clientY: number }) => event.clientY < area.getBoundingClientRect().top;
+    const zoomAt = (clientX: number, factor: number) => {
+      setHint('');
+      const share = anchorAt(clientX, area.getBoundingClientRect());
+      cancelAnimationFrame(gliding.current);
+      dispatch({ move: (view) => zoomView(view, factor, view.from + share * (view.to - view.from), full) });
+    };
+
     let hiding = 0;
     const onWheel = (event: WheelEvent) => {
-      const box = area.getBoundingClientRect();
-      // 좁은 화면에서는 제목이 그래프 위쪽에 따로 있다
-      if (event.clientY < box.top) return;
+      if (isAbove(event)) return;
       clearTimeout(hiding);
       if (event.ctrlKey || event.metaKey) {
         event.preventDefault();
-        setHint('');
-        const share = anchorAt(event.clientX, box);
-        cancelAnimationFrame(gliding.current);
-        dispatch({ move: (view) => zoomView(view, wheelFactor(event), view.from + share * (view.to - view.from), full) });
+        zoomAt(event.clientX, wheelFactor(event));
         return;
       }
       if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
@@ -118,8 +129,39 @@ export function useChartZoom(line: Line, events: ChartEvent[], wide: Size) {
       hiding = window.setTimeout(() => setHint(''), 900);
     };
     target.addEventListener('wheel', onWheel, { passive: false });
+
+    // 트랙패드로 벌리면 다른 브라우저는 Ctrl+휠로 알리지만 맥 사파리는 gesture 이벤트로 알린다.
+    // 아이폰과 아이패드도 이 이벤트를 주는데, 거기서는 포인터 이벤트로 이미 확대한다
+    const hasTouch = navigator.maxTouchPoints > 0;
+    let pinched: number | null = null;
+    const onGestureStart = (event: Event) => {
+      const isPageZoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+      // 커진 페이지를 그래프 위에서도 되돌릴 수 있게 둔다
+      if (isAbove(event as GestureEvent) || isPageZoomed) return;
+      event.preventDefault();
+      pinched = 1;
+    };
+    const onGestureChange = (event: Event) => {
+      if (pinched === null) return;
+      event.preventDefault();
+      const { clientX, scale } = event as GestureEvent;
+      zoomAt(clientX, pinched / scale);
+      pinched = scale;
+    };
+    const onGestureEnd = () => {
+      pinched = null;
+    };
+    if (!hasTouch) {
+      target.addEventListener('gesturestart', onGestureStart);
+      target.addEventListener('gesturechange', onGestureChange);
+      target.addEventListener('gestureend', onGestureEnd);
+    }
+
     return () => {
       target.removeEventListener('wheel', onWheel);
+      target.removeEventListener('gesturestart', onGestureStart);
+      target.removeEventListener('gesturechange', onGestureChange);
+      target.removeEventListener('gestureend', onGestureEnd);
       clearTimeout(hiding);
     };
   }, [full]);

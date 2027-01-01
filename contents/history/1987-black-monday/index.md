@@ -17,88 +17,21 @@ event:
 stub: false
 ---
 
-# 1. 하루 22.6%, 어느 지수인가
+1987년 10월 19일 다우지수는 하루에 22.6%, S&P 500은 20.5% 내렸다. S&P 500은 8월 25일 고점에서 12월 4일 저점까지 일별 종가로 33.5% 내렸지만, 1987년 한 해로는 2.0% 오른 채 끝났고 미국에 곧바로 침체가 오지도 않았다. 주가가 내리면 팔라는 규칙(포트폴리오 보험)이 하락을 키웠다는 설명은 무엇인지, 그것만으로 설명이 되는지, 연준은 무엇을 했고 도쿄와 홍콩과 시드니는 어땠는지를 브래디 보고서와 연준의 기록, 일별 시세로 따라가 본다.
 
-1987년 10월 19일 다우존스 산업평균은 하루 만에 **22.6% 빠졌다.** 지금도 미국 증시 역사상 가장 큰 하루 낙폭이다. 그런데 이 글 맨 위의 숫자는 다우가 아니라 S&P 500이다. 연준 이코노미스트 마크 칼슨의 2006년 보고서는 그날 "S&P 500 지수가 약 20% 빠졌다"고 적는다. 다우존스·S&P 500·윌셔5000 모두 하루 만에 18에서 23퍼센트 사이로 떨어졌다는 것이다. 22.6%는 다우 얘기지 맨 위 숫자의 얘기가 아니다.
+<!-- blog html -->
 
-그럼 맨 위의 **-33.5%는** 무엇인가. 이건 하루 낙폭이 아니라 일간 종가 기준 고점에서 저점까지다. S&P 500은 1987년 8월 25일 336.77로 정점을 찍고 1987년 12월 4일 223.92까지 101일에 걸쳐 내려왔다. 위 지수 차트는 월평균(Shiller 데이터)을 쓰는데, 월평균으로 계산하면 **-26.84%로** 나와 일간 기준보다 6%p 넘게 얕아진다. 하루짜리 폭락을 달 단위로 뭉개기 때문에 이 사건은 일간 값을 쓴다.
+# 참고 자료
 
-| 기준 | 낙폭 |
-|---|---|
-| 다우존스, 10월 19일 하루 | -22.6% |
-| S&P 500, 10월 19일 하루 | 약 -20% |
-| S&P 500, 월평균(8월-12월) | -26.84% |
-| **S&P 500, 일간 종가 고점→저점(맨 위 숫자)** | **-33.5%** |
-
-위 지수 차트에서 8월에서 10월 사이 수직으로 꺾이는 지점이 이 표의 마지막 줄이다. 금은 같은 구간 **6.77% 올랐다.** 주가가 무너지는 동안 안전자산으로 자금이 옮겨간 흔적이다.
-
-# 2. 무엇이 낙폭을 증폭시켰나
-
-## 2.1 열흘 전부터 흔들리고 있었다
-
-10월 14일 상무부가 예상보다 큰 무역적자를 발표하며 달러가 흔들렸고 금리 인상 우려가 번졌다. 10월 16일 금요일, 다우존스는 108.35포인트(4.6%) 빠지며 당시 기준 사상 최대 하루 낙폭(포인트 기준)을 기록했다. 같은 날 옵션·선물 만기가 겹치는 "트리플 위칭"까지 맞물렸다. 주말 사이 재무장관 제임스 베이커가 달러 평가절하 가능성을 시사했고, 월요일 개장 전 아시아 증시가 먼저 무너졌다. 뉴질랜드는 하루 만에 60% 빠졌다.
-
-## 2.2 포트폴리오 보험과 프로그램 매매
-
-브래디 위원회 보고서는 "포트폴리오 보험"을 핵심 요인 중 하나로 짚는다. 이 전략은 주가가 떨어지면 선물시장에서 주가지수 선물을 팔아 손실을 방어하도록 설계돼 있었다. 문제는 매도가 몰리면 선물 가격이 현물보다 낮아지고, 그 차이를 노리는 인덱스 차익거래가 현물시장에 매도 압력을 그대로 전달한다는 점이다. 로버트 실러는 1988년 논문에서 이를 "가격 하락이 포트폴리오 보험의 매도를 부르고, 그 매도가 다시 하락을 부르는 악순환"이라고 적었다.
-
-```mermaid
-graph LR
-    A["주가 하락"] --> B["포트폴리오 보험의 선물 매도"]
-    B --> C["선물 가격이 현물보다 낮아짐"]
-    C --> D["인덱스 차익거래가 현물시장 매도로 전달"]
-    D --> A
-```
-
-다만 원인을 이 하나로 단정하기는 어렵다. 시카고상품거래소 자체 조사는 "포트폴리오 보험이 선물시장 매도에 상당히 기여했지만, 그것만으로 폭락의 규모를 설명할 수는 없다"고 결론지었고, 상품선물거래위원회 의장 대행은 한발 더 나가 실제 거래 패턴이 이 "캐스케이드" 이론과 맞지 않는다고 반박했다. 포트폴리오 보험은 여러 매도 주체 중 하나였지 유일한 원인으로 확정된 적은 없다. 이 사건은 이듬해 서킷브레이커 도입으로 이어졌다. 낙폭이 일정 수준을 넘으면 거래를 일시 정지해 같은 되먹임을 끊는 장치다.
-
-# 3. 연준의 대응 - "유동성을 공급할 준비가 되어 있다"
-
-10월 20일 화요일 개장 전, 연준 의장 앨런 그린스펀은 짧은 성명을 냈다. "연준은 국가의 중앙은행으로서 책무에 따라, 경제와 금융 시스템을 지원하기 위한 유동성 공급원으로서의 준비 태세를 오늘 재확인한다." 연준은 공개시장조작으로 연방기금금리를 월요일 7.5% 위에서 화요일 약 7%까지 낮췄고, 뉴욕 연은은 대형 은행에 전화를 돌려 증권사 대출을 평소대로 유지하도록 독려했다. 그 주 뉴욕 10대 은행의 증권사 대출은 거의 두 배로 늘었다.
-
-우리 데이터의 월평균 정책금리로도 이 흐름이 보인다. 붕괴 전인 8월 6.73%에서 10월 7.29%까지 오르다가, 11월 6.69%로 뚝 떨어진 뒤 12월 6.77%로 소폭 되돌아왔다. 위 금리 차트에서 정책금리 선이 10월과 11월 사이 잠깐 꺾였다가 되돌아오는 구간이 이것이다. 구간 전체로는 **+0.04%p로** 거의 변화가 없어 보이지만, 그 안에는 긴축에서 급한 완화로 꺾인 경로가 숨어 있다.
-
-# 4. 그런데 침체로 이어지지 않았다
-
-[NBER](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) 기준으로 1982년 11월부터 1990년 7월까지는 단절 없는 확장기다. 사상 최대 하루 낙폭이 있었던 1987년 10월도 이 확장기 한복판이다. 다음 침체는 1990년 7월부터였는데, 블랙먼데이와는 3년 가까이 떨어진 걸프전 유가 충격 때 이야기다.
-
-전 연준 부의장 도널드 콘은 이렇게 정리한다. "이전의 다른 금융위기들과 달리 1987년 주가 하락은 예금 인출 사태나 은행권의 다른 문제와 연결되지 않았다." 사상 최대 하루 낙폭이 실물 경제로 번지지 않은 건 규모가 작아서가 아니라, 연준이 유동성을 빠르게 공급해 금융 시스템 자체가 무너지지 않았기 때문이라는 뜻이다.
-
-[2022 긴축](/history/2022-inflation-tightening) 때도 S&P 500이 25.4% 빠졌지만 침체는 선언되지 않았다. 블랙먼데이는 더 극단적이다. 하루 낙폭은 역대 최대인데 침체는 없었다.
-
-# 5. 한국은 오히려 올랐다
-
-이 구간 한국 지수는 **+0.97%로** 사실상 제자리다. 1987년 6월 19.26에서 1989년 7월 44.08까지 이어지는 대세 상승 한복판이었기 때문이다. [IMF 외환위기](/history/1997-asian-financial-crisis) 편이 다루는 1997년처럼, 부호만 놓고 보면 이 구간도 한국(+)과 미국(-)이 갈린다. 다만 여기서는 등락폭 자체가 1%p 안팎이라 사실상 노이즈에 가깝다. -42.07%대 +55.56%로 갈렸던 1997년과는 크기의 자릿수가 다르다.
-
-# 6. 회복은 빨랐다
-
-정점(1987년 8월 25일, 336.77)을 다시 넘어선 건 **1989년 7월 26일이다.** 701일, 우리 데이터의 월 단위로는 **1.9년(23개월)이다.** 사상 최대 하루 낙폭을 겪고도 2년이 채 안 돼 정점을 되찾았다는 뜻이다.
-
-# 7. 마무리
-
-가져갈 건 두 가지다.
-
-하나는 **하루 낙폭과 고점에서 저점까지의 낙폭은 서로 다른 걸 잰다는 것이다.** 다우 -22.6%, S&P 500 하루 약 -20%, 고점에서 저점까지 -33.5%는 세 가지 다른 질문에 대한 답이다. 어떤 지수를, 어떤 기간으로 잴 것인지에 따라 숫자는 크게 갈린다.
-
-다른 하나는 **낙폭의 크기가 곧 침체의 크기는 아니라는 것이다.** 아래 낙폭은 모두 하루 종가로 쟀다. 월평균으로 재면 대공황은 84.8%, 볼커 쇼크는 19.4%로 얕게 나온다.
-
-| 사건 | 지수 낙폭(일간 종가) | 침체 | 회복 |
-|---|---|---|---|
-| [대공황](/history/1929-great-depression) | -86.2% | 43개월 | 25년 |
-| [볼커 쇼크](/history/1980-volcker-shock) | -27.1% | 두 번, 6+16개월 | 2.0년 |
-| [코로나](/history/2020-covid-pandemic) | -33.9% | 2개월(사상 최단) | 6개월 |
-| [2022 긴축](/history/2022-inflation-tightening) | -25.4% | 없음 | 2.0년 |
-| **블랙먼데이** | **-33.5%** | **없음** | **1.9년** |
-
-블랙먼데이의 하루 낙폭은 이 타임라인에서 가장 극적이지만 침체 칸은 비어 있다. 낙폭이 아니라 금융 시스템이 버텼는지가 실물 경제로 번지는지를 갈랐다. 이 페이지가 지수 하나가 아니라 침체 여부와 회복 기간을 같이 적는 이유다.
-
-# 8. 참고 자료
-
-- [연준 사료 — Stock Market Crash of 1987](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987) — 다우존스 -22.6%, 서킷브레이커·그린스펀 성명 배경
-- Mark Carlson, [A Brief History of the 1987 Stock Market Crash](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf) (연준 이사회, 2006) — S&P 500 하루 약 -20%, 마진콜·프로그램 매매·연준 대응 상세
-- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 1982-11 ~ 1990-07 확장기, 1987년 10월은 침체 아님
-- Yardeni Research, [S&P 500 Bull & Bear Markets](https://old.yardeni.com/wp-content/uploads/BullBearTables.pdf) (Standard & Poor's 데이터) — 일간 종가 1987-08-25 336.77 → 1987-12-04 223.92, -33.5%, 회복 1989-07-26
-- Yahoo Finance — [S&P 500 일별 시세](https://finance.yahoo.com/quote/%5EGSPC/history/) — 마무리 표의 일간 종가. 1929-09-16 31.86 → 1932-06-01 4.40, 1980-11-28 140.52 → 1982-08-12 102.42, 2022-01-03 4796.56 → 2022-10-12 3577.03, 회복 2024-01-19
-- Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가 데이터
-- FRED — [나스닥 종합](https://fred.stlouisfed.org/series/NASDAQCOM), [미 10년물](https://fred.stlouisfed.org/series/DGS10), [정책금리](https://fred.stlouisfed.org/series/FEDFUNDS), [한국 주가지수](https://fred.stlouisfed.org/series/SPASTT01KRM661N)
-- [LBMA 금 현물](https://www.lbma.org.uk/prices-and-data/precious-metal-prices)
+- [브래디 보고서](https://pages.nes.ru/aobizhaeva/BradyReport_1988_on_market_crash.pdf) (Report of the Presidential Task Force on Market Mechanisms, 1988년 1월)
+- 연준: [1987년 주식시장 폭락](https://www.federalreservehistory.org/essays/stock-market-crash-of-1987) (연준 역사 자료), [Carlson: A Brief History of the 1987 Stock Market Crash](https://www.federalreserve.gov/pubs/feds/2007/200713/200713pap.pdf) (2006), [1987년 연차보고서](https://fraser.stlouisfed.org/files/docs/publications/arfr/1980s/arfr_1987.pdf), [1987년 12월 연방공개시장위원회 회의록](https://www.federalreserve.gov/monetarypolicy/files/FOMC19871216meeting.pdf), [도널드 콘의 연설](https://www.federalreserve.gov/newsevents/speech/kohn20060518a.htm) (2006)
+- 로버트 실러: [Investor Behavior in the October 1987 Stock Market Crash](https://www.nber.org/papers/w2446.pdf) (1987년 설문), [Portfolio Insurance and Other Investor Fashions as Factors in the 1987 Stock Market Crash](https://www.nber.org/system/files/chapters/c10958/c10958.pdf) (1988)
+- [Roll: The International Crash of October 1987](https://rpc.cfainstitute.org/research/financial-analysts-journal/1988/the-international-crash-of-october-1987) (1988, 요약), [맥그로힐 교과서 보충 자료: Two Mysterious Crashes](https://highered.mheducation.com/sites/dl/free/0077151569/977776/c13d_Two_mysterious_crashes.pdf)
+- [잉글랜드은행 계간지: The equity market crash](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1988/the-equity-market-crash) (1988년 2월)
+- [뉴질랜드 헤럴드: 1987 stock market crash](https://www.nzherald.co.nz/indepth/business/1987-stock-market-crash) (2017), [크레이그스: How the ‘87 crash shaped a generation](https://craigsip.com/news/how-the-87-crash-shaped-a-generation) (2026)
+- 거래를 멈추는 장치: [시카고 연방준비은행: Circuit Breakers](https://www.chicagofed.org/publications/chicago-fed-letter/1998/july-131) (1998), [연방관보 1996년 11월 5일](https://www.govinfo.gov/content/pkg/FR-1996-11-05/html/96-28385.htm), [연방관보 2022년 3월 22일](https://www.govinfo.gov/content/pkg/FR-2022-03-22/pdf/2022-05980.pdf)
+- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions). 정점 1990년 7월, 저점 1991년 3월
+- FRED: [10년물 국채 금리](https://fred.stlouisfed.org/series/DGS10), [3개월 만기 국채 금리](https://fred.stlouisfed.org/series/DGS3MO), [연방기금금리](https://fred.stlouisfed.org/series/DFF), [연방기금금리 목표](https://fred.stlouisfed.org/series/DFEDTAR), [소비자물가](https://fred.stlouisfed.org/series/CPIAUCNS), [실업률](https://fred.stlouisfed.org/series/UNRATE), [한국 주가지수(월별)](https://fred.stlouisfed.org/series/SPASTT01KRM661N)
+- 시세: Yahoo Finance 일별 종가 [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/), [닛케이 225](https://finance.yahoo.com/quote/%5EN225/history/), [항셍](https://finance.yahoo.com/quote/%5EHSI/history/), [FTSE 100](https://finance.yahoo.com/quote/%5EFTSE/history/), [올오디너리스](https://finance.yahoo.com/quote/%5EAORD/history/)
+- [로버트 실러의 월별 자료](http://www.econ.yale.edu/~shiller/data.htm) (지수, 배당), [다모다란 교수: 1928년부터의 자산별 연 수익률](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html)
+- [Schwert: Stock Volatility and the Crash of 87](https://www.nber.org/system/files/working_papers/w2954/w2954.pdf) (1989, 표 1). 1929년 10월 28일의 S&P 하루 등락률

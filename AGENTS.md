@@ -20,7 +20,7 @@ AI 코딩 도구(Claude Code, Antigravity, Codex 등)가 이 저장소에서 작
 | 글 → JSON, 사이트맵, RSS, robots 생성 | `scripts/generate*.ts` |
 | 글 검사 규칙 | `scripts/validateContent.ts` |
 | 투자 역사 그래프의 값 | `data/timeline/series.json` (커밋한 파일. 빌드해도 바뀌지 않는다) |
-| 응답 머리글 | `cloudflare/_headers` (`next.config.ts` 의 headers 는 정적 내보내기에 듣지 않는다) |
+| 응답 머리글, 옛 주소를 새 주소로 넘기기 | `cloudflare/_headers`, `cloudflare/_redirects` (`next.config.ts` 의 headers·redirects 는 정적 내보내기에 듣지 않는다) |
 | 투자 역사 글을 쓰는 절차 | `.claude/skills/history-article/SKILL.md` |
 
 ## 개발 명령어
@@ -45,7 +45,7 @@ npm run timeline:fetch   # 투자 역사 그래프의 값 새로 받기. series.
 
 - shadcn/ui 파일(`src/components/ui/`)은 손으로 고치지 않는다. `npx shadcn@latest add {component}` 로 더한다.
 - 분류를 더하면 `src/lib/categories.ts` 에도 더한다. 빠뜨리면 메뉴와 목록에 나오지 않고 `check:content` 가 실패한다.
-- 시리즈 이름을 바꾸면 홈에서 손으로 고른 목록(`src/components/home/series-picks.tsx`)도 고친다.
+- 시리즈를 만들거나 이름을 바꾸면 `src/lib/series.ts` 의 한 줄 설명과 홈에서 먼저 보이는 목록도 고친다.
 - 커밋은 한국어로 `[#이슈번호] type: 설명`. 자세한 것은 `.github/git-commit-instructions.md`.
 - 파일은 모두 UTF-8 이다. 한글 파일을 만든 뒤 `file -I <파일>` 이 `charset=binary` 면 다시 쓴다.
 
@@ -58,7 +58,7 @@ npm run timeline:fetch   # 투자 역사 그래프의 값 새로 받기. series.
 
 ## 콘텐츠 작성 규칙
 
-Frontmatter 는 `title`, `description`, `date`, `update`(선택), `category`, `tags`, `series`(선택), `figure`, `figureNote` 다.
+Frontmatter 는 `title`, `description`, `date`, `update`(선택), `category`, `tags`, `series`(선택), `seriesOrder`(선택. 같은 날 올린 시리즈 글의 순서), `figure`, `figureNote` 다.
 
 - **이모지를 쓰지 않는다**(본문, 표, 다이어그램, 퀴즈 모두).
 - 참고 자료 바로 앞의 마지막 섹션 제목은 "정리"가 아니라 **"마무리"** 다.
@@ -107,8 +107,9 @@ figureNote: "비과세 한도를 넘긴 순이익에 붙는 세율. 일반 계�
 | `case` | `q`, `given`, `choices`, `answer`, `explain` | `given` 은 조건 문자열 배열 |
 | `blank` | `q`, `answer`, `explain` | 빈칸은 `___`. `answer` 는 허용 답 배열 |
 
+- 퀴즈 화면(`/quiz/`)에서는 본문 없이 한 문제씩 푼다. 글의 첫 태그가 그 화면의 이름이 되니 글의 주제를 첫 태그로 둔다
 - 화면의 보기 번호는 1부터다. `explain` 에서 보기를 가리킬 때는 화면 번호를 쓴다
-- `explain` 에 근거 절("(4.1절)")을 적고, 문자열은 큰따옴표를 쓴다
+- `explain` 의 맨 끝에 근거 절("(4.1절)")을 적고, 문자열은 큰따옴표를 쓴다. 퀴즈 화면에서는 맨 끝의 이 괄호를 뺀다
 - 세트당 10문항쯤, 네 유형을 섞고 `참고` 섹션 바로 앞에 둔다. 섹션 번호가 밀리면 본문의 참조를 고친다
 - **본문에 근거가 있는 것만 묻는다.** `mcq`·`case` 는 4지선다로 하고, 오답은 본문을 대충 읽으면 고를 만한 것으로 만든다
 - 정답 위치와 `ox` 의 참·거짓을 고르게 나누고, 한 문항의 보기 길이를 비슷하게 맞춘다

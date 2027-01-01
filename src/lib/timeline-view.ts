@@ -9,10 +9,13 @@ import { CHART_HEIGHT, eventPeriod, FIGURES, toFigure, type EventFigure } from '
 export const LABEL = { width: 94, height: 43 };
 
 /** 이름표를 옆으로 뺐을 때 이름표의 끝에서 세로줄까지의 거리(px) */
-export const LABEL_INSET = 8;
+export const LABEL_INSET = 2;
 
 /** 이름표를 그래프 선과 다른 이름표에서 떼어 놓는 거리(px) */
 const LABEL_GAP = 8;
+
+/** 이름표와 남의 세로줄 사이의 거리(px) */
+const LINE_GAP = 2;
 
 /** 점 바로 위나 아래에 놓은 이름표는 이보다 멀 때만 세로줄로 잇는다(px) */
 const LEADER_FROM = 18;
@@ -41,9 +44,11 @@ export interface LabelPlace {
 const SIDES: LabelPlace['side'][] = ['center', 'left', 'right'];
 
 function overlaps(a: Box, b: Box): boolean {
+  // 세로줄은 폭이 없어 이름표에 바짝 붙어도 어느 것인지 보인다
+  const gap = a.left === a.right || b.left === b.right ? LINE_GAP : LABEL_GAP;
   return (
-    a.left < b.right + LABEL_GAP &&
-    b.left < a.right + LABEL_GAP &&
+    a.left < b.right + gap &&
+    b.left < a.right + gap &&
     a.top < b.bottom + LABEL_GAP &&
     b.top < a.bottom + LABEL_GAP
   );
@@ -74,7 +79,7 @@ export function placeLabels(
   };
 
   return spans.map((span, index) => {
-    const next = spans.at(index + 1);
+    const later = spans.slice(index + 1);
 
     const options = [Math.min, Math.max].flatMap((outermost) => {
       const isAbove = outermost === Math.min;
@@ -109,8 +114,8 @@ export function placeLabels(
 
         const boxes = boxesAt(hasRoom ? near : nearest);
         const distance = boxes.leader.bottom - boxes.leader.top;
-        // 다음 사건의 점 바로 위나 아래를 막으면 그 사건의 이름표가 갈 곳이 없다
-        const blocksNext = next !== undefined && tipOf(next, outermost).x < right + LABEL_GAP;
+        // 뒤에 오는 사건의 점 바로 위나 아래를 막으면 그 사건의 이름표가 갈 곳이 없다
+        const blocksNext = later.some((span) => tipOf(span, outermost).x < right + LINE_GAP);
         const cost =
           distance +
           (side === 'center' ? 0 : PENALTY.aside) +

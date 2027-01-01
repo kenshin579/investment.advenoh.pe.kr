@@ -145,6 +145,8 @@ export function useChartZoom(line: Line, events: ChartEvent[], wide: Size) {
       if (pinched === null) return;
       event.preventDefault();
       const { clientX, scale } = event as GestureEvent;
+      // 한 번에 아주 크게 오므리면 0 이하가 온다. 나누면 보이는 기간이 NaN 이 된다
+      if (scale <= 0) return;
       zoomAt(clientX, pinched / scale);
       pinched = scale;
     };

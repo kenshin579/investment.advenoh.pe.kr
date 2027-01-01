@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1929년 대공황</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b151d);--ink:light-dark(#0f1f2b,#e9f3f9);--soft:light-dark(#4c5f6c,#a3b7c4);
+--pale:light-dark(#e9eef2,#141d25);--line:light-dark(#cfdde5,#294050);
+--up:light-dark(#d2331b,#ff8468);--down:light-dark(#1b5fc9,#74aefc);--c1:light-dark(#6a4ce2,#9887ef);--c2:light-dark(#b86e00,#d28e05);--c3:light-dark(#008a6e,#00a888);--c4:light-dark(#8e0b62,#c229a8);--sun:light-dark(#ffc21a,#e0a91b);
+--head:var(--font-sans,var(--body));--body:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.72 var(--font-sans,var(--body));word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.band{padding-block:clamp(38px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin-inline:auto}
+.pale{background:var(--pale);--ground:var(--pale)}
+/* 블로그 안에서는 블로그의 색과 각진 모서리를 쓴다. --blog-* 는 빌드가 넣은 스크립트가 넘긴다 */
+html[data-framed]{background:none;--bg:var(--blog-background);--ink:var(--blog-foreground);--soft:var(--blog-muted-foreground);--line:var(--blog-border);--pale:var(--blog-muted);--up:var(--blog-up);--down:var(--blog-down)}
+[data-framed] body{background:none}
+[data-framed] .band{padding-inline:0;padding-block:clamp(28px,4vw,46px)}
+[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px)}
+[data-framed] :is(.ctl,.chips button,.nav button,.road>div){border-radius:0}
+h2{font-family:var(--head);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(25px,3.3vw,36px);line-height:1.32;margin:0 0 14px}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:42em}
+.s{font-size:14px;line-height:1.6;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--down);outline-offset:3px}
+figure{margin:26px 0 0}figcaption{font-size:14px;line-height:1.6;color:var(--soft);margin-top:8px;max-width:54em}
+
+/* 움직여 보는 그림: 그림은 .lab 안의 svg.hero, 조작은 .ctl */
+.lab{margin-top:20px}
+.hero{display:block;width:100%;overflow:visible}
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px clamp(20px,4vw,48px);margin-top:20px;padding:18px clamp(14px,2.5vw,26px);background:var(--bg);border-radius:10px;align-items:start}
+.ctl .s{color:var(--soft);margin:0}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--up)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.nav button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:6px;background:none;font-size:15px;line-height:1.35;text-align:start}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(16px,3vw,40px);margin:26px 0 0}
+.figs div{border-top:3px solid var(--ink);padding-top:12px}
+.figs b{display:block;font:700 clamp(27px,3.8vw,42px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;margin-bottom:6px}
+.figs span{font-size:15px;line-height:1.55;display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,64px);margin-top:26px}
+
+/* 오르내린 막대 */
+.div{margin-top:22px}
+.div .r{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:2px 18px;padding:9px 0;border-top:1px solid var(--line);align-items:center;line-height:1.4}
+.div small{display:block;font-size:14px;color:var(--soft)}
+.ax{position:relative;height:26px}
+.ax i{position:absolute;top:2px;height:22px}
+.ax b{position:absolute;top:0;line-height:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax::before{content:"";position:absolute;top:-9px;bottom:-9px;left:var(--z);width:1.5px;background:var(--ink)}
+.u{color:var(--up)}.d{color:var(--down)}
+.grp{font-weight:700;margin:22px 0 6px}
+
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.chart text{font-size:13px;fill:var(--ink);font-family:inherit;paint-order:stroke;stroke:var(--ground,var(--bg));stroke-width:4px;stroke-linejoin:round}
+.chart .a{fill:var(--soft)}
+.read{min-height:24px;font-size:14px;margin:6px 0 0;font-variant-numeric:tabular-nums;max-width:none}
+
+.chart .t{stroke:none}
+.nav,.pick{font-variant-numeric:tabular-nums}
+
+/* 장면 넘기기 */
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;padding-block:10px;border-block:1.5px solid var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav p{margin:0;text-align:center;font-weight:700;line-height:1.4;max-width:none}
+.nav small{display:block;font-weight:400;font-size:14px}
+#panel{padding-top:18px}
+#panel dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin:14px 0 0}
+#panel dt{font-size:14px;color:var(--soft)}#panel dd{margin:0;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3}
+#jump{margin-top:14px}#jump button{font-size:14px;padding:6px 10px;border-width:1px;border-color:var(--soft)}
+
+/* 두 갈래 길 */
+.road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(18px,3vw,36px);margin-top:22px}
+.road>div{background:var(--bg);border-radius:10px;padding:18px clamp(14px,2vw,22px)}
+.road ol{list-style:none;margin:12px 0 0;padding:0}
+.road li{position:relative;padding:0 0 18px 28px;line-height:1.55}
+.road li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.road li:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;bottom:-4px;width:2px;background:var(--c)}
+.road li:last-child{font-weight:700;padding-bottom:0}
+
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:16px}
+thead th{border-bottom:2px solid var(--ink)}
+.cmp th:first-child{width:12em}.cmp td{font-variant-numeric:tabular-nums}
+.line{list-style:none;margin:22px 0 0;padding:0}
+.line li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px solid var(--line)}
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px);margin-top:20px}
+.take div{border-top:3px solid var(--ink);padding-top:14px}.take p{margin-bottom:0}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:13px 36px 13px 0;font-weight:600;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:26px}
+ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:7px;font-size:16px;line-height:1.65;max-width:46em}
+
+@media(max-width:760px){
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctl,.cols,.take,.road{grid-template-columns:minmax(0,1fr)}
+.div .r,.line li{grid-template-columns:minmax(0,1fr)}.ax{margin-inline:36px}.ax::before{top:-1px}
+.nav{gap:8px}.nav button{padding-inline:10px}
+#panel dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp th:first-child{width:7em}.cmp th,.cmp td{font-size:15px;padding-right:10px}
+}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+<p>1920년대 미국에서는 주식 값의 일부만 내고 나머지를 빌려 주식을 살 수 있었다. 주가가 내려도 빌린 돈은 줄지 않는다. 아래에서 처음 낸 돈의 비율과 주가를 바꿔 보자.</p>
+<div class="lab">
+<svg id="margin" class="hero" role="img" aria-label="빌린 돈과 내 돈으로 산 주식. 주가가 내리면 내 돈부터 줄어든다."></svg>
+<div class="ctl">
+<div>
+<label for="fall"><span>주가가 내린 폭</span><output id="fallv" for="fall"></output></label>
+<input id="fall" type="range" min="0" max="60" step="0.1" value="12.3">
+<div class="chips" id="days"></div>
+</div>
+<div>
+<p style="font-weight:600;margin:0 0 10px">처음 낸 내 돈</p>
+<div class="chips" id="own"></div>
+<p class="s" style="margin-top:12px">주식 100어치를 산 경우의 단순한 계산이다. 이자와 수수료는 뺐다. 단추의 내린 폭은 S&amp;P 500의 실제 종가로 쟀다.</p>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2 id="terms">먼저 알아 둘 용어</h2>
+<ul class="line">
+<li><b>증거금 거래</b><span>주식 값의 일부만 내고 나머지는 증권사에서 빌려 사는 것이다. 산 주식이 담보가 된다. 주가가 내려 담보가 모자라면 돈을 더 넣어야 하고, 넣지 못하면 주식이 팔린다.</span></li>
+<li><b>재할인율</b><span>연방준비은행이 은행에 돈을 빌려줄 때 받는 금리다. 이 글에서는 뉴욕 연방준비은행의 것을 쓴다.</span></li>
+<li><b>금본위제</b><span>정해진 값에 돈을 금으로 바꿔 주겠다고 약속하는 제도다. 미국은 금 1온스를 20.67달러로 정해 두었다.</span></li>
+<li><b>디플레이션</b><span>물가가 계속 내리는 것이다. 빌린 돈의 액수는 그대로인데 물건값과 소득이 줄어, 빚을 갚기가 더 힘들어진다.</span></li>
+<li><b>은행의 영업 정지</b><span>재정이 어려워진 은행이 문을 닫는 것이다. 당시 통계는 잠깐 닫은 것과 아주 닫은 것을 모두 세어, 나중에 다시 문을 연 은행도 들어 있다.</span></li>
+</ul>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="summary">숫자로 요약</h2>
+<div class="figs">
+<div><b>−86.2%</b><span>S&amp;P 500이 1929년 9월 7일(31.92)에서 1932년 6월 1일(4.40)까지 내린 폭. 일별 종가로 쟀다.</span></div>
+<div><b>−27%</b><span>1929년 9월부터 1933년 3월까지 미국 소비자물가가 내린 폭.</span></div>
+<div><b>9,096곳</b><span>1930년부터 1933년까지 영업을 멈춘 은행의 수.</span></div>
+<div><b>25%쯤</b><span>1933년의 실업률. 1929년에는 3%쯤이었다(후대 연구자들의 추정).</span></div>
+</div>
+<p class="grp" style="margin-top:34px">1930년부터 1932년까지 3년 동안의 수익률</p>
+<div id="assets" style="margin-top:0"></div>
+<p class="s" style="margin-top:12px">배당과 이자를 더한 값이다(다모다란 교수의 연 수익률을 이어 계산). 소비자물가는 1929년 12월부터 1932년 12월까지다. 물가가 이만큼 내렸으므로 두 국채의 실제 구매력은 표의 숫자보다 더 늘었다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="boom">주가는 8년 동안 여섯 배가 됐다</h2>
+<p>다우지수는 1921년 8월 63에서 1929년 9월 3일 381.17까지 올랐다. 자동차와 전화 같은 새 기술이 퍼졌고, 증권사의 대출 덕에 보통 사람도 빌린 돈으로 주식을 살 수 있었다. 뉴욕증권거래소 회원사들이 빌려 쓴 돈은 1929년 9월 30일에 85억 4,900만 달러였다.</p>
+<div class="cols">
+<div><h3>연준은 말릴 방법을 두고 갈렸다</h3><p>워싱턴의 연방준비제도이사회는 주식 투기에 돈을 대는 은행에 대출을 해 주지 말라고 각 지역 연방준비은행에 요청했다. 뉴욕 연방준비은행은 금리를 올리자고 했다. 이사회는 뉴욕의 인상 요청을 여러 번 거절하다가 8월에 받아들였고, 뉴욕의 재할인율은 6%가 됐다. 1928년 1월에는 3.5%였다.</p></div>
+<div><h3>경기는 주가보다 먼저 꺾였다</h3><p>전미경제연구소(NBER)는 경기의 정점을 1929년 8월로 잡는다. 산업생산은 7월이 가장 높았다. 주가는 9월에 정점을 찍고 10월에 무너졌다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="scenes">고점에서 은행 휴업까지 아홉 장면</h2>
+<p>세로 눈금은 비율로 그렸다. 그래프에서 같은 높이만큼 내리면 같은 비율로 내린 것이다.</p>
+<figure style="margin-top:14px"><svg class="chart" id="sp" role="img" aria-label="1929년부터 1933년까지 S&P 500 일별 종가와 아홉 장면의 위치"></svg></figure>
+<div class="nav"><button type="button" id="prev">← 이전</button><p id="where" aria-live="polite"></p><button type="button" id="next">다음 →</button></div>
+<div id="panel"></div>
+<div class="chips" id="jump" role="group" aria-label="장면 바로 가기"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="rally">내려가는 길에 20% 넘는 반등이 다섯 번 있었다</h2>
+<p>한 번에 내린 것이 아니다. 여기서는 토요일 종가까지 모두 남아 있는 다우지수로 쟀다. 1929년 11월의 저점에서 이듬해 4월까지는 48% 올랐다. 다섯 번 모두 그 뒤에 다시 내려 앞의 저점을 깼다.</p>
+<div id="swings"></div>
+<p class="s" style="margin-top:12px">다우지수의 일별 종가에서 20% 넘게 방향을 바꾼 곳만 이었다. 1929년 9월 3일 381.17에서 1932년 7월 8일 41.22까지 모두 더하면 −89.2%다. 마지막 하락은 넉 달 동안 54%였다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="bank">은행이 무너지면서 돈이 줄었다</h2>
+<p>1930년 가을까지만 해도 경기는 곧 나아질 것으로 보였다. 앞선 세 번의 침체가 평균 15개월 만에 끝났고, 이번에도 15개월이 지나 있었다. 연준의 역사 자료는 그해 11월에 시작된 은행 위기가 평범한 침체를 대공황으로 바꿨다고 본다.</p>
+<figure>
+<svg class="chart" id="banks" role="img" aria-label="달마다 영업을 멈춘 은행의 수. 1930년 12월에 352곳, 1931년 10월에 522곳이다."></svg>
+<p class="read" id="banksr"></p>
+<figcaption>달마다 영업을 멈춘 은행의 수. 이 통계는 1933년 2월까지다. 3월 은행 휴업 뒤 6월 말까지 다시 열지 못한 곳까지 더하면 1933년 한 해에 4,000곳이다.</figcaption>
+</figure>
+<div class="cols">
+<div><h3>예금을 찾아 집에 두자 돈이 줄었다</h3><p>예금보험이 거의 없던 때라 은행이 무너지면 예금을 잃을 수 있었다. 사람들은 예금을 현금으로 바꿔 쌓아 두었고 은행은 대출을 줄여 준비금(예금을 내주려고 쥐고 있는 돈)을 늘렸다. 통화량은 현금과 은행 예금을 더한 것이다. 1930년 가을부터 1933년 겨울까지 통화량은 거의 30% 줄었고, 물가도 그만큼 내렸다.</p></div>
+<div><h3>지역마다 대응이 달랐다</h3><p>애틀랜타 연방준비은행은 흔들리는 은행에 서둘러 돈을 댔다. 세인트루이스 연방준비은행은 연준에 가입하지 않은 은행을 돕지 않았다. 위기 뒤 애틀랜타 구역에서는 경기 위축이 느려지고 회복이 시작됐지만, 세인트루이스 구역에서는 은행 수백 곳이 무너지고 대출이 줄었다.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="real">금리는 낮아 보였지만 물가를 빼면 높았다</h2>
+<p>1931년 9월 21일 영국이 금본위제를 떠나자 다음은 미국이라고 본 사람들이 달러를 금으로 바꾸기 시작했다. 뉴욕 연방준비은행은 금이 빠져나가는 것을 막으려고 10월 9일 재할인율을 1.5%에서 2.5%로, 16일에는 3.5%로 올렸다. 그달에 은행 522곳이 문을 닫았다.</p>
+<figure>
+<svg class="chart" id="rates" role="img" aria-label="뉴욕 연방준비은행 재할인율과 소비자물가의 1년 상승률. 1932년 물가는 1년 전보다 10% 안팎 낮았고 재할인율은 2.5~3.5%였다."></svg>
+<p class="read" id="ratesr"></p>
+<figcaption>재할인율은 달마다 평균, 소비자물가는 1년 전과 견준 변화(%). 1931년 11월에 재할인율은 3.5%였고 물가는 1년 전보다 10.4% 낮았다.</figcaption>
+</figure>
+<p style="margin-top:20px">버냉키는 2004년 강연에서 1932년의 연준을 이렇게 설명했다. 일부 간부는 명목 금리(물가를 셈하지 않은 금리)가 아주 낮은 것을 보고 돈이 이미 충분히 풀렸다고 여겼다. 그러나 물가가 내리고 있어 돈을 빌리는 실제 비용은 매우 높았다. 값이 더 커진 달러로 갚아야 했기 때문이다. 1929년 9월에 진 빚은 1933년 3월의 물가로 재면 37% 더 무거워졌다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="gold">금본위제를 일찍 떠난 나라가 먼저 회복했다</h2>
+<p>금본위제에서는 금이 빠져나가면 금리를 올려 막아야 했다. 경기가 나빠도 돈을 풀기 어렵다. 버냉키는 나라마다 견준 연구들을 들어, 금본위제에 오래 남을수록 불황이 깊었고 회복이 늦었다고 정리했다.</p>
+<ol class="line">
+<li><b>금본위제가<br>아니던 나라</b><span>중국은 은을 쓰고 있었고 불황을 거의 피했다. 스페인도 금본위제에 들어가지 않았다.</span></li>
+<li><b>1931년 무렵<br>떠난 나라</b><span>영국, 일본, 스칸디나비아 나라들. 영국과 스칸디나비아는 프랑스와 벨기에보다 훨씬 먼저 회복했다.</span></li>
+<li><b>1932~1933년까지<br>남은 나라</b><span>미국, 이탈리아. 미국은 1933년 4월 20일 금 수출과 금으로 바꿔 주는 일을 공식으로 멈췄다.</span></li>
+<li><b>1935~1936년까지<br>남은 나라</b><span>프랑스, 폴란드, 벨기에, 스위스.</span></li>
+</ol>
+<p style="margin-top:20px">루스벨트 대통령은 1934년 1월 30일 금준비법에 서명했고, 다음 날 금 1온스의 값을 35달러로 정했다. 1933년 봄까지는 20.67달러였다. 금으로 잰 달러의 값은 그전의 59%가 됐다. 위에서 수익률을 견준 1930~1932년에는 나라가 금값을 20.67달러로 정해 두었으므로 금은 비교에 넣지 않았다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="debate">주가 폭락이 대공황을 불렀나</h2>
+<p>연구자들의 답은 갈린다. 아래는 이 글에서 읽은 연준의 역사 자료와 버냉키의 강연에 나오는 설명이다.</p>
+<div class="road">
+<div style="--c:var(--c1)"><h3>폭락이 경기를 더 끌어내렸다</h3><ol><li>1929년 여름에 이미 경기가 꺾이기 시작했다</li><li>폭락으로 저축을 잃고 일자리를 걱정하게 된 사람들이 자동차처럼 비싼 물건을 덜 샀다</li><li>공장이 생산을 줄이고 사람을 내보냈다</li><li>다만 이 충격은 몇 달 만에 옅어졌고, 은행 위기가 짧은 침체로 끝날 수도 있던 것을 대공황으로 바꿨다</li></ol></div>
+<div style="--c:var(--c3)"><h3>폭락은 원인보다 결과에 가깝다</h3><ol><li>연준이 주식 투기를 잡으려고 1928년 봄부터 금리를 올렸다</li><li>높은 금리로 경기가 먼저 식었다</li><li>경기 둔화와 높은 금리가 폭락의 가장 큰 원인이었을 가능성이 크다</li><li>그 뒤 은행 위기를 내버려 둔 것이 불황을 깊게 했다</li></ol></div>
+</div>
+<p class="s" style="margin-top:14px">왼쪽은 연준 역사 자료의 글(리처드슨 등, 2013)에 나오는 설명으로, 글쓴이들은 이것이 학계의 중론이라고 본다. 오른쪽은 버냉키가 2004년 강연에서 프리드먼과 슈워츠의 책을 바탕으로 정리한 것이다. 두 쪽 모두 폭락이 경기를 더 나쁘게 했다고 보고, 은행 위기를 크게 본다. 통화량이 줄어 경기가 나빠졌는지, 경기가 나빠져 통화량이 줄었는지도 오래 다퉜는데, 버냉키는 여러 나라를 견준 연구가 앞쪽을 뒷받침한다고 봤다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="bonds">회사채 금리는 뛰고 단기 국채 금리는 떨어졌다</h2>
+<p>신용등급이 낮은 편인 Baa 회사채의 금리는 1929년 9월 6.12%에서 1932년 6월 11.00%로 올랐다. 장기 국채의 금리는 1929년 9월 3.70%, 1932년 6월 3.76%로 처음과 끝이 비슷했고(그 사이 1932년 1월에 4.26%까지 올랐다), 만기 3~6개월 국채는 4.58%에서 0.34%로 떨어졌다.</p>
+<figure>
+<svg class="chart" id="yields" role="img" aria-label="Baa 회사채, 장기 국채, 단기 국채 금리. 회사채는 1932년 6월 11%까지 오르고 단기 국채는 0%에 가까워진다."></svg>
+<p class="read" id="yieldsr"></p>
+<figcaption>달마다 평균 금리(%). 회사채와 장기 국채의 차이는 1932년 5월과 6월에 7.24%p로 가장 컸다.</figcaption>
+</figure>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="recover">본전까지 25년이라는 말은 배당을 뺀 것이다</h2>
+<p>S&amp;P 500의 값이 1929년 9월로 돌아온 것은 1954년 9월이다. 배당을 받아 다시 샀다고 계산하면 1945년 1월이고, 물가가 내린 것까지 셈하면 1936년 11월에 한 번 본전을 넘었다.</p>
+<div class="chips" id="recpick" role="group" aria-label="재는 방법" style="margin-top:18px"></div>
+<figure style="margin-top:10px">
+<svg class="chart" id="rec" role="img" aria-label="1929년 9월을 100으로 놓은 세 가지 본전 그래프. 값만 재면 1954년, 배당을 더하면 1945년, 물가까지 셈하면 1936년에 100을 넘는다."></svg>
+<p class="read" id="recr"></p>
+<figcaption>1929년 9월 = 100. 실러 교수의 월평균 자료로 계산했고 세금과 수수료는 뺐다. 물가까지 셈한 선은 1937년에 다시 100 밑으로 내려갔고, 100을 밑돈 마지막 달은 1949년 6월이다.</figcaption>
+</figure>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="after">1933년부터 바뀐 것</h2>
+<ol class="line">
+<li><b>1933년 3월</b><span>루스벨트 대통령은 취임 이틀 뒤인 6일 새벽 1시에 모든 은행의 거래를 멈췄다. 은행은 13일부터 차례로 문을 열었다. 연준의 역사 자료는 4,000곳쯤이 끝내 다시 열지 못했다고 적었다.</span></li>
+<li><b>1933년 6월 16일</b><span>1933년 은행법(글래스·스티걸법)에 서명했다. 이 법 하나로 예금보험공사(FDIC)가 생겼고, 예금을 받는 은행과 증권을 다루는 은행이 나뉘었다. 예금보험은 1934년 1월 2,500달러 한도로 시작해 7월에 5,000달러가 됐다.</span></li>
+<li><b>1934년 1월 30일</b><span>루스벨트 대통령이 금준비법에 서명했다. 다음 날 금 1온스의 값을 35달러로 정했다.</span></li>
+<li><b>2002년 11월</b><span>연준 이사이던 버냉키는 프리드먼의 아흔 번째 생일을 기리는 모임에서 프리드먼과 슈워츠에게 “대공황에 대해서는 두 분이 옳다. 우리가 그랬다. 매우 미안하게 생각한다. 하지만 두 분 덕분에 다시는 그러지 않을 것이다”라고 말했다.</span></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="invest">투자자의 눈으로 다시 보면</h2>
+<p>위에 적은 기록에서 나온 것만 모았다. 한 번의 사건이라 법칙으로 쓸 수는 없다.</p>
+<div class="take">
+<div><h3>큰 반등이 바닥을 뜻하지는 않았다</h3><p>다우지수는 1930년 4월까지 다섯 달 동안 48%, 1931년 6월에는 25일 만에 29%, 그해 10월부터는 한 달 남짓 만에 35% 올랐다. 그 뒤마다 더 낮은 저점이 왔다.</p></div>
+<div><h3>빌린 돈은 기다릴 시간을 없앤다</h3><p>처음 낸 돈이 10%라면 주가가 10% 내린 날 내 돈은 0이 된다. 1929년 10월 28일 하루에 S&amp;P 500은 12.3% 내렸다.</p></div>
+<div><h3>국채라고 모두 같지 않고 채권이라고 모두 같지 않았다</h3><p>1932년 6월에 단기 국채의 금리는 0.34%, Baa 회사채는 11.00%였다.</p></div>
+<div><h3>가장 크게 오른 날은 은행 휴업 뒤 거래소가 다시 문을 연 날이었다</h3><p>1933년 3월 15일 S&amp;P 500은 앞선 거래일인 3월 3일보다 16.6% 올랐다. 1928년부터 2026년까지의 일별 기록에서 하루에 가장 많이 오른 날이다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in cols" style="margin-top:0">
+<div>
+<h2 id="confuse">헷갈리기 쉬운 점</h2>
+<details><summary>얼마나 내렸나? 84.8%, 86%, 89%가 다 나오는데</summary><p>재는 것이 다르다. S&amp;P 500을 달마다 평균 내면 −84.8%, 일별 종가로는 −86.2%다. 다우지수는 381.17에서 1932년 7월 8일 41.22까지 89% 내렸다. 이 타임라인의 맨 위 숫자는 월평균이다.</p></details>
+<details><summary>1929년 10월의 폭락이 86%의 대부분이었나?</summary><p>아니다. 9월 7일 고점에서 11월 13일까지가 −44.7%다. 그 뒤 반등과 하락을 되풀이하며 2년 반을 더 내렸다.</p></details>
+<details><summary>검은 월요일은 1987년 아닌가?</summary><p>둘 다 그렇게 부른다. 1929년 10월 28일에 S&amp;P 500은 12.3%, <a href="/history/1987-black-monday/">1987년 10월 19일</a>에는 20.5% 내렸다. 1928년부터 2026년까지의 일별 기록에서 하루에 가장 많이 내린 날 2위와 1위다.</p></details>
+<details><summary>대공황은 1932년에 끝났나?</summary><p>주가의 저점은 1932년 6월, 경기의 저점은 1933년 3월이다. 실업률은 그 뒤로도 1930년대 내내 두 자릿수였고, <a href="/history/1937-roosevelt-recession/">1937년</a>에 또 한 번 침체가 왔다.</p></details>
+</div>
+<div>
+<h2 id="check">읽고 나서 떠올려 보기</h2>
+<details><summary>주식 값의 10%만 내고 샀을 때 주가가 10% 내리면 왜 내 돈이 모두 사라지나?</summary><p>빌린 90은 그대로 갚아야 한다. 주식은 90이 됐으므로 갚고 나면 남는 것이 없다.</p></details>
+<details><summary>은행이 무너지면 왜 통화량이 줄어드나?</summary><p>통화량은 현금과 은행 예금을 더한 것인데, 사람들이 예금을 현금으로 바꿔 쌓아 두고 은행은 대출을 줄이면서 은행 예금이 줄기 때문이다.</p></details>
+<details><summary>뉴욕 연방준비은행은 왜 1931년 10월 불황 속에서 금리를 올렸나?</summary><p>영국이 금본위제를 떠난 뒤 달러가 금으로 바뀌어 빠져나가는 것을 막으려고 했다.</p></details>
+<details><summary>재할인율이 3.5%인데 왜 실제로는 높은 금리였나?</summary><p>물가가 1년에 10%쯤 내리고 있어, 갚을 때의 달러가 빌릴 때보다 훨씬 값졌기 때문이다.</p></details>
+<details><summary>본전을 되찾은 때가 1936년, 1945년, 1954년으로 다른 까닭은?</summary><p>1954년은 지수의 값만, 1945년은 배당을 다시 투자한 것, 1936년은 거기에 물가가 내린 것까지 셈한 것이다.</p></details>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2 id="differ">자료마다 다른 것과 확인하지 못한 것</h2>
+<ul class="notes">
+<li><b>처음 낸 돈의 비율.</b> 연준의 역사 자료는 보통 10%였다고 적었다. 다른 연구는 1928년 전까지 10~30%였고 1929년 중반에는 40~50%로 올랐다고 본다. 전체를 모은 통계는 없다.</li>
+<li><b>토요일 종가.</b> 그때 뉴욕증권거래소는 토요일에도 반나절 열었는데, 이 글에 쓴 야후의 일별 자료에는 토요일이 없다. 고점인 1929년 9월 7일(31.92)과 10월 26일(25.94)은 다른 자료에서 채웠고 나머지 토요일은 비어 있다. 그래서 반등을 셀 때는 토요일이 모두 들어 있는 다우지수를 썼다.</li>
+<li><b>S&amp;P 500.</b> 지금처럼 500개 회사가 된 것은 1957년이다. 그 전 값은 회사 수가 더 적은 이전 지수를 이은 것이다.</li>
+<li><b>문을 닫은 은행.</b> 9,096곳은 연준의 1937년 통계다(1930년 1,350, 1931년 2,293, 1932년 1,453, 1933년 4,000). 1933년 숫자에는 6월 말까지 다시 열어도 된다는 허가를 받지 못한 은행이 모두 들어 있어, 나중에 문을 연 곳도 섞여 있다.</li>
+<li><b>실업률.</b> 당시에는 지금 같은 공식 조사가 없었다. 3%와 25%는 버냉키의 강연에 나온 후대의 추정이다.</li>
+<li><b>통화량.</b> 연준의 역사 자료는 1930년 가을부터 거의 30%, 버냉키는 1929년부터 1933년까지 3분의 1쯤 줄었다고 적었다. 시작한 때가 다르다.</li>
+</ul>
+</div></footer>
+
+<script>
+/* ---------- 공통: 숫자 ---------- */
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const nf=(v,n=0)=>{const r=+(+v).toFixed(n);return (r<0?'−':'')+Math.abs(r).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})};
+const sg=(v,n=1)=>{const r=+(+v).toFixed(n);return (r>0?'+':'')+nf(r,n)};
+/* ---------- 공통: 다시 그리기 ---------- */
+const DR=[],draw=f=>{DR.push(f);f()};let LW=0;
+new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==LW){LW=w;DR.forEach(f=>f())}}).observe(document.body);
+/* 글자 폭 어림(13px 기준) */
+const tw=(t,z=13)=>[...String(t)].reduce((a,c)=>a+(c.charCodeAt(0)>255?z*.98:z*.6),0);
+/* ---------- 공통: 선 그래프 ----------
+chart('id',{x:['1929년 9월',…],ticks:[[0,'1929'],…],series:[{v:[…],c:'ink',name:'S&P 500',n:1,u:'%',w:2.2,step:false,fill:false,dash:false,end:true}],
+ lo,hi,log:false,grid:[[값,'글자'],…],h:300,L:44,R:0,marks:[{i,s:0,t:'고점',dy:-12,dx:0,a:'middle',c:'ink'}],shade:[{a,b,t}],read:'idr',hint:'그래프를 가리키거나 누르면 그달의 값이 나온다.'})
+ 달마다 막대로 그리려면 계열에 bar:true, 진하게 할 자리는 hot:[i,…] (나머지는 옅게). 막대와 선을 함께 둘 수 있다
+ 값이 없는 달은 null. name 은 선 끝에 적는다(end:false 면 적지 않는다). 글자에 & 를 그대로 써도 된다 */
+function chart(id,o){draw(()=>paint(id,o))}
+function paint(id,o){
+ const el=$(id),W=el.clientWidth;if(!W)return null;
+ const nar=W<600,H=(nar&&o.hn)||o.h||300,L=o.L??44,named=o.series.filter(s=>s.name&&s.end!==false),R=o.R??(named.length?Math.max(...named.map(s=>tw(s.name,13.6)))+14:10);
+ const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,X=i=>L+i/(n-1)*(W-L-R),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
+ el.setAttribute('height',H);
+ const seg=s=>{const out=[];let c=[];s.v.forEach((v,i)=>{if(v==null){if(c.length)out.push(c);c=[]}else{if(s.step&&c.length)c.push([X(i),c[c.length-1][1]]);c.push([X(i),Y(v)])}});if(c.length)out.push(c);return out};
+ const P=p=>p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+ let h=(o.shade||[]).map(s=>`<rect x="${X(s.a)}" y="${T}" width="${Math.max(X(s.b)-X(s.a),1)}" height="${B-T}" fill="var(--${s.c||'soft'})" opacity=".14"/>${s.t?`<text class="a" x="${(X(s.a)+X(s.b))/2}" y="${T-8}" text-anchor="middle">${esc(s.t)}</text>`:''}`).join('');
+ h+=o.grid.map(([v,t])=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v===0&&o.lo<0?'soft':'line'})"/><text class="a" x="${L-7}" y="${Y(v)+4}" text-anchor="end">${esc(t??nf(v))}</text>`).join('');
+ /* 눈금 글자가 겹치면 하나 건너, 둘 건너 식으로 고르게 솎는다 */
+ const tk=o.ticks.map(([i,t])=>{const w=tw(t),x=X(i),a=i===0||x-w/2<0?'start':i>=n-1||x+w/2>W?'end':'middle';return {x,t,a,l:a==='start'?x:a==='end'?x-w:x-w/2,r:a==='start'?x+w:a==='end'?x:x+w/2}});
+ let sk=1;while(sk<tk.length&&tk.filter((_,k)=>k%sk===0).some((q,k,z)=>k&&q.l<z[k-1].r+7))sk++;
+ h+=tk.filter((_,k)=>k%sk===0).map(q=>`<text class="a" x="${q.x}" y="${B+21}" text-anchor="${q.a}">${esc(q.t)}</text>`).join('');
+ h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${Math.max(L,X(i)-w/2)}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
+ h+=o.series.filter(s=>!s.bar).map(s=>seg(s).map(p=>(s.fill?`<path d="M${p[0][0]} ${Y(Math.max(o.lo,0))}L${P(p)}L${p[p.length-1][0]} ${Y(Math.max(o.lo,0))}Z" fill="var(--${s.c||'ink'})" opacity=".14"/>`:'')+`<path d="M${P(p)}" fill="none" stroke="var(--${s.c||'ink'})" stroke-width="${s.w??2.2}" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 5"':''}/>`).join('')).join('');
+ const ends=named.map(s=>{let i=n-1;while(i>0&&s.v[i]==null)i--;return {s,y:Y(s.v[i])+4}}).sort((a,b)=>a.y-b.y);
+ for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<17)ends[k].y=ends[k-1].y+17;
+ const over=ends.length?ends[ends.length-1].y-(B+4):0;if(over>0)for(let k=ends.length-1,lim=B+4;k>=0;k--){ends[k].y=Math.min(ends[k].y,lim);lim=ends[k].y-17}
+ h+=ends.map(e=>`<text x="${W-R+8}" y="${e.y}" font-weight="700" style="fill:var(--${e.s.c||'ink'})">${esc(e.s.name)}</text>`).join('');
+ h+=(o.marks||[]).filter(m=>!(nar&&m.wide)).map(m=>{const v=o.series[m.s||0].v[m.i],c=m.c||o.series[m.s||0].c||'ink';return `${o.series[m.s||0].bar?'':`<circle cx="${X(m.i)}" cy="${Y(v)}" r="4.5" fill="var(--${c})" stroke="var(--ground,var(--bg))" stroke-width="2"/>`}${m.t?(()=>{const w=tw(m.t,13.6),x=X(m.i)+((nar?m.dxn:null)??m.dx??0),l=m.a==='end'?x-w:m.a==='start'?x:x-w/2;return `<text x="${Math.max(2,Math.min(W-w-2,l))}" y="${Y(v)+((nar?m.dyn:null)??m.dy??-12)}" font-weight="700">${esc(m.t)}</text>`})():''}`}).join('');
+ h+=`<line class="hv" y1="${T}" y2="${B}" stroke="var(--soft)" stroke-width="1.5" visibility="hidden"/>`;
+ el.innerHTML=h;
+ if(o.read){const hv=el.querySelector('.hv'),show=i=>{hv.setAttribute('visibility',i<0?'hidden':'visible');if(i>=0){hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i))}
+   $(o.read).textContent=i<0?(o.hint||'그래프를 가리키거나 누르면 그때의 값이 나온다.'):`${o.x[i]}: `+(o.say?o.say(i):o.series.filter(s=>s.v[i]!=null&&(s.name||s.say)).map(s=>`${s.say||s.name} ${s.sign?sg(s.v[i],s.n??1):nf(s.v[i],s.n??1)}${s.u||''}`).join(', '))};
+  hover(el,n,X,show);show(-1)}
+ return {X,Y,W,L,R,T,B,nar};
+}
+const hover=(svg,n,X,fn)=>{svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;for(let i=1;i<n;i++)if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i;fn(b)};svg.onpointerleave=()=>fn(-1)};
+/* ---------- 공통: 오르내린 막대 ----------
+bars('id',[['이름','작은 글자',값],…],{u:'%',n:1})  오른 값은 빨강, 내린 값은 파랑 */
+function bars(id,rows,{u='%',n=1}={}){
+ const v=rows.map(r=>r[2]),sp=Math.max(...v,0)-Math.min(...v,0),lo=Math.min(...v,0)<0?Math.min(...v,0)-sp*.24:0,hi=Math.max(...v,0)>0?Math.max(...v,0)+sp*.24:0,P=x=>(x-lo)/(hi-lo)*100,z=P(0);
+ $(id).classList.add('div');
+ $(id).innerHTML=rows.map(([a,b,x])=>`<div class="r"><div>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${x>0?`left:${z}%;width:${P(x)-z}%`:`left:${P(x)}%;width:${z-P(x)}%`};background:var(--${x>0?'up':'down'})"></i><b class="${x>0?'u':'d'}" style="${x>0?`left:calc(${P(x)}% + 8px)`:`right:calc(${100-P(x)}% + 8px)`}">${sg(x,n)}${u}</b></div></div>`).join('')}
+/* ---------- 공통: 장면 넘기기 ----------
+steps({chart:{chart()와 같은 설정, 첫 계열이 따라가는 선},intro:{where:'전체 흐름',sub:'S&P 500, 일별 종가',h:'제목',p:'글(HTML)'},
+ scenes:[{i:자리,name:'짧은 이름',date:'10월 24일',h:'제목',p:'글(HTML)',facts:[['S&P 500','261.84'],…],dy:-20,dx:0,dyn,dxn}]})
+ HTML 에는 svg#sp, #prev #next #where #panel #jump 가 있어야 한다(본보기 참고) */
+function steps(o){
+ let at=-1;const S=o.scenes,N=S.length;
+ $('jump').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${i+1} ${esc(s.name)}</button>`).join('');
+ const pic=()=>{const c=o.chart,m=c.series[0],full={...c,series:[{...m,c:'soft',w:1.6,end:false},{...m,v:at<0?m.v:m.v.map((v,i)=>i<=S[at].i?v:null),end:false,w:at<0?2:2.6},...c.series.slice(1)]};
+  const q=paint('sp',full);if(!q)return;const {X,Y,nar}=q;
+  $('sp').insertAdjacentHTML('beforeend',S.map((s,k)=>{const x0=X(s.i),y=Y(m.v[s.i]),x=x0+((nar?s.dxn:null)??s.dx??0),y1=y+((nar?s.dyn:null)??s.dy??-22),on=k===at;return `<line x1="${x0}" y1="${y}" x2="${x}" y2="${y1}" stroke="var(--ink)"/><circle cx="${x0}" cy="${y}" r="3" fill="var(--ink)"/><circle class="no" cx="${x}" cy="${y1}" r="${on?13:10.5}" fill="var(--${on?'ink':'bg'})" stroke="var(--ink)" stroke-width="1.8"/><text class="t" x="${x}" y="${y1+4.5}" text-anchor="middle" font-weight="700" style="fill:var(--${on?'bg':'ink'})">${k+1}</text>`}).join(''))};
+ const html=i=>i<0?`<h3>${o.intro.h}</h3><p>${o.intro.p}</p>`:`<h3>${S[i].h}</h3><p>${S[i].p}</p>${S[i].facts?`<dl>${S[i].facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`:''}`;
+ const step=()=>{$('prev').disabled=at<0;$('next').disabled=at===N-1;$('next').textContent=at<0?'첫 장면 보기 →':'다음 →';
+  $('where').innerHTML=at<0?`${esc(o.intro.where||'전체 흐름')}<small>${esc(o.intro.sub||'')}</small>`:`${at+1} / ${N} · ${esc(S[at].name)}<small>${esc(S[at].date)}</small>`;
+  $('jump').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===at));$('panel').style.minHeight=at<0?'0':mh+'px';$('panel').innerHTML=html(at);pic()};
+ /* 설명 칸은 가장 긴 장면에 맞춰 높이를 고정한다. 넘길 때 아래가 흔들리지 않는다. 첫 화면은 제 높이대로 둔다 */
+ let mh=0;const fit=()=>{const p=$('panel');p.style.minHeight='0';mh=0;for(let i=0;i<N;i++){p.innerHTML=html(i);mh=Math.max(mh,p.offsetHeight)}};
+ const go=i=>{at=Math.max(-1,Math.min(N-1,i));step()};
+ $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+ $('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
+  const r=$('sp').getBoundingClientRect(),q=$('panel').getBoundingClientRect();if(q.bottom<0||r.top>innerHeight)return;go(at+(e.key==='ArrowRight'?1:-1))});
+ draw(()=>{fit();step()});
+}
+/* ---------- 공통: 고르는 단추 ----------
+pick('id',[['글자',값],…],값=>…,처음 고를 자리) */
+function pick(id,items,fn,first=0){const el=$(id);el.innerHTML=items.map((t,i)=>`<button type="button" data-i="${i}">${esc(t[0])}</button>`).join('');
+ const set=i=>{el.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));fn(items[i][1],i)};el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});set(first)}
+/* ---------- 이 글의 자료 ---------- */
+const D={"sp":{"x":["1929년 1월 2일","1929년 1월 3일","1929년 1월 4일","1929년 1월 7일","1929년 1월 8일","1929년 1월 9일","1929년 1월 10일","1929년 1월 11일","1929년 1월 14일","1929년 1월 15일","1929년 1월 16일","1929년 1월 17일","1929년 1월 18일","1929년 1월 21일","1929년 1월 22일","1929년 1월 23일","1929년 1월 24일","1929년 1월 25일","1929년 1월 28일","1929년 1월 29일","1929년 1월 30일","1929년 1월 31일","1929년 2월 1일","1929년 2월 4일","1929년 2월 5일","1929년 2월 6일","1929년 2월 7일","1929년 2월 8일","1929년 2월 11일","1929년 2월 13일","1929년 2월 14일","1929년 2월 15일","1929년 2월 18일","1929년 2월 19일","1929년 2월 20일","1929년 2월 21일","1929년 2월 25일","1929년 2월 26일","1929년 2월 27일","1929년 2월 28일","1929년 3월 1일","1929년 3월 4일","1929년 3월 5일","1929년 3월 6일","1929년 3월 7일","1929년 3월 8일","1929년 3월 11일","1929년 3월 12일","1929년 3월 13일","1929년 3월 14일","1929년 3월 15일","1929년 3월 18일","1929년 3월 19일","1929년 3월 20일","1929년 3월 21일","1929년 3월 22일","1929년 3월 25일","1929년 3월 26일","1929년 3월 27일","1929년 3월 28일","1929년 4월 1일","1929년 4월 2일","1929년 4월 3일","1929년 4월 4일","1929년 4월 5일","1929년 4월 8일","1929년 4월 9일","1929년 4월 10일","1929년 4월 11일","1929년 4월 12일","1929년 4월 15일","1929년 4월 16일","1929년 4월 17일","1929년 4월 18일","1929년 4월 19일","1929년 4월 22일","1929년 4월 23일","1929년 4월 24일","1929년 4월 25일","1929년 4월 26일","1929년 4월 29일","1929년 4월 30일","1929년 5월 1일","1929년 5월 2일","1929년 5월 3일","1929년 5월 6일","1929년 5월 7일","1929년 5월 8일","1929년 5월 9일","1929년 5월 10일","1929년 5월 13일","1929년 5월 14일","1929년 5월 15일","1929년 5월 16일","1929년 5월 17일","1929년 5월 20일","1929년 5월 21일","1929년 5월 22일","1929년 5월 23일","1929년 5월 24일","1929년 5월 27일","1929년 5월 28일","1929년 5월 29일","1929년 5월 31일","1929년 6월 3일","1929년 6월 4일","1929년 6월 5일","1929년 6월 6일","1929년 6월 7일","1929년 6월 10일","1929년 6월 11일","1929년 6월 12일","1929년 6월 13일","1929년 6월 14일","1929년 6월 17일","1929년 6월 18일","1929년 6월 19일","1929년 6월 20일","1929년 6월 21일","1929년 6월 24일","1929년 6월 25일","1929년 6월 26일","1929년 6월 27일","1929년 6월 28일","1929년 7월 1일","1929년 7월 2일","1929년 7월 3일","1929년 7월 5일","1929년 7월 8일","1929년 7월 9일","1929년 7월 10일","1929년 7월 11일","1929년 7월 12일","1929년 7월 15일","1929년 7월 16일","1929년 7월 17일","1929년 7월 18일","1929년 7월 19일","1929년 7월 22일","1929년 7월 23일","1929년 7월 24일","1929년 7월 25일","1929년 7월 26일","1929년 7월 29일","1929년 7월 30일","1929년 7월 31일","1929년 8월 1일","1929년 8월 2일","1929년 8월 5일","1929년 8월 6일","1929년 8월 7일","1929년 8월 8일","1929년 8월 9일","1929년 8월 12일","1929년 8월 13일","1929년 8월 14일","1929년 8월 15일","1929년 8월 16일","1929년 8월 19일","1929년 8월 20일","1929년 8월 21일","1929년 8월 22일","1929년 8월 23일","1929년 8월 26일","1929년 8월 27일","1929년 8월 28일","1929년 8월 29일","1929년 8월 30일","1929년 9월 3일","1929년 9월 4일","1929년 9월 5일","1929년 9월 6일","1929년 9월 7일","1929년 9월 9일","1929년 9월 10일","1929년 9월 11일","1929년 9월 12일","1929년 9월 13일","1929년 9월 16일","1929년 9월 17일","1929년 9월 18일","1929년 9월 19일","1929년 9월 20일","1929년 9월 23일","1929년 9월 24일","1929년 9월 25일","1929년 9월 26일","1929년 9월 27일","1929년 9월 30일","1929년 10월 1일","1929년 10월 2일","1929년 10월 3일","1929년 10월 4일","1929년 10월 7일","1929년 10월 8일","1929년 10월 9일","1929년 10월 10일","1929년 10월 11일","1929년 10월 14일","1929년 10월 15일","1929년 10월 16일","1929년 10월 17일","1929년 10월 18일","1929년 10월 21일","1929년 10월 22일","1929년 10월 23일","1929년 10월 24일","1929년 10월 25일","1929년 10월 26일","1929년 10월 28일","1929년 10월 29일","1929년 10월 30일","1929년 10월 31일","1929년 11월 4일","1929년 11월 6일","1929년 11월 7일","1929년 11월 8일","1929년 11월 11일","1929년 11월 12일","1929년 11월 13일","1929년 11월 14일","1929년 11월 15일","1929년 11월 18일","1929년 11월 19일","1929년 11월 20일","1929년 11월 21일","1929년 11월 22일","1929년 11월 25일","1929년 11월 26일","1929년 11월 27일","1929년 12월 2일","1929년 12월 3일","1929년 12월 4일","1929년 12월 5일","1929년 12월 6일","1929년 12월 9일","1929년 12월 10일","1929년 12월 11일","1929년 12월 12일","1929년 12월 13일","1929년 12월 16일","1929년 12월 17일","1929년 12월 18일","1929년 12월 19일","1929년 12월 20일","1929년 12월 23일","1929년 12월 24일","1929년 12월 26일","1929년 12월 27일","1929년 12월 30일","1929년 12월 31일","1930년 1월 2일","1930년 1월 3일","1930년 1월 6일","1930년 1월 7일","1930년 1월 8일","1930년 1월 9일","1930년 1월 10일","1930년 1월 13일","1930년 1월 14일","1930년 1월 15일","1930년 1월 16일","1930년 1월 17일","1930년 1월 20일","1930년 1월 21일","1930년 1월 22일","1930년 1월 23일","1930년 1월 24일","1930년 1월 27일","1930년 1월 28일","1930년 1월 29일","1930년 1월 30일","1930년 1월 31일","1930년 2월 3일","1930년 2월 4일","1930년 2월 5일","1930년 2월 6일","1930년 2월 7일","1930년 2월 10일","1930년 2월 11일","1930년 2월 13일","1930년 2월 14일","1930년 2월 17일","1930년 2월 18일","1930년 2월 19일","1930년 2월 20일","1930년 2월 21일","1930년 2월 24일","1930년 2월 25일","1930년 2월 26일","1930년 2월 27일","1930년 2월 28일","1930년 3월 3일","1930년 3월 4일","1930년 3월 5일","1930년 3월 6일","1930년 3월 7일","1930년 3월 10일","1930년 3월 11일","1930년 3월 12일","1930년 3월 13일","1930년 3월 14일","1930년 3월 17일","1930년 3월 18일","1930년 3월 19일","1930년 3월 20일","1930년 3월 21일","1930년 3월 24일","1930년 3월 25일","1930년 3월 26일","1930년 3월 27일","1930년 3월 28일","1930년 3월 31일","1930년 4월 1일","1930년 4월 2일","1930년 4월 3일","1930년 4월 4일","1930년 4월 7일","1930년 4월 8일","1930년 4월 9일","1930년 4월 10일","1930년 4월 11일","1930년 4월 14일","1930년 4월 15일","1930년 4월 16일","1930년 4월 17일","1930년 4월 21일","1930년 4월 22일","1930년 4월 23일","1930년 4월 24일","1930년 4월 25일","1930년 4월 28일","1930년 4월 29일","1930년 4월 30일","1930년 5월 1일","1930년 5월 2일","1930년 5월 5일","1930년 5월 6일","1930년 5월 7일","1930년 5월 8일","1930년 5월 9일","1930년 5월 12일","1930년 5월 13일","1930년 5월 14일","1930년 5월 15일","1930년 5월 16일","1930년 5월 19일","1930년 5월 20일","1930년 5월 21일","1930년 5월 22일","1930년 5월 23일","1930년 5월 26일","1930년 5월 27일","1930년 5월 28일","1930년 5월 29일","1930년 6월 2일","1930년 6월 3일","1930년 6월 4일","1930년 6월 5일","1930년 6월 6일","1930년 6월 9일","1930년 6월 10일","1930년 6월 11일","1930년 6월 12일","1930년 6월 13일","1930년 6월 16일","1930년 6월 17일","1930년 6월 18일","1930년 6월 19일","1930년 6월 20일","1930년 6월 23일","1930년 6월 24일","1930년 6월 25일","1930년 6월 26일","1930년 6월 27일","1930년 6월 30일","1930년 7월 1일","1930년 7월 2일","1930년 7월 3일","1930년 7월 7일","1930년 7월 8일","1930년 7월 9일","1930년 7월 10일","1930년 7월 11일","1930년 7월 14일","1930년 7월 15일","1930년 7월 16일","1930년 7월 17일","1930년 7월 18일","1930년 7월 21일","1930년 7월 22일","1930년 7월 23일","1930년 7월 24일","1930년 7월 25일","1930년 7월 28일","1930년 7월 29일","1930년 7월 30일","1930년 7월 31일","1930년 8월 1일","1930년 8월 4일","1930년 8월 5일","1930년 8월 6일","1930년 8월 7일","1930년 8월 8일","1930년 8월 11일","1930년 8월 12일","1930년 8월 13일","1930년 8월 14일","1930년 8월 15일","1930년 8월 18일","1930년 8월 19일","1930년 8월 20일","1930년 8월 21일","1930년 8월 22일","1930년 8월 25일","1930년 8월 26일","1930년 8월 27일","1930년 8월 28일","1930년 8월 29일","1930년 9월 2일","1930년 9월 3일","1930년 9월 4일","1930년 9월 5일","1930년 9월 8일","1930년 9월 9일","1930년 9월 10일","1930년 9월 11일","1930년 9월 12일","1930년 9월 15일","1930년 9월 16일","1930년 9월 17일","1930년 9월 18일","1930년 9월 19일","1930년 9월 22일","1930년 9월 23일","1930년 9월 24일","1930년 9월 25일","1930년 9월 26일","1930년 9월 29일","1930년 9월 30일","1930년 10월 1일","1930년 10월 2일","1930년 10월 3일","1930년 10월 6일","1930년 10월 7일","1930년 10월 8일","1930년 10월 9일","1930년 10월 10일","1930년 10월 14일","1930년 10월 15일","1930년 10월 16일","1930년 10월 17일","1930년 10월 20일","1930년 10월 21일","1930년 10월 22일","1930년 10월 23일","1930년 10월 24일","1930년 10월 27일","1930년 10월 28일","1930년 10월 29일","1930년 10월 30일","1930년 10월 31일","1930년 11월 3일","1930년 11월 5일","1930년 11월 6일","1930년 11월 7일","1930년 11월 10일","1930년 11월 11일","1930년 11월 12일","1930년 11월 13일","1930년 11월 14일","1930년 11월 17일","1930년 11월 18일","1930년 11월 19일","1930년 11월 20일","1930년 11월 21일","1930년 11월 24일","1930년 11월 25일","1930년 11월 26일","1930년 11월 28일","1930년 12월 1일","1930년 12월 2일","1930년 12월 3일","1930년 12월 4일","1930년 12월 5일","1930년 12월 8일","1930년 12월 9일","1930년 12월 10일","1930년 12월 11일","1930년 12월 12일","1930년 12월 15일","1930년 12월 16일","1930년 12월 17일","1930년 12월 18일","1930년 12월 19일","1930년 12월 22일","1930년 12월 23일","1930년 12월 24일","1930년 12월 26일","1930년 12월 29일","1930년 12월 30일","1930년 12월 31일","1931년 1월 2일","1931년 1월 5일","1931년 1월 6일","1931년 1월 7일","1931년 1월 8일","1931년 1월 9일","1931년 1월 12일","1931년 1월 13일","1931년 1월 14일","1931년 1월 15일","1931년 1월 16일","1931년 1월 19일","1931년 1월 20일","1931년 1월 21일","1931년 1월 22일","1931년 1월 23일","1931년 1월 26일","1931년 1월 27일","1931년 1월 28일","1931년 1월 29일","1931년 1월 30일","1931년 2월 2일","1931년 2월 3일","1931년 2월 4일","1931년 2월 5일","1931년 2월 6일","1931년 2월 9일","1931년 2월 10일","1931년 2월 11일","1931년 2월 13일","1931년 2월 16일","1931년 2월 17일","1931년 2월 18일","1931년 2월 19일","1931년 2월 20일","1931년 2월 24일","1931년 2월 25일","1931년 2월 26일","1931년 2월 27일","1931년 3월 2일","1931년 3월 3일","1931년 3월 4일","1931년 3월 5일","1931년 3월 6일","1931년 3월 9일","1931년 3월 10일","1931년 3월 11일","1931년 3월 12일","1931년 3월 13일","1931년 3월 16일","1931년 3월 17일","1931년 3월 18일","1931년 3월 19일","1931년 3월 20일","1931년 3월 23일","1931년 3월 24일","1931년 3월 25일","1931년 3월 26일","1931년 3월 27일","1931년 3월 30일","1931년 3월 31일","1931년 4월 1일","1931년 4월 2일","1931년 4월 6일","1931년 4월 7일","1931년 4월 8일","1931년 4월 9일","1931년 4월 10일","1931년 4월 13일","1931년 4월 14일","1931년 4월 15일","1931년 4월 16일","1931년 4월 17일","1931년 4월 20일","1931년 4월 21일","1931년 4월 22일","1931년 4월 23일","1931년 4월 24일","1931년 4월 27일","1931년 4월 28일","1931년 4월 29일","1931년 4월 30일","1931년 5월 1일","1931년 5월 4일","1931년 5월 5일","1931년 5월 6일","1931년 5월 7일","1931년 5월 8일","1931년 5월 11일","1931년 5월 12일","1931년 5월 13일","1931년 5월 14일","1931년 5월 15일","1931년 5월 18일","1931년 5월 19일","1931년 5월 20일","1931년 5월 21일","1931년 5월 22일","1931년 5월 25일","1931년 5월 26일","1931년 5월 27일","1931년 5월 28일","1931년 5월 29일","1931년 6월 1일","1931년 6월 2일","1931년 6월 3일","1931년 6월 4일","1931년 6월 5일","1931년 6월 8일","1931년 6월 9일","1931년 6월 10일","1931년 6월 11일","1931년 6월 12일","1931년 6월 15일","1931년 6월 16일","1931년 6월 17일","1931년 6월 18일","1931년 6월 19일","1931년 6월 22일","1931년 6월 23일","1931년 6월 24일","1931년 6월 25일","1931년 6월 26일","1931년 6월 29일","1931년 6월 30일","1931년 7월 1일","1931년 7월 2일","1931년 7월 3일","1931년 7월 6일","1931년 7월 7일","1931년 7월 8일","1931년 7월 9일","1931년 7월 10일","1931년 7월 13일","1931년 7월 14일","1931년 7월 15일","1931년 7월 16일","1931년 7월 17일","1931년 7월 20일","1931년 7월 21일","1931년 7월 22일","1931년 7월 23일","1931년 7월 24일","1931년 7월 27일","1931년 7월 28일","1931년 7월 29일","1931년 7월 30일","1931년 7월 31일","1931년 8월 3일","1931년 8월 4일","1931년 8월 5일","1931년 8월 6일","1931년 8월 7일","1931년 8월 10일","1931년 8월 11일","1931년 8월 12일","1931년 8월 13일","1931년 8월 14일","1931년 8월 17일","1931년 8월 18일","1931년 8월 19일","1931년 8월 20일","1931년 8월 21일","1931년 8월 24일","1931년 8월 25일","1931년 8월 26일","1931년 8월 27일","1931년 8월 28일","1931년 8월 31일","1931년 9월 1일","1931년 9월 2일","1931년 9월 3일","1931년 9월 4일","1931년 9월 8일","1931년 9월 9일","1931년 9월 10일","1931년 9월 11일","1931년 9월 14일","1931년 9월 15일","1931년 9월 16일","1931년 9월 17일","1931년 9월 18일","1931년 9월 21일","1931년 9월 22일","1931년 9월 23일","1931년 9월 24일","1931년 9월 25일","1931년 9월 28일","1931년 9월 29일","1931년 9월 30일","1931년 10월 1일","1931년 10월 2일","1931년 10월 5일","1931년 10월 6일","1931년 10월 7일","1931년 10월 8일","1931년 10월 9일","1931년 10월 13일","1931년 10월 14일","1931년 10월 15일","1931년 10월 16일","1931년 10월 19일","1931년 10월 20일","1931년 10월 21일","1931년 10월 22일","1931년 10월 23일","1931년 10월 26일","1931년 10월 27일","1931년 10월 28일","1931년 10월 29일","1931년 10월 30일","1931년 11월 2일","1931년 11월 4일","1931년 11월 5일","1931년 11월 6일","1931년 11월 9일","1931년 11월 10일","1931년 11월 11일","1931년 11월 12일","1931년 11월 13일","1931년 11월 16일","1931년 11월 17일","1931년 11월 18일","1931년 11월 19일","1931년 11월 20일","1931년 11월 23일","1931년 11월 24일","1931년 11월 25일","1931년 11월 27일","1931년 11월 30일","1931년 12월 1일","1931년 12월 2일","1931년 12월 3일","1931년 12월 4일","1931년 12월 7일","1931년 12월 8일","1931년 12월 9일","1931년 12월 10일","1931년 12월 11일","1931년 12월 14일","1931년 12월 15일","1931년 12월 16일","1931년 12월 17일","1931년 12월 18일","1931년 12월 21일","1931년 12월 22일","1931년 12월 23일","1931년 12월 24일","1931년 12월 28일","1931년 12월 29일","1931년 12월 30일","1931년 12월 31일","1932년 1월 4일","1932년 1월 5일","1932년 1월 6일","1932년 1월 7일","1932년 1월 8일","1932년 1월 11일","1932년 1월 12일","1932년 1월 13일","1932년 1월 14일","1932년 1월 15일","1932년 1월 18일","1932년 1월 19일","1932년 1월 20일","1932년 1월 21일","1932년 1월 22일","1932년 1월 25일","1932년 1월 26일","1932년 1월 27일","1932년 1월 28일","1932년 1월 29일","1932년 2월 1일","1932년 2월 2일","1932년 2월 3일","1932년 2월 4일","1932년 2월 5일","1932년 2월 8일","1932년 2월 9일","1932년 2월 10일","1932년 2월 11일","1932년 2월 15일","1932년 2월 16일","1932년 2월 17일","1932년 2월 18일","1932년 2월 19일","1932년 2월 23일","1932년 2월 24일","1932년 2월 25일","1932년 2월 26일","1932년 2월 29일","1932년 3월 1일","1932년 3월 2일","1932년 3월 3일","1932년 3월 4일","1932년 3월 7일","1932년 3월 8일","1932년 3월 9일","1932년 3월 10일","1932년 3월 11일","1932년 3월 14일","1932년 3월 15일","1932년 3월 16일","1932년 3월 17일","1932년 3월 18일","1932년 3월 21일","1932년 3월 22일","1932년 3월 23일","1932년 3월 24일","1932년 3월 28일","1932년 3월 29일","1932년 3월 30일","1932년 3월 31일","1932년 4월 1일","1932년 4월 4일","1932년 4월 5일","1932년 4월 6일","1932년 4월 7일","1932년 4월 8일","1932년 4월 11일","1932년 4월 12일","1932년 4월 13일","1932년 4월 14일","1932년 4월 15일","1932년 4월 18일","1932년 4월 19일","1932년 4월 20일","1932년 4월 21일","1932년 4월 22일","1932년 4월 25일","1932년 4월 26일","1932년 4월 27일","1932년 4월 28일","1932년 4월 29일","1932년 5월 2일","1932년 5월 3일","1932년 5월 4일","1932년 5월 5일","1932년 5월 6일","1932년 5월 9일","1932년 5월 10일","1932년 5월 11일","1932년 5월 12일","1932년 5월 13일","1932년 5월 16일","1932년 5월 17일","1932년 5월 18일","1932년 5월 19일","1932년 5월 20일","1932년 5월 23일","1932년 5월 24일","1932년 5월 25일","1932년 5월 26일","1932년 5월 27일","1932년 5월 31일","1932년 6월 1일","1932년 6월 2일","1932년 6월 3일","1932년 6월 6일","1932년 6월 7일","1932년 6월 8일","1932년 6월 9일","1932년 6월 10일","1932년 6월 13일","1932년 6월 14일","1932년 6월 15일","1932년 6월 16일","1932년 6월 17일","1932년 6월 20일","1932년 6월 21일","1932년 6월 22일","1932년 6월 23일","1932년 6월 24일","1932년 6월 27일","1932년 6월 28일","1932년 6월 29일","1932년 6월 30일","1932년 7월 1일","1932년 7월 5일","1932년 7월 6일","1932년 7월 7일","1932년 7월 8일","1932년 7월 11일","1932년 7월 12일","1932년 7월 13일","1932년 7월 14일","1932년 7월 15일","1932년 7월 18일","1932년 7월 19일","1932년 7월 20일","1932년 7월 21일","1932년 7월 22일","1932년 7월 25일","1932년 7월 26일","1932년 7월 27일","1932년 7월 28일","1932년 7월 29일","1932년 8월 1일","1932년 8월 2일","1932년 8월 3일","1932년 8월 4일","1932년 8월 5일","1932년 8월 8일","1932년 8월 9일","1932년 8월 10일","1932년 8월 11일","1932년 8월 12일","1932년 8월 15일","1932년 8월 16일","1932년 8월 17일","1932년 8월 18일","1932년 8월 19일","1932년 8월 22일","1932년 8월 23일","1932년 8월 24일","1932년 8월 25일","1932년 8월 26일","1932년 8월 29일","1932년 8월 30일","1932년 8월 31일","1932년 9월 1일","1932년 9월 2일","1932년 9월 6일","1932년 9월 7일","1932년 9월 8일","1932년 9월 9일","1932년 9월 12일","1932년 9월 13일","1932년 9월 14일","1932년 9월 15일","1932년 9월 16일","1932년 9월 19일","1932년 9월 20일","1932년 9월 21일","1932년 9월 22일","1932년 9월 23일","1932년 9월 26일","1932년 9월 27일","1932년 9월 28일","1932년 9월 29일","1932년 9월 30일","1932년 10월 3일","1932년 10월 4일","1932년 10월 5일","1932년 10월 6일","1932년 10월 7일","1932년 10월 10일","1932년 10월 11일","1932년 10월 13일","1932년 10월 14일","1932년 10월 17일","1932년 10월 18일","1932년 10월 19일","1932년 10월 20일","1932년 10월 21일","1932년 10월 24일","1932년 10월 25일","1932년 10월 26일","1932년 10월 27일","1932년 10월 28일","1932년 10월 31일","1932년 11월 1일","1932년 11월 2일","1932년 11월 3일","1932년 11월 4일","1932년 11월 7일","1932년 11월 9일","1932년 11월 10일","1932년 11월 11일","1932년 11월 14일","1932년 11월 15일","1932년 11월 16일","1932년 11월 17일","1932년 11월 18일","1932년 11월 21일","1932년 11월 22일","1932년 11월 23일","1932년 11월 25일","1932년 11월 28일","1932년 11월 29일","1932년 11월 30일","1932년 12월 1일","1932년 12월 2일","1932년 12월 5일","1932년 12월 6일","1932년 12월 7일","1932년 12월 8일","1932년 12월 9일","1932년 12월 12일","1932년 12월 13일","1932년 12월 14일","1932년 12월 15일","1932년 12월 16일","1932년 12월 19일","1932년 12월 20일","1932년 12월 21일","1932년 12월 22일","1932년 12월 23일","1932년 12월 27일","1932년 12월 28일","1932년 12월 29일","1932년 12월 30일","1933년 1월 3일","1933년 1월 4일","1933년 1월 5일","1933년 1월 6일","1933년 1월 9일","1933년 1월 10일","1933년 1월 11일","1933년 1월 12일","1933년 1월 13일","1933년 1월 16일","1933년 1월 17일","1933년 1월 18일","1933년 1월 19일","1933년 1월 20일","1933년 1월 23일","1933년 1월 24일","1933년 1월 25일","1933년 1월 26일","1933년 1월 27일","1933년 1월 30일","1933년 1월 31일","1933년 2월 1일","1933년 2월 2일","1933년 2월 3일","1933년 2월 6일","1933년 2월 7일","1933년 2월 8일","1933년 2월 9일","1933년 2월 10일","1933년 2월 14일","1933년 2월 15일","1933년 2월 16일","1933년 2월 17일","1933년 2월 20일","1933년 2월 21일","1933년 2월 23일","1933년 2월 24일","1933년 2월 27일","1933년 2월 28일","1933년 3월 1일","1933년 3월 2일","1933년 3월 3일","1933년 3월 15일","1933년 3월 16일","1933년 3월 17일","1933년 3월 20일","1933년 3월 21일","1933년 3월 22일","1933년 3월 23일","1933년 3월 24일","1933년 3월 27일","1933년 3월 28일","1933년 3월 29일","1933년 3월 30일","1933년 3월 31일","1933년 4월 3일","1933년 4월 4일","1933년 4월 5일","1933년 4월 6일","1933년 4월 7일","1933년 4월 10일","1933년 4월 11일","1933년 4월 12일","1933년 4월 13일","1933년 4월 17일","1933년 4월 18일","1933년 4월 19일","1933년 4월 20일","1933년 4월 21일","1933년 4월 24일","1933년 4월 25일","1933년 4월 26일","1933년 4월 27일","1933년 4월 28일","1933년 5월 1일","1933년 5월 2일","1933년 5월 3일","1933년 5월 4일","1933년 5월 5일","1933년 5월 8일","1933년 5월 9일","1933년 5월 10일","1933년 5월 11일","1933년 5월 12일","1933년 5월 15일","1933년 5월 16일","1933년 5월 17일","1933년 5월 18일","1933년 5월 19일","1933년 5월 22일","1933년 5월 23일","1933년 5월 24일","1933년 5월 25일","1933년 5월 26일","1933년 5월 29일","1933년 5월 31일","1933년 6월 1일","1933년 6월 2일","1933년 6월 5일","1933년 6월 6일","1933년 6월 7일","1933년 6월 8일","1933년 6월 9일","1933년 6월 12일","1933년 6월 13일","1933년 6월 14일","1933년 6월 15일","1933년 6월 16일","1933년 6월 19일","1933년 6월 20일","1933년 6월 21일","1933년 6월 22일","1933년 6월 23일","1933년 6월 26일","1933년 6월 27일","1933년 6월 28일","1933년 6월 29일","1933년 6월 30일","1933년 7월 3일","1933년 7월 5일","1933년 7월 6일","1933년 7월 7일","1933년 7월 10일","1933년 7월 11일","1933년 7월 12일","1933년 7월 13일","1933년 7월 14일","1933년 7월 17일","1933년 7월 18일","1933년 7월 19일","1933년 7월 20일","1933년 7월 21일","1933년 7월 24일","1933년 7월 25일","1933년 7월 26일","1933년 7월 27일","1933년 7월 28일","1933년 7월 31일","1933년 8월 1일","1933년 8월 2일","1933년 8월 3일","1933년 8월 4일","1933년 8월 7일","1933년 8월 8일","1933년 8월 9일","1933년 8월 10일","1933년 8월 11일","1933년 8월 14일","1933년 8월 15일","1933년 8월 16일","1933년 8월 17일","1933년 8월 18일","1933년 8월 21일","1933년 8월 22일","1933년 8월 23일","1933년 8월 24일","1933년 8월 25일","1933년 8월 28일","1933년 8월 29일","1933년 8월 30일","1933년 8월 31일","1933년 9월 1일","1933년 9월 5일","1933년 9월 6일","1933년 9월 7일","1933년 9월 8일","1933년 9월 11일","1933년 9월 12일","1933년 9월 13일","1933년 9월 14일","1933년 9월 15일","1933년 9월 18일","1933년 9월 19일","1933년 9월 20일","1933년 9월 21일","1933년 9월 22일","1933년 9월 25일","1933년 9월 26일","1933년 9월 27일","1933년 9월 28일","1933년 9월 29일","1933년 10월 2일","1933년 10월 3일","1933년 10월 4일","1933년 10월 5일","1933년 10월 6일","1933년 10월 9일","1933년 10월 10일","1933년 10월 11일","1933년 10월 13일","1933년 10월 16일","1933년 10월 17일","1933년 10월 18일","1933년 10월 19일","1933년 10월 20일","1933년 10월 23일","1933년 10월 24일","1933년 10월 25일","1933년 10월 26일","1933년 10월 27일","1933년 10월 30일","1933년 10월 31일","1933년 11월 1일","1933년 11월 2일","1933년 11월 3일","1933년 11월 6일","1933년 11월 8일","1933년 11월 9일","1933년 11월 10일","1933년 11월 13일","1933년 11월 14일","1933년 11월 15일","1933년 11월 16일","1933년 11월 17일","1933년 11월 20일","1933년 11월 21일","1933년 11월 22일","1933년 11월 23일","1933년 11월 24일","1933년 11월 27일","1933년 11월 28일","1933년 11월 29일","1933년 12월 1일","1933년 12월 4일","1933년 12월 5일","1933년 12월 6일","1933년 12월 7일","1933년 12월 8일","1933년 12월 11일","1933년 12월 12일","1933년 12월 13일","1933년 12월 14일","1933년 12월 15일","1933년 12월 18일","1933년 12월 19일","1933년 12월 20일","1933년 12월 21일","1933년 12월 22일","1933년 12월 26일","1933년 12월 27일","1933년 12월 28일","1933년 12월 29일"],"v":[24.81,24.86,24.85,24.25,24.17,24.54,24.58,24.54,24.59,24.23,24.56,24.69,24.77,24.86,25.07,25.22,25.06,25.48,25.35,25.36,25.45,25.74,25.84,25.64,25.7,25.49,24.71,24.44,24.98,24.95,24.85,24.35,24.39,24.38,24.59,24.86,24.91,24.95,25.25,25.59,25.83,25.49,25.32,24.92,25.15,25.31,24.95,24.97,25.24,25.73,26.08,26.04,26.03,26.02,25.9,25.55,24.51,24.35,25.09,25.53,24.88,25.17,24.86,25.3,25.05,24.83,24.63,24.78,25.06,25.15,25.0,25.06,25.32,25.43,25.41,25.7,25.85,25.75,25.63,25.58,25.53,25.94,25.99,26.11,26.37,26.32,26.07,26.18,26.02,26.34,25.64,25.95,25.84,25.97,26.09,25.39,25.7,24.76,25.31,25.12,24.2,24.59,24.62,24.83,25.27,25.64,25.59,25.64,25.53,25.27,25.43,25.45,25.84,25.93,26.41,26.42,26.32,26.47,26.62,26.62,26.9,27.06,27.11,27.41,27.77,28.06,28.18,28.32,28.37,28.28,28.2,28.26,28.57,28.45,28.65,28.72,28.66,28.76,28.43,28.83,28.64,28.77,28.66,28.18,28.5,28.88,29.08,29.56,29.54,29.43,29.13,29.47,28.38,29.27,29.53,29.62,29.67,30.22,30.5,30.68,30.55,30.79,31.09,31.07,31.05,30.99,31.29,31.71,31.82,31.72,31.02,31.83,31.92,31.67,31.1,31.53,31.17,31.38,31.86,31.6,31.68,31.73,31.39,31.38,30.8,30.85,31.13,30.27,30.16,29.98,30.2,28.95,28.65,30.44,30.34,30.27,30.81,30.76,30.55,30.3,29.24,29.69,28.84,27.73,28.27,26.6,25.75,26.12,25.94,22.74,20.43,22.99,24.15,22.88,20.61,21.37,21.18,19.86,18.73,17.66,19.24,20.3,20.09,20.7,21.27,21.61,21.53,21.28,20.66,20.92,20.95,21.65,22.05,21.87,22.45,22.4,22.57,22.38,21.17,21.7,21.33,21.56,21.42,20.85,20.16,20.26,20.39,20.84,20.82,20.89,21.45,21.18,21.23,21.5,21.31,21.29,21.62,21.55,21.52,21.56,21.65,21.5,21.31,21.5,21.61,21.63,21.84,22.04,22.21,22.1,22.35,22.47,22.79,22.74,23.01,23.31,23.06,22.97,23.12,23.32,23.36,23.35,23.26,23.28,23.07,22.64,22.92,22.68,22.89,23.11,23.08,23.28,23.36,23.54,23.36,23.59,23.59,23.67,23.72,23.46,23.6,23.45,23.67,23.9,24.03,24.14,24.29,24.28,24.25,24.62,24.57,24.85,24.15,25.37,25.11,25.16,25.54,25.6,25.46,25.87,25.92,25.84,25.73,25.74,25.56,25.75,25.29,25.5,25.55,25.35,25.32,24.76,24.73,24.9,24.3,23.57,22.98,23.76,23.31,23.4,23.69,24.09,24.42,24.57,24.17,24.28,23.75,23.86,23.74,23.79,24.03,24.23,24.24,24.38,24.49,24.4,24.18,24.29,23.91,23.52,22.38,23.01,22.2,22.13,22.26,20.56,20.58,19.86,20.79,20.25,20.09,19.39,19.54,20.0,19.81,20.46,20.24,20.46,20.25,19.83,19.97,20.26,20.77,20.55,21.36,21.32,21.48,21.58,21.77,20.94,21.32,21.66,21.38,21.5,21.82,21.65,21.08,21.21,21.11,21.52,21.52,21.18,21.06,20.27,20.4,19.88,20.15,20.16,20.7,20.54,20.74,20.85,20.64,20.79,20.68,20.98,21.14,21.13,21.37,21.38,21.17,21.02,21.34,21.63,21.76,21.86,21.72,21.5,21.19,21.22,21.29,21.06,20.68,20.17,20.44,20.11,19.73,19.43,18.88,18.59,19.42,19.18,19.42,18.61,18.62,18.4,17.67,18.11,17.91,18.2,17.88,17.16,17.57,17.05,16.9,17.14,17.74,17.78,17.86,17.55,17.34,16.94,17.13,16.62,16.65,16.09,15.54,15.79,16.14,16.56,16.89,16.48,16.66,17.01,16.94,17.2,17.05,16.85,16.61,16.38,16.8,16.96,16.67,16.42,16.43,15.97,15.98,15.73,15.55,15.43,14.94,14.44,15.11,15.22,15.39,14.88,14.96,15.16,14.85,14.72,15.06,15.34,15.85,15.93,16.13,15.09,16.23,16.07,15.84,15.65,15.83,15.46,15.65,15.46,15.78,15.78,16.07,16.42,16.4,16.32,16.02,16.17,16.19,16.16,16.24,16.33,16.22,16.27,16.96,17.23,17.28,17.18,17.34,17.05,17.2,17.43,17.71,18.17,17.97,18.17,18.03,17.52,17.5,17.34,17.69,17.32,17.76,17.72,17.52,17.4,17.32,17.77,17.58,17.81,18.01,18.06,17.76,17.88,17.78,17.54,17.21,16.66,16.69,16.52,16.45,16.5,16.28,16.5,16.41,16.46,16.72,16.51,16.18,15.98,15.73,15.96,15.54,15.22,15.29,15.29,14.76,14.67,14.37,15.09,14.65,15.06,14.94,15.01,14.95,15.44,15.19,15.04,14.99,14.66,14.44,13.84,13.83,13.75,13.89,13.94,13.4,13.41,13.26,13.31,13.02,12.4,12.2,13.12,13.55,13.4,13.56,13.34,13.7,13.73,13.75,13.63,13.66,13.51,13.27,13.22,14.61,14.41,15.09,14.99,15.35,15.09,14.83,15.07,14.94,15.26,15.1,14.51,14.37,14.49,14.63,14.23,14.09,13.8,14.14,14.27,14.46,14.62,14.28,14.28,13.97,14.03,14.18,13.74,13.8,13.73,13.93,13.84,13.64,13.55,13.61,13.55,13.99,13.8,14.02,14.29,14.05,14.1,14.14,14.17,13.86,13.75,13.7,13.93,13.85,13.99,13.86,13.92,13.66,13.35,13.29,12.87,12.76,12.62,12.69,12.1,11.99,11.82,12.04,11.46,10.93,10.8,11.52,10.68,10.92,10.5,10.06,9.71,9.53,9.7,8.82,9.91,9.78,10.62,10.55,10.1,9.87,10.05,10.36,10.49,10.96,10.86,10.5,10.84,10.64,10.41,10.07,10.11,10.43,10.5,10.82,10.78,11.11,11.52,11.28,11.11,11.07,10.72,10.43,10.6,10.21,10.16,9.85,9.7,9.87,9.53,9.31,9.5,9.38,9.05,9.22,9.02,9.29,9.02,8.78,8.58,8.31,8.01,8.12,7.93,7.72,8.36,8.15,8.29,7.95,7.96,7.76,7.96,8.1,8.12,7.56,7.55,8.08,8.22,8.57,8.48,8.39,8.8,8.9,8.92,8.51,8.48,8.63,8.58,8.21,8.2,8.31,8.15,8.03,7.94,8.23,8.05,8.09,8.04,7.78,7.62,7.53,7.5,8.12,8.5,8.84,8.48,8.71,8.72,8.22,8.43,8.35,8.34,8.29,8.35,8.71,8.71,8.72,8.82,8.98,8.81,8.73,8.52,8.31,8.31,8.11,8.28,8.02,8.06,8.05,7.94,7.86,7.59,7.58,7.74,7.31,7.18,7.06,6.73,6.53,6.46,6.26,6.07,6.06,5.98,6.25,6.42,6.12,6.03,6.03,6.24,5.96,6.03,6.12,6.27,6.03,5.83,5.74,5.66,5.74,5.68,6.09,5.96,6.01,6.0,5.8,5.6,5.61,5.59,5.45,5.48,5.48,5.43,5.21,5.03,5.11,4.83,4.47,4.4,4.64,4.89,5.07,4.85,4.57,4.57,4.92,4.82,4.94,5.12,5.12,4.83,4.89,4.77,4.77,4.8,4.6,4.44,4.44,4.51,4.43,4.6,4.5,4.6,4.45,4.41,4.6,4.6,4.82,4.79,4.93,4.8,4.78,4.93,5.05,5.2,5.48,5.4,5.67,5.85,6.03,6.11,5.87,6.39,6.52,6.8,7.43,7.39,7.65,7.61,7.0,7.44,7.68,7.51,7.6,7.53,7.77,8.15,8.33,8.26,8.39,8.58,8.47,8.39,8.47,8.84,8.91,9.31,8.97,8.75,8.15,7.8,7.35,7.66,7.57,7.34,7.62,8.52,8.26,8.4,8.04,8.13,8.36,8.1,8.08,8.06,8.05,7.39,7.43,7.02,6.42,6.88,6.67,7.13,7.0,7.13,7.4,7.23,6.82,6.83,6.76,6.89,6.95,7.09,6.96,6.76,6.52,6.48,6.88,7.24,6.92,7.44,7.68,7.43,7.43,7.2,7.15,7.13,7.2,7.17,6.85,6.78,6.8,6.78,6.55,6.73,6.47,6.54,6.87,6.89,6.89,7.08,7.07,6.99,7.12,7.05,7.0,6.97,6.82,6.8,6.57,6.57,6.61,6.6,6.75,6.92,6.83,7.15,7.12,7.23,7.13,7.34,7.32,7.23,7.25,7.06,7.08,6.95,6.98,7.06,7.03,6.98,7.1,7.05,7.04,6.98,6.94,6.67,6.55,6.53,6.48,6.54,6.62,6.76,6.66,6.32,6.28,6.13,6.23,6.0,5.96,5.68,5.9,5.53,5.66,5.77,5.65,5.84,6.81,6.93,6.63,6.5,6.2,6.12,6.25,6.25,6.09,6.21,6.07,6.05,5.85,5.87,5.9,5.95,6.05,6.12,6.54,6.51,6.41,6.67,6.53,6.66,7.14,7.82,7.44,7.91,7.72,7.77,7.7,7.83,8.43,8.46,8.41,8.65,8.74,8.34,8.4,8.82,9.07,9.03,8.68,8.85,8.94,8.89,8.82,8.64,8.96,9.15,9.08,9.34,9.78,9.64,9.74,10.13,10.07,10.04,10.22,10.31,10.41,10.89,10.57,10.47,9.74,9.81,10.68,10.52,10.58,10.22,10.56,10.87,10.98,10.84,10.74,10.91,11.62,11.55,11.85,11.96,11.86,11.71,11.87,12.0,11.85,12.01,12.2,11.6,10.57,9.65,10.5,10.32,10.59,10.68,10.43,9.95,10.25,10.49,10.36,10.13,10.05,10.39,10.81,10.63,10.59,10.46,10.48,10.2,10.76,10.58,10.75,10.92,10.78,10.88,11.28,11.26,11.2,11.1,11.09,11.23,10.84,10.85,10.7,10.66,11.13,11.06,11.11,11.13,10.82,11.0,11.04,10.69,10.03,10.26,10.16,10.07,9.65,9.79,9.72,9.62,9.67,10.29,10.16,10.05,10.32,10.23,10.24,9.85,9.21,9.51,9.07,8.61,8.86,9.02,9.38,9.63,9.44,9.54,9.04,8.96,9.12,9.22,9.54,9.45,9.8,9.87,9.72,9.81,9.69,9.58,10.03,9.92,10.23,10.1,10.05,9.87,10.01,9.69,9.7,9.88,9.91,9.9,10.2,10.13,10.2,10.1,10.31,10.29,10.19,10.23,10.07,9.77,9.75,9.57,9.55,9.86,9.58,9.71,9.99,9.97],"t":[[0,"1929년"],[251,"1930년"],[502,"1931년"],[754,"1932년"],[1004,"1933년"]],"i":{"1929-09-07":172,"1929-10-28":209,"1929-11-13":219,"1930-04-10":320,"1930-12-11":488,"1931-09-21":684,"1931-10-16":702,"1932-06-01":857,"1933-03-15":1046}},"sw":[["1929-09-03","1929-11-13",-47.87365217619435],["1929-11-13","1930-04-17",48.004429010015606],["1930-04-17","1930-12-16",-46.43792294351685],["1930-12-16","1931-02-24",23.395339978414075],["1931-02-24","1931-06-02",-37.38423543939082],["1931-06-02","1931-06-27",28.948233360723098],["1931-06-27","1931-10-05",-44.8926272860511],["1931-10-05","1931-11-09",35.04856614246068],["1931-11-09","1932-01-05",-39.00162685161401],["1932-01-05","1932-03-08",24.6209994385177],["1932-03-08","1932-07-08",-53.57062401441765]],"m":{"x":["1929년 1월","1929년 2월","1929년 3월","1929년 4월","1929년 5월","1929년 6월","1929년 7월","1929년 8월","1929년 9월","1929년 10월","1929년 11월","1929년 12월","1930년 1월","1930년 2월","1930년 3월","1930년 4월","1930년 5월","1930년 6월","1930년 7월","1930년 8월","1930년 9월","1930년 10월","1930년 11월","1930년 12월","1931년 1월","1931년 2월","1931년 3월","1931년 4월","1931년 5월","1931년 6월","1931년 7월","1931년 8월","1931년 9월","1931년 10월","1931년 11월","1931년 12월","1932년 1월","1932년 2월","1932년 3월","1932년 4월","1932년 5월","1932년 6월","1932년 7월","1932년 8월","1932년 9월","1932년 10월","1932년 11월","1932년 12월","1933년 1월","1933년 2월","1933년 3월","1933년 4월","1933년 5월","1933년 6월","1933년 7월","1933년 8월","1933년 9월","1933년 10월","1933년 11월","1933년 12월"],"t":[[0,"1929년"],[12,"1930년"],[24,"1931년"],[36,"1932년"],[48,"1933년"]],"bank":[58.0,70.0,52.0,40.0,66.0,79.0,67.0,18.0,37.0,41.0,70.0,61.0,90.0,87.0,80.0,90.0,59.0,67.0,64.0,67.0,67.0,71.0,256.0,352.0,198.0,76.0,86.0,64.0,91.0,167.0,93.0,158.0,305.0,522.0,175.0,358.0,342.0,119.0,45.0,74.0,82.0,151.0,132.0,85.0,67.0,102.0,93.0,161.0,236.0,150.0,null,null,null,null,null,null,null,null,null,null],"cpi":[-1.16,0.0,-0.58,-1.17,-1.16,0.0,1.17,1.17,0.0,0.58,0.58,0.58,0.0,-0.58,-0.59,0.59,-0.59,-1.75,-4.05,-4.62,-4.05,-4.62,-5.2,-6.4,-7.02,-7.65,-7.69,-8.82,-9.47,-10.12,-9.04,-8.48,-9.64,-9.7,-10.37,-9.32,-10.06,-10.19,-10.26,-10.32,-10.46,-9.93,-9.93,-10.6,-10.67,-10.74,-10.2,-10.27,-9.79,-9.93,-10.0,-9.35,-8.03,-6.62,-3.68,-2.22,-1.49,-0.75,0.0,0.76],"rate":[5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.74,6.0,6.0,4.73,4.5,4.5,4.11,3.71,3.5,3.02,2.82,2.5,2.5,2.5,2.5,2.5,2.37,2.0,2.0,2.0,2.0,1.61,1.5,1.5,1.5,1.5,2.76,3.5,3.5,3.5,3.43,3.0,3.0,3.0,2.88,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,3.44,3.1,2.9,2.5,2.5,2.5,2.5,2.31,2.0,2.0]},"y":{"x":["1928년 1월","1928년 2월","1928년 3월","1928년 4월","1928년 5월","1928년 6월","1928년 7월","1928년 8월","1928년 9월","1928년 10월","1928년 11월","1928년 12월","1929년 1월","1929년 2월","1929년 3월","1929년 4월","1929년 5월","1929년 6월","1929년 7월","1929년 8월","1929년 9월","1929년 10월","1929년 11월","1929년 12월","1930년 1월","1930년 2월","1930년 3월","1930년 4월","1930년 5월","1930년 6월","1930년 7월","1930년 8월","1930년 9월","1930년 10월","1930년 11월","1930년 12월","1931년 1월","1931년 2월","1931년 3월","1931년 4월","1931년 5월","1931년 6월","1931년 7월","1931년 8월","1931년 9월","1931년 10월","1931년 11월","1931년 12월","1932년 1월","1932년 2월","1932년 3월","1932년 4월","1932년 5월","1932년 6월","1932년 7월","1932년 8월","1932년 9월","1932년 10월","1932년 11월","1932년 12월","1933년 1월","1933년 2월","1933년 3월","1933년 4월","1933년 5월","1933년 6월","1933년 7월","1933년 8월","1933년 9월","1933년 10월","1933년 11월","1933년 12월","1934년 1월","1934년 2월","1934년 3월"],"t":[[0,"1928년"],[12,"1929년"],[24,"1930년"],[36,"1931년"],[48,"1932년"],[60,"1933년"],[72,"1934년"]],"g":[3.18,3.19,3.17,3.2,3.24,3.29,3.42,3.48,3.46,3.47,3.38,3.45,3.52,3.62,3.74,3.64,3.64,3.69,3.64,3.71,3.7,3.61,3.35,3.36,3.43,3.41,3.29,3.37,3.31,3.25,3.25,3.26,3.24,3.21,3.19,3.22,3.2,3.3,3.27,3.26,3.16,3.13,3.15,3.18,3.25,3.63,3.63,3.93,4.26,4.11,3.92,3.68,3.76,3.76,3.58,3.45,3.42,3.43,3.45,3.35,3.22,3.31,3.42,3.42,3.3,3.21,3.2,3.21,3.19,3.22,3.46,3.53,3.5,3.32,3.2],"b":[5.35,5.33,5.32,5.33,5.42,5.55,5.58,5.61,5.59,5.58,5.55,5.6,5.63,5.66,5.79,5.8,5.8,5.94,5.95,6.04,6.12,6.11,6.03,5.95,5.92,5.89,5.73,5.7,5.72,5.78,5.77,5.73,5.65,5.94,6.25,6.71,6.41,6.38,6.44,6.72,7.15,7.36,7.08,7.47,8.07,9.04,8.93,10.42,9.13,8.87,8.83,10.46,11.0,11.0,10.79,8.22,7.61,7.87,8.24,8.42,8.01,8.37,8.91,9.12,7.74,7.07,6.62,6.77,7.27,7.49,7.98,7.75,7.01,6.27,6.26],"s":[3.31,3.33,3.27,3.62,3.9,3.92,4.12,4.36,4.57,4.7,4.26,4.26,4.66,4.39,4.6,4.8,5.09,4.8,4.55,4.7,4.58,4.37,3.47,3.03,3.39,3.36,2.95,3.0,2.41,1.89,1.83,1.53,1.77,1.74,1.4,1.48,1.24,1.06,1.38,1.49,0.88,0.55,0.41,0.42,0.45,1.7,1.77,2.41,2.48,2.42,2.25,1.11,0.31,0.34,0.22,0.14,0.03,0.01,0.01,0.04,0.07,0.01,1.34,0.45,0.29,0.07,0.19,0.01,0.04,0.09,0.22,0.29,0.25,0.08,0.01]},"rec":{"x":["1929년 9월","1929년 10월","1929년 11월","1929년 12월","1930년 1월","1930년 2월","1930년 3월","1930년 4월","1930년 5월","1930년 6월","1930년 7월","1930년 8월","1930년 9월","1930년 10월","1930년 11월","1930년 12월","1931년 1월","1931년 2월","1931년 3월","1931년 4월","1931년 5월","1931년 6월","1931년 7월","1931년 8월","1931년 9월","1931년 10월","1931년 11월","1931년 12월","1932년 1월","1932년 2월","1932년 3월","1932년 4월","1932년 5월","1932년 6월","1932년 7월","1932년 8월","1932년 9월","1932년 10월","1932년 11월","1932년 12월","1933년 1월","1933년 2월","1933년 3월","1933년 4월","1933년 5월","1933년 6월","1933년 7월","1933년 8월","1933년 9월","1933년 10월","1933년 11월","1933년 12월","1934년 1월","1934년 2월","1934년 3월","1934년 4월","1934년 5월","1934년 6월","1934년 7월","1934년 8월","1934년 9월","1934년 10월","1934년 11월","1934년 12월","1935년 1월","1935년 2월","1935년 3월","1935년 4월","1935년 5월","1935년 6월","1935년 7월","1935년 8월","1935년 9월","1935년 10월","1935년 11월","1935년 12월","1936년 1월","1936년 2월","1936년 3월","1936년 4월","1936년 5월","1936년 6월","1936년 7월","1936년 8월","1936년 9월","1936년 10월","1936년 11월","1936년 12월","1937년 1월","1937년 2월","1937년 3월","1937년 4월","1937년 5월","1937년 6월","1937년 7월","1937년 8월","1937년 9월","1937년 10월","1937년 11월","1937년 12월","1938년 1월","1938년 2월","1938년 3월","1938년 4월","1938년 5월","1938년 6월","1938년 7월","1938년 8월","1938년 9월","1938년 10월","1938년 11월","1938년 12월","1939년 1월","1939년 2월","1939년 3월","1939년 4월","1939년 5월","1939년 6월","1939년 7월","1939년 8월","1939년 9월","1939년 10월","1939년 11월","1939년 12월","1940년 1월","1940년 2월","1940년 3월","1940년 4월","1940년 5월","1940년 6월","1940년 7월","1940년 8월","1940년 9월","1940년 10월","1940년 11월","1940년 12월","1941년 1월","1941년 2월","1941년 3월","1941년 4월","1941년 5월","1941년 6월","1941년 7월","1941년 8월","1941년 9월","1941년 10월","1941년 11월","1941년 12월","1942년 1월","1942년 2월","1942년 3월","1942년 4월","1942년 5월","1942년 6월","1942년 7월","1942년 8월","1942년 9월","1942년 10월","1942년 11월","1942년 12월","1943년 1월","1943년 2월","1943년 3월","1943년 4월","1943년 5월","1943년 6월","1943년 7월","1943년 8월","1943년 9월","1943년 10월","1943년 11월","1943년 12월","1944년 1월","1944년 2월","1944년 3월","1944년 4월","1944년 5월","1944년 6월","1944년 7월","1944년 8월","1944년 9월","1944년 10월","1944년 11월","1944년 12월","1945년 1월","1945년 2월","1945년 3월","1945년 4월","1945년 5월","1945년 6월","1945년 7월","1945년 8월","1945년 9월","1945년 10월","1945년 11월","1945년 12월","1946년 1월","1946년 2월","1946년 3월","1946년 4월","1946년 5월","1946년 6월","1946년 7월","1946년 8월","1946년 9월","1946년 10월","1946년 11월","1946년 12월","1947년 1월","1947년 2월","1947년 3월","1947년 4월","1947년 5월","1947년 6월","1947년 7월","1947년 8월","1947년 9월","1947년 10월","1947년 11월","1947년 12월","1948년 1월","1948년 2월","1948년 3월","1948년 4월","1948년 5월","1948년 6월","1948년 7월","1948년 8월","1948년 9월","1948년 10월","1948년 11월","1948년 12월","1949년 1월","1949년 2월","1949년 3월","1949년 4월","1949년 5월","1949년 6월","1949년 7월","1949년 8월","1949년 9월","1949년 10월","1949년 11월","1949년 12월","1950년 1월","1950년 2월","1950년 3월","1950년 4월","1950년 5월","1950년 6월","1950년 7월","1950년 8월","1950년 9월","1950년 10월","1950년 11월","1950년 12월","1951년 1월","1951년 2월","1951년 3월","1951년 4월","1951년 5월","1951년 6월","1951년 7월","1951년 8월","1951년 9월","1951년 10월","1951년 11월","1951년 12월","1952년 1월","1952년 2월","1952년 3월","1952년 4월","1952년 5월","1952년 6월","1952년 7월","1952년 8월","1952년 9월","1952년 10월","1952년 11월","1952년 12월","1953년 1월","1953년 2월","1953년 3월","1953년 4월","1953년 5월","1953년 6월","1953년 7월","1953년 8월","1953년 9월","1953년 10월","1953년 11월","1953년 12월","1954년 1월","1954년 2월","1954년 3월","1954년 4월","1954년 5월","1954년 6월","1954년 7월","1954년 8월","1954년 9월","1954년 10월","1954년 11월","1954년 12월","1955년 1월","1955년 2월","1955년 3월","1955년 4월","1955년 5월","1955년 6월","1955년 7월","1955년 8월","1955년 9월","1955년 10월","1955년 11월","1955년 12월"],"t":[[4,"1930년"],[64,"1935년"],[124,"1940년"],[184,"1945년"],[244,"1950년"],[304,"1955년"]],"p":[100.0,89.4,65.8,68.4,69.4,73.7,76.5,81.3,76.5,68.8,67.3,66.4,66.4,57.3,53.1,49.6,51.1,55.0,56.0,50.7,45.8,44.3,45.8,44.4,37.8,32.7,33.2,27.0,26.5,26.3,26.4,20.1,17.6,15.2,16.0,24.1,26.4,22.7,22.5,21.8,22.7,20.0,19.9,22.0,28.3,33.2,35.9,34.1,33.8,30.5,31.2,31.9,33.7,36.2,34.3,34.9,31.3,31.8,30.3,29.1,28.4,28.6,29.4,29.6,29.6,28.7,26.9,28.9,31.2,32.3,34.0,36.3,37.1,38.1,41.7,41.7,44.0,46.5,47.5,47.5,45.0,46.9,49.7,50.7,51.3,54.0,55.5,54.5,56.2,57.9,57.8,54.3,51.9,50.0,52.9,53.5,45.9,39.2,35.8,35.2,36.1,35.3,32.9,31.6,31.9,32.6,39.1,39.3,37.5,41.7,41.8,40.5,39.9,39.6,39.6,34.6,35.9,36.5,37.4,36.9,40.8,41.2,40.5,39.5,39.3,39.0,38.8,39.2,33.8,30.9,31.9,32.6,34.0,34.3,35.1,33.6,33.7,31.6,31.8,30.8,30.1,31.2,32.8,32.6,32.7,31.4,29.9,28.0,28.5,27.6,26.1,25.0,25.3,26.6,27.6,27.4,27.7,29.8,30.3,30.4,32.2,34.2,35.4,36.5,38.0,38.7,39.5,37.5,38.3,38.0,36.2,36.7,37.9,37.6,38.7,38.0,38.7,40.5,41.5,40.9,40.3,41.2,41.0,41.9,43.1,44.5,44.5,45.6,47.3,48.2,47.2,47.4,50.6,52.7,54.4,55.4,57.6,57.7,56.0,59.6,59.7,59.4,57.7,56.5,48.2,47.1,46.9,48.3,48.6,50.5,48.4,46.6,45.8,47.4,50.4,49.4,48.1,49.4,48.8,48.0,47.4,45.0,45.7,49.2,51.6,53.7,52.5,50.9,50.4,51.7,48.8,48.5,49.1,47.2,47.6,47.6,47.2,44.6,47.2,48.8,49.5,50.8,51.5,52.8,53.9,55.0,55.4,57.0,58.9,59.9,55.5,58.9,61.0,63.5,63.4,63.1,67.8,70.3,69.1,70.0,70.1,68.8,70.1,73.1,75.0,74.6,72.6,74.8,77.3,75.9,76.1,75.8,75.8,77.9,80.1,80.4,79.2,77.5,80.0,83.2,83.6,82.6,83.0,78.9,79.4,76.5,77.6,77.9,74.3,76.6,78.3,79.3,81.3,83.1,84.9,88.3,91.8,92.5,96.3,98.2,100.5,102.8,106.8,111.7,113.7,117.5,116.6,120.6,120.1,127.1,136.4,135.6,141.7,134.5,143.6,145.0],"d":[100,89.7,66.2,69.1,70.4,75.0,78.1,83.3,78.6,70.9,69.7,69.1,69.3,60.0,56.0,52.5,54.4,58.8,60.2,54.7,49.7,48.4,50.2,49.0,41.9,36.6,37.3,30.6,30.3,30.3,30.6,23.5,20.8,18.2,19.4,29.3,32.3,28.0,27.9,27.2,28.4,25.2,25.3,28.2,36.4,42.8,46.4,44.3,44.1,39.9,41.0,42.0,44.5,48.0,45.7,46.6,42.0,42.8,40.9,39.5,38.7,39.1,40.4,40.8,41.0,39.9,37.5,40.5,43.9,45.7,48.3,51.7,52.9,54.5,59.8,60.0,63.5,67.3,69.0,69.3,65.8,68.8,73.1,74.8,75.9,80.1,82.6,81.5,84.3,87.1,87.3,82.4,79.0,76.4,81.3,82.4,71.1,61.1,56.0,55.4,57.2,56.2,52.8,51.0,51.8,53.3,64.2,64.9,62.2,69.4,69.7,67.9,67.1,66.8,67.0,58.8,61.2,62.5,64.3,63.6,70.7,71.7,70.7,69.3,69.2,69.0,68.9,69.9,60.6,55.7,57.8,59.4,62.2,63.1,64.9,62.6,63.0,59.4,60.1,58.6,57.7,60.0,63.5,63.5,64.1,61.9,59.3,55.9,57.3,55.9,53.2,51.4,52.3,55.3,57.8,57.8,58.7,63.4,64.8,65.4,69.7,74.2,77.2,80.1,83.6,85.4,87.5,83.5,85.7,85.2,81.7,83.1,86.2,86.0,88.7,87.6,89.5,94.1,97.0,95.9,94.8,97.5,97.2,99.8,103.1,107.0,107.3,110.4,115.0,117.5,115.6,116.4,124.7,130.4,135.1,137.8,143.7,144.6,140.7,150.2,151.0,150.5,146.7,144.3,123.5,121.2,121.2,125.3,126.4,131.8,127.0,122.8,121.1,125.9,134.3,132.3,129.4,133.3,132.4,130.9,129.8,124.0,126.4,136.7,144.0,150.6,147.7,144.0,143.0,147.6,140.1,139.9,142.2,137.5,139.5,140.1,139.9,133.0,141.3,147.2,150.0,154.7,157.8,162.9,167.2,171.4,173.8,179.7,186.7,190.8,178.0,189.9,197.7,207.1,207.9,208.3,225.0,234.7,232.2,236.6,238.1,235.4,241.0,252.9,260.9,260.9,255.0,264.2,274.3,270.6,272.7,273.2,274.5,283.4,293.0,295.5,292.3,287.5,298.1,311.5,314.6,312.1,315.1,301.0,304.1,294.6,300.3,303.0,290.5,300.7,308.9,314.6,324.1,332.8,341.4,356.6,372.3,376.9,393.7,403.1,414.2,425.4,443.7,465.8,475.9,493.5,491.4,510.1,509.7,541.0,582.4,580.6,608.6,579.9,620.9,628.5],"r":[100.0,89.7,66.2,69.5,71.2,76.3,80.0,84.8,80.5,73.1,72.6,72.4,72.2,63.0,59.0,56.4,59.2,64.8,66.7,61.1,56.2,55.4,57.5,56.1,48.4,42.5,43.9,36.2,36.7,37.1,37.8,29.2,26.3,23.2,24.6,37.5,41.7,36.5,36.6,35.9,38.1,34.4,34.8,38.7,50.0,58.3,61.3,58.0,57.7,52.3,53.8,55.0,58.4,62.4,59.4,60.6,54.7,55.2,52.8,50.9,49.2,50.1,51.8,52.7,52.1,50.4,47.4,50.8,55.0,57.7,60.9,65.3,66.8,68.8,75.0,75.2,79.6,84.4,87.1,87.4,83.1,86.2,91.0,92.4,93.8,99.0,102.1,100.7,103.4,106.8,106.3,99.6,94.9,91.8,97.0,98.3,84.2,72.3,66.8,66.6,69.7,69.0,64.8,62.1,63.5,65.4,78.8,79.6,76.3,85.8,86.1,83.9,82.9,83.2,83.4,73.7,76.7,78.4,80.6,79.8,86.7,88.6,87.3,85.6,86.1,85.3,85.2,86.4,74.9,68.3,71.5,73.4,76.9,78.0,80.2,76.8,77.3,72.9,73.3,70.9,69.3,70.7,74.7,73.8,73.4,70.0,66.7,62.3,63.2,61.2,57.5,55.2,55.5,58.7,60.9,60.6,61.6,65.7,66.7,67.0,71.3,75.9,77.6,79.6,82.6,84.4,87.0,83.5,85.2,84.8,81.2,82.6,85.7,85.5,88.2,86.6,88.5,92.5,94.8,93.8,92.6,95.3,95.0,96.9,100.2,104.0,104.3,107.3,111.2,112.3,110.4,111.2,119.2,124.6,129.1,131.0,136.6,138.2,133.0,141.2,141.2,139.2,128.1,123.6,104.7,100.8,98.4,100.8,101.7,106.1,100.3,97.0,95.7,99.0,104.7,101.7,97.3,100.3,99.1,96.8,94.7,91.3,93.4,99.4,104.2,108.1,104.7,101.7,101.0,104.7,100.1,100.4,102.5,99.9,101.4,101.4,101.7,96.3,103.2,107.0,108.6,113.0,114.7,119.4,123.1,126.2,127.4,131.7,136.3,138.7,127.8,135.2,140.2,145.6,145.6,144.2,153.3,158.0,155.7,158.7,159.1,157.3,161.0,168.9,172.9,172.3,167.1,172.5,179.1,178.0,179.4,179.1,179.9,185.0,189.8,191.5,189.4,186.3,193.1,201.8,204.6,203.8,205.0,195.8,197.0,190.2,193.8,194.8,186.8,192.7,198.7,202.3,208.4,214.0,219.5,230.2,239.5,242.4,253.2,259.3,267.4,274.6,286.4,301.8,308.3,319.8,318.4,330.5,330.2,350.5,375.9,374.8,391.4,372.9,399.3,405.7]}};
+/* 증거금 */
+let own=10,fall=12.3;
+const mg=()=>{const el=$('margin'),W=el.clientWidth,nar=W<560,H=nar?196:180,L=nar?0:92,w=W-L,bh=46,px=v=>v/100*w;el.setAttribute('height',H);
+ const loan=100-own,now=100-fall,left=Math.max(now-loan,0),lack=Math.max(loan-now,0);
+ const bar=(y,t,a,b,c)=>{const ty=nar?y-10:y+bh/2+5;return `<text x="0" y="${ty}" font-weight="700" style="font-size:14px">${t}</text>`+
+  `<rect x="${L}" y="${y}" width="${px(a)}" height="${bh}" fill="var(--soft)" opacity=".38"/><text class="t" x="${L+10}" y="${y+bh/2+5}" style="font-size:14px">빌린 돈 ${nf(loan,loan%1?1:0)}</text>`+
+  (b>.01?`<rect x="${L+px(a)}" y="${y}" width="${px(b)}" height="${bh}" fill="var(--c3)"/>`:'')+(c>.01?`<rect x="${L+px(a)}" y="${y+.75}" width="${px(c)}" height="${bh-1.5}" fill="none" stroke="var(--up)" stroke-width="1.5" stroke-dasharray="4 4"/>`:'')};
+ const y1=nar?26:10,y2=nar?118:92;
+ el.innerHTML=bar(y1,'살 때',loan,own,0)+`<text x="${W}" y="${y1+bh+18}" text-anchor="end" style="font-size:14px;fill:var(--c3)" font-weight="700">내 돈 ${own}</text>`+
+  bar(y2,'지금',Math.min(loan,now),left,lack)+`<text x="${W}" y="${y2+bh+18}" text-anchor="end" style="font-size:14px;fill:var(--${lack>.01?'up':'c3'})" font-weight="700">${lack>.01?`내 돈 0, 빚을 갚기에 ${nf(lack,1)} 모자람`:`남은 내 돈 ${nf(left,1)} (${sg((left/own-1)*100,0)}%)`}</text>`;
+ $('fallv').textContent='−'+nf(fall,1)+'%'};
+draw(mg);
+$('fall').addEventListener('input',e=>{fall=+e.target.value;mg();$('days').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false))});
+pick('days',[['10월 28일 하루 −12.3%',12.3],['10월 28~29일 −21.2%',21.2],['9월 7일~11월 13일 −44.7%',44.7]],v=>{fall=v;$('fall').value=v;mg()});
+pick('own',[['10%',10],['25%',25],['50%',50]],v=>{own=v;mg()});
+
+bars('assets',[['미국 10년물 국채','이자 포함',10.8],['3개월 만기 국채','현금처럼 들고 있을 때',8.1],['Baa 회사채','이자 포함',4.8],['소비자물가','',-23.8],['S&P 500','배당 포함',-61.6]]);
+const dd=t=>{const [y,m,d]=t.split('-');return `${y}년 ${+m}월 ${+d}일`};
+bars('swings',D.sw.map(([a,b,v],i)=>[dd(a),`${a.slice(0,4)===b.slice(0,4)?`${+b.slice(5,7)}월 ${+b.slice(8)}일`:dd(b)}까지`,v]));
+
+const I=D.sp.i;
+steps({chart:{x:D.sp.x,ticks:D.sp.t,series:[{v:D.sp.v,c:'ink'}],log:true,lo:4,hi:38,grid:[[5],[10],[20],[30]],h:330,hn:300,L:30,R:12},
+ intro:{where:'전체 흐름',sub:'S&P 500 일별 종가, 1929~1933년',h:'두 달 남짓 만에 절반 가까이, 그 뒤로 2년 반 더',p:'첫 충격은 1929년 11월 13일에 한 번 멈췄다. 그 뒤로 은행 위기가 되풀이되는 동안 주가는 반등과 하락을 거듭하며 1932년 6월까지 내려갔다.'},
+ scenes:[
+ {i:I['1929-09-07'],name:'고점',date:'1929년 9월 7일',dy:-16,dx:-14,h:'S&P 500이 31.92로 가장 높게 마감했다',p:'다우지수의 고점은 그보다 앞선 9월 3일(381.17)이다. 9월 5일 금융 예측가 로저 뱁슨은 “조만간 폭락이 온다”고 했고, 경제학자 어빙 피셔는 10월에 주가가 “영원히 높은 고원”에 오른 것 같다고 말했다.',facts:[['S&P 500','31.92'],['뉴욕 재할인율','6.0%']]},
+ {i:I['1929-10-28'],name:'검은 월요일',date:'1929년 10월 28일',dy:-30,dx:22,h:'하루에 12.3% 내렸다',p:'다음 날인 화요일에도 10.2% 더 내렸다. 다우지수는 이틀 동안 13%와 12% 가까이 내렸다. 뉴욕 연방준비은행은 국채를 사들이고 대출을 늘리고 금리를 낮춰 은행에 현금을 댔다. 뉴욕의 은행들은 버텼다.',facts:[['S&P 500','22.74'],['고점에서','−28.8%'],['다음 날 종가','20.43']]},
+ {i:I['1929-11-13'],name:'첫 저점',date:'1929년 11월 13일',dy:30,dx:-8,dxn:-4,h:'고점에서 두 달 남짓 만에 44.7% 내렸다',p:'뉴욕증권거래소 회원사들이 빌린 돈은 9월 말 85억 4,900만 달러에서 12월 말 39억 9,000만 달러로 줄었다. 6%였던 뉴욕의 재할인율은 12월에는 4.5%였다.',facts:[['S&P 500','17.66'],['고점에서','−44.7%']]},
+ {i:I['1930-04-10'],name:'반등',date:'1930년 4월 10일',dy:-24,dxn:12,dyn:-26,h:'저점에서 46.8% 올랐다',p:'재할인율은 3.5%까지 내려와 있었다. 이 반등의 고점도 1929년 9월보다는 18.8% 낮았다. 주가는 여기서 다시 꺾여 12월까지 44.3% 내렸다.',facts:[['S&P 500','25.92'],['저점에서','+46.8%'],['뉴욕 재할인율','3.5%']]},
+ {i:I['1930-12-11'],name:'은행 위기',date:'1930년 12월 11일',dy:32,dx:-10,h:'뉴욕에서 네 번째로 큰 은행이 문을 닫았다',p:'11월에 남부의 금융 그룹 콜드웰이 무너지면서 지방 은행들이 잇따라 멈췄다. 12월에는 뉴욕의 뱅크오브유나이티드스테이츠(이름과 달리 민간 은행이다)가 합병 협상이 깨진 뒤 문을 닫았다. 두 달 동안 608곳이 영업을 멈췄다.',facts:[['S&P 500','15.55'],['고점에서','−51.3%'],['12월에 멈춘 은행','352곳']]},
+ {i:I['1931-09-21'],name:'영국의 이탈',date:'1931년 9월 21일',dy:-28,dx:-6,h:'영국이 금본위제를 떠났다',p:'해외 투자자들은 미국도 금본위제를 떠날까 걱정해 달러 자산을 금으로 바꾸기 시작했다. 예금자들도 은행이 안전한지 걱정해 현금을 찾았다. 금과 현금이 함께 빠져나갔다.',facts:[['S&P 500','10.93'],['고점에서','−65.8%'],['뉴욕 재할인율','1.5%']]},
+ {i:I['1931-10-16'],name:'금리 인상',date:'1931년 10월 16일',dy:-46,dx:20,h:'일주일 사이 금리를 2%p 올렸다',p:'뉴욕 연방준비은행이 9일과 16일에 1%p씩 올렸다. 프리드먼과 슈워츠는 이렇게 짧은 동안 이만큼 올린 적은 연준 역사에 없다고 썼다. 금이 빠져나가는 것은 10월 말에 멈췄지만 은행은 계속 무너졌다.',facts:[['S&P 500','10.36'],['뉴욕 재할인율','3.5%'],['10월에 멈춘 은행','522곳']]},
+ {i:I['1932-06-01'],name:'저점',date:'1932년 6월 1일',dy:-28,dx:-16,h:'S&P 500이 4.40까지 내렸다',p:'연준은 의회의 압력을 받아 4월부터 국채를 사들이기 시작했고 8월까지 10억 달러쯤 샀다. 버냉키는 물가와 경기의 하락이 멈추는 듯했는데 의회가 7월에 쉬기 시작하자 연준이 방향을 되돌렸다고 적었다. 다우지수의 저점은 7월 8일(41.22)이다.',facts:[['S&P 500','4.40'],['고점에서','−86.2%'],['물가(1년 전보다)','−9.9%'],['뉴욕 재할인율','3.0%']]},
+ {i:I['1933-03-15'],name:'은행 휴업 뒤',date:'1933년 3월 15일',dy:-36,h:'거래소가 다시 열린 날 16.6% 올랐다',p:'3월 4일에는 연방준비은행 열두 곳도 문을 닫았다. 루스벨트 대통령은 6일 전국의 은행을 멈췄고 9일 긴급은행법이 통과됐다. 15일까지 은행 자산의 90%를 가진 은행들이 다시 문을 열었고, 맡기는 돈이 찾는 돈보다 훨씬 많았다. 15일은 휴업 뒤 뉴욕증권거래소가 다시 거래를 시작한 첫날이다.',facts:[['S&P 500','6.81'],['3월 3일부터','+16.6%'],['고점에서','−78.7%']]}]});
+
+chart('banks',{x:D.m.x,ticks:D.m.t,series:[{v:D.m.bank,c:'c4',name:'',bar:true,hot:[22,23,32,33,35,36]}],lo:0,hi:560,grid:[[0],[100],[200],[300],[400],[500]],h:280,hn:250,L:36,R:12,read:'banksr',hint:'막대를 가리키거나 누르면 그달의 수가 나온다.',say:i=>D.m.bank[i]==null?'통계가 없다':`은행 ${nf(D.m.bank[i])}곳`,marks:[{i:23,t:'1930년 12월 352',dy:-9,dxn:-18},{i:33,t:'1931년 10월 522',dy:-9}]});
+chart('rates',{x:D.m.x,ticks:D.m.t,lo:-12,hi:8,grid:[[-10,'−10%'],[-5,'−5%'],[0,'0%'],[5,'5%']],h:300,hn:270,L:44,read:'ratesr',series:[{v:D.m.rate,c:'c1',name:'재할인율',n:2,u:'%',w:2.4},{v:D.m.cpi,c:'c2',name:'물가',n:1,u:'%',sign:true,w:2.4}],hint:'그래프를 가리키거나 누르면 그달의 값이 나온다.'});
+chart('yields',{x:D.y.x,ticks:D.y.t,lo:0,hi:12,grid:[[0,'0%'],[2,'2%'],[4,'4%'],[6,'6%'],[8,'8%'],[10,'10%'],[12,'12%']],h:320,hn:290,L:40,read:'yieldsr',series:[{v:D.y.b,c:'c4',name:'회사채',say:'Baa 회사채',n:2,u:'%'},{v:D.y.g,c:'c1',name:'장기 국채',n:2,u:'%'},{v:D.y.s,c:'c3',name:'단기 국채',n:2,u:'%'}]});
+/* 본전 */
+const RW=[['값만',{k:'p',c:'ink',t:'1954년 9월, 25년',i:300,dy:46}],['배당을 다시 투자',{k:'d',c:'c1',t:'1945년 1월, 15년 4개월',i:184}],['배당과 물가까지',{k:'r',c:'c3',t:'1936년 11월, 7년 2개월',i:86}]];let rw=RW[0][1];
+const rec=()=>paint('rec',{x:D.rec.x,ticks:D.rec.t,log:true,lo:13,hi:520,grid:[[25],[50],[100,'본전'],[200],[400]],h:320,hn:300,L:40,R:12,read:'recr',hint:'단추로 재는 방법을 바꾼다. 그래프를 가리키면 그달의 값이 나온다.',
+ series:[...RW.filter(r=>r[1]!==rw).map(r=>({v:D.rec[r[1].k],c:'soft',w:1.2,end:false})),{v:D.rec[rw.k],c:rw.c,w:2.8,end:false}],say:i=>RW.map(r=>`${r[0]} ${nf(D.rec[r[1].k][i],0)}`).join(', '),marks:[{s:2,i:rw.i,t:rw.t,dy:rw.dy||-18,dx:rw.dy?0:40,a:'end',c:rw.c,dxn:rw.dy?0:60}]});
+draw(rec);pick('recpick',RW,v=>{rw=v;rec()});
+</script>
+</body>
+</html>

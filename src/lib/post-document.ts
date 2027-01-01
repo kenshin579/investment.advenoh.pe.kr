@@ -15,7 +15,7 @@ import { hasBlogHtmlMarker, type BlogHtmlHeading } from './blog-html';
 /** blog.html 이 들어갈 자리에 두는 요소 이름. 그리는 쪽이 iframe 으로 바꾼다 */
 export const BLOG_HTML_TAG = 'blog-html';
 
-/** 글의 첫 퀴즈에 다는 id. 퀴즈 목록과 홈이 이 자리로 링크한다 */
+/** 글의 첫 퀴즈에 다는 id. 글 머리의 "퀴즈 10문항" 이 이 자리로 링크한다 */
 export const QUIZ_ID = 'quiz';
 
 export interface PostSection {

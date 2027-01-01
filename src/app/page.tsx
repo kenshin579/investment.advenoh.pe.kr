@@ -2,9 +2,9 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { getAllBlogPosts } from '@/lib/blog'
 import { buildMarketHistory } from '@/lib/market-history'
-import { hasCategory, postHref } from '@/lib/post-view'
-import { extractQuizBlocks } from '@/lib/quiz'
-import { parseQuiz } from '@/lib/quiz-parse'
+import { hasCategory } from '@/lib/post-view'
+import { quizSets } from '@/lib/quiz-parse'
+import { groupSeries } from '@/lib/series'
 import { generateStructuredData } from '@/lib/structured-data'
 import { getTimeline } from '@/lib/timeline-server'
 import { LegacyLinks } from '@/components/home/legacy-links'
@@ -32,21 +32,9 @@ export default async function HomePage() {
   const posts = allPosts.filter((post) => !hasCategory(post, 'History'))
   const [lead, ...rows] = posts.filter((post) => !hasCategory(post, 'Weekly')).slice(0, LATEST_COUNT)
 
-  const seriesCounts = new Map<string, number>()
-  for (const { series: name } of allPosts) {
-    if (name) seriesCounts.set(name, (seriesCounts.get(name) ?? 0) + 1)
-  }
-
+  const questions = quizSets(allPosts).flatMap((set) => set.questions)
   // 퀴즈가 있는 가장 새 글의 첫 O/X 문제
-  const quizPosts = allPosts.filter((post) => post.quizCount)
-  const quiz = quizPosts
-    .flatMap((post) =>
-      extractQuizBlocks(post.content)
-        .flatMap(parseQuiz)
-        .filter((question) => question.type === 'ox')
-        .map((question) => ({ post, question })),
-    )
-    .at(0)
+  const oxQuestion = questions.find((question) => question.type === 'ox')
 
   const structuredData = generateStructuredData('website', {
     name: '투자 인사이트',
@@ -87,15 +75,8 @@ export default async function HomePage() {
       </section>
 
       <div className="flex flex-wrap items-stretch gap-x-16 gap-y-12 pt-20">
-        {quiz && (
-          <QuizBox
-            question={quiz.question}
-            href={`${postHref(quiz.post)}#quiz`}
-            total={quiz.post.quizCount ?? 0}
-            postCount={quizPosts.length}
-          />
-        )}
-        <SeriesPicks counts={seriesCounts} />
+        {oxQuestion && <QuizBox question={oxQuestion} total={questions.length} />}
+        <SeriesPicks series={groupSeries(allPosts).picks} />
       </div>
 
       <WeeklyIndex posts={posts.filter((post) => hasCategory(post, 'Weekly'))} />

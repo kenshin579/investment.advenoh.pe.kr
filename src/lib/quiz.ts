@@ -47,6 +47,20 @@ export interface BlankQuestion {
 
 export type QuizQuestion = McqQuestion | OxQuestion | CaseQuestion | BlankQuestion;
 
+/** 퀴즈가 있는 글 하나와 그 문제. 글 밖에서 풀 때 쓴다 */
+export interface QuizSet {
+  /** 글의 첫 태그. 고르는 단추에 적는다 */
+  name: string;
+  /** 글 제목 */
+  title: string;
+  /** 글 주소 */
+  href: string;
+  questions: QuizQuestion[];
+}
+
+/** 푼 사람이 낸 답. 객관식은 보기 번호(0부터), O/X 는 참·거짓, 빈칸은 적은 글자 */
+export type QuizAnswer = number | boolean | string;
+
 /** blank 답 비교용 정규화: 앞뒤 공백 제거 + 소문자화 */
 export function normalizeBlankAnswer(value: string): string {
   return value.trim().toLowerCase();
@@ -56,6 +70,35 @@ export function normalizeBlankAnswer(value: string): string {
 export function isBlankCorrect(input: string, accepted: string[]): boolean {
   const normalized = normalizeBlankAnswer(input);
   return accepted.some((a) => normalizeBlankAnswer(a) === normalized);
+}
+
+export function isCorrect(question: QuizQuestion, answer: QuizAnswer): boolean {
+  return question.type === 'blank' ? isBlankCorrect(String(answer), question.answer) : answer === question.answer;
+}
+
+/** 정답을 글로. 객관식은 보기에 적힌 말, 빈칸은 허용 답의 첫째다 */
+export function rightAnswer(question: QuizQuestion): string {
+  switch (question.type) {
+    case 'ox':
+      return question.answer ? 'O' : 'X';
+    case 'blank':
+      return question.answer[0];
+    default:
+      return question.choices[question.answer];
+  }
+}
+
+/** 답을 낸 뒤 풀이 위에 적는 한 줄 */
+export function verdict(question: QuizQuestion, correct: boolean): string {
+  if (correct) return '맞았다';
+  switch (question.type) {
+    case 'ox':
+      return `틀렸다. 답은 ${rightAnswer(question)}다`;
+    case 'blank':
+      return `틀렸다. 답은 "${rightAnswer(question)}"`;
+    default:
+      return `틀렸다. 답은 ${question.answer + 1}번이다`;
+  }
 }
 
 function isStringArray(value: unknown, minLength: number): value is string[] {

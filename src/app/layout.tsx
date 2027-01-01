@@ -7,7 +7,6 @@ import React from 'react'
 import { Metadata } from 'next'
 import { generateWebSiteSchema } from '@/lib/json-ld-schema'
 import { themeScript } from '@/lib/theme'
-import { GoogleAdsense } from '@/components/GoogleAdsense'
 
 // 한글 글꼴은 굵기마다 파일이 따로라 쓰는 굵기만 받는다. 줄이거나 늘리면 tailwind.config.ts 의 fontWeight 도 맞춘다
 const plexKr = IBM_Plex_Sans_KR({
@@ -63,9 +62,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta name="naver-site-verification" content="531df30d4cd2fb3d7c5735bf081e668dca05794c" />
         <meta name="msvalidate.01" content="6B5D48FAB4AC7D1E78A51352B904624B" />
-
-        {/* Google AdSense */}
-        <GoogleAdsense />
 
         {/* JSON-LD Schema - WebSite */}
         <script

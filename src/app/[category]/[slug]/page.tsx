@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { AdSlot } from '@/components/ad-slot'
 import { ArticleAuthor } from '@/components/article/article-author'
 import { ArticleColumns } from '@/components/article/article-columns'
 import { ArticleLead } from '@/components/article/article-lead'
@@ -9,6 +10,8 @@ import { RichText } from '@/components/article/rich-text'
 import { BlogHtmlEmbed } from '@/components/blog-html-embed'
 import { PostRow } from '@/components/posts/post-row'
 import { SectionHead } from '@/components/section-head'
+import { AD_TAG, withMiddleAd } from '@/lib/ad-position'
+import { ADS } from '@/lib/ads'
 import { getAllBlogPosts, getBlogPost } from '@/lib/blog'
 import { buildEventChart } from '@/lib/event-chart'
 import { BLOG_HTML_TAG, isOneLine, parsePost, tocOf } from '@/lib/post-document'
@@ -85,14 +88,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const event = events.find((item) => item.slug === slug)
 
   const { blogHtml } = post
-  const components = blogHtml && {
-    [BLOG_HTML_TAG]: () => <BlogHtmlEmbed src={blogHtml.src} title={`${post.title} 본문`} headings={blogHtml.headings} />,
+  const ad = ADS.article
+  const components = {
+    ...(blogHtml && {
+      [BLOG_HTML_TAG]: () => (
+        <BlogHtmlEmbed src={blogHtml.src} title={`${post.title} 본문`} headings={blogHtml.headings} ad={ad} />
+      ),
+    }),
+    ...(ad && { [AD_TAG]: () => <AdSlot unit={ad} className="article-ad" /> }),
   }
   const { intro } = document
   const hasOpening = event !== undefined || intro.length > 0
   const isTocBeside =
     hasToc &&
     (event !== undefined || (intro.length > 0 && !(isOneLine(intro) && toc.length > MAX_TOC_BESIDE_ONE_LINE)))
+  // 자리를 정하는 것은 위의 판단이 끝난 뒤다. 머리말에 광고 자리가 끼면 한 줄짜리인지 알 수 없다
+  const body = ad ? withMiddleAd(document) : document
 
   return (
     <>
@@ -111,7 +122,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <ArticleColumns side={isTocBeside && <ArticleToc items={toc} />} className="border-t-2">
               <div className="article-text">
                 {event && <EventChart chart={buildEventChart(event, marketSeries)} />}
-                <RichText nodes={intro} components={components} />
+                <RichText nodes={body.intro} components={components} />
               </div>
             </ArticleColumns>
           )}
@@ -121,7 +132,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </div>
           )}
 
-          {document.sections.map(({ id, heading, body, linksOnly }, index) => (
+          {body.sections.map(({ id, heading, body: nodes, linksOnly }, index) => (
             <ArticleColumns
               key={id}
               id={id}
@@ -133,7 +144,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               className={index === 0 && !hasOpening && !hasToc ? 'border-t-2' : 'mt-[52px] border-t'}
             >
               <div className={linksOnly ? 'article-links' : 'article-text'}>
-                <RichText nodes={body} components={components} />
+                <RichText nodes={nodes} components={components} />
               </div>
             </ArticleColumns>
           ))}

@@ -1,13 +1,16 @@
 'use client'
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AdSlot } from '@/components/ad-slot';
 import { useTheme } from '@/hooks/use-theme';
+import { MIDDLE, type AdUnit } from '@/lib/ads';
 import type { BlogHtmlHeading } from '@/lib/blog-html';
 
 interface BlogHtmlEmbedProps {
   src: string;
   title: string;
   headings: BlogHtmlHeading[];
+  ad: AdUnit | null;
 }
 
 /**
@@ -17,14 +20,18 @@ interface BlogHtmlEmbedProps {
  * - 테마: 블로그의 라이트/다크 값을 <html data-theme> 로 넘긴다
  * - 글꼴: 블로그가 쓰는 글꼴을 iframe 안에서도 불러오게 하고 이름을 --font-sans 로 넘긴다
  * - 목차: 보이지 않는 앵커 제목을 iframe 안 실제 제목 높이에 둔다. 목차는 이 앵커를 본다
+ * - 광고: iframe 안의 구역과 구역 사이에 빈자리를 열고, 바깥에서 그 위에 얹는다. 빈자리의 높이는 광고가 정한다
  * - 링크: #링크는 바깥 페이지를 스크롤하고, 그 밖의 링크는 바깥 창에서 연다
  *
  * blog.html 은 같은 오리진에서 서빙되므로 contentDocument 에 바로 접근한다.
  */
-export function BlogHtmlEmbed({ src, title, headings }: BlogHtmlEmbedProps) {
+export function BlogHtmlEmbed({ src, title, headings, ad }: BlogHtmlEmbedProps) {
   const { theme } = useTheme();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const anchorsRef = useRef<HTMLDivElement>(null);
+  const adRef = useRef<HTMLDivElement>(null);
+  // 안을 다 읽어야 가운데가 어디인지 안다. 그전에는 광고를 그리지 않는다
+  const [adPlace, setAdPlace] = useState<'unknown' | 'inside' | 'below'>('unknown');
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -33,7 +40,8 @@ export function BlogHtmlEmbed({ src, title, headings }: BlogHtmlEmbedProps) {
     let detach: (() => void) | undefined;
     const onLoad = () => {
       detach?.();
-      detach = attach(frame, Array.from(anchorsRef.current?.children ?? []) as HTMLElement[], theme);
+      detach = attach(frame, Array.from(anchorsRef.current?.children ?? []) as HTMLElement[], adRef.current, theme);
+      if (adRef.current) setAdPlace(frame.contentDocument?.getElementById(AD_SPACE_ID) ? 'inside' : 'below');
     };
     frame.addEventListener('load', onLoad);
 
@@ -71,6 +79,11 @@ export function BlogHtmlEmbed({ src, title, headings }: BlogHtmlEmbedProps) {
         className="block h-[85vh] w-full border-0 bg-transparent"
         style={{ colorScheme: theme }}
       />
+      {ad && (
+        <div ref={adRef} className={adPlace === 'inside' ? 'absolute' : 'max-w-[934px]'}>
+          {adPlace !== 'unknown' && <AdSlot unit={ad} className={adPlace === 'inside' ? 'py-8' : 'mt-12'} />}
+        </div>
+      )}
     </div>
   );
 }
@@ -100,7 +113,43 @@ function shareFonts(doc: Document) {
 /** 제목으로 갈 때 위에 남기는 여백. 앵커의 scroll-mt-8 과 같다 */
 const HEADING_OFFSET = 32;
 
-function attach(frame: HTMLIFrameElement, anchors: HTMLElement[], theme: string): () => void {
+const AD_SPACE_ID = 'blog-ad-space';
+
+/**
+ * 본문 높이의 절반에 가장 가까운 구역 앞에 빈자리를 연다. 구역은 body 바로 아래 덩어리다.
+ * 가운데쯤에 구역이 바뀌는 곳이 없으면 열지 않는다. 그때 광고는 글 아래에 나온다.
+ */
+function openAdSpace(doc: Document, headingIds: string[]): HTMLElement | null {
+  const opened = doc.getElementById(AD_SPACE_ID);
+  if (opened) return opened;
+
+  const blockOf = (id: string) => {
+    let block = doc.getElementById(id);
+    while (block?.parentElement && block.parentElement !== doc.body && block.parentElement.tagName !== 'MAIN') {
+      block = block.parentElement;
+    }
+    return block;
+  };
+  const height = doc.documentElement.getBoundingClientRect().height;
+  const top = (block: HTMLElement) => block.getBoundingClientRect().top / height;
+  const [middle] = [...new Set(headingIds.map(blockOf))]
+    .filter((block): block is HTMLElement => block !== null)
+    .filter((block) => top(block) >= MIDDLE.from && top(block) <= MIDDLE.to)
+    .sort((a, b) => Math.abs(top(a) - 0.5) - Math.abs(top(b) - 0.5));
+  if (!middle) return null;
+
+  const space = doc.createElement('div');
+  space.id = AD_SPACE_ID;
+  middle.before(space);
+  return space;
+}
+
+function attach(
+  frame: HTMLIFrameElement,
+  anchors: HTMLElement[],
+  ad: HTMLElement | null,
+  theme: string,
+): () => void {
   const doc = frame.contentDocument;
   if (!doc?.body) return () => {};
   const root = doc.documentElement;
@@ -109,7 +158,11 @@ function attach(frame: HTMLIFrameElement, anchors: HTMLElement[], theme: string)
   root.style.setProperty('--font-sans', getComputedStyle(document.body).fontFamily);
   shareFonts(doc);
 
+  const space = ad && openAdSpace(doc, anchors.map(({ id }) => id));
+  const beside = space?.nextElementSibling?.querySelector('h2, h3');
+
   const sync = () => {
+    if (ad && space) space.style.height = `${ad.offsetHeight}px`;
     const height = Math.ceil(root.getBoundingClientRect().height);
     if (height > 0 && frame.style.height !== `${height}px`) {
       frame.style.height = `${height}px`;
@@ -119,11 +172,19 @@ function attach(frame: HTMLIFrameElement, anchors: HTMLElement[], theme: string)
       const target = doc.getElementById(anchor.id);
       if (target) anchor.style.top = `${Math.round(frame.offsetTop + target.getBoundingClientRect().top)}px`;
     }
+    if (ad && space) {
+      // 옆 구역의 글과 왼쪽 끝을 맞춘다
+      const left = beside?.getBoundingClientRect().left ?? 0;
+      ad.style.top = `${Math.round(frame.offsetTop + space.getBoundingClientRect().top)}px`;
+      ad.style.left = `${left}px`;
+      ad.style.width = `${frame.clientWidth - left * 2}px`;
+    }
   };
 
   const observer = new ResizeObserver(sync);
   observer.observe(root);
   observer.observe(doc.body);
+  if (ad && space) observer.observe(ad);
   sync();
 
   const onClick = (event: MouseEvent) => {

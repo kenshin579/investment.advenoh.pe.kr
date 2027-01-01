@@ -20,7 +20,7 @@ const event = {
   href: '/history/1990-shock',
   stub: false,
   drawdown: -90,
-  drawdownSource: 'monthly',
+  dailyKeys: [],
   indicators: {
     sp500: { kind: 'change', value: -90 },
     nasdaq: { kind: 'unavailable', note: '1971년 이후' },

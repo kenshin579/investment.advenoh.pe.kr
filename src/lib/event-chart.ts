@@ -90,7 +90,7 @@ export function buildEventChart(event: TimelineEvent, series: Record<SeriesKey, 
 
   // 그래프에 없는 것과 재는 법이 다른 것은 까닭을 적는다
   const closing = [isDrawn('nasdaq') && '나스닥', isDrawn('gold') && '금'].filter(Boolean).join('과 ');
-  if (event.drawdownSource === 'daily' && event.drawdown !== null) {
+  if (event.dailyKeys.includes('sp500') && event.drawdown !== null) {
     notes.push(`S&P 500은 그달 평균이라 하루 종가로 잰 낙폭(${formatChange(event.drawdown)})보다 얕게 보인다.`);
   } else {
     notes.push('S&P 500은 그달 평균이다.');

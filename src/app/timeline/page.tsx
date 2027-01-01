@@ -11,8 +11,11 @@ export const metadata: Metadata = {
 
 export default async function TimelinePage() {
   const { events, series } = await getTimeline();
-  // 이 사건들만 하루 종가 대신 월평균으로 잰 값을 쓴다
-  const monthly = events.filter((event) => event.drawdownSource === 'monthly').map((event) => event.label);
+  // 주가를 하루 종가가 아니라 달 단위 값으로 잰 사건. 한국 증시만 그런 사건은 따로 적는다
+  const monthly = events.filter((event) => !event.dailyKeys.includes('sp500')).map((event) => event.label);
+  const monthlyKospi = events
+    .filter(({ dailyKeys, indicators }) => dailyKeys.includes('sp500') && !dailyKeys.includes('kospi') && indicators.kospi.kind === 'change')
+    .map((event) => `${event.label}의 한국 증시`);
 
   return (
     <div className="mx-auto w-full max-w-page">
@@ -40,8 +43,10 @@ export default async function TimelinePage() {
         <EventTable events={events} series={series} />
         <p className="mt-4 px-gutter text-sm leading-[1.6] text-muted-foreground">
           <span className="block max-w-[860px]">
-            S&amp;P 500은 하루 종가로 쟀고, {monthly.join(', ')}만 그달 평균으로 쟀다. 다른 지표는 모두 달 단위 값이라
-            실제로 움직인 폭보다 작게 나올 수 있다. 출처: Robert Shiller / datasets.io, FRED, LBMA
+            S&amp;P 500과 나스닥, 한국 증시는 S&amp;P 500의 고점과 저점 날의 하루 종가로 쟀다. 한국 장이 쉰 날은 바로 앞
+            거래일의 종가다. 나스닥과 한국 증시를 저마다의 고점에서 재면 이보다 더 내렸을 수 있다.{' '}
+            {[...monthly, ...monthlyKospi].join(', ')}만 주가도 달 단위 값으로 쟀다. 금과 금리는 모두 달 단위 값이라 실제로 움직인
+            폭보다 작게 나올 수 있다. 출처: Robert Shiller / datasets.io, Yahoo Finance, Yardeni Research, FRED, 한국은행, LBMA
           </span>
         </p>
       </section>

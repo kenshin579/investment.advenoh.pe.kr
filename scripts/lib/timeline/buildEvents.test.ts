@@ -63,17 +63,32 @@ describe('buildEvent', () => {
       seriesFile,
     );
     expect(e.drawdown).toBe(-86);
-    expect(e.drawdownSource).toBe('daily');
+    expect(e.dailyKeys).toEqual(['sp500']);
     // 화면에 보이는 지표도 같은 값을 말해야 한다
     expect(e.indicators.sp500).toEqual({ kind: 'change', value: -86 });
     // 나머지 지표는 그대로 자동 계산이다
     expect(e.indicators.ust10y).toEqual({ kind: 'delta', value: 0.14, unit: '%p' });
   });
 
-  it('headlineDrawdown 이 없으면 자동 계산값과 monthly 를 쓴다', () => {
+  it('나스닥과 코스피도 하루 종가로 잰 값이 있으면 그것을 쓴다', () => {
+    const e = buildEvent(
+      'x',
+      'x',
+      { ...frontMatter, headlineDrawdown: -33.9, nasdaqDaily: -30.1, kospiDaily: -32.9 },
+      false,
+      seriesFile,
+    );
+    expect(e.indicators.nasdaq).toEqual({ kind: 'change', value: -30.1 });
+    expect(e.indicators.kospi).toEqual({ kind: 'change', value: -32.9 });
+    expect(e.dailyKeys).toEqual(['sp500', 'nasdaq', 'kospi']);
+    // 낙폭은 S&P 500 의 것이다
+    expect(e.drawdown).toBe(-33.9);
+  });
+
+  it('headlineDrawdown 이 없으면 자동 계산값을 쓴다', () => {
     const e = buildEvent('x', 'x', frontMatter, false, seriesFile);
     expect(e.drawdown).toBe(-84.76);
-    expect(e.drawdownSource).toBe('monthly');
+    expect(e.dailyKeys).toEqual([]);
   });
 
   it('href와 stub을 담는다', () => {

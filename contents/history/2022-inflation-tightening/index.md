@@ -15,6 +15,9 @@ event:
   label: 인플레이션·긴축
   summary: 40년 만의 물가 상승에 맞선 급격한 긴축으로, 주식과 채권이 동시에 하락했다.
   headlineDrawdown: -25.4   # 일간 종가 2022-01-03 4796.56 → 2022-10-12 3577.03 (Yahoo Finance ^GSPC)
+  # S&P 500 과 같은 두 날짜의 종가. 나스닥 15832.80 → 10417.10 = -34.21% (FRED NASDAQCOM), 코스피 2988.77 → 2202.47 = -26.31% (한국은행 802Y001. Yahoo 에는 2022-01-03 이 빠져 있다)
+  nasdaqDaily: -34.2
+  kospiDaily: -26.3
 stub: false
 ---
 

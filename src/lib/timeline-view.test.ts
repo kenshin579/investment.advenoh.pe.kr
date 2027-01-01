@@ -125,7 +125,7 @@ describe('buildEventTable', () => {
     href: '/history/1973-oil-shock',
     stub: false,
     drawdown: -40,
-    drawdownSource: 'monthly',
+    dailyKeys: [],
     indicators: {
       sp500: { kind: 'change', value: -40 },
       nasdaq: { kind: 'change', value: -50 },

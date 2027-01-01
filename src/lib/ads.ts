@@ -20,7 +20,7 @@ interface Ads {
 export const ADS: Ads = {
   client: 'ca-pub-8868959494983515',
   host: 'investment.advenoh.pe.kr',
-  article: { slot: '' },
+  article: { slot: '1049946378' },
 };
 
 /** 글의 이만큼을 지난 뒤부터 이만큼 남았을 때까지의 제목만 "중간"으로 본다 */

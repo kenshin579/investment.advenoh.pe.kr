@@ -1,6 +1,6 @@
 ---
-title: "볼커 쇼크 - 기준금리 20%가 잡은 인플레이션"
-description: "물가를 잡기 위해 기준금리를 20%까지 올린 볼커 쇼크와, 두 번의 침체를 거쳐 인플레이션이 꺾인 과정을 정리한다."
+title: "볼커 쇼크 - 금리 20%와 두 번의 침체로 꺾은 인플레이션"
+description: "연준이 은행 준비금을 조이자 금리가 20% 안팎까지 오른 볼커 쇼크에서, 두 번의 침체를 거치며 물가와 주식, 채권, 금이 어떻게 움직였는지 정리한다."
 date: 2026-08-01
 update: 2027-01-01
 category: History
@@ -13,111 +13,32 @@ event:
   peak: 1980-11
   trough: 1982-07
   label: 볼커 쇼크
-  summary: 물가를 잡기 위해 정책금리를 19% 위로 끌어올렸다. 두 번의 침체를 치르고 인플레이션이 꺾였다.
+  summary: 연준이 물가를 잡으려고 돈줄을 조이자 연방기금금리가 월평균 19%를 넘었다. S&P 500은 27.1% 내렸고, 두 번의 침체를 지나 물가 상승률은 14.8%에서 2.5%로 내려왔다.
+  # 일별 종가 1980-11-28 140.52 → 1982-08-12 102.42 = -27.11%. 자동 계산은 월평균이라 -19.4% 가 나온다
+  headlineDrawdown: -27.1
 stub: false
 ---
 
-# 1. 정책금리가 내려간 것처럼 보인다
+1979년 8월 연준 의장이 된 폴 볼커는 두 달 뒤, 금리를 묶어 두는 대신 은행 준비금의 양을 조절하겠다고 발표했다. 하루짜리 금리는 1981년 7월 22.36%까지 올랐다. 소비자물가 상승률은 1980년 3월 14.8%에서 1983년 7월 2.5%로 내려왔지만 그사이 침체가 두 번 왔고 실업률은 10.8%가 됐다. S&P 500은 일별 종가로 27.1% 내렸다. 물가 상승률이 내리는데 10년물 금리는 왜 더 올랐는지, 연준이 재할인율을 내린 뒤 주가는 언제 바닥을 찍었는지, 비용을 두고 연구자들이 어떻게 갈리는지를 연준의 기록과 일별 자료로 따라가 본다.
 
-이 사건의 정책금리 변화는 **-3.26%p로 뜬다.** 1980년 11월 15.85%에서 1982년 7월 12.59%로, 숫자만 보면 낮아졌다. 이 표시만 보고 지나가면 볼커가 금리를 내려가며 경기를 살린 것처럼 읽힌다.
+<!-- blog html -->
 
-정반대다. 시작과 끝 사이에서 정책금리는 먼저 **19.10%까지 올랐다가** 내려왔다.
+# 참고 자료
 
-| 시점 | 정책금리 |
-|---|---|
-| 1980-11 | 15.85% |
-| 1981-02 | 15.93% |
-| 1981-05 | 18.52% |
-| **1981-06** | **19.10% — 구간 내 정점** |
-| 1981-08 | 17.82% |
-| 1981-11 | 13.31% |
-| **1981-12** | **12.37% — 구간 내 저점** |
-| 1982-02 | 14.78% |
-| 1982-07 | 12.59% |
-
--3.26%p는 이 굴곡을 다 지운 숫자다. 이 글 위 금리 차트에서 정책금리 선이 한번 솟았다가 내려오는 모양이 그 증거다. "내려갔다"가 아니라 "다시 올리고 나서야 내려갔다"는 뜻이다. 이 구간이 열리기 전, 1979년 10월부터 1980년 사이에는 그보다 더 심한 널뛰기가 있었다.
-
-# 2. 볼커의 취임과 1979년 10월의 전환
-
-## 2.1 스태그플레이션 위에서 취임하다
-
-1979년 물가는 연 9~11% 선에서 움직이고 있었다. 카터 대통령은 인플레이션에 대한 불만이 커지자 뉴욕 연은 총재였던 폴 볼커를 연준 의장으로 지명했고, 볼커는 그해 **8월** 취임했다. [연준 사료](https://www.federalreservehistory.org/essays/recession-of-1981-82)는 그가 "반(反)인플레이션 성향 때문에" 지명됐다고 적는다.
-
-## 2.2 토요일 밤, 금리 목표를 버리다
-
-취임 두 달 뒤인 **1979년 10월 6일 토요일** 저녁, 볼커는 예정에 없던 기자회견을 열어 그날 낮 긴급 FOMC 회의 결과를 발표했다. [연준 사료](https://www.federalreservehistory.org/essays/anti-inflation-measures)에 따르면 연준은 운용 목표를 바꿨다. 그동안은 연방기금금리를 좁은 범위에서 관리했는데, 이제는 은행 지급준비금의 양을 관리하는 방식으로 바꿨다. 볼커는 "그 대가로 시장금리가 최근보다 훨씬 넓은 범위에서 출렁이게 될 것"이라고 예고했다.
-
-그 말대로였다. 정책금리는 발표 전 10.94%(1979-08)에서 1980년 4월 17.61%까지 뛰었다가, 카터 행정부의 신용통제 프로그램이 시행된 직후인 그해 7월 9.03%까지 곤두박질쳤고, 통제가 풀리자 11월 다시 15.85%로 돌아왔다. 이 글의 사건 구간(1980-11~1982-07)은 이 널뛰기가 끝나갈 무렵부터 시작한다.
-
-# 3. 침체가 두 번 있었다
-
-[NBER](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions)은 이 시기를 침체 하나가 아니라 둘로 기록한다.
-
-## 3.1 1980년 — 신용통제가 부른 6개월 침체
-
-**1980년 1월부터 7월까지**, NBER 기준 6개월짜리 침체다. 카터 행정부가 그해 3월 소비자 신용을 직접 제한하는 신용통제 프로그램을 발동하면서 소비가 급격히 얼어붙었고, 정책금리는 17.61%에서 9.03%까지 곤두박질쳤다. 연준이 완화로 돌아선 것이다.
-
-첫 침체가 끝난 뒤 실업률은 약 7.5%에 머물렀지만 물가는 다시 오르기 시작했다. 1970년대 내내 반복된 "스톱-고(stop-go)" — 물가를 잡으려 조이다가 실업이 늘면 풀어주는 패턴이 한 번 더 재현된 셈이다. [오일쇼크](/history/1973-oil-shock) 편에서 정책금리가 1973년 8월 10.50%까지 올랐다가 그해 12월 9.95%로 내려가는 걸 봤는데, 그게 같은 패턴이다. 볼커가 깨려던 게 바로 이 반복이다.
-
-## 3.2 1981~82년 — 19.10%까지 다시 올리고 버틴 침체
-
-1980년 하반기와 1981년 초, 연준은 다시 긴축으로 돌아섰다. 정책금리가 19.10%(1981-06)까지 올라간 게 이때다. [연준 사료](https://www.federalreservehistory.org/essays/recession-of-1981-82)는 이번엔 볼커가 물러서지 않았다고 적는다. "우리는 통화와 신용의 증가를 억제하기로 방향을 정했다. 우리는 그 방향을 고수할 것이다"(1981년 9월).
-
-**1981년 7월부터 1982년 11월까지**, 16개월짜리 두 번째 침체가 왔다. 실업률은 침체 시작 시점 7.4%에서 1982년 말 **10.8%까지** 올랐다 — 전후 최고치다. 제조업·건설업·자동차 산업이 가장 크게 타격을 입었다. 국채 금리도 함께 뛰어, 미 10년물은 사건 구간 전체로 12.72%에서 13.68%로 **+0.96%p** 올랐다. 의회의 반발도 거셌다. 하원 다수당 원내대표가 사퇴를 요구했고, 농민들은 연준 청사 앞에서 시위했다. 그럼에도 볼커는 "지금 완화하면 나중에 더 어려워진다"는 입장을 유지했다.
-
-**1982년 7월**, 침체가 바닥을 쳤다는 데이터가 나오기 시작했다. 볼커는 긴축 목표를 낮췄고, 정책금리는 그해 10월 9%까지 내려갔다. 실업률은 1982년 말 정점을 찍은 뒤 1년 만에 8%로 내려왔다.
-
-# 4. 금이 44.67% 빠진 이유
-
-이 구간 금은 $619.75(1980-11)에서 $342.90(1982-07)으로 **44.67%** 빠졌다. [대공황](/history/1929-great-depression) 편에서는 금값이 법정 고정가여서 움직일 수 없었다고 썼다. 이번엔 다르다. [1971년 금태환이 끊긴 뒤](/history/1971-nixon-shock) 금은 시장에서 거래되는 자산이 됐고, 이 구간에서는 시세가 그대로 무너졌다.
-
-[2022 긴축](/history/2022-inflation-tightening) 때도 금은 실질금리와 반대로 움직였다. 금은 이자를 주지 않는 자산이라 실질금리가 오르면 보유 비용이 커진다. 정책금리가 19.10%까지 오르는 동안 물가 상승률은 이미 꺾이고 있었으니 실질금리는 그 어느 때보다 가팔랐다. 물가가 높다고 금이 늘 오르는 것은 아니다. 2022년에는 주가가 고점에서 저점으로 가는 동안(1~10월) 금이 8.7% 빠졌고, 그 40년 전인 1980~82년에는 44.67% 빠졌다. 인플레이션 자체가 아니라 **인플레이션에 대한 대응**이 금값을 눌렀다.
-
-중앙은행이 하락장 중에 금리를 올린 사례도 이번이 처음은 아니다. [대공황](/history/1929-great-depression) 편에서 1931년 가을 연준이 재할인율을 올린 얘기를 다뤘는데, 그건 금본위제를 지키기 위해서였다. 이번엔 이유가 다르다. 인플레이션을 잡기 위해서다. [코로나](/history/2020-covid-pandemic) 편의 연준은 2주 만에 금리를 제로로 내렸다. 볼커는 정확히 반대 방향으로, 훨씬 오랜 기간에 걸쳐 움직였다.
-
-# 5. 물가는 실제로 잡혔다
-
-이 모든 고통의 대가는 분명했다. 소비자물가 상승률(전년비)은 이렇게 꺾였다.
-
-| 시점 | 물가상승률(전년비) |
-|---|---|
-| 1980-03 | 14.8% |
-| 1981-06 | 9.6% |
-| 1982-07 | 6.4% |
-| 1983-06 | 2.6% |
-
-3년 만에 물가 상승률이 15%에서 3% 아래로 내려왔다. 그 대가로 S&P 500은 고점 대비 **19.38%**, 나스닥은 **19.60%** 빠졌고 실업률은 전후 최고치인 10.8%까지 올랐다. 지수 낙폭 자체는 이 타임라인에서 얕은 축에 든다. 대공황의 -84.8%나 금융위기의 -56.8%에 비할 바가 아니다. 하지만 주가는 **1982년 11월에** 고점을 회복했다. 1980년 11월 고점에서 세면 **2.0년**, 1982년 7월 저점에서 세면 **넉 달**이다. 낙폭은 작았고 회복은 빨랐다. 대신 실물 경제가 두 번의 침체와 두 자릿수 실업률로 그 값을 치렀다. 이 사건에서 눈여겨봐야 할 건 지수 차트가 아니라 그 아래 금리·물가 선이다.
-
-한국 데이터는 이 구간에 없다. 이 글의 시계열은 1981년 이후부터 시작해 볼커 쇼크의 앞부분을 포함하지 못한다.
-
-# 6. 마무리
-
-볼커 쇼크가 이 타임라인에서 갖는 의미는 하나다. **인플레이션을 잡는 데는 대가가 따른다**는 걸 보여준 첫 사례라는 것이다. [2022 긴축](/history/2022-inflation-tightening) 편은 그해를 "40년 만의 물가 상승"으로 소개한다. 그 40년 전이 바로 여기다.
-
-일곱 사건을 나란히 놓으면 이렇게 정리된다.
-
-| 사건 | 중앙은행 | 이유 | 금 |
-|---|---|---|---|
-| [대공황](/history/1929-great-depression) (1929) | 인상 | 금본위제 방어 | 고정가 |
-| [오일쇼크](/history/1973-oil-shock) (1973-74) | 인상과 인하 반복 | 물가와 침체 사이 | +153.03% |
-| **볼커 쇼크** (1980-82) | 인상, 19.10% 정점 | 인플레이션 억제 | -44.67% |
-| [닷컴](/history/2000-dotcom-bubble) (2000-02) | 인하 | 경기 부양 | +14.5% |
-| [금융위기](/history/2008-financial-crisis) (2007-09) | 인하 | 시스템 방어 | +16.1% |
-| [코로나](/history/2020-covid-pandemic) (2020) | 2주 만에 제로 | 경기 부양 | 제자리 |
-| [2022 긴축](/history/2022-inflation-tightening) | 인상 | 인플레이션 억제 | -8.7% |
-
-가져갈 건 두 가지다.
-
-하나는 **금리의 시작-끝 비교가 항상 경로를 말해주지는 않는다**는 것이다. -3.26%p라는 숫자 하나만으로는 19.10%까지 올랐다가 내려온 경로를 알 수 없다. 요약 숫자는 확인의 출발점이지 끝이 아니다.
-
-다른 하나는 **인플레이션을 잡는 처방이 반복된다**는 것이다. 볼커가 두 번의 침체와 두 자릿수 실업률을 감수하고 물가를 15%에서 3% 아래로 끌어내린 그 경로를, 2022년의 연준도 정도는 다르지만 다시 걸었다. 인상 시기에 금이 빠지는 것도, 침체를 감수하는 것도 같은 이유에서였다.
-
-# 7. 참고 자료
-
-- [연준 사료 — Volcker's Announcement of Anti-Inflation Measures](https://www.federalreservehistory.org/essays/anti-inflation-measures) — 1979년 10월 6일 토요일 긴급 FOMC, 연방기금금리 목표에서 지준 관리로 전환
-- [연준 사료 — Recession of 1981-82](https://www.federalreservehistory.org/essays/recession-of-1981-82) — 볼커의 1979년 8월 취임, 1981년 7월~1982년 11월 침체, 실업률 10.8% 정점, 1982년 7월 침체 저점과 이후 완화
-- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 1980년 침체 1980-01 ~ 1980-07
-- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 1981-82년 침체 1981-07 ~ 1982-11
-- Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가·장기금리 데이터
-- FRED — [정책금리](https://fred.stlouisfed.org/series/FEDFUNDS), [미 10년물](https://fred.stlouisfed.org/series/DGS10), [나스닥 종합](https://fred.stlouisfed.org/series/NASDAQCOM)
-- [LBMA 금 현물](https://www.lbma.org.uk/prices-and-data/precious-metal-prices)
+- 연준 역사 자료: [1979년 10월의 반인플레이션 조치](https://www.federalreservehistory.org/essays/anti-inflation-measures), [1965~1982년의 높은 물가](https://www.federalreservehistory.org/essays/great-inflation), [1981~82년 침체](https://www.federalreservehistory.org/essays/recession-of-1981-82), [중남미 부채 위기](https://www.federalreservehistory.org/essays/latin-american-debt-crisis), [저축대부조합 위기](https://www.federalreservehistory.org/essays/savings-and-loan-crisis)
+- 공개시장위원회 회의 기록: [1979년 10월 6일](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19791006.pdf), [1982년 6월 30일~7월 1일](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19820701.pdf), [1982년 8월 24일](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19820824.pdf), [1982년 10월 5일](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19821005.pdf)
+- 볼커의 말: [1979년 10월 6일 기자회견](https://fraser.stlouisfed.org/files/docs/historical/volcker/Volcker_19791006.pdf), [1981년 4월 15일 캔자스주립대 강연](https://fraser.stlouisfed.org/files/docs/historical/volcker/Volcker_19810415.pdf), [1982년 7월 20일 상원 증언](https://fraser.stlouisfed.org/files/docs/historical/volcker/Volcker_19820720.pdf)
+- 재할인율이 바뀐 날: [연준 회보 1982년 12월호](https://fraser.stlouisfed.org/files/docs/publications/FRB/1980s/frb_121982.pdf) A7쪽
+- 신용 통제: [Schreft: Credit Controls: 1980](https://www.richmondfed.org/-/media/richmondfedorg/publications/research/economic_review/1990/pdf/er760603.pdf) (1990)
+- 1979~82년의 금리를 움직인 것: [Cook: Determinants of the Federal Funds Rate: 1979-1982](https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/economic_review/1989/pdf/er750101.pdf) (1989)
+- 물가를 낮춘 비용: [Goodfriend, King: The Incredible Volcker Disinflation](https://www.nber.org/system/files/working_papers/w11562/w11562.pdf) (2005)
+- 물가가 오른 까닭: [Blinder, Rudd: The Supply-Shock Explanation of the Great Stagflation Revisited](https://www.nber.org/system/files/working_papers/w14563/w14563.pdf) (2008)
+- 물가를 지금 방식으로 다시 계산: [Bolhuis, Cramer, Summers: Comparing Past and Present Inflation](https://www.nber.org/system/files/working_papers/w30116/w30116.pdf) (2022)
+- 금과 실질금리: [Barsky, Summers: Gibson's Paradox and the Gold Standard](https://www.nber.org/system/files/working_papers/w1680/w1680.pdf) (1985)
+- 한국의 1980년: [Collins, Park: External Debt and Macroeconomic Performance in South Korea](https://www.nber.org/papers/w2596.pdf) (1988), [같은 저자의 1989년 책 속 글](https://www.nber.org/system/files/chapters/c7523/c7523.pdf)
+- 저축대부조합의 손실: [FDIC: History of the Eighties 4장](https://www.fdic.gov/resources/publications/history-eighties/volume-1/history-80s-volume-1-part1-04.pdf)
+- 1982년 8월의 급등: [크리스천 사이언스 모니터, 1982년 8월 20일](https://www.csmonitor.com/1982/0820/082047.html)
+- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions)
+- FRED 금리: [일별 연방기금금리](https://fred.stlouisfed.org/series/DFF), [월평균 연방기금금리](https://fred.stlouisfed.org/series/FEDFUNDS), [일별 10년물](https://fred.stlouisfed.org/series/DGS10), [월평균 10년물](https://fred.stlouisfed.org/series/GS10), [재할인율](https://fred.stlouisfed.org/series/DISCNTD8) (세인트루이스 연방준비은행), [30년 고정 주택담보대출](https://fred.stlouisfed.org/series/MORTGAGE30US)
+- FRED 물가와 경기: [소비자물가](https://fred.stlouisfed.org/series/CPIAUCNS), [개인소비지출 물가](https://fred.stlouisfed.org/series/PCEPI), [실업률](https://fred.stlouisfed.org/series/UNRATE), [주택 착공](https://fred.stlouisfed.org/series/HOUST), [서부텍사스유](https://fred.stlouisfed.org/series/WTISPLC)
+- 시세: [Yahoo Finance S&P 500 일별 종가](https://finance.yahoo.com/quote/%5EGSPC/history/), [로버트 실러의 월별 자료](http://www.econ.yale.edu/~shiller/data.htm) (지수, 배당, 물가), [다모다란 교수: 1928년부터의 자산별 연 수익률](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html), [LBMA 금 가격](https://www.lbma.org.uk/prices-and-data/precious-metal-prices) (월말 값)

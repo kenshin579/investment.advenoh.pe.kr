@@ -8,7 +8,7 @@ import type { Point, TimelineEvent } from './types';
  * 이름표 자리를 잡을 때 쓰는 그래프의 크기(px). 아래 클래스에서 정한 크기와 맞춘다.
  * 이보다 좁은 화면에서는 그래프를 옆으로 민다.
  */
-const NARROW = { width: 1100, height: 404 };
+const NARROW = { width: 1100, height: 480 };
 const WIDE = { width: 1100, height: 632 };
 
 /** 가로 눈금선이 시작하는 자리. 선의 왼쪽은 비어 있어 거기까지는 긋지 않는다 */
@@ -58,7 +58,7 @@ export function HistoryChart({ events, series, children }: HistoryChartProps) {
   return (
     // scroll-px 가 없으면 키보드로 고른 이름표가 화면 끝에 반쯤 잘린 채 남는다
     <section className="scroll-px-24 overflow-x-auto overflow-y-hidden overscroll-x-contain [container-type:inline-size]">
-      <div className="relative min-h-[504px] min-w-[calc(1100px+2*theme(padding.gutter))] wide:h-[740px]">
+      <div className="relative min-h-[580px] min-w-[calc(1100px+2*theme(padding.gutter))] wide:h-[740px]">
         {/* 제목은 그래프와 함께 밀린다. 글자를 키워도 아래 선을 가리지 않게 자리를 남긴다 */}
         <div className="w-[100cqw] px-gutter pb-[300px] pt-7 wide:pb-0 wide:pt-12">{children}</div>
 

@@ -75,11 +75,11 @@ export function readableNote(note: string): string {
     .replace(/^(\d{4}년) 이후$/, '$1부터 집계');
 }
 
-/** 사건을 잰 기간. "1929.09 – 1932.06" 또는 "1971.08 앞뒤 1년" */
+/** 사건을 잰 기간. "1929.09 – 1932.06", "1971.08 앞뒤 1년", 끝나지 않았으면 "2026.10 – 2026.12, 진행 중" */
 export function eventPeriod(event: TimelineEvent): string {
   const dot = (ym: string) => ym.replace('-', '.');
   return event.kind === 'drawdown'
-    ? `${dot(event.peak)} – ${dot(event.trough)}`
+    ? `${dot(event.peak)} – ${dot(event.trough)}${event.ongoing ? ', 진행 중' : ''}`
     : `${dot(event.markerAt)} 앞뒤 1년`;
 }
 

@@ -101,10 +101,10 @@ describe('실제 투자 역사 글', () => {
     .sort((a, b) => a.markerAt.localeCompare(b.markerAt));
   const { ys, events: spans } = buildMarketHistory(seriesFile.series.sp500.values, events);
 
-  // 좁은 화면은 404px, 넓은 화면은 632px 높이로 자리를 잡는다. 실제 그래프는 그보다 넓거나 높을 수만 있다
+  // 좁은 화면은 480px, 넓은 화면은 632px 높이로 자리를 잡는다. 실제 그래프는 그보다 넓거나 높을 수만 있다
   it.each([
-    { placed: { width: 1100, height: 404 }, shown: { width: 1100, height: 404 } },
-    { placed: { width: 1100, height: 404 }, shown: { width: 1100, height: 520 } },
+    { placed: { width: 1100, height: 480 }, shown: { width: 1100, height: 480 } },
+    { placed: { width: 1100, height: 480 }, shown: { width: 1100, height: 600 } },
     { placed: { width: 1100, height: 632 }, shown: { width: 1100, height: 632 } },
     { placed: { width: 1100, height: 632 }, shown: { width: 1344, height: 632 } },
   ])('$shown.width × $shown.height 그래프에서 이름표가 겹치지 않는다', ({ placed, shown }) => {
@@ -124,6 +124,7 @@ describe('buildEventTable', () => {
     trough: '1974-10',
     href: '/history/1973-oil-shock',
     stub: false,
+    ongoing: false,
     drawdown: -40,
     dailyKeys: [],
     indicators: {

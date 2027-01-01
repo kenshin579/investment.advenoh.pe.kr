@@ -31,6 +31,9 @@ export function EventChart({ chart }: { chart: EventChartData }) {
   // 처음에는 사건의 끝 달 값을 보여 준다
   const [picked, setPicked] = useState(span[1]);
 
+  // 금값이 정해져 있던 때와 금 자료가 아직 없는 때에는 금을 그리지 않는다
+  const hasGold = prices.some(({ key }) => key === 'gold');
+
   const plot = { months, span, picked, onPick: setPicked };
   return (
     <figure className="has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-8 has-[:focus-visible]:outline-ring">
@@ -48,11 +51,11 @@ export function EventChart({ chart }: { chart: EventChartData }) {
         className="sr-only"
       />
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(360px,100%),1fr))] gap-x-8 gap-y-9">
-        <Plot {...plot} title="지수, 금, 물가" lines={prices} digits={1} />
+        <Plot {...plot} title={hasGold ? '지수, 금, 물가' : '지수, 물가'} lines={prices} digits={1} />
         <Plot {...plot} title="금리(연 %)" lines={rates} digits={2} fromZero />
       </div>
       <figcaption className="mt-3 max-w-[720px] text-[13px] leading-[1.6] text-muted-foreground">
-        {note} 출처: Robert Shiller / datasets.io, FRED, LBMA
+        {note} 출처: Robert Shiller / datasets.io, FRED{hasGold && ', LBMA'}
       </figcaption>
     </figure>
   );

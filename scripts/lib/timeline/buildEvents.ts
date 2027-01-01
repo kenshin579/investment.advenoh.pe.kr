@@ -18,6 +18,8 @@ type EventCommon = {
    */
   nasdaqDaily?: number;
   kospiDaily?: number;
+  /** S&P 500 이 아직 고점을 되찾지 못했다. 저점이 바뀔 수 있어 기간 옆에 밝힌다 */
+  ongoing?: boolean;
 };
 
 export type EventFrontMatter =
@@ -38,6 +40,7 @@ export interface TimelineEvent {
   trough: YearMonth;
   href: string;
   stub: boolean;
+  ongoing: boolean;
   drawdown: number | null;
   /** 월간 데이터가 아니라 frontmatter 에 적은 하루 종가로 잰 지표 */
   dailyKeys: SeriesKey[];
@@ -53,6 +56,9 @@ function shiftMonths(ym: YearMonth, months: number): YearMonth {
   const m = (index % 12) + 1;
   return `${y}-${String(m).padStart(2, '0')}`;
 }
+
+/** 구간의 끝 달 값이 아직 나오지 않은 지표에 적는 말 */
+const NOT_YET = '아직 없음';
 
 /** 퍼센트포인트로 표현해야 하는 계열 */
 const RATE_KEYS: SeriesKey[] = ['ust10y', 'policyRate'];
@@ -84,6 +90,9 @@ function indicatorFor(
   if (note) return { kind: 'fixed', note };
 
   if (valueAt(series.values, from) === null || valueAt(series.values, to) === null) {
+    // 끝 달이 자료의 마지막 달보다 뒤면, 예전이라 없는 것이 아니라 아직 나오지 않은 것이다
+    const last = series.values.at(-1);
+    if (last && to > last[0]) return { kind: 'unavailable', note: NOT_YET };
     const startsAt = series.from ?? file.meta.from;
     return { kind: 'unavailable', note: `${startsAt.slice(0, 4)}년 이후` };
   }
@@ -160,6 +169,7 @@ export function buildEvent(
     trough: to,
     href: `/history/${slug}`,
     stub,
+    ongoing: fm.ongoing === true,
     // 손으로 넣은 값이 있으면 그것이 이긴다. 금과 금리, 물가는 언제나 자동 계산이다.
     drawdown: fm.headlineDrawdown ?? computed,
     dailyKeys,

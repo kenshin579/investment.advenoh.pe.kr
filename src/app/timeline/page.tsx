@@ -45,8 +45,8 @@ export default async function TimelinePage() {
           <span className="block max-w-[860px]">
             S&amp;P 500과 나스닥, 한국 증시는 S&amp;P 500의 고점과 저점 날의 하루 종가로 쟀다. 한국 장이 쉰 날은 바로 앞
             거래일의 종가다. 나스닥과 한국 증시를 저마다의 고점에서 재면 이보다 더 내렸을 수 있다.{' '}
-            {[...monthly, ...monthlyKospi].join(', ')}만 주가도 달 단위 값으로 쟀다. 금과 금리는 모두 달 단위 값이라 실제로 움직인
-            폭보다 작게 나올 수 있다. 출처: Robert Shiller / datasets.io, Yahoo Finance, Yardeni Research, FRED, 한국은행, LBMA
+            {[...monthly, ...monthlyKospi].join(', ')}만 주가도 달 단위 값으로 쟀다. 금과 금리는 모두 달 단위 값이라 같은 두 날짜의
+            하루 값으로 잰 것과 폭이 다르고, 오르내린 방향이 반대로 나올 때도 있다. 출처: Robert Shiller / datasets.io, Yahoo Finance, Yardeni Research, FRED, 한국은행, LBMA
           </span>
         </p>
       </section>

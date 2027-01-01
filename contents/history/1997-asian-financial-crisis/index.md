@@ -1,6 +1,6 @@
 ---
 title: "IMF 외환위기 - 아시아 통화 위기와 구제금융"
-description: "아시아 통화가 연쇄적으로 무너지며 한국이 IMF 구제금융을 받게 된 1997년 외환위기를 정리한다."
+description: "1997년 태국 바트에서 시작한 통화 위기가 한국의 IMF 구제금융으로 이어진 과정과, 그때 환율과 코스피, 금리가 어떻게 움직였는지 정리한다."
 date: 2026-08-01
 update: 2027-01-01
 category: History
@@ -11,101 +11,29 @@ event:
   kind: moment
   at: 1997-11
   label: IMF 외환위기
-  summary: 한국이 IMF 구제금융을 신청했다. 전후 1년 사이 한국 증시가 42% 빠지는 동안 S&P 500은 오히려 55.6% 올랐다.
+  summary: 한국이 IMF 구제금융을 신청했다. 앞뒤 1년씩 두 해 동안 한국 증시가 월평균으로 42% 내릴 때 S&P 500은 55.6% 올랐다.
 stub: false
 ---
 
-# 1. 숫자로 본 외환위기
+1997년 7월 태국이 달러에 묶어 둔 바트를 놓은 뒤 주변 나라 통화가 차례로 내렸고, 한국은 11월 21일 IMF에 돈을 빌려 달라고 요청했다. 원/달러 환율은 7월 1일 890원에서 12월 23일 1,960원이 됐고, 코스피는 1년 사이 일별 종가로 64.7% 내렸다. 공식 외환보유액이 244억 달러인데 왜 모자랐는지, 550억 달러 약속이 나온 뒤에도 환율이 왜 더 올랐는지, 12월 24일에 무엇이 달라졌는지, 위기의 원인과 IMF의 처방을 두고 연구자들이 어떻게 갈리는지를 IMF의 기록과 일별 자료로 따라가 본다.
 
-이 타임라인의 다른 사건들은 대부분 낙폭(고점에서 저점까지의 하락률)으로 잡는다. 1997년은 그 방식이 통하지 않았다. 같은 기간 S&P 500이 떨어지지 않고 **올랐기 때문이다.** 그래서 이 사건은 낙폭 대신 한국이 구제금융을 신청한 시점(1997년 11월)을 기준으로 잡았다. 맨 위의 숫자는 그 전후 1년씩, 1996년 11월부터 1998년 11월까지를 창으로 잰 값이다.
+<!-- blog html -->
 
-같은 창에서 숫자는 정반대로 갈린다. 한국 주가지수는 **42.07% 빠졌고,** S&P 500은 **55.56% 올랐다.** 위 차트에서 두 선이 1997년 하반기를 지나며 반대 방향으로 갈라지는 지점을 보면 된다.
+# 참고 자료
 
-이 타임라인에서 한국과 미국의 부호가 갈리는 사건은 하나 더 있다. [블랙먼데이](/history/1987-black-monday)다. 다만 그때 한국은 **+0.97%로** 사실상 제자리였다. 두 시장이 반대 방향으로, 그것도 이만한 폭으로 벌어진 건 1997년뿐이다.
-
-## 1.1 같은 시기, 다른 세상
-
-1997년은 두 열 모두 월 단위 지수로 잰 값이다. 나머지 사건은 한국은 월 단위 지수, S&P 500은 하루 종가로 잰 낙폭이다. 재는 방법이 달라 크기보다 부호를 보는 표다.
-
-| 사건 | 한국 | S&P 500 |
-|---|---|---|
-| [1987 블랙먼데이](/history/1987-black-monday) | +1.0% | -33.5% |
-| **1997 외환위기** | **-42.07%** | **+55.56%** |
-| 2008 금융위기 | -43.1% | -56.8% |
-| [2011 유럽 재정위기](/history/2011-european-debt-crisis) | -15.6% | -19.4% |
-| 2020 코로나 | -17.6% | -33.9% |
-| 2022 긴축 | -22.0% | -25.4% |
-
-2008년부터 2022년까지는 낙폭 크기만 다를 뿐 부호는 같다. 위기가 국경을 넘으면 한국과 미국은 대체로 같이 흔들렸다. 1997년만 그러지 않았다. 위기의 진원지가 아시아였고, 미국은 오히려 그 반대편에서 자금이 몰려드는 쪽이었기 때문이다.
-
-# 2. 무엇이 한국을 무너뜨렸나
-
-## 2.1 태국에서 시작된 도미노
-
-**1997년 7월 2일** 태국 중앙은행이 바트화의 달러 페그를 포기했다. 몇 달간의 투기적 공격으로 외환보유고가 줄어든 끝의 결정이었다. 불안은 곧 말레이시아·필리핀·인도네시아로 번져 각국 통화가 약세를 보였고, 10월에는 홍콩 달러 페그에 대한 투기적 공격까지 벌어져 전 세계 증시가 동반 급락했다.
-
-한국은 이미 내부에서도 흔들리고 있었다. IMF가 발표한 배경 설명에 따르면 철강·자동차 등에 과잉투자했던 대기업들이 연초부터 잇따라 부도를 냈고, 부실채권은 국내총생산의 **7.5%까지** 쌓였다. 여기에 태국발 충격이 겹치며 외국 자본이 한꺼번에 빠져나갔다.
-
-## 2.2 원화가 반토막 났다
-
-연준이 집계하는 일별 환율 기록을 보면 원/달러는 **1997년 7월 1일 890원이었다.** 그해 **12월 23일에는 1,960원까지** 뛰었다. 다섯 달 만에 원화 가치가 절반 넘게 깎였고, 그마저도 변동이 극심했다. 12월 16일 1,430원이던 환율은 열흘도 안 돼 1,960원을 찍었다가 다시 1,450원대로 되돌아왔다.
-
-이 환율은 이 페이지의 지표 계열에 들어 있지 않아 위 차트에는 나오지 않는다. 이 글에서 따로 확인한 숫자다.
-
-# 3. 13일 만에 나온 구제금융
-
-## 3.1 신청과 승인
-
-한국 정부는 **1997년 11월 21일** IMF에 공식으로 지원을 요청했다. IMF 총재 미셸 캉드쉬는 같은 날 성명을 내고 이를 환영했고, 실사단이 다음 주 서울에 도착한다고 밝혔다. 협상 끝에 한국은 **12월 3일** 경제 프로그램을 담은 의향서를 IMF에 제출했고, IMF 이사회는 다음 날인 **12월 4일** 이를 승인했다. 신청부터 승인까지 13일이 걸렸다.
-
-지원 규모는 IMF 210억 달러(SDR 155억), 세계은행 최대 100억 달러, 아시아개발은행 최대 40억 달러였다. 여기에 12개국이 유사시 200억 달러 넘는 자금을 추가로 내놓기로 하면서 전체 규모는 550억 달러를 넘었다. 당시 기준으로 IMF 역사상 가장 큰 구제금융이었다.
-
-## 3.2 조건: 고금리와 구조조정
-
-IMF의 조건은 통화 긴축과 금융 구조조정이었다. 콜금리는 **12월 1일 12.5%에서 12월 5일 21%까지** 뛰었다. 부실 종합금융회사 9곳은 이미 **12월 2일** 영업정지를 당한 뒤였다. 은행법 개정, 감독기구 통합, 재정 흑자 전환이 뒤따랐다.
-
-위기 한복판에서 금리를 올려 통화가치를 지키는 처방은 [대공황](/history/1929-great-depression) 편에서 다룬 1931년 연준의 선택과 닮았다. 다른 점은 주체다. 1931년에는 연준이 금본위제를 지키려 스스로 금리를 올렸고, 1997년 한국은 IMF의 조건으로 그렇게 했다.
-
-# 4. 그런데 미국은 왜 올랐나
-
-## 4.1 무역 충격은 작고, 오히려 도움이 됐다
-
-연준 사료가 이 질문에 직접 답한다. 아시아 위기가 미국에 준 무역 충격은 감당할 만한 수준이었고, 오히려 상쇄 효과가 있었다고 정리한다. 아시아산 수입품이 싸지고 국제 원자재값이 내려가며 물가 압력이 줄었고, 안전자산인 달러 표시 자산으로 자금이 몰리며 채권 금리가 낮아졌다는 것이다.
-
-이 흐름은 이 페이지의 지표에도 남아 있다. 美10년물은 6.06%에서 4.74%로 **1.32%p 내렸고,** 물가는 두 해 동안 **3.40% 오르는 데 그쳤다.** 위기가 한국에서 벌어지는 동안 미국 국채로 돈이 몰리고 인플레이션 압력은 오히려 줄었다는 뜻이다.
-
-## 4.2 러시아·LTCM, 그 해 진짜 미국을 흔든 사건
-
-이 창(1996년 11월부터 1998년 11월까지) 안에서 미국 금융 시스템을 실제로 위협한 건 아시아 위기 자체가 아니라 파생 사건이었다. **1998년 8월** 러시아가 루블화를 평가절하하고 채무 상환을 중단했다. 헤지펀드 롱텀캐피털매니지먼트(LTCM)는 이 충격으로 그달에만 자산의 44%를 잃었고, 뉴욕 연은이 중재해 **9월 23일** 14개 금융사가 36억 2,500만 달러를 투입하는 컨소시엄 구제안이 성사됐다.
-
-연준은 1997년 3월 한 차례(5.25%→5.50%) 금리를 올린 뒤 아시아 위기 내내 움직이지 않았다. 대응이 나온 건 러시아·LTCM 충격 이후다. **9월 29일, 10월 15일, 11월 17일** 세 차례에 걸쳐 각 0.25%p씩, 합쳐서 0.75%p를 내렸다. 정책금리 지표로 보면 창 전체로는 5.31%에서 4.83%로 **0.48%p 내렸는데,** 그 하락분 대부분이 이 마지막 석 달에 몰려 있다. 한국 위기와 러시아·LTCM 위기는 다른 사건이지만 한 창 안에 겹쳐 있다는 뜻이다.
-
-# 5. -42%와 -59%, 어느 쪽이 맞나
-
-앞에서 본 -42.07%는 구제금융 신청 시점을 기준으로 전후 1년씩 자른 값이다. 한국 주가지수의 실제 고점은 **1997년 6월,** 저점은 **1998년 9월이었고,** 그 사이 낙폭은 **-59.2%다.** 창의 끝(1998년 11월)이 이미 저점에서 어느 정도 반등한 시점이라, 실제 낙폭보다 얕게 나온다.
-
-둘 다 틀린 숫자는 아니다. 기준이 다를 뿐이다. 이 타임라인의 [닷컴 버블](/history/2000-dotcom-bubble) 글은 "한국이 고점에서 저점까지 59% 빠지는 동안 S&P 500이 올랐다"고 썼는데, 이는 고점 대비 저점 기준(-59.2%)이다. 이 글의 -42.07%는 전후 1년 창 기준이다. 두 숫자 모두 같은 데이터에서 나왔지만 자르는 창이 다르다.
-
-참고로 이 -42.07%와 -59.2%는 모두 코스피 원지수가 아니라 FRED가 집계하는 OECD 한국 주가지수 기준이다. 방향과 등락률은 유효하지만, "코스피 몇 포인트"로 옮겨 읽으면 안 된다.
-
-# 6. 마무리
-
-이 사건에서 가져갈 건 "한국은 위험하다"가 아니다. 1997년 한국의 위기는 아시아 역내에서 시작해 아시아 안에서 대부분 소화됐고, 미국은 오히려 그 반대편에서 득을 본 쪽이었다. 위기가 항상 국경을 넘어 같은 방향으로 번지는 건 아니라는 뜻이다.
-
-다만 이건 예외였다. 이 타임라인의 [금융위기](/history/2008-financial-crisis), [코로나](/history/2020-covid-pandemic), [2022년 긴축](/history/2022-inflation-tightening) 편에서는 한국과 미국이 낙폭 크기만 다를 뿐 같은 방향으로 움직였다. 특히 2008년 한국 지수는 -43.1%로 1997년(-42.07%)과 크기가 비슷하지만, 그때는 S&P 500도 -56.8%로 같이 빠졌다. 어느 시장이 진원지냐에 따라 분산이 실제로 작동할 때와 그렇지 않을 때가 갈린다는 걸, 이 타임라인에서 가장 분명하게 보여주는 사례가 1997년이다.
-
-한국 투자자에게는 숫자 이상의 사건이기도 하다. 전후 1년의 -42.07%든 실제 고점-저점의 -59.2%든, 그 뒤에는 부도와 실직이라는 실물 경제의 무게가 있다. 지수 하나로 정리되지 않는 사건이라는 걸 감안하고 이 페이지를 봐야 한다.
-
-# 7. 참고 자료
-
-- IMF — [뉴스브리프(1997-11-21, 요청 환영)](https://web.archive.org/web/20200908142720/https://www.imf.org/en/News/Articles/2015/09/29/18/03/nb9725), [보도자료 97/55(1997-12-04, 승인)](https://web.archive.org/web/20190505101913/https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr9755) — 신청·승인 날짜와 지원 규모
-- IMF — [한국 의향서(1997-12-03)](https://web.archive.org/web/20201117202553/https://www.imf.org/external/np/loi/120397.htm), [프로그램 요약(1997-12-05)](https://web.archive.org/web/20201227031532/https://www.imf.org/external/np/oth/korea.htm) — 콜금리 12.5%→21%, 종금사 9곳 영업정지, 부실채권 GDP 7.5%
-- [연준 사료 — 아시아 금융위기](https://www.federalreservehistory.org/essays/asian-financial-crisis) — 1997-07-02 태국 바트 변동환율제 전환, 확산 경로와 미국에 대한 영향
-- [연준 사료 — LTCM 사실상 파산 위기](https://www.federalreservehistory.org/essays/ltcm-near-failure) — 1998년 8월 러시아 디폴트, 9월 23일 컨소시엄 구제
-- FOMC 성명 — [09-29](https://www.federalreserve.gov/boarddocs/press/general/1998/19980929/default.htm), [10-15](https://www.federalreserve.gov/boarddocs/press/general/1998/19981015/), [11-17](https://www.federalreserve.gov/boarddocs/press/general/1998/19981117/default.htm) — 1998년 세 차례 0.75%p 인하
-- [연준 H.10 환율 통계](https://www.federalreserve.gov/releases/H10/hist/dat96_ko.htm) — 원/달러, 1997-07-01 890원 → 1997-12-23 1,960원
-- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 1991-03 ~ 2001-03 확장기, 미국은 이 시기 침체 아님
-- Yahoo Finance — [S&P 500 일별 시세](https://finance.yahoo.com/quote/%5EGSPC/history/) — 1.1절 표에서 1997년을 뺀 S&P 500 낙폭의 일간 종가
-- Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가·10년물 데이터
-- FRED — [나스닥 종합](https://fred.stlouisfed.org/series/NASDAQCOM), [미 10년물](https://fred.stlouisfed.org/series/DGS10), [정책금리](https://fred.stlouisfed.org/series/FEDFUNDS), [한국 주가지수](https://fred.stlouisfed.org/series/SPASTT01KRM661N)
-- [LBMA 금 현물](https://www.lbma.org.uk/prices-and-data/precious-metal-prices)
+- IMF의 발표와 한국의 의향서: [1997년 11월 21일 캉드쉬 총재 성명](https://web.archive.org/web/20200908142720/https://www.imf.org/en/News/Articles/2015/09/29/18/03/nb9725), [12월 3일 의향서](https://web.archive.org/web/20201117202553/https://www.imf.org/external/np/loi/120397.htm), [12월 4일 승인 발표](https://web.archive.org/web/20190505101913/https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr9755), [12월 24일 추가 지원 발표](https://web.archive.org/web/2012/http://www.imf.org/external/np/sec/nb/1997/nb9732.htm), [12월 24일 의향서](https://web.archive.org/web/2012/http://www.imf.org/external/np/loi/122497.htm)
+- IMF 독립평가실(2003): [인도네시아, 한국, 브라질 위기에서 IMF의 역할](https://web.archive.org/web/2012/http://www.imf.org/external/np/ieo/2003/cac/pdf/main.pdf), [한국 부속서](https://web.archive.org/web/2012/http://www.imf.org/external/np/ieo/2003/cac/pdf/Kor.pdf) (날짜별 일지 포함)
+- IMF(2000년 6월): [아시아 위기에서의 회복과 IMF의 역할](https://web.archive.org/web/2012/http://www.imf.org/external/np/exr/ib/2000/062300.htm) (약속한 돈과 나온 돈)
+- 연준 역사 자료: [아시아 금융위기](https://www.federalreservehistory.org/essays/asian-financial-crisis), [롱텀캐피털매니지먼트](https://www.federalreservehistory.org/essays/ltcm-near-failure)
+- 연준 성명: [1998년 9월 29일](https://www.federalreserve.gov/boarddocs/press/general/1998/19980929/default.htm), [10월 15일](https://www.federalreserve.gov/boarddocs/press/general/1998/19981015/), [11월 17일](https://www.federalreserve.gov/boarddocs/press/general/1998/19981117/default.htm)
+- 원인을 둘러싼 논쟁: [Radelet, Sachs: The East Asian Financial Crisis](https://www.brookings.edu/wp-content/uploads/1998/01/1998a_bpea_radelet_sachs_cooper_bosworth.pdf) (1998), [Corsetti, Pesenti, Roubini: What Caused the Asian Currency and Financial Crisis?](https://www.nber.org/system/files/working_papers/w6833/w6833.pdf) (1998)
+- IMF 처방을 둘러싼 논쟁: [Fischer: The Asian Crisis: A View from the IMF](https://web.archive.org/web/2012/http://www.imf.org/external/np/speeches/1998/012298.htm) (1998년 1월 22일 연설), [Stiglitz: What I Learned at the World Economic Crisis](https://newrepublic.com/article/61082/what-i-learned-the-world-economic-crisis) (2000)
+- 홍콩: [홍콩금융관리국 1997년 연보](https://www.hkma.gov.hk/eng/publications-and-research/annual-report/1997/ch05.shtml)
+- 한국은행: [외환보유액](https://www.bok.or.kr/portal/main/contents.do?menuNo=200411), [경제통계시스템](https://ecos.bok.or.kr/) (통계표 번호: 서울 원/달러 환율 731Y003, 매매기준율 731Y001, 하루 콜금리 817Y002, 토요일이 들어 있는 코스피 802Y001)
+- 한국 정부: [국가기록원, IMF 외환위기 극복](https://theme.archives.go.kr/next/koreaOfRecord/imf.do), [재정경제부, 2000년 경제정책방향](https://eiec.kdi.re.kr/epic_txt/2000/D0001023.HWP) (한글 파일, 가용외환보유고), [국정신문, IMF 차입금 3년 앞당겨 상환](https://www.korea.kr/briefing/policyBriefingView.do?newsId=148738240) (2002), [금융위원회, 공적자금 운용현황](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156786594) (2026년 3분기)
+- 그때의 보도: [이코노미스트, 1997 경제일지](https://economist.co.kr/article/view/ecn199801060028), 서울신문 [1997년 3월 20일](https://www.seoul.co.kr/news/1997/03/20/19970320008001) (삼미), [8월 15일](https://m.seoul.co.kr/news/1997/08/15/19970815007002) (기아), [10월 23일](https://www.seoul.co.kr/news/1997/10/23/19971023008002) (기아 법정관리), [12월 26일](https://www.seoul.co.kr/news/1997/12/26/19971226006003) (100억 달러 조기 지원), [1998년 4월 17일](https://www.seoul.co.kr/news/1998/04/17/19980417006001) (종금사), [유로머니, 1997년 기아와 은행](https://www.euromoney.com/article/27bjsstsqxhkmh11im3s0/waiting-for-banks-to-bite-the-bullet), [서울신문, 1998년 6월 30일](https://www.seoul.co.kr/news/1998/06/30/19980630005001) (은행 다섯 곳 정리)
+- 세계은행: [한국의 경제성장률](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=KR) (1996~2000년)
+- FRED 환율(뉴욕 정오): [원](https://fred.stlouisfed.org/series/DEXKOUS), [바트](https://fred.stlouisfed.org/series/DEXTHUS), [링깃](https://fred.stlouisfed.org/series/DEXMAUS), [홍콩달러](https://fred.stlouisfed.org/series/DEXHKUS), [루피아 월평균](https://fred.stlouisfed.org/series/CCUSMA02IDM618N)
+- FRED 한국: [외환보유액](https://fred.stlouisfed.org/series/TRESEGKRM052N), [콜금리](https://fred.stlouisfed.org/series/IRSTCI01KRM156N), [실업률](https://fred.stlouisfed.org/series/LRUNTTTTKRM156S), [주가지수 월평균](https://fred.stlouisfed.org/series/SPASTT01KRM661N)
+- FRED 미국: [10년물 국채 금리](https://fred.stlouisfed.org/series/DGS10), [연준의 금리 목표](https://fred.stlouisfed.org/series/DFEDTAR)
+- 시세: Yahoo Finance 일별 종가 [코스피](https://finance.yahoo.com/quote/%5EKS11/history/), [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/), [닛케이 225](https://finance.yahoo.com/quote/%5EN225/history/), [항셍지수](https://finance.yahoo.com/quote/%5EHSI/history/), [LBMA 금 가격](https://www.lbma.org.uk/prices-and-data/precious-metal-prices) (월말 값)

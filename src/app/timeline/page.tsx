@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default async function TimelinePage() {
   const { events, series } = await getTimeline();
-  // 이 사건들만 월평균 대신 하루 종가로 잰 낙폭을 쓴다
-  const daily = events.filter((event) => event.drawdownSource === 'daily').map((event) => event.label);
+  // 이 사건들만 하루 종가 대신 월평균으로 잰 값을 쓴다
+  const monthly = events.filter((event) => event.drawdownSource === 'monthly').map((event) => event.label);
 
   return (
     <div className="mx-auto w-full max-w-page">
@@ -40,7 +40,7 @@ export default async function TimelinePage() {
         <EventTable events={events} series={series} />
         <p className="mt-4 px-gutter text-sm leading-[1.6] text-muted-foreground">
           <span className="block max-w-[860px]">
-            S&amp;P 500은 그달 평균으로 쟀고, {daily.join(', ')}만 하루 종가로 쟀다. 다른 지표는 모두 달 단위 값이라
+            S&amp;P 500은 하루 종가로 쟀고, {monthly.join(', ')}만 그달 평균으로 쟀다. 다른 지표는 모두 달 단위 값이라
             실제로 움직인 폭보다 작게 나올 수 있다. 출처: Robert Shiller / datasets.io, FRED, LBMA
           </span>
         </p>

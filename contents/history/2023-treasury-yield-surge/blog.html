@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2023년 장기금리 상승 - 연준이 멈춘 뒤 4.98%까지 오른 10년물</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b151d);--ink:light-dark(#0f1f2b,#e9f3f9);--soft:light-dark(#4c5f6c,#a3b7c4);
+--pale:light-dark(#e9eef2,#141d25);--line:light-dark(#cfdde5,#294050);
+--up:light-dark(#d2331b,#ff8468);--down:light-dark(#1b5fc9,#74aefc);--c1:light-dark(#6a4ce2,#9887ef);--c2:light-dark(#b86e00,#d28e05);--c3:light-dark(#008a6e,#00a888);--c4:light-dark(#8e0b62,#c229a8);--sun:light-dark(#ffc21a,#e0a91b);
+--head:var(--font-sans,var(--body));--body:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.72 var(--font-sans,var(--body));word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.band{padding-block:clamp(38px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin-inline:auto}
+.pale{background:var(--pale);--ground:var(--pale)}
+/* 블로그 안에서는 블로그의 색과 각진 모서리를 쓴다. --blog-* 는 빌드가 넣은 스크립트가 넘긴다 */
+html[data-framed]{background:none;--bg:var(--blog-background);--ink:var(--blog-foreground);--soft:var(--blog-muted-foreground);--line:var(--blog-border);--pale:var(--blog-muted);--up:var(--blog-up);--down:var(--blog-down)}
+[data-framed] body{background:none}
+[data-framed] .band{padding-inline:0;padding-block:clamp(28px,4vw,46px)}
+[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px)}
+[data-framed] :is(.ctl,.chips button,.nav button,.road>div){border-radius:0}
+h2{font-family:var(--head);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(25px,3.3vw,36px);line-height:1.32;margin:0 0 14px}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:42em}
+.s{font-size:14px;line-height:1.6;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--down);outline-offset:3px}
+figure{margin:26px 0 0}figcaption{font-size:14px;line-height:1.6;color:var(--soft);margin-top:8px;max-width:54em}
+
+/* 움직여 보는 그림: 그림은 .lab 안의 svg.hero, 조작은 .ctl */
+.lab{margin-top:20px}
+.hero{display:block;width:100%;overflow:visible;fill:var(--ink)}
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px clamp(20px,4vw,48px);margin-top:20px;padding:18px clamp(14px,2.5vw,26px);background:var(--bg);border-radius:10px;align-items:start}
+.ctl .s{color:var(--soft);margin:0}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--up)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.nav button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:6px;background:none;font-size:15px;line-height:1.35;text-align:start}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(16px,3vw,40px);margin:26px 0 0}
+.figs div{border-top:3px solid var(--ink);padding-top:12px}
+.figs b{display:block;font:700 clamp(27px,3.8vw,42px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;margin-bottom:6px}
+.figs span{font-size:15px;line-height:1.55;display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,64px);margin-top:26px}
+
+/* 오르내린 막대 */
+.div{margin-top:22px}
+.div .r{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:2px 18px;padding:9px 0;border-top:1px solid var(--line);align-items:center;line-height:1.4}
+.div small{display:block;font-size:14px;color:var(--soft)}
+.ax{position:relative;height:26px}
+.ax i{position:absolute;top:2px;height:22px}
+.ax b{position:absolute;top:0;line-height:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax::before{content:"";position:absolute;top:-9px;bottom:-9px;left:var(--z);width:1.5px;background:var(--ink)}
+.u{color:var(--up)}.d{color:var(--down)}
+.grp{font-weight:700;margin:22px 0 6px}
+
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.chart text{font-size:13px;fill:var(--ink);font-family:inherit;paint-order:stroke;stroke:var(--ground,var(--bg));stroke-width:4px;stroke-linejoin:round}
+.chart .a{fill:var(--soft)}
+.read{min-height:24px;font-size:14px;margin:6px 0 0;font-variant-numeric:tabular-nums;max-width:none}
+
+.chart .t{stroke:none}
+.nav,.pick{font-variant-numeric:tabular-nums}
+
+/* 장면 넘기기 */
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;padding-block:10px;border-block:1.5px solid var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav p{margin:0;text-align:center;font-weight:700;line-height:1.4;max-width:none}
+.nav small{display:block;font-weight:400;font-size:14px}
+#panel{padding-top:18px}
+#panel dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin:14px 0 0}
+#panel dt{font-size:14px;color:var(--soft)}#panel dd{margin:0;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3}
+#jump{margin-top:14px}#jump button{font-size:14px;padding:6px 10px;border-width:1px;border-color:var(--soft)}
+
+/* 두 갈래 길 */
+.road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(18px,3vw,36px);margin-top:22px}
+.road>div{background:var(--bg);border-radius:10px;padding:18px clamp(14px,2vw,22px)}
+.road ol{list-style:none;margin:12px 0 0;padding:0}
+.road li{position:relative;padding:0 0 18px 28px;line-height:1.55}
+.road li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.road li:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;bottom:-4px;width:2px;background:var(--c)}
+.road li:last-child{font-weight:700;padding-bottom:0}
+
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:16px}
+thead th{border-bottom:2px solid var(--ink)}
+.cmp th:first-child{width:12em}.cmp td{font-variant-numeric:tabular-nums}
+.line{list-style:none;margin:22px 0 0;padding:0}
+.line li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px solid var(--line)}
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px);margin-top:20px}
+.take div{border-top:3px solid var(--ink);padding-top:14px}.take p{margin-bottom:0}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:13px 36px 13px 0;font-weight:600;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:26px}
+ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:7px;font-size:16px;line-height:1.65;max-width:46em}
+
+@media(max-width:760px){
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctl,.cols,.take,.road{grid-template-columns:minmax(0,1fr)}
+.div .r,.line li{grid-template-columns:minmax(0,1fr)}.ax{margin-inline:36px}.ax::before{top:-1px}
+.nav{gap:8px}.nav button{padding-inline:10px}
+#panel dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp th:first-child{width:7em}.cmp th,.cmp td{font-size:15px;padding-right:10px}
+}
+/* 값이 모두 내린 막대에서는 기준선이 칸의 오른쪽 끝에 놓인다. 선 두께만큼 밖으로 나가지 않게 안으로 당긴다 */
+#bond .ax::before,#sec .ax::before{margin-left:-1.5px}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+<p>10년물 국채의 금리는 두 조각으로 나눠 볼 수 있다. 하나는 앞으로 10년 동안 이어질 정책금리의 평균 예상이고, 다른 하나는 긴 만기를 들고 있는 대가로 더 얹어 받는 기간 프리미엄이다. 2022년 3월에 시작된 미국의 금리 인상은 2023년 7월 26일로 끝났다. 그런데 10년물 금리는 그날 3.86%에서 10월 19일 4.98%까지 더 올랐고, S&amp;P 500은 7월 31일부터 10월 27일까지 10.3% 내렸다. 두 조각을 움직여 4.98%를 만들어 보자.</p>
+<div class="lab">
+<svg id="mix" class="hero" role="img" aria-label="앞으로 10년의 정책금리 경로를 그리고, 그 평균에 기간 프리미엄을 더해 10년물 금리가 몇 %가 되는지 보여 주는 그림. 7월 26일의 3.86%와 10월 19일의 4.98%를 함께 표시했다."></svg>
+<div class="ctl">
+<div>
+<label for="hh"><span>정책금리를 그대로 두는 기간</span><output id="hhv" for="hh"></output></label>
+<input id="hh" type="range" min="0" max="6" step="0.1" value="0.5">
+<label for="pp"><span>기간 프리미엄</span><output id="ppv" for="pp"></output></label>
+<input id="pp" type="range" min="-0.5" max="2.5" step="0.01" value="0.93">
+</div>
+<div>
+<p style="font-weight:600;margin:0 0 10px">이렇게 놓아 보자</p>
+<div class="chips" id="set"></div>
+<p class="s" style="margin-top:12px">크기를 견주려고 단순하게 만든 계산이다. 정책금리는 범위의 가운데인 5.375%에서 시작해, 정한 기간이 지나면 2년에 걸쳐 2.5%(연준 위원들이 2023년 6월에 적어 낸 장기 전망의 중간값)로 내리고 그 뒤로는 그대로라고 놓았다. 이렇게 셈하면 정책금리를 1년 더 높게 두어도 10년물은 0.29%p만 오른다. 처음에 놓은 0.5년과 0.93%는 7월 26일의 3.86%에 맞추려고 고른 값이고, 그날의 기간 프리미엄을 잰 것은 아니다.</p>
+</div>
+</div>
+</div>
+<p style="margin-top:20px">같은 4.98%에 두 길로 닿는다. 높은 정책금리를 4년 넘게 이어 갈 것이라고 봐도 되고, 정책금리 예상은 그대로인데 기간 프리미엄만 두 배 넘게 커졌다고 봐도 된다. 10년물 금리만 봐서는 어느 쪽인지 알 수 없다. 2023년 가을 연준 안팎에서 따져 본 것이 이 물음이었다.</p>
+</div></header>
+
+<section class="band"><div class="in">
+<h2 id="terms">먼저 알아 둘 용어</h2>
+<ul class="line">
+<li><b>정책금리</b><span>미국의 중앙은행인 연준이 은행끼리 하루 동안 돈을 빌려줄 때의 금리를 두려는 목표 범위다. 2023년 7월 26일의 인상으로 5.25~5.50%가 됐다.</span></li>
+<li><b>국채의 금리와 값</b><span>국채는 받을 이자가 미리 정해져 있어서 값이 내리면 금리가 오른다. 까닭은 <a href="/history/2022-inflation-tightening/">2022년 글</a>에 적었다. 10년물은 만기가 10년인 국채다.</span></li>
+<li><b>기간 프리미엄</b><span>만기가 짧은 국채 대신 긴 국채를 들고 있는 대가로 투자자가 더 바라는 수익률이다. 시장에서 바로 볼 수 없어 모형이나 설문으로 어림한다.</span></li>
+<li><b>실질금리</b><span>금리에서 앞으로의 물가 상승 예상을 뺀 것이다. 이 글에서는 원금이 물가를 따라 바뀌는 국채(물가연동국채)의 금리로 잰다.</span></li>
+<li><b>분기 차입 계획</b><span>미국 재무부가 석 달마다 내놓는 발표다. 앞으로 얼마를 빌리고, 어떤 만기의 국채를 얼마씩 팔지 알린다.</span></li>
+<li><b>양적긴축</b><span>연준이 만기가 돌아온 국채와 주택저당증권(주택담보대출을 묶어 만든 증권)의 일부를 다시 사지 않고 보유량을 줄이는 일이다. 2022년 6월에 시작했고, 석 달 뒤부터 국채는 한 달에 600억 달러까지 줄이기로 했다.</span></li>
+</ul>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="summary">숫자로 요약</h2>
+<div class="figs">
+<div><b>−10.3%</b><span>S&amp;P 500이 2023년 7월 31일부터 10월 27일까지 88일 동안 내린 폭.</span></div>
+<div><b>4.98%</b><span>10월 19일의 10년물 금리. 2007년 7월 19일(5.04%) 뒤로 가장 높았다.</span></div>
+<div><b>55~99%</b><span>10년물이 오른 폭 가운데 기간 프리미엄의 몫. 연준 연구자들이 다섯 방법을 견준 표로 계산했다.</span></div>
+<div><b>35일</b><span>S&amp;P 500이 저점에서 7월 31일의 종가를 되찾기까지 걸린 날.</span></div>
+</div>
+<p class="grp" style="margin-top:34px">자산별 오르내림</p>
+<div class="chips" id="aspick" role="group" aria-label="기간"></div>
+<div id="assets" style="margin-top:14px"></div>
+<p class="s" style="margin-top:12px" id="asnote"></p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="curve">2년물은 0.32%p, 10년물은 1.12%p 올랐다</h2>
+<p>7월 26일의 정책금리는 2024년 9월 첫 인하까지 바뀌지 않았다. 그런데 7월 26일부터 10월 19일까지 만기가 짧은 국채의 금리는 조금, 만기가 긴 국채의 금리는 크게 올랐다.</p>
+<figure>
+<svg class="chart" id="cur" role="img" aria-label="2023년 6월부터 12월까지 정책금리 위쪽 값과 2년물, 10년물, 30년물 금리. 정책금리는 7월 27일부터 5.50%로 그대로인데 10년물은 10월 19일 4.98%까지 올랐다가 12월 29일 3.88%로 내렸다."></svg>
+<p class="read" id="curr"></p>
+<figcaption>정책금리 범위의 위쪽 값과 국채 금리(%, 일별). 옅게 칠한 곳은 7월 26일부터 10월 19일까지다.</figcaption>
+</figure>
+<table class="cmp" style="margin-top:26px">
+<thead><tr><th>만기</th><th>7월 26일</th><th>10월 19일</th><th>오른 폭</th><th>12월 29일</th></tr></thead>
+<tbody>
+<tr><th>3개월</th><td>5.51%</td><td>5.60%</td><td>0.09%p</td><td>5.40%</td></tr>
+<tr><th>2년</th><td>4.82%</td><td>5.14%</td><td>0.32%p</td><td>4.23%</td></tr>
+<tr><th>10년</th><td>3.86%</td><td>4.98%</td><td>1.12%p</td><td>3.88%</td></tr>
+<tr><th>30년</th><td>3.94%</td><td>5.11%</td><td>1.17%p</td><td>4.03%</td></tr>
+<tr><th>10년 실질금리</th><td>1.50%</td><td>2.49%</td><td>0.99%p</td><td>1.72%</td></tr>
+</tbody>
+</table>
+<div class="cols">
+<div><h3>오른 길은 둘로 나뉜다</h3><p>7월 26일부터 9월 20일까지는 2년물이 0.30%p, 10년물이 0.49%p 올랐다. 그 뒤 10월 19일까지는 2년물이 0.02%p에 그쳤는데 10년물은 0.63%p 더 올랐다. 가까운 앞날의 정책금리 예상이 거의 그대로인 동안 먼 만기의 금리만 오른 셈이다.</p></div>
+<div><h3>오른 것은 대부분 실질금리였다</h3><p>10년물이 오른 1.12%p 가운데 0.99%p가 실질금리다. 10년물 국채와 물가연동국채의 금리 차이로 재는 기대 물가는 2.36%에서 2.49%로 0.13%p 올랐다. 실제 1년 물가 상승률은 6월 3.0%에서 9월 3.7%로 높아졌다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="premium">다섯 방법 모두 오른 폭의 절반 넘는 몫을 기간 프리미엄으로 봤다</h2>
+<p>기간 프리미엄을 어림하는 방법은 여럿이다. 국채 금리들의 움직임에서 정책금리 예상을 뽑아내거나, 전문가에게 앞으로의 정책금리를 물은 뒤 그것을 10년물 금리에서 뺀다. 연준의 디어크스(Diercks)와 아스나니(Asnani)는 2024년 9월 노트에서 다섯 방법을 나란히 견줬다. 앞의 셋은 연준 안에서 나온 연구를 바탕으로 한 모형이고, 이름에 나오는 뉴욕 연은은 뉴욕 연방준비은행을 줄인 말이다. 블루칩은 전문가들에게 앞으로의 금리를 묻는 설문이고, 선형회귀는 그 설문의 답을 국채 금리의 높이, 기울기, 휜 정도에 맞춰 본 계산이다.</p>
+<div class="chips" id="decpick" role="group" aria-label="기간" style="margin-top:18px"></div>
+<figure style="margin-top:16px">
+<svg class="chart" id="dec" role="img" aria-label="다섯 방법으로 10년물 금리의 변화를 기간 프리미엄과 정책금리 예상의 몫으로 나눈 막대"></svg>
+<figcaption id="decc"></figcaption>
+</figure>
+<div class="cols">
+<div><h3>방법마다 다른 까닭</h3><p>국채 금리만 쓰는 모형(뉴욕 연은, 크리스텐센·루드부시)은 기간 프리미엄의 몫을 크게 본다. 2년물은 그대로인데 10년물만 오르면 기간 프리미엄이 올랐다고 읽기 때문이다. 설문을 함께 쓰는 모형(김&#8288;·라이트, 선형회귀)은 정책금리 예상의 몫을 더 크게 본다. 설문만으로 셈한 값은 부풀려졌을 것이라고 저자들은 봤다. 설문에 적힌 정책금리 예상은 10년물 금리가 내리기 시작하고 한참 지나서야 올랐다.</p></div>
+<div><h3>그때 연준 안에서는</h3><p>댈러스 연방준비은행의 로건 총재는 10월 9일, 어림셈으로 7월 회의 뒤 오른 폭의 절반 넘는 몫이 기간 프리미엄이라고 말했다. 그 크기와 얼마나 이어질지는 확실하지 않다고 했다. 11월 1일에 끝난 회의의 의사록에는 오른 폭의 대부분을 기간 프리미엄으로 볼 수 있다는 직원 분석이 실렸다. 먼 앞날의 정책금리 예상이 높아진 것도 몫이 있을 수 있다고 덧붙였다. 뉴욕 연은의 페를리는 11월 16일, 7월 초부터 10월 말까지 오른 폭은 여러 모형의 평균으로 대부분이 기간 프리미엄이고 정책금리 예상의 몫은 작다고 했다.</p></div>
+</div>
+<figure>
+<svg class="chart" id="acm" role="img" aria-label="1961년부터 2026년까지 뉴욕 연은 모형으로 잰 10년물의 기간 프리미엄. 1984년 5월 5.21%로 가장 높고 2020년 7월 −1.38%로 가장 낮다. 2023년 10월에는 0.40%였다."></svg>
+<p class="read" id="acmr"></p>
+<figcaption>뉴욕 연은 모형으로 잰 10년물의 기간 프리미엄(%, 월말).</figcaption>
+</figure>
+<p style="margin-top:20px">빠르게 올랐지만 길게 보면 높은 값은 아니었다. 이 모형의 일별 값은 7월 26일 −0.70%에서 10월 20일 0.46%로 올라 2015년 7월 뒤로 가장 높았다. 1961년 6월부터 2026년 말까지의 평균은 1.42%다. 연준도 10월 20일 금융안정보고서에서 기간 프리미엄이 올랐지만 긴 기록에 견주면 낮은 수준이라고 적었다. 높이는 방법에 따라 크게 다르다. 디어크스와 아스나니의 표에서 10월 19일의 기간 프리미엄은 김&#8288;·라이트 모형으로 0.39%, 블루칩 설문(10월 10일)으로 2.00%다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="why">까닭은 여럿이고, 하나하나의 몫을 잰 자료는 찾지 못했다</h2>
+<p>중앙은행과 국제기구, 논문이 금리가 오른 까닭으로 든 것을 모았다. 이 글이 읽은 자료 가운데 오른 1.12%p를 국채 발행이나 강등 같은 까닭 하나하나로 나눠 잰 것은 없었다. 국채 발행 계획이 나온 직후의 움직임만 잰 논문은 뒤에 적었다.</p>
+<ul class="line">
+<li><b>국채 발행</b><span>재무부는 7월 31일, 7~9월에 1조 70억 달러를 빌리겠다고 했다. 5월에 밝힌 예상보다 2,740억 달러 많다. 8월 2일에는 그달에 팔 3년, 10년, 30년물을 모두 1,030억 달러로 정했다. 석 달 전에는 960억 달러였다. 앞으로도 차츰 더 늘려야 할 것 같다고 덧붙였다. 국제결제은행(BIS)은 이 계획이 시장의 예상을 벗어났고, 기간 프리미엄의 추정값이 이때부터 오르기 시작했다고 적었다.</span></li>
+<li><b>연준의 보유 축소</b><span>디어크스와 아스나니는 양적긴축과 늘어난 국채 발행, 커진 불확실성이 합쳐져 기간 프리미엄을 밀어 올렸을 것으로 봤다. 로건 총재는 연준이 앞으로 들고 있을 자산의 예상이 준 것을 여러 요인 가운데 하나로 들었다.</span></li>
+<li><b>전망의 불확실성</b><span>11월 1일에 끝난 회의의 의사록에서 직원들은, 예상보다 강한 지표가 정책금리를 얼마나 오래 높게 두어야 할지에 대한 불확실성을 키운 듯하다고 했다.</span></li>
+<li><b>주식과 채권의 동행</b><span>BIS에 따르면 미국의 주식과 국채는 2021년 중반부터 값이 같은 쪽으로 움직이는 사이로 바뀌었다. 주식이 내릴 때 국채가 버텨 주지 못하면 투자자는 국채에 더 높은 기간 프리미엄을 바란다. BIS는 이 변화가 금리 상승에 보탬이 됐다고 봤다.</span></li>
+<li><b>경기와 정책금리 예상</b><span>9월 20일 연준 위원들이 적어 낸 2024년 말 정책금리의 중간값은 석 달 전 4.6%에서 5.1%로 높아졌다. BIS는 그 뒤 금리가 더 빨리 오른 것을 정책금리가 오래 높을 것이라는 예상과 이어 설명했다. 김&#8288;·라이트 모형은 7월 26일부터 오른 폭 가운데 0.44%p를 정책금리 예상의 몫으로 본다.</span></li>
+<li><b>신용등급 강등</b><span>신용평가사 피치는 8월 1일 미국의 등급을 AAA에서 AA+로 한 단계 내렸다. 앞으로 3년 동안 늘어날 정부 빚과, 20년에 걸쳐 나빠진 나라 운영을 까닭으로 들었다. BIS는 9월 보고서에서 국채 발행 증액, 일본은행의 정책 변화, 강등이 거의 겹쳐 나와 투자자의 불안을 키웠고 미국 국채를 팔게 했다고 적었다. 셋의 몫을 나누지는 않았다. 디어크스와 아스나니의 노트, 로건과 페를리의 연설, 11월 1일에 끝난 회의의 의사록에는 강등이 나오지 않는다.</span></li>
+<li><b>일본은행</b><span>7월 28일 일본은행이 자기 나라 국채 금리를 눌러 두던 정책을 느슨하게 했다. 한국은행은 12월 보고서에서, 미국 국채를 가장 많이 들고 있는 나라인 일본의 장기 투자기관이 투자를 줄일 것이라는 걱정이 이때 커졌다고 적었다.</span></li>
+</ul>
+<p style="margin-top:20px">까닭을 더 크게 묶어서 잰 글은 있다. 이탈리아은행의 팔라라, 로시, 벤디티(Pallara·Rossi·Venditti)는 2023년 12월, 기간 프리미엄과 주가, 달러, 기대 물가의 일별 자료를 통계 모형에 넣어 네 갈래(수요, 통화정책, 물가 위험, 위험을 대하는 태도)로 나눴다. 7월 초부터 10월 말까지 기간 프리미엄이 오른 폭의 4분의 3이 넘는 부분이 통화정책과 물가 위험의 몫으로 나왔다. 정부 빚에 대한 걱정은 물가 위험에 함께 들어 있어, 국채 발행이나 강등의 몫은 따로 알 수 없다.</p>
+<p class="grp" style="margin-top:34px">기간 프리미엄인가, 경기인가</p>
+<p>어느 쪽인지에 따라 연준이 할 일이 달라진다. 아래 두 갈래의 맨 끝은 로건 총재가 10월 9일 연설에서 한 말이다.</p>
+<div class="road">
+<div style="--c:var(--c2)"><h3>기간 프리미엄을 크게 본 쪽</h3>
+<ol><li>디어크스·아스나니(연준, 2024년 9월): 금리가 오를 때는 주로 기간 프리미엄이 이끌었다.</li>
+<li>11월 1일에 끝난 회의의 참석자 가운데 여럿(many): 여러 지표로 볼 때 주로, 또는 상당히 기간 프리미엄 때문이다.</li>
+<li>회의 참석자들이 보탬이 됐을 것으로 꼽은 것: 국채가 더 많이 나올 것이라는 재정 전망과, 경제와 정책의 커진 불확실성.</li>
+<li>그렇다면 정책금리를 더 올릴 필요가 줄어들 수 있다.</li></ol></div>
+<div style="--c:var(--c1)"><h3>경기의 힘을 함께 본 쪽</h3>
+<ol><li>옐런 재무장관(10월 26일): 재정적자와 이어진 몫은 크지 않다. 대체로 경제의 회복력을 비춘 것이다.</li>
+<li>같은 회의의 일부 참석자(some): 경제가 놀랄 만큼 버텨 정책금리 예상이 높아진 것도 몫이 있을 수 있다.</li>
+<li>제퍼슨 연준 부의장(10월 9일): 일부는 경제의 힘이 생각보다 세다는 평가일 수 있고, 위험을 대하는 태도가 바뀐 것일 수도 있다.</li>
+<li>그렇다면 정책금리를 더 올려야 할 수도 있다.</li></ol></div>
+</div>
+<p class="s" style="margin-top:14px">옐런 장관의 말을 전한 블룸버그 기사는 채권시장 참가자 다수가 늘어난 재정적자를 주된 까닭으로 꼽는다고 함께 적었다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="scenes">마지막 인상에서 고점 회복까지 열 장면</h2>
+<p>고점에서 저점까지 63거래일, 저점에서 고점을 되찾기까지 24거래일이 걸렸다.</p>
+<figure style="margin-top:14px"><svg class="chart" id="sp" role="img" aria-label="2023년 7월부터 12월까지 S&P 500 일별 종가와 열 장면의 위치"></svg></figure>
+<div class="nav"><button type="button" id="prev">← 이전</button><p id="where" aria-live="polite"></p><button type="button" id="next">다음 →</button></div>
+<div id="panel"></div>
+<div class="chips" id="jump" role="group" aria-label="장면 바로 가기"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="value">금리가 오르면 먼 뒷날 받을 돈의 오늘 값이 준다</h2>
+<p>국채는 받을 이자와 원금이 정해져 있다. 금리가 오르면 그 돈의 오늘 값이 줄고, 늦게 받을 돈일수록 더 준다. 같은 1%p라도 만기에 따라 이만큼 다르다.</p>
+<div id="bond" style="margin-top:14px"></div>
+<p class="s" style="margin-top:12px">이자율 4%인 국채를 액면값에 산 직후 금리가 5%로 올랐을 때 값이 내리는 폭이다. 이자는 반년마다 받는다고 놓았다.</p>
+<p style="margin-top:20px">2023년의 금리를 같은 식에 넣으면, 7월 26일의 금리로 산 2년물은 10월 19일의 금리에서 값이 0.6%, 10년물은 8.7%, 30년물은 17.9% 내린다. 실제로 만기가 20년 넘게 남은 국채를 담은 펀드(TLT)는 이 기간에 이자를 더해도 17.5% 내렸다.</p>
+<div class="cols">
+<div><h3>주식도 먼 뒷날의 돈이다</h3><p>제퍼슨 부의장은 금리가 오르면 투자자가 먼 앞날의 현금을 더 높은 비율로 깎아 오늘 값으로 바꾸고, 그만큼 주식의 값이 준다고 설명했다. BIS는 2023년 가을에 주당순이익 예상이 오히려 올랐는데도 높아진 할인율이 미국 주가를 눌렀다고 적었다. 11월 1일에 끝난 회의의 의사록도 이익 전망이 잘 버텼으니 금리의 영향은 주로 이익에 견준 주가의 평가로 나타났을 것이라고 봤다.</p></div>
+<div><h3>날마다 반대로 움직인 것은 아니다</h3><p>7월 31일부터 10월 27일까지 10년물 금리가 하루 전보다 오른 날은 33일이고, 그 가운데 S&amp;P 500이 내린 날은 20일이다. 금리가 내린 25일 가운데 주가가 오른 날은 10일이다. 10월 6일에는 금리가 0.06%p 오르고 주가도 1.18% 올랐다. 하루하루의 주가를 금리 하나로 설명할 수는 없다.</p></div>
+</div>
+<p class="grp" style="margin-top:34px">업종별 오르내림</p>
+<div class="chips" id="secpick" role="group" aria-label="기간"></div>
+<div id="sec" style="margin-top:14px"></div>
+<p class="s" style="margin-top:12px">S&amp;P 500을 열한 업종으로 나눈 상장지수펀드(SPDR)의 종가에 배당을 더해 계산했다. 임의소비재는 자동차와 여행처럼 형편에 따라 줄일 수 있는 소비, 유틸리티는 전기와 가스를 공급하는 회사다.</p>
+<p style="margin-top:20px">11월 1일에 끝난 회의의 의사록은 9월 회의 뒤로 금리에 민감한 부동산과 유틸리티 주식이 시장 전체보다 부진했다고 적었다. 7월 31일부터 10월 27일까지를 재면 부동산이 −14.6%로 가장 많이 내렸다. 임의소비재(−13.7%)와 산업재(−12.3%)도 유틸리티(−11.7%)보다 많이 내렸다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="november">11월 14일까지 두 주 동안 10년물이 0.44%p 내렸다</h2>
+<p>10년물 금리는 10월 31일 4.88%에서 11월 14일 4.44%로, 12월 27일에는 3.79%까지 내렸다. 그 사이에 나온 발표를 날짜대로 적었다. 나란히 적은 등락은 그날의 값이고, 한 발표의 효과만 잰 것은 아니다.</p>
+<figure>
+<svg class="chart" id="y10" role="img" aria-label="2023년 7월부터 12월까지 미국 10년물 금리. 10월 19일 4.98%까지 올랐다가 12월 27일 3.79%로 내렸다."></svg>
+<p class="read" id="y10r"></p>
+<figcaption>미국 10년물 국채의 금리(%, 일별).</figcaption>
+</figure>
+<ol class="line">
+<li><b>10월 30일</b><span>재무부가 10~12월에 빌릴 돈을 7,760억 달러로 예상했다. 7월에 밝힌 것보다 760억 달러 적다.</span></li>
+<li><b>11월 1일 아침</b><span>재무부가 그달에 팔 국채를 1,120억 달러로 늘렸다. 다만 10년물은 20억, 30년물은 10억 달러만 더해 8월(30억, 20억)보다 천천히 늘렸고, 한 분기만 더 늘리면 될 것 같다고 했다. 하틀리와 리곤(Hartley·Rigon)의 2026년 논문이 발표 무렵의 짧은 시간만 재 보니 장기 금리가 0.05%p쯤 내렸다.</span></li>
+<li><b>11월 1일 오후</b><span>연준이 정책금리를 그대로 두었다. 성명에서 경제를 누를 것으로 꼽은 ‘빡빡해진 신용 여건’은 ‘빡빡해진 금융과 신용 여건’으로 바뀌었다. 10년물은 하루에 0.11%p 내렸고 S&amp;P 500은 1.05% 올랐다.</span></li>
+<li><b>11월 3일</b><span>10월에 일자리가 15만 개 늘었다는 발표가 나왔다. 한 달 전 발표에서 9월은 33만 6천 개였다. 10년물은 0.10%p 내렸다.</span></li>
+<li><b>11월 14일</b><span>10월 소비자물가가 앞 달과 같았고 1년 상승률은 3.2%였다. 10년물은 0.19%p 내려 3월 10일(−0.23%p) 뒤로 하루에 가장 크게 내렸고, S&amp;P 500은 1.91% 올랐다.</span></li>
+<li><b>12월 13일</b><span>연준이 다시 금리를 그대로 두었다. 위원들이 적어 낸 2024년 말 정책금리의 중간값은 5.1%에서 4.6%로 낮아졌다. 10년물은 0.16%p 내렸다.</span></li>
+</ol>
+<div class="cols">
+<div><h3>내릴 때의 몫</h3><p>12월 회의의 의사록은 11월 회의 뒤로 장기 금리가 내린 폭을 모형들의 평균으로 나누면 3분의 2쯤이 기간 프리미엄, 3분의 1쯤이 정책금리 예상이라고 적었다. 투자자들이 그 사이 나온 지표를 물가 압력이 길어질 위험이 줄었다는 뜻으로 읽은 듯하다고도 했다. 디어크스와 아스나니가 견준 네 모형 가운데 셋은 오를 때보다 내릴 때 정책금리 예상의 몫이 컸다.</p></div>
+<div><h3>재무부의 발표는 얼마나 컸나</h3><p>비·필로·주바이리(Bi·Phillot·Zubairy)의 2026년 논문은 발표 앞뒤의 짧은 시간에 국채 선물이 움직인 폭으로 쟀다. 8월 2일의 발표는 금리를 크게 올렸고 11월 1일의 발표는 크게 내렸다고 적었다. 11월 1일의 움직임은 경제 지표나 연준의 결정이 나왔을 때와 비슷한 크기였다고 했다. 이 논문이 옮긴 월스트리트저널 기사는 11월의 금액이 시장의 예상과 크게 다르지 않았고, 투자자들이 그 안에 담긴 뜻을 반겼다고 전했다. 하틀리와 리곤의 계산으로는 10년물, 20년물, 30년물이 석 달 치 예상보다 저마다 30억 달러씩 적었다.</p></div>
+</div>
+<p style="margin-top:24px">재무부는 2024년 1월 31일 한 번 더 늘린 뒤, 적어도 몇 분기 동안은 더 늘릴 필요가 없을 것으로 본다고 밝혔다. 2026년 11월 4일의 계획에서도 그달에 팔 10년물은 420억 달러, 30년물은 250억 달러로 2024년 2월과 같다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="korea">기준금리는 그대로였는데 국고채 10년물은 4.39%까지 올랐다</h2>
+<p>한국은행의 기준금리는 2023년 1월부터 그해 말까지 3.50%였다. 국고채 10년물 금리는 7월 26일 3.66%에서 10월 26일 4.39%로 올랐고, 연말에는 3.18%로 내렸다. 한국은행은 12월 금융안정보고서에서 국고채 금리가 미국 국채 금리의 영향을 받아 급등했다가 크게 내렸다고 적었다. 10월 26일의 값은 그해의 최고치다.</p>
+<figure>
+<svg class="chart" id="kr" role="img" aria-label="2023년 7월부터 12월까지 한국과 미국의 10년물 국채 금리. 한국은 10월 26일 4.39%, 미국은 10월 19일 4.98%가 가장 높다."></svg>
+<p class="read" id="krr"></p>
+<figcaption>한국 국고채 10년물과 미국 10년물의 금리(%, 일별). 두 나라에 모두 값이 있는 날만 그렸다.</figcaption>
+</figure>
+<div class="cols">
+<div><h3>왜 함께 움직이나</h3><p>한국은행의 2023년 9월 이슈노트는 7월 19일부터 8월 21일까지 한국 10년물이 오른 0.40%p 가운데 0.22%p쯤을 미국 국채 금리가 오른 영향으로 어림했다. 만기가 긴 국채는 기간 프리미엄을 통해 두 나라가 함께 움직이는 것으로 보인다고 했다. 2026년 9월에 나온 한국은행 논문은 다른 모형으로, 해외의 충격이 한국 장기 금리에 번지는 통로는 기간 프리미엄보다 앞으로의 중앙은행 정책에 대한 예상이 더 컸다고 봤다.</p></div>
+<div><h3>주가와 환율</h3><p>코스피는 S&amp;P 500과 같은 두 날짜로 재면 12.5% 내렸다. 제 고점과 저점으로 재면 8월 1일 2,667.07에서 10월 31일 2,277.99까지 14.6%다. 원/달러는 7월 31일 1,274.6원에서 10월 4일 1,363.5원으로 올랐다. 한국은행에 따르면 외국인은 8월부터 석 달 잇달아 한국의 주식과 채권에서 돈을 뺐다.</p></div>
+</div>
+<p style="margin-top:24px">한국은행은 코스피의 11월 반등을 반도체 경기가 나아질 것이라는 기대와 미국 고용 둔화로 긴축 걱정이 준 것으로 설명했다. 11월 5일 금융위원회는 모든 상장 종목의 공매도(주식을 빌려서 먼저 팔고 나중에 사서 갚는 거래)를 시장조성자 등의 예외만 두고 6일부터 막기로 했다. 6일 코스피는 5.66% 올랐고 원/달러는 25.1원 내린 1,297.3원으로 끝났다. 공매도는 2025년 3월 31일 전면 재개됐다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="recovery">S&amp;P 500은 35일, 코스피는 63일 만에 고점을 되찾았다</h2>
+<figure style="margin-top:14px">
+<svg class="chart" id="idx" role="img" aria-label="2023년 7월 31일을 100으로 놓은 S&P 500, 나스닥, 코스피, 미국 장기국채 펀드. 네 자산 모두 10월 중순과 하순 사이에 저점을 찍고 2023년 말까지 100을 되찾았다."></svg>
+<p class="read" id="idxr"></p>
+<figcaption>2023년 7월 31일 = 100. 미국 거래일로 그렸고, 한국이 쉰 날의 코스피는 바로 앞 거래일의 값이다. 장기국채는 펀드(TLT)의 값에 이자를 더했다.</figcaption>
+</figure>
+<table class="cmp" style="margin-top:26px">
+<thead><tr><th>지수</th><th>고점</th><th>저점</th><th>내린 폭</th><th>고점을 되찾은 날</th></tr></thead>
+<tbody>
+<tr><th>다우</th><td>8월 1일</td><td>10월 27일</td><td>−9.0%</td><td>11월 30일 (34일)</td></tr>
+<tr><th>S&amp;P 500</th><td>7월 31일</td><td>10월 27일</td><td>−10.3%</td><td>12월 1일 (35일)</td></tr>
+<tr><th>나스닥</th><td>7월 19일</td><td>10월 26일</td><td>−12.3%</td><td>12월 8일 (43일)</td></tr>
+<tr><th>코스피</th><td>8월 1일</td><td>10월 31일</td><td>−14.6%</td><td>2024년 1월 2일 (63일)</td></tr>
+<tr><th>닛케이 225</th><td>7월 3일</td><td>10월 4일</td><td>−9.6%</td><td>2024년 1월 9일 (97일)</td></tr>
+</tbody>
+</table>
+<p class="s" style="margin-top:12px">지수마다 제 고점과 저점의 종가로 쟀다. 괄호 안은 저점에서 걸린 날이다.</p>
+<p style="margin-top:20px">S&amp;P 500이 고점을 되찾은 12월 1일의 10년물 금리는 4.22%로 7월 31일(3.97%)보다 높았다. 2022년 1월 3일의 사상 최고치(4,796.56)를 넘은 것은 2024년 1월 19일이다. 그 뒤 2026년 말까지 종가가 2023년 10월 27일의 4,117.37 밑으로 내려간 적은 없다.</p>
+<figure>
+<svg class="chart" id="lat" role="img" aria-label="2023년부터 2026년까지 미국 10년물 금리와 뉴욕 연은 모형의 기간 프리미엄. 10년물은 2026년 9월 15일 5.00%로 2023년의 4.98%를 넘었고 10월 5일 5.31%까지 올랐다."></svg>
+<p class="read" id="latr"></p>
+<figcaption>미국 10년물 금리와 뉴욕 연은 모형의 기간 프리미엄(%). 다섯 거래일마다의 값에 정점의 날을 더했다.</figcaption>
+</figure>
+<p style="margin-top:20px">10년물 금리는 2024년 9월 16일 3.63%까지 내렸다가, 2026년 9월 15일 5.00%로 2023년의 정점을 넘었고 10월 5일 5.31%까지 올랐다. 뉴욕 연은 모형으로 나누면 2023년 10월 19일은 정책금리 예상 4.60%에 기간 프리미엄 0.45%, 2026년 10월 5일은 4.32%에 0.96%다. 그날 S&amp;P 500은 7,773.95로 2023년 저점보다 88.8% 높았고, TLT는 77.11달러로 이자를 뺀 값이 2023년 10월 19일의 82.77달러보다 낮았다. 2026년에 금리가 오른 까닭은 이 글에서 다루지 않는다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="invest">투자자에게 남긴 것</h2>
+<p>위에 적은 기록에서 나온 것만 모았다. 한 번의 사건이라 법칙으로 쓸 수는 없다.</p>
+<div class="take">
+<div><h3>정책금리가 멈춰도 장기 금리는 더 올랐다</h3><p>마지막 인상이 있던 7월 26일부터 10월 19일까지 3개월물은 0.09%p, 10년물은 1.12%p, 30년물은 1.17%p 올랐다.</p></div>
+<div><h3>만기에 따라 손실이 달랐다</h3><p>7월 31일부터 10월 27일까지 만기 1~3년 국채는 0.7% 벌었고, 7~10년은 5.2%, 20년 넘는 국채는 14.9% 잃었다. 그 뒤 연말까지는 만기가 긴 쪽이 더 많이 올랐다.</p></div>
+<div><h3>금리가 비슷해도 모형이 나눈 몫은 달랐다</h3><p>2023년 10월과 2026년 10월에 10년물은 모두 5% 안팎이었지만, 뉴욕 연은 모형으로는 2026년 쪽의 기간 프리미엄이 0.51%p 더 컸다. 모형을 바꾸면 이 나눔도 달라진다.</p></div>
+<div><h3>되돌림은 몇 주 사이에 몰렸다</h3><p>S&amp;P 500은 63거래일 동안 내린 폭을 24거래일 만에 되찾았다. 11월 1일부터 3일까지 사흘 동안 3.9% 올랐는데, 재무부와 연준의 발표, 고용 지표가 이 사흘에 겹쳤다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in cols" style="margin-top:0">
+<div>
+<h2 id="confuse">헷갈리기 쉬운 것</h2>
+<details><summary>연준이 금리를 올려서 10년물이 5% 가까이 갔나?</summary><p>그해 연준의 마지막 인상은 7월 26일이고, 그날 10년물은 3.86%였다. 그 뒤로 1.12%p가 더 올랐다. 앞으로의 정책금리 예상도 몫이 있지만, 이 글에서 본 다섯 방법은 모두 기간 프리미엄의 몫이 더 컸다고 본다.</p></details>
+<details><summary>기간 프리미엄이 기록적으로 높았나?</summary><p>아니다. 뉴욕 연은 모형으로 2023년의 최고는 0.46%다. 2015년 7월 뒤로는 가장 높지만, 1961년부터의 평균 1.42%보다 낮다. 빨리 오른 것과 높은 것은 다르다.</p></details>
+<details><summary>신용등급 강등이 금리를 올렸나?</summary><p>그렇다고 잰 자료를 찾지 못했다. 강등 다음 날 재무부가 국채 발행을 늘린다고 발표했고, 나흘 전에는 일본은행의 발표가 있었다. BIS는 이 셋이 겹쳐 국채를 팔게 했다고 적었고 몫을 나누지는 않았다.</p></details>
+<details><summary>재무부가 11월에 국채 발행을 줄였나?</summary><p>아니다. 11월에도 1,120억 달러로 늘렸다. 만기가 긴 국채를 늘리는 속도를 늦췄고, 앞으로 한 분기만 더 늘리면 될 것 같다고 했다.</p></details>
+</div>
+<div>
+<h2 id="check">확인해 보기</h2>
+<details><summary>첫 그림에서 정책금리를 1년 더 높게 두면 10년물은 왜 0.29%p만 오르나?</summary><p>10년 평균이기 때문이다. 5.375%와 2.5%의 차이인 2.875%p가 한 해 동안만 더 이어지므로 열로 나눈 0.29%p가 된다.</p></details>
+<details><summary>금리가 4%에서 5%로 오르면 2년물과 30년물의 값은 얼마나 내리나?</summary><p>이 글의 계산으로 2년물은 1.9%, 30년물은 15.5%다. 늦게 받을 돈일수록 오늘 값이 더 많이 준다.</p></details>
+<details><summary>로건 총재는 왜 기간 프리미엄과 경기를 나눠 보려 했나?</summary><p>연준이 할 일이 달라지기 때문이다. 기간 프리미엄 때문이라면 정책금리를 더 올릴 필요가 줄어들 수 있고, 경제가 강한 탓이라면 더 올려야 할 수도 있다고 했다.</p></details>
+<details><summary>9월 20일부터 10월 19일까지 2년물과 10년물은 얼마나 올랐나?</summary><p>2년물은 0.02%p, 10년물은 0.63%p다. 국채 금리만 쓰는 모형은 이렇게 10년물만 오르면 기간 프리미엄이 올랐다고 읽는다.</p></details>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2 id="differ">자료마다 다른 숫자</h2>
+<ul class="notes">
+<li>기간 프리미엄은 모형을 다시 돌릴 때마다 조금씩 바뀐다. 2023년 7월 26일부터 10월 19일까지 오른 폭은 디어크스와 아스나니의 표에서 뉴욕 연은 모형이 1.16%p, 김&#8288;·라이트 모형이 0.69%p다. 2026년 말에 내려받은 값으로 재면 1.14%p와 0.56%p다. 본문의 막대는 표의 값, 긴 그래프는 내려받은 값이다.</li>
+<li>막대에서 두 몫을 더한 값(1.13~1.17%p)이 본문의 1.12%p와 조금 다른 것은, 이자를 나눠 주지 않는 국채로 바꿔 셈한 금리를 썼기 때문이다. 뉴욕 연은 모형의 두 값을 더한 5.05%(2023년 10월 19일)와 5.29%(2026년 10월 5일)가 4.98%, 5.31%와 다른 것도 같은 까닭이다. 블루칩 설문은 6월, 10월, 12월에 한 것이라 날짜가 꼭 맞지 않는다.</li>
+<li>사건의 고점은 S&amp;P 500의 2023년 7월 31일 종가다. 사상 최고치가 아니라 2022년 1월 3일의 최고치보다 4.3% 낮은 값이었다. 나스닥과 코스피의 −11.9%, −12.5%는 S&amp;P 500과 같은 두 날짜로 쟀고, 제 고점과 저점으로 잰 값은 표에 따로 적었다.</li>
+<li>3분기 성장률은 10월 26일 속보에서 연율 4.9%였고, 2026년 말 자료에는 4.5%로 고쳐져 있다. 장면에는 그날 나온 속보를 적었다.</li>
+<li>금리와 주가를 날마다 견준 셈에서는 2023년 10월 9일과 10일을 뺐다. 9일에 주식시장은 열고 채권시장은 쉬어서, 10일의 금리 변화는 이틀 치다.</li>
+<li>원/달러는 서울 외환시장의 종가(오후 3시 30분)다. 뉴욕 정오의 값으로 2023년의 최고는 10월 4일 1,362.94원이다.</li>
+<li>피치의 발표문은 누리집에서 본문이 열리지 않아 AP통신 기사로 확인했다. 미국 노동통계국의 발표는 인터넷 아카이브에 보관된 사본으로 읽었다. 한국은행의 2026년 9월 논문은 초록으로 확인했다.</li>
+<li>연준 노트와 연설, 이탈리아은행 저자들의 글, 한국은행 이슈노트는 저자의 의견이고 기관의 공식 견해가 아니다. 비·필로·주바이리와 하틀리·리곤의 논문은 연구소가 펴낸 초고다.</li>
+</ul>
+</div></footer>
+
+<script>
+/* ---------- 공통: 숫자 ---------- */
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const nf=(v,n=0)=>{const r=+(+v).toFixed(n);return (r<0?'−':'')+Math.abs(r).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})};
+const sg=(v,n=1)=>{const r=+(+v).toFixed(n);return (r>0?'+':'')+nf(r,n)};
+/* ---------- 공통: '15%였다' 가 '15%' 와 '였다' 로 갈라져 줄이 바뀌지 않게 한다 ---------- */
+const glue=t=>t.replace(/([%)”])(?=[가-힣])/g,'$1\u2060');
+(w=>{for(let n;n=w.nextNode();)if(!n.parentElement.closest('script,style,svg'))n.data=glue(n.data)})(document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT));
+/* ---------- 공통: 다시 그리기 ---------- */
+const DR=[],draw=f=>{DR.push(f);f()};let LW=0;
+new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==LW){LW=w;DR.forEach(f=>f())}}).observe(document.body);
+/* 글자 폭 어림(13px 기준) */
+const tw=(t,z=13)=>[...String(t)].reduce((a,c)=>a+(c.charCodeAt(0)>255?z*.98:z*.6),0);
+/* ---------- 공통: 선 그래프 ----------
+chart('id',{x:['1929년 9월',…],ticks:[[0,'1929'],…],series:[{v:[…],c:'ink',name:'S&P 500',n:1,u:'%',w:2.2,step:false,fill:false,dash:false,end:true}],
+ lo,hi,log:false,grid:[[값,'글자'],…],h:300,L:44,R:0,marks:[{i,s:0,t:'고점',dy:-12,dx:0,a:'middle',c:'ink'}],shade:[{a,b,t}],read:'idr',hint:'그래프를 가리키거나 누르면 그달의 값이 나온다.'})
+ 달마다 막대로 그리려면 계열에 bar:true, 진하게 할 자리는 hot:[i,…] (나머지는 옅게). 막대와 선을 함께 둘 수 있다
+ 값이 없는 달은 null. name 은 선 끝에 적는다(end:false 면 적지 않는다). 글자에 & 를 그대로 써도 된다 */
+function chart(id,o){draw(()=>paint(id,o))}
+function paint(id,o){
+ const el=$(id),W=el.clientWidth;if(!W)return null;
+ const nar=W<600,H=(nar&&o.hn)||o.h||300,L=o.L??44,named=o.series.filter(s=>s.name&&s.end!==false),R=o.R??(named.length?Math.max(...named.map(s=>tw(s.name,13.6)))+14:10);
+ const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,pad=o.series.some(s=>s.bar)?(W-L-R)/n/2:0,X=i=>L+pad+i/(n-1)*(W-L-R-2*pad),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
+ el.setAttribute('height',H);
+ const seg=s=>{const out=[];let c=[];s.v.forEach((v,i)=>{if(v==null){if(c.length)out.push(c);c=[]}else{if(s.step&&c.length)c.push([X(i),c[c.length-1][1]]);c.push([X(i),Y(v)])}});if(c.length)out.push(c);return out};
+ const P=p=>p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+ let h=(o.shade||[]).map(s=>`<rect x="${X(s.a)}" y="${T}" width="${Math.max(X(s.b)-X(s.a),1)}" height="${B-T}" fill="var(--${s.c||'soft'})" opacity=".14"/>${s.t?`<text class="a" x="${(X(s.a)+X(s.b))/2}" y="${T-8}" text-anchor="middle">${esc(s.t)}</text>`:''}`).join('');
+ h+=o.grid.map(([v,t])=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v===0&&o.lo<0?'soft':'line'})"/><text class="a" x="${L-7}" y="${Y(v)+4}" text-anchor="end">${esc(t??nf(v))}</text>`).join('');
+ /* 눈금 글자가 겹치면 하나 건너, 둘 건너 식으로 고르게 솎는다 */
+ const tk=o.ticks.map(([i,t])=>{const w=tw(t),x=X(i),a=i===0||x-w/2<0?'start':i>=n-1||x+w/2>W?'end':'middle';return {x,t,a,l:a==='start'?x:a==='end'?x-w:x-w/2,r:a==='start'?x+w:a==='end'?x:x+w/2}});
+ let sk=1;while(sk<tk.length&&tk.filter((_,k)=>k%sk===0).some((q,k,z)=>k&&q.l<z[k-1].r+7))sk++;
+ h+=tk.filter((_,k)=>k%sk===0).map(q=>`<text class="a" x="${q.x}" y="${B+21}" text-anchor="${q.a}">${esc(q.t)}</text>`).join('');
+ h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${X(i)-w/2}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
+ h+=o.series.filter(s=>!s.bar).map(s=>seg(s).map(p=>(s.fill?`<path d="M${p[0][0]} ${Y(Math.max(o.lo,0))}L${P(p)}L${p[p.length-1][0]} ${Y(Math.max(o.lo,0))}Z" fill="var(--${s.c||'ink'})" opacity=".14"/>`:'')+`<path d="M${P(p)}" fill="none" stroke="var(--${s.c||'ink'})" stroke-width="${s.w??2.2}" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 5"':''}/>`).join('')).join('');
+ const ends=named.map(s=>{let i=n-1;while(i>0&&s.v[i]==null)i--;return {s,y:Y(s.v[i])+4}}).sort((a,b)=>a.y-b.y);
+ for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<17)ends[k].y=ends[k-1].y+17;
+ const over=ends.length?ends[ends.length-1].y-(B+4):0;if(over>0)for(let k=ends.length-1,lim=B+4;k>=0;k--){ends[k].y=Math.min(ends[k].y,lim);lim=ends[k].y-17}
+ h+=ends.map(e=>`<text x="${W-R+8}" y="${e.y}" font-weight="700" style="fill:var(--${e.s.c||'ink'})">${esc(e.s.name)}</text>`).join('');
+ h+=(o.marks||[]).filter(m=>!(nar&&m.wide)).map(m=>{const v=o.series[m.s||0].v[m.i],c=m.c||o.series[m.s||0].c||'ink';return `${o.series[m.s||0].bar?'':`<circle cx="${X(m.i)}" cy="${Y(v)}" r="4.5" fill="var(--${c})" stroke="var(--ground,var(--bg))" stroke-width="2"/>`}${m.t?(()=>{const w=tw(m.t,13.6),x=X(m.i)+((nar?m.dxn:null)??m.dx??0),l=m.a==='end'?x-w:m.a==='start'?x:x-w/2;return `<text x="${Math.max(2,Math.min(W-w-2,l))}" y="${Y(v)+((nar?m.dyn:null)??m.dy??-12)}" font-weight="700">${esc(m.t)}</text>`})():''}`}).join('');
+ h+=`<line class="hv" y1="${T}" y2="${B}" stroke="var(--soft)" stroke-width="1.5" visibility="hidden"/>`;
+ el.innerHTML=h;
+ if(o.read){const hv=el.querySelector('.hv'),show=i=>{hv.setAttribute('visibility',i<0?'hidden':'visible');if(i>=0){hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i))}
+   $(o.read).textContent=i<0?(o.hint||'그래프를 가리키거나 누르면 그때의 값이 나온다.'):`${o.x[i]}: `+(o.say?o.say(i):o.series.filter(s=>s.v[i]!=null&&(s.name||s.say)).map(s=>`${s.say||s.name} ${s.sign?sg(s.v[i],s.n??1):nf(s.v[i],s.n??1)}${s.u||''}`).join(', '))};
+  hover(el,n,X,show);show(-1)}
+ return {X,Y,W,L,R,T,B,nar};
+}
+const hover=(svg,n,X,fn)=>{svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;for(let i=1;i<n;i++)if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i;fn(b)};svg.onpointerleave=()=>fn(-1)};
+/* ---------- 공통: 오르내린 막대 ----------
+bars('id',[['이름','작은 글자',값],…],{u:'%',n:1})  오른 값은 빨강, 내린 값은 파랑 */
+function bars(id,rows,{u='%',n=1}={}){
+ const v=rows.map(r=>r[2]),sp=Math.max(...v,0)-Math.min(...v,0),lo=Math.min(...v,0)<0?Math.min(...v,0)-sp*.24:0,hi=Math.max(...v,0)>0?Math.max(...v,0)+sp*.24:0,P=x=>(x-lo)/(hi-lo)*100,z=P(0);
+ $(id).classList.add('div');
+ $(id).innerHTML=rows.map(([a,b,x])=>`<div class="r"><div>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${x>0?`left:${z}%;width:${P(x)-z}%`:`left:${P(x)}%;width:${z-P(x)}%`};background:var(--${x>0?'up':'down'})"></i><b class="${+(+x).toFixed(n)>0?'u':+(+x).toFixed(n)<0?'d':''}" style="${x>=0?`left:calc(${P(x)}% + 8px)`:`right:calc(${100-P(x)}% + 8px)`}">${sg(x,n)}${u}</b></div></div>`).join('')}
+/* ---------- 공통: 장면 넘기기 ----------
+steps({chart:{chart()와 같은 설정, 첫 계열이 따라가는 선},intro:{where:'전체 흐름',sub:'S&P 500, 일별 종가',h:'제목',p:'글(HTML)'},
+ scenes:[{i:자리,name:'짧은 이름',date:'10월 24일',h:'제목',p:'글(HTML)',facts:[['S&P 500','261.84'],…],dy:-20,dx:0,dyn,dxn}]})
+ HTML 에는 svg#sp, #prev #next #where #panel #jump 가 있어야 한다(본보기 참고) */
+function steps(o){
+ let at=-1;const S=o.scenes,N=S.length;
+ $('jump').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${i+1} ${esc(s.name)}</button>`).join('');
+ const pic=()=>{const c=o.chart,m=c.series[0],full={...c,series:[{...m,c:'soft',w:1.6,end:false},{...m,v:at<0?m.v:m.v.map((v,i)=>i<=S[at].i?v:null),end:false,w:at<0?2:2.6},...c.series.slice(1)]};
+  const q=paint('sp',full);if(!q)return;const {X,Y,nar}=q;
+  $('sp').insertAdjacentHTML('beforeend',S.map((s,k)=>{const x0=X(s.i),y=Y(m.v[s.i]),x=x0+((nar?s.dxn:null)??s.dx??0),y1=y+((nar?s.dyn:null)??s.dy??-22),on=k===at;return `<line x1="${x0}" y1="${y}" x2="${x}" y2="${y1}" stroke="var(--ink)"/><circle cx="${x0}" cy="${y}" r="3" fill="var(--ink)"/><circle class="no" cx="${x}" cy="${y1}" r="${on?13:10.5}" fill="var(--${on?'ink':'bg'})" stroke="var(--ink)" stroke-width="1.8"/><text class="t" x="${x}" y="${y1+4.5}" text-anchor="middle" font-weight="700" style="fill:var(--${on?'bg':'ink'})">${k+1}</text>`}).join(''))};
+ const html=i=>glue(i<0?`<h3>${o.intro.h}</h3><p>${o.intro.p}</p>`:`<h3>${S[i].h}</h3><p>${S[i].p}</p>${S[i].facts?`<dl>${S[i].facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`:''}`);
+ const step=()=>{$('prev').disabled=at<0;$('next').disabled=at===N-1;$('next').textContent=at<0?'첫 장면 보기 →':'다음 →';
+  $('where').innerHTML=at<0?`${esc(o.intro.where||'전체 흐름')}<small>${esc(o.intro.sub||'')}</small>`:`${at+1} / ${N} · ${esc(S[at].name)}<small>${esc(S[at].date)}</small>`;
+  $('jump').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===at));$('panel').style.minHeight=at<0?'0':mh+'px';$('panel').innerHTML=html(at);pic()};
+ /* 설명 칸은 가장 긴 장면에 맞춰 높이를 고정한다. 넘길 때 아래가 흔들리지 않는다. 첫 화면은 제 높이대로 둔다 */
+ let mh=0;const fit=()=>{const p=$('panel');p.style.minHeight='0';mh=0;for(let i=0;i<N;i++){p.innerHTML=html(i);mh=Math.max(mh,p.offsetHeight)}};
+ const go=i=>{at=Math.max(-1,Math.min(N-1,i));step()};
+ $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+ $('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
+  const r=$('sp').getBoundingClientRect(),q=$('panel').getBoundingClientRect();if(q.bottom<0||r.top>innerHeight)return;go(at+(e.key==='ArrowRight'?1:-1))});
+ draw(()=>{fit();step()});
+}
+/* ---------- 공통: 고르는 단추 ----------
+pick('id',[['글자',값],…],값=>…,처음 고를 자리) */
+function pick(id,items,fn,first=0){const el=$(id);el.innerHTML=items.map((t,i)=>`<button type="button" data-i="${i}">${esc(t[0])}</button>`).join('');
+ const set=i=>{el.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));fn(items[i][1],i)};el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});set(first)}
+/* ---------- 이 글의 자료 ---------- */
+const D={"as":{"A":[["S&P 500","",-10.3],["나스닥","",-11.9],["코스피","",-12.5],["러셀 2000","미국의 작은 회사 2천 곳쯤",-18.3],["미국 장기국채","만기 20년 넘음, 이자 포함",-14.9],["미국 중기국채","만기 7~10년, 이자 포함",-5.2],["미국 단기국채","만기 1~3년, 이자 포함",0.7],["금","",1.4],["달러지수","여섯 통화에 견준 달러의 값",4.6]],"B":[["S&P 500","",15.8],["나스닥","",18.7],["코스피","",15.3],["러셀 2000","미국의 작은 회사 2천 곳쯤",23.8],["미국 장기국채","만기 20년 넘음, 이자 포함",18.4],["미국 중기국채","만기 7~10년, 이자 포함",7.9],["미국 단기국채","만기 1~3년, 이자 포함",2.1],["금","",3.7],["달러지수","여섯 통화에 견준 달러의 값",-4.9]],"C":[["S&P 500","",24.2],["나스닥","",43.4],["코스피","",18.7],["러셀 2000","미국의 작은 회사 2천 곳쯤",15.1],["미국 장기국채","만기 20년 넘음, 이자 포함",2.8],["미국 중기국채","만기 7~10년, 이자 포함",3.6],["미국 단기국채","만기 1~3년, 이자 포함",4.2],["금","",13.4],["달러지수","여섯 통화에 견준 달러의 값",-2.1]]},"cur":{"x":["2023년 6월 1일","2023년 6월 2일","2023년 6월 5일","2023년 6월 6일","2023년 6월 7일","2023년 6월 8일","2023년 6월 9일","2023년 6월 12일","2023년 6월 13일","2023년 6월 14일","2023년 6월 15일","2023년 6월 16일","2023년 6월 20일","2023년 6월 21일","2023년 6월 22일","2023년 6월 23일","2023년 6월 26일","2023년 6월 27일","2023년 6월 28일","2023년 6월 29일","2023년 6월 30일","2023년 7월 3일","2023년 7월 5일","2023년 7월 6일","2023년 7월 7일","2023년 7월 10일","2023년 7월 11일","2023년 7월 12일","2023년 7월 13일","2023년 7월 14일","2023년 7월 17일","2023년 7월 18일","2023년 7월 19일","2023년 7월 20일","2023년 7월 21일","2023년 7월 24일","2023년 7월 25일","2023년 7월 26일","2023년 7월 27일","2023년 7월 28일","2023년 7월 31일","2023년 8월 1일","2023년 8월 2일","2023년 8월 3일","2023년 8월 4일","2023년 8월 7일","2023년 8월 8일","2023년 8월 9일","2023년 8월 10일","2023년 8월 11일","2023년 8월 14일","2023년 8월 15일","2023년 8월 16일","2023년 8월 17일","2023년 8월 18일","2023년 8월 21일","2023년 8월 22일","2023년 8월 23일","2023년 8월 24일","2023년 8월 25일","2023년 8월 28일","2023년 8월 29일","2023년 8월 30일","2023년 8월 31일","2023년 9월 1일","2023년 9월 5일","2023년 9월 6일","2023년 9월 7일","2023년 9월 8일","2023년 9월 11일","2023년 9월 12일","2023년 9월 13일","2023년 9월 14일","2023년 9월 15일","2023년 9월 18일","2023년 9월 19일","2023년 9월 20일","2023년 9월 21일","2023년 9월 22일","2023년 9월 25일","2023년 9월 26일","2023년 9월 27일","2023년 9월 28일","2023년 9월 29일","2023년 10월 2일","2023년 10월 3일","2023년 10월 4일","2023년 10월 5일","2023년 10월 6일","2023년 10월 10일","2023년 10월 11일","2023년 10월 12일","2023년 10월 13일","2023년 10월 16일","2023년 10월 17일","2023년 10월 18일","2023년 10월 19일","2023년 10월 20일","2023년 10월 23일","2023년 10월 24일","2023년 10월 25일","2023년 10월 26일","2023년 10월 27일","2023년 10월 30일","2023년 10월 31일","2023년 11월 1일","2023년 11월 2일","2023년 11월 3일","2023년 11월 6일","2023년 11월 7일","2023년 11월 8일","2023년 11월 9일","2023년 11월 10일","2023년 11월 13일","2023년 11월 14일","2023년 11월 15일","2023년 11월 16일","2023년 11월 17일","2023년 11월 20일","2023년 11월 21일","2023년 11월 22일","2023년 11월 24일","2023년 11월 27일","2023년 11월 28일","2023년 11월 29일","2023년 11월 30일","2023년 12월 1일","2023년 12월 4일","2023년 12월 5일","2023년 12월 6일","2023년 12월 7일","2023년 12월 8일","2023년 12월 11일","2023년 12월 12일","2023년 12월 13일","2023년 12월 14일","2023년 12월 15일","2023년 12월 18일","2023년 12월 19일","2023년 12월 20일","2023년 12월 21일","2023년 12월 22일","2023년 12월 26일","2023년 12월 27일","2023년 12월 28일","2023년 12월 29일"],"t":[[0,"6월"],[21,"7월"],[41,"8월"],[64,"9월"],[84,"10월"],[105,"11월"],[126,"12월"]],"p":[5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5],"a":[4.33,4.5,4.46,4.51,4.56,4.52,4.59,4.55,4.67,4.74,4.62,4.7,4.68,4.68,4.77,4.71,4.65,4.74,4.71,4.87,4.87,4.94,4.94,4.99,4.94,4.85,4.88,4.72,4.59,4.74,4.74,4.74,4.74,4.8,4.82,4.81,4.85,4.82,4.91,4.87,4.88,4.92,4.88,4.9,4.78,4.76,4.74,4.79,4.82,4.89,4.96,4.92,4.97,4.94,4.92,4.97,5.02,4.95,4.98,5.03,4.98,4.87,4.9,4.85,4.87,4.94,5.01,4.94,4.98,4.97,4.98,4.96,5.0,5.02,5.05,5.08,5.12,5.12,5.1,5.09,5.04,5.1,5.04,5.03,5.12,5.15,5.05,5.03,5.08,4.96,4.99,5.06,5.04,5.09,5.19,5.19,5.14,5.07,5.05,5.02,5.08,5.02,4.99,5.03,5.07,4.95,4.98,4.83,4.93,4.91,4.93,5.03,5.04,5.02,4.8,4.9,4.83,4.88,4.89,4.86,4.89,4.92,4.84,4.73,4.64,4.73,4.56,4.64,4.57,4.6,4.58,4.71,4.71,4.73,4.46,4.37,4.44,4.43,4.41,4.34,4.33,4.31,4.26,4.2,4.26,4.23],"b":[3.61,3.69,3.69,3.7,3.79,3.73,3.75,3.73,3.84,3.83,3.72,3.77,3.74,3.72,3.8,3.74,3.72,3.77,3.71,3.85,3.81,3.86,3.95,4.05,4.06,4.01,3.99,3.86,3.76,3.83,3.81,3.8,3.75,3.85,3.84,3.86,3.91,3.86,4.01,3.96,3.97,4.05,4.08,4.2,4.05,4.09,4.02,4.0,4.09,4.16,4.19,4.21,4.28,4.3,4.26,4.34,4.34,4.19,4.23,4.25,4.2,4.12,4.12,4.09,4.18,4.27,4.3,4.27,4.26,4.29,4.27,4.25,4.29,4.33,4.32,4.37,4.35,4.49,4.44,4.55,4.56,4.61,4.59,4.59,4.69,4.81,4.73,4.72,4.78,4.66,4.58,4.7,4.63,4.71,4.83,4.91,4.98,4.93,4.86,4.83,4.95,4.86,4.84,4.88,4.88,4.77,4.67,4.57,4.67,4.58,4.49,4.62,4.61,4.63,4.44,4.53,4.45,4.44,4.42,4.41,4.42,4.47,4.39,4.34,4.27,4.37,4.22,4.28,4.18,4.12,4.14,4.23,4.23,4.2,4.04,3.92,3.91,3.95,3.93,3.86,3.89,3.9,3.89,3.79,3.84,3.88],"c":[3.84,3.88,3.89,3.87,3.95,3.89,3.89,3.87,3.94,3.9,3.85,3.86,3.83,3.81,3.88,3.82,3.83,3.84,3.81,3.92,3.85,3.87,3.95,4.01,4.05,4.05,4.03,3.96,3.9,3.93,3.94,3.91,3.84,3.91,3.91,3.92,3.95,3.94,4.06,4.03,4.02,4.11,4.17,4.32,4.21,4.27,4.2,4.18,4.24,4.27,4.29,4.32,4.38,4.41,4.38,4.45,4.42,4.27,4.3,4.3,4.29,4.23,4.23,4.2,4.29,4.38,4.37,4.36,4.33,4.37,4.35,4.34,4.39,4.42,4.4,4.43,4.4,4.56,4.53,4.67,4.7,4.73,4.71,4.73,4.81,4.95,4.87,4.89,4.95,4.85,4.73,4.86,4.78,4.87,4.94,5.0,5.11,5.09,5.01,4.96,5.09,5.01,5.03,5.04,5.04,4.96,4.82,4.77,4.84,4.75,4.64,4.77,4.73,4.75,4.61,4.68,4.63,4.59,4.57,4.57,4.55,4.6,4.53,4.52,4.44,4.54,4.4,4.43,4.3,4.22,4.25,4.31,4.32,4.3,4.19,4.03,4.0,4.05,4.03,3.98,4.03,4.05,4.04,3.95,3.98,4.03],"i":{"2023-07-26":37,"2023-10-19":96}},"dec":{"up":[["뉴욕 연은의 모형",1.16,0.01],["크리스텐센·루드부시 모형",1.03,0.14],["김·라이트 모형",0.69,0.44],["선형회귀",0.64,0.53],["블루칩 설문",1.08,0.09]],"dn":[["뉴욕 연은의 모형",-0.8,-0.34],["크리스텐센·루드부시 모형",-0.63,-0.52],["김·라이트 모형",-0.64,-0.42],["선형회귀",-0.51,-0.63],["블루칩 설문",-1.39,0.25]]},"acm":{"x":["1961년 6월","1961년 7월","1961년 8월","1961년 9월","1961년 10월","1961년 11월","1961년 12월","1962년 1월","1962년 2월","1962년 3월","1962년 4월","1962년 5월","1962년 6월","1962년 7월","1962년 8월","1962년 9월","1962년 10월","1962년 11월","1962년 12월","1963년 1월","1963년 2월","1963년 3월","1963년 4월","1963년 5월","1963년 6월","1963년 7월","1963년 8월","1963년 9월","1963년 10월","1963년 11월","1963년 12월","1964년 1월","1964년 2월","1964년 3월","1964년 4월","1964년 5월","1964년 6월","1964년 7월","1964년 8월","1964년 9월","1964년 10월","1964년 11월","1964년 12월","1965년 1월","1965년 2월","1965년 3월","1965년 4월","1965년 5월","1965년 6월","1965년 7월","1965년 8월","1965년 9월","1965년 10월","1965년 11월","1965년 12월","1966년 1월","1966년 2월","1966년 3월","1966년 4월","1966년 5월","1966년 6월","1966년 7월","1966년 8월","1966년 9월","1966년 10월","1966년 11월","1966년 12월","1967년 1월","1967년 2월","1967년 3월","1967년 4월","1967년 5월","1967년 6월","1967년 7월","1967년 8월","1967년 9월","1967년 10월","1967년 11월","1967년 12월","1968년 1월","1968년 2월","1968년 3월","1968년 4월","1968년 5월","1968년 6월","1968년 7월","1968년 8월","1968년 9월","1968년 10월","1968년 11월","1968년 12월","1969년 1월","1969년 2월","1969년 3월","1969년 4월","1969년 5월","1969년 6월","1969년 7월","1969년 8월","1969년 9월","1969년 10월","1969년 11월","1969년 12월","1970년 1월","1970년 2월","1970년 3월","1970년 4월","1970년 5월","1970년 6월","1970년 7월","1970년 8월","1970년 9월","1970년 10월","1970년 11월","1970년 12월","1971년 1월","1971년 2월","1971년 3월","1971년 4월","1971년 5월","1971년 6월","1971년 7월","1971년 8월","1971년 9월","1971년 10월","1971년 11월","1971년 12월","1972년 1월","1972년 2월","1972년 3월","1972년 4월","1972년 5월","1972년 6월","1972년 7월","1972년 8월","1972년 9월","1972년 10월","1972년 11월","1972년 12월","1973년 1월","1973년 2월","1973년 3월","1973년 4월","1973년 5월","1973년 6월","1973년 7월","1973년 8월","1973년 9월","1973년 10월","1973년 11월","1973년 12월","1974년 1월","1974년 2월","1974년 3월","1974년 4월","1974년 5월","1974년 6월","1974년 7월","1974년 8월","1974년 9월","1974년 10월","1974년 11월","1974년 12월","1975년 1월","1975년 2월","1975년 3월","1975년 4월","1975년 5월","1975년 6월","1975년 7월","1975년 8월","1975년 9월","1975년 10월","1975년 11월","1975년 12월","1976년 1월","1976년 2월","1976년 3월","1976년 4월","1976년 5월","1976년 6월","1976년 7월","1976년 8월","1976년 9월","1976년 10월","1976년 11월","1976년 12월","1977년 1월","1977년 2월","1977년 3월","1977년 4월","1977년 5월","1977년 6월","1977년 7월","1977년 8월","1977년 9월","1977년 10월","1977년 11월","1977년 12월","1978년 1월","1978년 2월","1978년 3월","1978년 4월","1978년 5월","1978년 6월","1978년 7월","1978년 8월","1978년 9월","1978년 10월","1978년 11월","1978년 12월","1979년 1월","1979년 2월","1979년 3월","1979년 4월","1979년 5월","1979년 6월","1979년 7월","1979년 8월","1979년 9월","1979년 10월","1979년 11월","1979년 12월","1980년 1월","1980년 2월","1980년 3월","1980년 4월","1980년 5월","1980년 6월","1980년 7월","1980년 8월","1980년 9월","1980년 10월","1980년 11월","1980년 12월","1981년 1월","1981년 2월","1981년 3월","1981년 4월","1981년 5월","1981년 6월","1981년 7월","1981년 8월","1981년 9월","1981년 10월","1981년 11월","1981년 12월","1982년 1월","1982년 2월","1982년 3월","1982년 4월","1982년 5월","1982년 6월","1982년 7월","1982년 8월","1982년 9월","1982년 10월","1982년 11월","1982년 12월","1983년 1월","1983년 2월","1983년 3월","1983년 4월","1983년 5월","1983년 6월","1983년 7월","1983년 8월","1983년 9월","1983년 10월","1983년 11월","1983년 12월","1984년 1월","1984년 2월","1984년 3월","1984년 4월","1984년 5월","1984년 6월","1984년 7월","1984년 8월","1984년 9월","1984년 10월","1984년 11월","1984년 12월","1985년 1월","1985년 2월","1985년 3월","1985년 4월","1985년 5월","1985년 6월","1985년 7월","1985년 8월","1985년 9월","1985년 10월","1985년 11월","1985년 12월","1986년 1월","1986년 2월","1986년 3월","1986년 4월","1986년 5월","1986년 6월","1986년 7월","1986년 8월","1986년 9월","1986년 10월","1986년 11월","1986년 12월","1987년 1월","1987년 2월","1987년 3월","1987년 4월","1987년 5월","1987년 6월","1987년 7월","1987년 8월","1987년 9월","1987년 10월","1987년 11월","1987년 12월","1988년 1월","1988년 2월","1988년 3월","1988년 4월","1988년 5월","1988년 6월","1988년 7월","1988년 8월","1988년 9월","1988년 10월","1988년 11월","1988년 12월","1989년 1월","1989년 2월","1989년 3월","1989년 4월","1989년 5월","1989년 6월","1989년 7월","1989년 8월","1989년 9월","1989년 10월","1989년 11월","1989년 12월","1990년 1월","1990년 2월","1990년 3월","1990년 4월","1990년 5월","1990년 6월","1990년 7월","1990년 8월","1990년 9월","1990년 10월","1990년 11월","1990년 12월","1991년 1월","1991년 2월","1991년 3월","1991년 4월","1991년 5월","1991년 6월","1991년 7월","1991년 8월","1991년 9월","1991년 10월","1991년 11월","1991년 12월","1992년 1월","1992년 2월","1992년 3월","1992년 4월","1992년 5월","1992년 6월","1992년 7월","1992년 8월","1992년 9월","1992년 10월","1992년 11월","1992년 12월","1993년 1월","1993년 2월","1993년 3월","1993년 4월","1993년 5월","1993년 6월","1993년 7월","1993년 8월","1993년 9월","1993년 10월","1993년 11월","1993년 12월","1994년 1월","1994년 2월","1994년 3월","1994년 4월","1994년 5월","1994년 6월","1994년 7월","1994년 8월","1994년 9월","1994년 10월","1994년 11월","1994년 12월","1995년 1월","1995년 2월","1995년 3월","1995년 4월","1995년 5월","1995년 6월","1995년 7월","1995년 8월","1995년 9월","1995년 10월","1995년 11월","1995년 12월","1996년 1월","1996년 2월","1996년 3월","1996년 4월","1996년 5월","1996년 6월","1996년 7월","1996년 8월","1996년 9월","1996년 10월","1996년 11월","1996년 12월","1997년 1월","1997년 2월","1997년 3월","1997년 4월","1997년 5월","1997년 6월","1997년 7월","1997년 8월","1997년 9월","1997년 10월","1997년 11월","1997년 12월","1998년 1월","1998년 2월","1998년 3월","1998년 4월","1998년 5월","1998년 6월","1998년 7월","1998년 8월","1998년 9월","1998년 10월","1998년 11월","1998년 12월","1999년 1월","1999년 2월","1999년 3월","1999년 4월","1999년 5월","1999년 6월","1999년 7월","1999년 8월","1999년 9월","1999년 10월","1999년 11월","1999년 12월","2000년 1월","2000년 2월","2000년 3월","2000년 4월","2000년 5월","2000년 6월","2000년 7월","2000년 8월","2000년 9월","2000년 10월","2000년 11월","2000년 12월","2001년 1월","2001년 2월","2001년 3월","2001년 4월","2001년 5월","2001년 6월","2001년 7월","2001년 8월","2001년 9월","2001년 10월","2001년 11월","2001년 12월","2002년 1월","2002년 2월","2002년 3월","2002년 4월","2002년 5월","2002년 6월","2002년 7월","2002년 8월","2002년 9월","2002년 10월","2002년 11월","2002년 12월","2003년 1월","2003년 2월","2003년 3월","2003년 4월","2003년 5월","2003년 6월","2003년 7월","2003년 8월","2003년 9월","2003년 10월","2003년 11월","2003년 12월","2004년 1월","2004년 2월","2004년 3월","2004년 4월","2004년 5월","2004년 6월","2004년 7월","2004년 8월","2004년 9월","2004년 10월","2004년 11월","2004년 12월","2005년 1월","2005년 2월","2005년 3월","2005년 4월","2005년 5월","2005년 6월","2005년 7월","2005년 8월","2005년 9월","2005년 10월","2005년 11월","2005년 12월","2006년 1월","2006년 2월","2006년 3월","2006년 4월","2006년 5월","2006년 6월","2006년 7월","2006년 8월","2006년 9월","2006년 10월","2006년 11월","2006년 12월","2007년 1월","2007년 2월","2007년 3월","2007년 4월","2007년 5월","2007년 6월","2007년 7월","2007년 8월","2007년 9월","2007년 10월","2007년 11월","2007년 12월","2008년 1월","2008년 2월","2008년 3월","2008년 4월","2008년 5월","2008년 6월","2008년 7월","2008년 8월","2008년 9월","2008년 10월","2008년 11월","2008년 12월","2009년 1월","2009년 2월","2009년 3월","2009년 4월","2009년 5월","2009년 6월","2009년 7월","2009년 8월","2009년 9월","2009년 10월","2009년 11월","2009년 12월","2010년 1월","2010년 2월","2010년 3월","2010년 4월","2010년 5월","2010년 6월","2010년 7월","2010년 8월","2010년 9월","2010년 10월","2010년 11월","2010년 12월","2011년 1월","2011년 2월","2011년 3월","2011년 4월","2011년 5월","2011년 6월","2011년 7월","2011년 8월","2011년 9월","2011년 10월","2011년 11월","2011년 12월","2012년 1월","2012년 2월","2012년 3월","2012년 4월","2012년 5월","2012년 6월","2012년 7월","2012년 8월","2012년 9월","2012년 10월","2012년 11월","2012년 12월","2013년 1월","2013년 2월","2013년 3월","2013년 4월","2013년 5월","2013년 6월","2013년 7월","2013년 8월","2013년 9월","2013년 10월","2013년 11월","2013년 12월","2014년 1월","2014년 2월","2014년 3월","2014년 4월","2014년 5월","2014년 6월","2014년 7월","2014년 8월","2014년 9월","2014년 10월","2014년 11월","2014년 12월","2015년 1월","2015년 2월","2015년 3월","2015년 4월","2015년 5월","2015년 6월","2015년 7월","2015년 8월","2015년 9월","2015년 10월","2015년 11월","2015년 12월","2016년 1월","2016년 2월","2016년 3월","2016년 4월","2016년 5월","2016년 6월","2016년 7월","2016년 8월","2016년 9월","2016년 10월","2016년 11월","2016년 12월","2017년 1월","2017년 2월","2017년 3월","2017년 4월","2017년 5월","2017년 6월","2017년 7월","2017년 8월","2017년 9월","2017년 10월","2017년 11월","2017년 12월","2018년 1월","2018년 2월","2018년 3월","2018년 4월","2018년 5월","2018년 6월","2018년 7월","2018년 8월","2018년 9월","2018년 10월","2018년 11월","2018년 12월","2019년 1월","2019년 2월","2019년 3월","2019년 4월","2019년 5월","2019년 6월","2019년 7월","2019년 8월","2019년 9월","2019년 10월","2019년 11월","2019년 12월","2020년 1월","2020년 2월","2020년 3월","2020년 4월","2020년 5월","2020년 6월","2020년 7월","2020년 8월","2020년 9월","2020년 10월","2020년 11월","2020년 12월","2021년 1월","2021년 2월","2021년 3월","2021년 4월","2021년 5월","2021년 6월","2021년 7월","2021년 8월","2021년 9월","2021년 10월","2021년 11월","2021년 12월","2022년 1월","2022년 2월","2022년 3월","2022년 4월","2022년 5월","2022년 6월","2022년 7월","2022년 8월","2022년 9월","2022년 10월","2022년 11월","2022년 12월","2023년 1월","2023년 2월","2023년 3월","2023년 4월","2023년 5월","2023년 6월","2023년 7월","2023년 8월","2023년 9월","2023년 10월","2023년 11월","2023년 12월","2024년 1월","2024년 2월","2024년 3월","2024년 4월","2024년 5월","2024년 6월","2024년 7월","2024년 8월","2024년 9월","2024년 10월","2024년 11월","2024년 12월","2025년 1월","2025년 2월","2025년 3월","2025년 4월","2025년 5월","2025년 6월","2025년 7월","2025년 8월","2025년 9월","2025년 10월","2025년 11월","2025년 12월","2026년 1월","2026년 2월","2026년 3월","2026년 4월","2026년 5월","2026년 6월","2026년 7월","2026년 8월","2026년 9월","2026년 10월","2026년 11월","2026년 12월"],"t":[[103,"1970"],[223,"1980"],[343,"1990"],[463,"2000"],[583,"2010"],[703,"2020"]],"v":[0.16,0.41,0.29,0.2,0.3,0.08,-0.14,0.16,0.15,0.29,0.06,0.35,0.23,0.3,0.41,0.46,0.47,0.39,0.39,0.21,0.39,0.4,0.28,0.23,0.26,0.06,0.15,0.17,0.23,0.01,0.02,0.09,0.11,0.18,0.15,0.1,0.09,0.36,0.25,0.08,0.07,-0.06,-0.0,0.28,0.18,0.06,0.02,-0.01,0.05,0.06,0.02,0.2,0.11,0.08,0.2,0.29,0.47,0.3,0.28,0.23,0.39,0.47,0.66,0.42,0.32,0.39,0.14,0.15,0.26,0.17,0.51,0.49,0.67,0.4,0.6,0.55,0.8,0.74,0.72,0.73,0.73,0.86,0.8,0.71,1.3,1.62,0.71,0.71,0.79,0.7,0.84,0.85,0.63,1.11,0.94,1.01,0.79,0.28,0.63,0.85,0.17,0.95,0.16,1.0,0.48,1.15,1.63,1.34,1.55,1.55,1.64,1.73,1.64,2.01,1.44,2.23,2.18,1.94,1.66,1.75,1.61,1.67,1.36,1.27,1.37,1.55,1.67,1.77,1.8,1.39,1.59,1.64,1.31,1.46,1.43,1.35,1.3,1.29,1.19,1.08,0.93,0.89,1.03,0.94,0.74,0.91,0.83,1.24,0.89,0.64,1.02,1.25,1.06,1.02,1.1,1.2,1.16,0.79,1.23,1.59,1.15,1.32,1.35,1.79,1.89,1.94,2.26,2.26,1.87,1.68,1.86,1.96,2.2,2.3,2.27,2.44,2.15,2.18,2.19,2.04,2.16,2.3,2.33,2.42,2.46,2.72,2.19,2.16,2.33,2.41,2.41,2.39,2.31,2.09,1.93,1.84,1.74,1.8,2.03,2.05,2.07,2.03,2.01,1.99,2.04,2.0,1.82,1.7,1.81,1.52,1.53,1.55,1.73,1.73,1.84,1.73,1.71,1.72,1.67,1.64,1.79,2.27,2.3,3.04,2.83,2.7,3.34,4.01,3.34,3.72,2.85,3.47,3.29,2.64,2.83,2.89,3.51,4.16,3.69,2.97,3.53,3.26,4.04,4.63,4.73,4.37,4.62,4.48,4.26,3.82,3.82,4.29,4.01,4.52,4.39,4.11,3.59,3.75,3.55,4.06,3.61,3.62,3.58,3.71,3.69,4.16,4.24,4.07,4.36,4.08,4.22,4.17,4.33,4.41,4.63,5.21,5.03,4.43,4.03,3.86,3.83,4.1,4.46,4.0,4.45,4.42,4.57,3.93,4.02,4.21,3.97,4.15,3.96,3.75,3.36,3.52,2.32,1.9,2.01,2.48,2.2,2.61,2.59,2.92,2.87,2.74,2.64,2.59,2.46,2.61,2.96,2.92,2.93,3.2,3.27,3.56,3.27,3.41,3.41,3.26,3.22,3.5,3.68,3.58,3.26,3.5,3.12,2.83,2.81,2.64,2.31,2.08,2.17,1.9,2.16,1.87,1.89,1.96,1.84,1.81,1.78,1.72,1.8,2.02,2.09,2.05,2.29,2.1,2.14,2.35,2.91,2.97,2.93,2.59,2.77,2.79,2.77,2.75,2.93,3.06,3.15,3.06,3.19,3.0,3.4,3.63,3.24,3.57,3.37,3.15,3.48,3.46,3.79,3.59,3.93,4.01,3.56,3.28,3.2,3.28,3.14,3.17,3.19,2.91,2.6,2.45,2.27,2.16,2.13,2.38,2.39,2.23,2.5,2.7,2.59,2.57,2.77,2.51,2.45,2.58,2.61,2.21,1.98,1.92,1.96,1.94,1.83,1.57,1.49,1.67,1.52,1.35,1.31,1.23,1.13,1.35,1.7,1.73,1.85,1.85,1.78,1.74,1.95,1.81,1.59,1.36,1.5,1.61,1.56,1.75,1.65,1.66,1.53,1.21,1.46,1.33,1.09,0.89,0.85,0.96,0.9,0.88,1.03,0.88,0.71,0.74,0.65,0.62,0.99,0.68,0.77,0.82,1.08,1.25,1.23,1.25,1.51,1.49,1.61,1.66,1.61,1.63,1.78,1.34,1.13,0.8,0.82,0.95,0.92,0.77,0.66,0.99,0.82,0.71,0.77,1.12,1.08,1.36,1.69,1.83,1.81,1.65,1.6,2.07,1.9,2.31,2.4,2.29,2.31,2.41,2.26,2.4,2.36,2.41,2.18,2.03,2.39,2.37,2.24,2.21,2.05,2.19,2.15,1.81,1.96,2.8,2.53,2.31,2.45,2.33,2.34,2.21,2.09,2.08,2.31,2.31,2.14,2.01,1.81,1.63,1.55,1.55,1.33,0.97,0.94,0.96,0.71,0.49,0.34,0.41,0.25,0.43,0.51,0.48,0.22,0.27,0.13,0.47,0.71,0.67,0.58,0.51,0.36,0.29,0.25,0.15,0.29,0.32,0.27,0.43,0.39,0.45,0.63,0.62,0.77,0.97,0.87,1.1,1.23,1.55,1.8,1.92,1.56,1.57,1.44,1.58,1.55,2.03,3.44,2.38,1.46,2.22,2.25,1.69,2.15,2.6,2.36,2.28,2.26,2.1,2.25,2.23,2.55,2.53,2.57,2.53,2.32,2.05,1.78,1.91,1.26,1.46,1.78,1.82,2.14,2.42,2.16,2.13,2.23,2.08,2.29,1.98,1.25,0.64,1.03,0.88,0.58,0.58,0.67,1.0,0.67,0.06,0.14,0.04,0.14,0.24,0.26,0.17,0.38,0.72,0.61,0.55,0.32,0.86,1.16,1.42,1.47,1.46,1.42,1.77,1.86,1.39,1.33,1.14,1.07,0.87,0.86,0.7,0.43,0.56,0.47,0.26,0.03,-0.28,-0.07,-0.05,0.14,0.24,0.48,0.24,0.25,0.19,0.17,0.12,0.1,-0.04,-0.26,-0.19,-0.2,-0.3,-0.53,-0.63,-0.64,-0.54,-0.29,0.12,0.17,0.17,0.01,-0.01,-0.1,-0.22,-0.18,-0.14,-0.34,-0.22,-0.28,-0.37,-0.49,-0.36,-0.22,-0.42,-0.35,-0.43,-0.39,-0.38,-0.47,-0.36,-0.23,-0.39,-0.55,-0.6,-0.53,-0.72,-0.57,-0.83,-0.83,-0.94,-1.3,-1.16,-1.06,-1.01,-0.79,-1.13,-1.29,-1.21,-1.3,-1.26,-1.23,-1.38,-1.12,-1.18,-0.92,-0.97,-0.82,-0.54,-0.12,0.29,0.15,0.13,-0.28,-0.5,-0.49,-0.32,-0.48,-0.73,-0.68,-0.66,-0.8,-0.86,-0.39,-0.39,-0.35,-0.88,-0.76,-0.51,-0.2,-0.75,-0.58,-0.8,-0.5,-0.73,-0.75,-0.69,-0.77,-0.64,-0.52,0.14,0.4,0.05,-0.35,-0.22,-0.17,-0.27,-0.04,-0.0,-0.13,-0.12,-0.14,-0.12,0.15,0.07,0.47,0.48,0.25,0.36,0.58,0.73,0.62,0.62,0.77,0.61,0.56,0.58,0.75,0.76,0.59,0.65,0.71,0.66,0.51,0.83,0.76,0.89,0.68,0.63,0.71],"i":{"1984-05":275,"2020-07":709,"2023-10":748}},"sp":{"x":["2023년 7월 3일","2023년 7월 5일","2023년 7월 6일","2023년 7월 7일","2023년 7월 10일","2023년 7월 11일","2023년 7월 12일","2023년 7월 13일","2023년 7월 14일","2023년 7월 17일","2023년 7월 18일","2023년 7월 19일","2023년 7월 20일","2023년 7월 21일","2023년 7월 24일","2023년 7월 25일","2023년 7월 26일","2023년 7월 27일","2023년 7월 28일","2023년 7월 31일","2023년 8월 1일","2023년 8월 2일","2023년 8월 3일","2023년 8월 4일","2023년 8월 7일","2023년 8월 8일","2023년 8월 9일","2023년 8월 10일","2023년 8월 11일","2023년 8월 14일","2023년 8월 15일","2023년 8월 16일","2023년 8월 17일","2023년 8월 18일","2023년 8월 21일","2023년 8월 22일","2023년 8월 23일","2023년 8월 24일","2023년 8월 25일","2023년 8월 28일","2023년 8월 29일","2023년 8월 30일","2023년 8월 31일","2023년 9월 1일","2023년 9월 5일","2023년 9월 6일","2023년 9월 7일","2023년 9월 8일","2023년 9월 11일","2023년 9월 12일","2023년 9월 13일","2023년 9월 14일","2023년 9월 15일","2023년 9월 18일","2023년 9월 19일","2023년 9월 20일","2023년 9월 21일","2023년 9월 22일","2023년 9월 25일","2023년 9월 26일","2023년 9월 27일","2023년 9월 28일","2023년 9월 29일","2023년 10월 2일","2023년 10월 3일","2023년 10월 4일","2023년 10월 5일","2023년 10월 6일","2023년 10월 9일","2023년 10월 10일","2023년 10월 11일","2023년 10월 12일","2023년 10월 13일","2023년 10월 16일","2023년 10월 17일","2023년 10월 18일","2023년 10월 19일","2023년 10월 20일","2023년 10월 23일","2023년 10월 24일","2023년 10월 25일","2023년 10월 26일","2023년 10월 27일","2023년 10월 30일","2023년 10월 31일","2023년 11월 1일","2023년 11월 2일","2023년 11월 3일","2023년 11월 6일","2023년 11월 7일","2023년 11월 8일","2023년 11월 9일","2023년 11월 10일","2023년 11월 13일","2023년 11월 14일","2023년 11월 15일","2023년 11월 16일","2023년 11월 17일","2023년 11월 20일","2023년 11월 21일","2023년 11월 22일","2023년 11월 24일","2023년 11월 27일","2023년 11월 28일","2023년 11월 29일","2023년 11월 30일","2023년 12월 1일","2023년 12월 4일","2023년 12월 5일","2023년 12월 6일","2023년 12월 7일","2023년 12월 8일","2023년 12월 11일","2023년 12월 12일","2023년 12월 13일","2023년 12월 14일","2023년 12월 15일","2023년 12월 18일","2023년 12월 19일","2023년 12월 20일","2023년 12월 21일","2023년 12월 22일","2023년 12월 26일","2023년 12월 27일","2023년 12월 28일","2023년 12월 29일"],"t":[[0,"7월"],[20,"8월"],[43,"9월"],[63,"10월"],[85,"11월"],[106,"12월"]],"v":[4455.5898,4446.8198,4411.5898,4398.9502,4409.5298,4439.2598,4472.1602,4510.04,4505.4199,4522.79,4554.98,4565.7202,4534.8701,4536.3398,4554.6401,4567.46,4566.75,4537.4102,4582.23,4588.96,4576.73,4513.3901,4501.8901,4478.0298,4518.4399,4499.3799,4467.71,4468.8301,4464.0498,4489.7202,4437.8599,4404.3301,4370.3599,4369.71,4399.77,4387.5498,4436.0098,4376.3101,4405.71,4433.3101,4497.6299,4514.8701,4507.6602,4515.77,4496.8301,4465.48,4451.1401,4457.4902,4487.46,4461.8999,4467.4399,4505.1001,4450.3198,4453.5298,4443.9502,4402.2002,4330.0,4320.0601,4337.4399,4273.5298,4274.5098,4299.7002,4288.0498,4288.3901,4229.4502,4263.75,4258.1899,4308.5,4335.6602,4358.2402,4376.9502,4349.6099,4327.7798,4373.6299,4373.2002,4314.6001,4278.0,4224.1602,4217.04,4247.6802,4186.77,4137.23,4117.3701,4166.8198,4193.7998,4237.8599,4317.7798,4358.3398,4365.98,4378.3799,4382.7798,4347.3501,4415.2402,4411.5498,4495.7002,4502.8799,4508.2402,4514.02,4547.3799,4538.1899,4556.6201,4559.3398,4550.4302,4554.8901,4550.5801,4567.7998,4594.6299,4569.7798,4567.1802,4549.3398,4585.5898,4604.3701,4622.4399,4643.7002,4707.0898,4719.5498,4719.1899,4740.5601,4768.3701,4698.3501,4746.75,4754.6299,4774.75,4781.5801,4783.3501,4769.8301],"i":{"2023-07-26":16,"2023-07-31":19,"2023-08-02":21,"2023-09-20":55,"2023-10-06":67,"2023-10-19":76,"2023-10-27":82,"2023-11-01":85,"2023-11-14":94,"2023-12-01":106}},"y10":{"x":["2023년 7월 3일","2023년 7월 5일","2023년 7월 6일","2023년 7월 7일","2023년 7월 10일","2023년 7월 11일","2023년 7월 12일","2023년 7월 13일","2023년 7월 14일","2023년 7월 17일","2023년 7월 18일","2023년 7월 19일","2023년 7월 20일","2023년 7월 21일","2023년 7월 24일","2023년 7월 25일","2023년 7월 26일","2023년 7월 27일","2023년 7월 28일","2023년 7월 31일","2023년 8월 1일","2023년 8월 2일","2023년 8월 3일","2023년 8월 4일","2023년 8월 7일","2023년 8월 8일","2023년 8월 9일","2023년 8월 10일","2023년 8월 11일","2023년 8월 14일","2023년 8월 15일","2023년 8월 16일","2023년 8월 17일","2023년 8월 18일","2023년 8월 21일","2023년 8월 22일","2023년 8월 23일","2023년 8월 24일","2023년 8월 25일","2023년 8월 28일","2023년 8월 29일","2023년 8월 30일","2023년 8월 31일","2023년 9월 1일","2023년 9월 5일","2023년 9월 6일","2023년 9월 7일","2023년 9월 8일","2023년 9월 11일","2023년 9월 12일","2023년 9월 13일","2023년 9월 14일","2023년 9월 15일","2023년 9월 18일","2023년 9월 19일","2023년 9월 20일","2023년 9월 21일","2023년 9월 22일","2023년 9월 25일","2023년 9월 26일","2023년 9월 27일","2023년 9월 28일","2023년 9월 29일","2023년 10월 2일","2023년 10월 3일","2023년 10월 4일","2023년 10월 5일","2023년 10월 6일","2023년 10월 10일","2023년 10월 11일","2023년 10월 12일","2023년 10월 13일","2023년 10월 16일","2023년 10월 17일","2023년 10월 18일","2023년 10월 19일","2023년 10월 20일","2023년 10월 23일","2023년 10월 24일","2023년 10월 25일","2023년 10월 26일","2023년 10월 27일","2023년 10월 30일","2023년 10월 31일","2023년 11월 1일","2023년 11월 2일","2023년 11월 3일","2023년 11월 6일","2023년 11월 7일","2023년 11월 8일","2023년 11월 9일","2023년 11월 10일","2023년 11월 13일","2023년 11월 14일","2023년 11월 15일","2023년 11월 16일","2023년 11월 17일","2023년 11월 20일","2023년 11월 21일","2023년 11월 22일","2023년 11월 24일","2023년 11월 27일","2023년 11월 28일","2023년 11월 29일","2023년 11월 30일","2023년 12월 1일","2023년 12월 4일","2023년 12월 5일","2023년 12월 6일","2023년 12월 7일","2023년 12월 8일","2023년 12월 11일","2023년 12월 12일","2023년 12월 13일","2023년 12월 14일","2023년 12월 15일","2023년 12월 18일","2023년 12월 19일","2023년 12월 20일","2023년 12월 21일","2023년 12월 22일","2023년 12월 26일","2023년 12월 27일","2023년 12월 28일","2023년 12월 29일"],"t":[[0,"7월"],[20,"8월"],[43,"9월"],[63,"10월"],[84,"11월"],[105,"12월"]],"v":[3.86,3.95,4.05,4.06,4.01,3.99,3.86,3.76,3.83,3.81,3.8,3.75,3.85,3.84,3.86,3.91,3.86,4.01,3.96,3.97,4.05,4.08,4.2,4.05,4.09,4.02,4.0,4.09,4.16,4.19,4.21,4.28,4.3,4.26,4.34,4.34,4.19,4.23,4.25,4.2,4.12,4.12,4.09,4.18,4.27,4.3,4.27,4.26,4.29,4.27,4.25,4.29,4.33,4.32,4.37,4.35,4.49,4.44,4.55,4.56,4.61,4.59,4.59,4.69,4.81,4.73,4.72,4.78,4.66,4.58,4.7,4.63,4.71,4.83,4.91,4.98,4.93,4.86,4.83,4.95,4.86,4.84,4.88,4.88,4.77,4.67,4.57,4.67,4.58,4.49,4.62,4.61,4.63,4.44,4.53,4.45,4.44,4.42,4.41,4.42,4.47,4.39,4.34,4.27,4.37,4.22,4.28,4.18,4.12,4.14,4.23,4.23,4.2,4.04,3.92,3.91,3.95,3.93,3.86,3.89,3.9,3.89,3.79,3.84,3.88],"i":{"2023-07-26":16,"2023-08-02":21,"2023-09-20":55,"2023-10-19":75,"2023-11-01":84,"2023-11-03":86,"2023-11-14":93,"2023-12-13":113,"2023-12-27":122}},"bond":[["2년 만기","",-1.9],["5년 만기","",-4.4],["10년 만기","",-7.8],["20년 만기","",-12.6],["30년 만기","",-15.5]],"sec":{"A":[["기술",-9.5],["건강관리",-7.8],["임의소비재",-13.7],["통신서비스",-8.1],["필수소비재",-11.5],["소재",-12.1],["산업재",-12.3],["금융",-10.6],["부동산",-14.6],["유틸리티",-11.7],["에너지",-2.5]],"B":[["기술",19.7],["건강관리",11.2],["임의소비재",19.7],["통신서비스",15.5],["필수소비재",9.0],["소재",14.9],["산업재",18.8],["금융",20.1],["부동산",25.2],["유틸리티",8.8],["에너지",0.0]],"C":[["기술",56.0],["건강관리",2.1],["임의소비재",39.6],["통신서비스",52.8],["필수소비재",-0.8],["소재",12.5],["산업재",18.1],["금융",12.0],["부동산",12.4],["유틸리티",-7.2],["에너지",-0.6]]},"kr":{"x":["2023년 7월 3일","2023년 7월 5일","2023년 7월 6일","2023년 7월 7일","2023년 7월 10일","2023년 7월 11일","2023년 7월 12일","2023년 7월 13일","2023년 7월 14일","2023년 7월 17일","2023년 7월 18일","2023년 7월 19일","2023년 7월 20일","2023년 7월 21일","2023년 7월 24일","2023년 7월 25일","2023년 7월 26일","2023년 7월 27일","2023년 7월 28일","2023년 7월 31일","2023년 8월 1일","2023년 8월 2일","2023년 8월 3일","2023년 8월 4일","2023년 8월 7일","2023년 8월 8일","2023년 8월 9일","2023년 8월 10일","2023년 8월 11일","2023년 8월 14일","2023년 8월 16일","2023년 8월 17일","2023년 8월 18일","2023년 8월 21일","2023년 8월 22일","2023년 8월 23일","2023년 8월 24일","2023년 8월 25일","2023년 8월 28일","2023년 8월 29일","2023년 8월 30일","2023년 8월 31일","2023년 9월 1일","2023년 9월 5일","2023년 9월 6일","2023년 9월 7일","2023년 9월 8일","2023년 9월 11일","2023년 9월 12일","2023년 9월 13일","2023년 9월 14일","2023년 9월 15일","2023년 9월 18일","2023년 9월 19일","2023년 9월 20일","2023년 9월 21일","2023년 9월 22일","2023년 9월 25일","2023년 9월 26일","2023년 9월 27일","2023년 10월 4일","2023년 10월 5일","2023년 10월 6일","2023년 10월 10일","2023년 10월 11일","2023년 10월 12일","2023년 10월 13일","2023년 10월 16일","2023년 10월 17일","2023년 10월 18일","2023년 10월 19일","2023년 10월 20일","2023년 10월 23일","2023년 10월 24일","2023년 10월 25일","2023년 10월 26일","2023년 10월 27일","2023년 10월 30일","2023년 10월 31일","2023년 11월 1일","2023년 11월 2일","2023년 11월 3일","2023년 11월 6일","2023년 11월 7일","2023년 11월 8일","2023년 11월 9일","2023년 11월 10일","2023년 11월 13일","2023년 11월 14일","2023년 11월 15일","2023년 11월 16일","2023년 11월 17일","2023년 11월 20일","2023년 11월 21일","2023년 11월 22일","2023년 11월 24일","2023년 11월 27일","2023년 11월 28일","2023년 11월 29일","2023년 11월 30일","2023년 12월 1일","2023년 12월 4일","2023년 12월 5일","2023년 12월 6일","2023년 12월 7일","2023년 12월 8일","2023년 12월 11일","2023년 12월 12일","2023년 12월 13일","2023년 12월 14일","2023년 12월 18일","2023년 12월 19일","2023년 12월 20일","2023년 12월 21일","2023년 12월 22일","2023년 12월 26일","2023년 12월 27일","2023년 12월 28일","2023년 12월 29일"],"t":[[0,"7월"],[20,"8월"],[42,"9월"],[60,"10월"],[79,"11월"],[100,"12월"]],"k":[3.61,3.64,3.71,3.76,3.86,3.76,3.76,3.66,3.69,3.66,3.65,3.58,3.61,3.64,3.64,3.68,3.66,3.64,3.73,3.76,3.73,3.79,3.86,3.88,3.81,3.74,3.77,3.79,3.82,3.89,3.87,3.98,3.91,3.97,3.99,3.92,3.88,3.94,3.87,3.84,3.85,3.82,3.78,3.89,3.89,3.97,3.9,3.96,3.96,3.95,3.92,3.93,3.98,3.95,3.96,4.03,4.0,4.01,4.05,4.03,4.35,4.32,4.24,4.22,4.14,4.1,4.17,4.19,4.22,4.29,4.36,4.33,4.37,4.27,4.28,4.39,4.28,4.31,4.33,4.29,4.17,4.11,4.06,4.05,4.02,3.94,3.97,4.0,3.98,3.81,3.8,3.8,3.75,3.73,3.76,3.78,3.77,3.73,3.64,3.7,3.7,3.63,3.58,3.53,3.58,3.53,3.57,3.53,3.52,3.33,3.34,3.33,3.28,3.3,3.3,3.27,3.26,3.18,3.18],"u":[3.86,3.95,4.05,4.06,4.01,3.99,3.86,3.76,3.83,3.81,3.8,3.75,3.85,3.84,3.86,3.91,3.86,4.01,3.96,3.97,4.05,4.08,4.2,4.05,4.09,4.02,4.0,4.09,4.16,4.19,4.28,4.3,4.26,4.34,4.34,4.19,4.23,4.25,4.2,4.12,4.12,4.09,4.18,4.27,4.3,4.27,4.26,4.29,4.27,4.25,4.29,4.33,4.32,4.37,4.35,4.49,4.44,4.55,4.56,4.61,4.73,4.72,4.78,4.66,4.58,4.7,4.63,4.71,4.83,4.91,4.98,4.93,4.86,4.83,4.95,4.86,4.84,4.88,4.88,4.77,4.67,4.57,4.67,4.58,4.49,4.62,4.61,4.63,4.44,4.53,4.45,4.44,4.42,4.41,4.42,4.47,4.39,4.34,4.27,4.37,4.22,4.28,4.18,4.12,4.14,4.23,4.23,4.2,4.04,3.92,3.95,3.93,3.86,3.89,3.9,3.89,3.79,3.84,3.88],"i":{"2023-10-26":75}},"idx":{"x":["2023년 7월 31일","2023년 8월 1일","2023년 8월 2일","2023년 8월 3일","2023년 8월 4일","2023년 8월 7일","2023년 8월 8일","2023년 8월 9일","2023년 8월 10일","2023년 8월 11일","2023년 8월 14일","2023년 8월 15일","2023년 8월 16일","2023년 8월 17일","2023년 8월 18일","2023년 8월 21일","2023년 8월 22일","2023년 8월 23일","2023년 8월 24일","2023년 8월 25일","2023년 8월 28일","2023년 8월 29일","2023년 8월 30일","2023년 8월 31일","2023년 9월 1일","2023년 9월 5일","2023년 9월 6일","2023년 9월 7일","2023년 9월 8일","2023년 9월 11일","2023년 9월 12일","2023년 9월 13일","2023년 9월 14일","2023년 9월 15일","2023년 9월 18일","2023년 9월 19일","2023년 9월 20일","2023년 9월 21일","2023년 9월 22일","2023년 9월 25일","2023년 9월 26일","2023년 9월 27일","2023년 9월 28일","2023년 9월 29일","2023년 10월 2일","2023년 10월 3일","2023년 10월 4일","2023년 10월 5일","2023년 10월 6일","2023년 10월 9일","2023년 10월 10일","2023년 10월 11일","2023년 10월 12일","2023년 10월 13일","2023년 10월 16일","2023년 10월 17일","2023년 10월 18일","2023년 10월 19일","2023년 10월 20일","2023년 10월 23일","2023년 10월 24일","2023년 10월 25일","2023년 10월 26일","2023년 10월 27일","2023년 10월 30일","2023년 10월 31일","2023년 11월 1일","2023년 11월 2일","2023년 11월 3일","2023년 11월 6일","2023년 11월 7일","2023년 11월 8일","2023년 11월 9일","2023년 11월 10일","2023년 11월 13일","2023년 11월 14일","2023년 11월 15일","2023년 11월 16일","2023년 11월 17일","2023년 11월 20일","2023년 11월 21일","2023년 11월 22일","2023년 11월 24일","2023년 11월 27일","2023년 11월 28일","2023년 11월 29일","2023년 11월 30일","2023년 12월 1일","2023년 12월 4일","2023년 12월 5일","2023년 12월 6일","2023년 12월 7일","2023년 12월 8일","2023년 12월 11일","2023년 12월 12일","2023년 12월 13일","2023년 12월 14일","2023년 12월 15일","2023년 12월 18일","2023년 12월 19일","2023년 12월 20일","2023년 12월 21일","2023년 12월 22일","2023년 12월 26일","2023년 12월 27일","2023년 12월 28일","2023년 12월 29일","2024년 1월 2일","2024년 1월 3일","2024년 1월 4일","2024년 1월 5일","2024년 1월 8일","2024년 1월 9일","2024년 1월 10일","2024년 1월 11일","2024년 1월 12일","2024년 1월 16일","2024년 1월 17일","2024년 1월 18일","2024년 1월 19일","2024년 1월 22일","2024년 1월 23일","2024년 1월 24일","2024년 1월 25일","2024년 1월 26일","2024년 1월 29일","2024년 1월 30일","2024년 1월 31일"],"t":[[0,"7월 31일"],[24,"9월"],[44,"10월"],[66,"11월"],[87,"12월"],[107,"2024년 1월"]],"s":[100.0,99.7,98.4,98.1,97.6,98.5,98.0,97.4,97.4,97.3,97.8,96.7,96.0,95.2,95.2,95.9,95.6,96.7,95.4,96.0,96.6,98.0,98.4,98.2,98.4,98.0,97.3,97.0,97.1,97.8,97.2,97.4,98.2,97.0,97.0,96.8,95.9,94.4,94.1,94.5,93.1,93.1,93.7,93.4,93.5,92.2,92.9,92.8,93.9,94.5,95.0,95.4,94.8,94.3,95.3,95.3,94.0,93.2,92.1,91.9,92.6,91.2,90.2,89.7,90.8,91.4,92.3,94.1,95.0,95.1,95.4,95.5,94.7,96.2,96.1,98.0,98.1,98.2,98.4,99.1,98.9,99.3,99.4,99.2,99.3,99.2,99.5,100.1,99.6,99.5,99.1,99.9,100.3,100.7,101.2,102.6,102.8,102.8,103.3,103.9,102.4,103.4,103.6,104.0,104.2,104.2,103.9,103.4,102.5,102.2,102.4,103.8,103.7,104.2,104.2,104.2,103.9,103.3,104.2,105.5,105.7,106.0,106.1,106.7,106.6,107.4,107.3,105.6],"n":[100.0,99.6,97.4,97.3,97.0,97.5,96.8,95.7,95.8,95.1,96.1,95.0,93.9,92.8,92.6,94.1,94.1,95.6,93.9,94.7,95.5,97.2,97.7,97.8,97.8,97.7,96.7,95.8,95.9,97.0,96.0,96.3,97.1,95.6,95.6,95.3,93.9,92.2,92.1,92.5,91.1,91.3,92.0,92.1,92.8,91.0,92.3,92.1,93.6,94.0,94.5,95.2,94.6,93.5,94.6,94.3,92.8,91.9,90.5,90.7,91.6,89.4,87.8,88.1,89.2,89.6,91.0,92.7,94.0,94.2,95.1,95.2,94.3,96.2,96.0,98.2,98.3,98.4,98.5,99.6,99.0,99.4,99.3,99.3,99.6,99.4,99.2,99.7,98.9,99.2,98.6,100.0,100.4,100.6,101.3,102.7,102.9,103.3,103.9,104.6,103.0,104.3,104.5,105.1,105.2,105.2,104.6,102.9,101.7,101.1,101.2,103.5,103.6,104.3,104.4,104.4,104.2,103.6,104.9,106.7,107.1,107.5,107.9,108.1,107.7,108.9,108.1,105.7],"b":[100.0,98.4,97.3,95.1,96.7,95.8,96.9,97.4,95.8,95.6,95.4,94.8,94.1,93.7,94.0,92.7,93.4,95.8,95.1,95.4,95.5,96.5,96.4,96.9,95.3,94.0,94.2,94.5,94.9,94.2,94.7,94.7,94.0,93.4,94.0,93.3,93.6,91.2,91.9,89.6,89.3,88.9,89.1,89.2,87.7,85.8,87.0,86.6,85.5,87.5,87.4,89.2,86.8,88.3,86.9,86.0,85.2,83.5,83.9,85.0,86.1,84.2,85.4,85.1,84.7,84.3,86.1,88.1,88.7,87.8,89.1,90.6,88.5,89.0,88.8,90.8,89.6,90.7,91.1,91.7,91.6,92.0,90.9,92.4,92.6,93.7,92.7,94.4,94.0,96.0,97.3,96.8,96.0,95.8,96.0,98.3,100.9,101.0,100.2,100.7,101.4,100.7,100.3,100.6,102.4,101.6,100.7,100.1,100.5,99.0,98.1,99.0,98.4,97.9,98.5,98.3,96.6,96.4,95.5,95.8,96.4,95.6,95.1,95.7,95.5,96.6,97.5,98.4],"i":{"2023-10-27":63,"2023-12-01":87},"k":[100.0,101.3,99.4,99.0,98.9,98.0,97.8,99.0,98.8,98.4,97.7,97.7,95.9,95.7,95.1,95.3,95.6,95.2,96.4,95.7,96.6,96.9,97.3,97.1,97.4,98.1,97.4,96.8,96.8,97.1,96.4,96.3,97.7,98.8,97.8,97.2,97.2,95.5,95.3,94.8,93.6,93.6,93.6,93.6,93.6,93.6,91.4,91.3,91.5,91.5,91.3,93.1,94.2,93.3,92.5,93.5,93.5,91.8,90.2,89.5,90.5,89.8,87.3,87.5,87.8,86.5,87.4,89.0,90.0,95.1,92.8,92.0,92.2,91.5,91.3,92.4,94.5,94.5,93.8,94.6,95.4,95.4,94.8,94.8,95.8,95.7,96.3,95.2,95.5,94.7,94.8,94.7,95.6,95.9,96.3,95.4,96.6,97.4,97.5,97.6,99.3,98.8,98.7,98.9,99.3,100.9,100.9,101.4,99.0,98.3,97.9,97.5,97.3,96.6,96.5,95.9,94.9,92.5,92.7,93.9,93.6,94.2,93.8,93.8,94.1,95.0,94.9,94.9]},"lat":{"x":["2023년 1월 3일","2023년 1월 10일","2023년 1월 18일","2023년 1월 25일","2023년 2월 1일","2023년 2월 8일","2023년 2월 15일","2023년 2월 23일","2023년 3월 2일","2023년 3월 9일","2023년 3월 16일","2023년 3월 23일","2023년 3월 30일","2023년 4월 6일","2023년 4월 13일","2023년 4월 20일","2023년 4월 27일","2023년 5월 4일","2023년 5월 11일","2023년 5월 18일","2023년 5월 25일","2023년 6월 2일","2023년 6월 9일","2023년 6월 16일","2023년 6월 26일","2023년 7월 3일","2023년 7월 11일","2023년 7월 18일","2023년 7월 25일","2023년 8월 1일","2023년 8월 8일","2023년 8월 15일","2023년 8월 22일","2023년 8월 29일","2023년 9월 6일","2023년 9월 13일","2023년 9월 20일","2023년 9월 27일","2023년 10월 4일","2023년 10월 12일","2023년 10월 19일","2023년 10월 26일","2023년 11월 2일","2023년 11월 9일","2023년 11월 16일","2023년 11월 24일","2023년 12월 1일","2023년 12월 8일","2023년 12월 15일","2023년 12월 22일","2024년 1월 2일","2024년 1월 9일","2024년 1월 17일","2024년 1월 24일","2024년 1월 31일","2024년 2월 7일","2024년 2월 14일","2024년 2월 22일","2024년 2월 29일","2024년 3월 7일","2024년 3월 14일","2024년 3월 21일","2024년 3월 28일","2024년 4월 5일","2024년 4월 12일","2024년 4월 19일","2024년 4월 26일","2024년 5월 3일","2024년 5월 10일","2024년 5월 17일","2024년 5월 24일","2024년 6월 3일","2024년 6월 10일","2024년 6월 17일","2024년 6월 25일","2024년 7월 2일","2024년 7월 10일","2024년 7월 17일","2024년 7월 24일","2024년 7월 31일","2024년 8월 7일","2024년 8월 14일","2024년 8월 21일","2024년 8월 28일","2024년 9월 5일","2024년 9월 12일","2024년 9월 19일","2024년 9월 26일","2024년 10월 3일","2024년 10월 10일","2024년 10월 18일","2024년 10월 25일","2024년 11월 1일","2024년 11월 8일","2024년 11월 18일","2024년 11월 25일","2024년 12월 3일","2024년 12월 10일","2024년 12월 17일","2024년 12월 24일","2025년 1월 2일","2025년 1월 9일","2025년 1월 16일","2025년 1월 24일","2025년 1월 31일","2025년 2월 7일","2025년 2월 14일","2025년 2월 24일","2025년 3월 3일","2025년 3월 10일","2025년 3월 17일","2025년 3월 24일","2025년 3월 31일","2025년 4월 7일","2025년 4월 14일","2025년 4월 22일","2025년 4월 29일","2025년 5월 6일","2025년 5월 13일","2025년 5월 20일","2025년 5월 28일","2025년 6월 4일","2025년 6월 11일","2025년 6월 18일","2025년 6월 26일","2025년 7월 3일","2025년 7월 11일","2025년 7월 18일","2025년 7월 25일","2025년 8월 1일","2025년 8월 8일","2025년 8월 15일","2025년 8월 22일","2025년 8월 29일","2025년 9월 8일","2025년 9월 15일","2025년 9월 22일","2025년 9월 29일","2025년 10월 6일","2025년 10월 14일","2025년 10월 21일","2025년 10월 28일","2025년 11월 4일","2025년 11월 12일","2025년 11월 19일","2025년 11월 26일","2025년 12월 4일","2025년 12월 11일","2025년 12월 18일","2025년 12월 26일","2026년 1월 5일","2026년 1월 12일","2026년 1월 20일","2026년 1월 27일","2026년 2월 3일","2026년 2월 10일","2026년 2월 18일","2026년 2월 25일","2026년 3월 4일","2026년 3월 11일","2026년 3월 18일","2026년 3월 25일","2026년 4월 1일","2026년 4월 8일","2026년 4월 15일","2026년 4월 22일","2026년 4월 29일","2026년 5월 6일","2026년 5월 13일","2026년 5월 20일","2026년 5월 28일","2026년 6월 4일","2026년 6월 11일","2026년 6월 18일","2026년 6월 26일","2026년 7월 6일","2026년 7월 13일","2026년 7월 20일","2026년 7월 27일","2026년 8월 3일","2026년 8월 10일","2026년 8월 17일","2026년 8월 24일","2026년 8월 31일","2026년 9월 8일","2026년 9월 15일","2026년 9월 22일","2026년 9월 29일","2026년 10월 5일","2026년 10월 6일","2026년 10월 14일","2026년 10월 21일","2026년 10월 28일","2026년 11월 4일","2026년 11월 12일","2026년 11월 19일","2026년 11월 27일","2026년 12월 4일","2026년 12월 11일","2026년 12월 18일","2026년 12월 28일","2026년 12월 30일"],"t":[[0,"2023년"],[50,"2024년"],[100,"2025년"],[150,"2026년"]],"y":[3.79,3.61,3.37,3.46,3.39,3.63,3.81,3.88,4.08,3.93,3.56,3.38,3.55,3.3,3.45,3.54,3.53,3.37,3.39,3.65,3.83,3.69,3.75,3.77,3.72,3.86,3.99,3.8,3.91,4.05,4.02,4.21,4.34,4.12,4.3,4.25,4.35,4.61,4.73,4.7,4.98,4.86,4.67,4.62,4.45,4.47,4.22,4.23,3.91,3.9,3.95,4.02,4.1,4.18,3.99,4.09,4.27,4.33,4.25,4.09,4.29,4.27,4.2,4.39,4.5,4.62,4.67,4.5,4.5,4.42,4.46,4.41,4.47,4.28,4.23,4.43,4.28,4.16,4.28,4.09,3.96,3.83,3.79,3.84,3.73,3.68,3.73,3.79,3.85,4.09,4.08,4.25,4.37,4.3,4.42,4.27,4.23,4.22,4.4,4.59,4.57,4.68,4.61,4.63,4.58,4.49,4.47,4.4,4.16,4.22,4.31,4.34,4.23,4.15,4.38,4.41,4.19,4.3,4.49,4.48,4.47,4.37,4.41,4.38,4.26,4.35,4.43,4.44,4.4,4.23,4.27,4.33,4.26,4.23,4.05,4.05,4.15,4.15,4.18,4.03,3.98,3.99,4.1,4.08,4.13,4.0,4.11,4.14,4.12,4.14,4.17,4.19,4.3,4.24,4.28,4.16,4.09,4.05,4.09,4.21,4.26,4.33,4.33,4.29,4.29,4.3,4.42,4.36,4.46,4.57,4.45,4.47,4.45,4.46,4.38,4.48,4.62,4.6,4.65,4.7,4.72,4.72,4.7,4.75,4.8,5.0,4.96,5.26,5.31,5.27,5.19,5.13,5.05,4.9,5.1,5.04,4.94,5.01,4.88,4.98,5.04,5.06],"p":[-0.68,-0.69,-0.85,-0.84,-0.84,-0.87,-0.55,-0.5,-0.38,-0.65,-0.76,-0.66,-0.69,-0.8,-0.7,-0.7,-0.68,-0.6,-0.66,-0.58,-0.59,-0.72,-0.75,-0.88,-0.89,-0.77,-0.75,-0.88,-0.86,-0.48,-0.54,-0.48,-0.2,-0.53,-0.24,-0.47,-0.34,0.09,0.28,0.25,0.45,0.38,0.17,0.2,0.05,0.1,-0.03,-0.18,-0.38,-0.33,-0.33,-0.25,-0.13,-0.04,-0.22,-0.19,-0.09,-0.1,-0.17,-0.29,-0.17,-0.16,-0.27,-0.11,-0.14,-0.06,-0.01,-0.03,-0.09,-0.15,-0.09,-0.17,-0.04,-0.27,-0.28,-0.03,-0.11,-0.12,0.04,-0.12,-0.13,-0.25,-0.28,-0.19,-0.26,-0.26,-0.17,-0.12,-0.08,0.04,0.1,0.19,0.27,0.13,0.28,0.06,0.09,0.09,0.27,0.42,0.47,0.62,0.57,0.52,0.48,0.3,0.32,0.33,0.2,0.31,0.34,0.39,0.36,0.41,0.63,0.75,0.54,0.67,0.72,0.77,0.76,0.69,0.68,0.66,0.66,0.64,0.75,0.8,0.7,0.62,0.66,0.75,0.73,0.77,0.61,0.55,0.64,0.58,0.64,0.54,0.49,0.48,0.56,0.56,0.63,0.55,0.66,0.7,0.73,0.72,0.77,0.71,0.8,0.71,0.78,0.72,0.65,0.61,0.59,0.67,0.64,0.62,0.68,0.64,0.65,0.65,0.7,0.66,0.73,0.81,0.66,0.65,0.62,0.5,0.47,0.59,0.66,0.68,0.66,0.78,0.82,0.89,0.78,0.76,0.76,0.71,0.57,0.84,0.96,0.95,0.81,0.72,0.69,0.7,0.67,0.69,0.67,0.63,0.56,0.64,0.67,0.71],"u":[4.5,4.5,4.5,4.5,4.5,4.75,4.75,4.75,4.75,4.75,4.75,5.0,5.0,5.0,5.0,5.0,5.0,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.25,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.0,5.0,5.0,5.0,5.0,5.0,5.0,4.75,4.75,4.75,4.75,4.75,4.75,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.25,4.25,4.25,4.25,4.25,4.25,4.0,4.0,4.0,4.0,4.0,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.25,4.25,4.25,4.25],"i":{"2023-10-19":40,"2026-10-05":188}}};
+/* 첫 그림: 10년물 금리 = 앞으로 10년 정책금리의 평균 + 기간 프리미엄. 정책금리는 h년 그대로, 2년에 걸쳐 2.5%로 내린 뒤 그대로 */
+const R0=5.375,RN=2.5,avg=h=>(R0*h+R0+RN+RN*(8-h))/10;let hh=.5,pp=.93;
+const mix=()=>{const el=$('mix'),W=el.clientWidth,nar=W<560,a=avg(hh),y=a+pp,T=14,B=nar?230:260,L=34,R=nar?104:122,X=v=>L+v/10*(W-L-R),Y=v=>B-v/7.2*(B-T),
+ t=(x,y,s,c='ink',q={})=>`<text x="${x}" y="${y}" text-anchor="${q.a||'start'}" font-weight="${q.b?700:400}" style="font-size:${q.z||13}px;fill:var(--${c})">${s}</text>`,
+ path=`M${X(0)} ${Y(R0)}L${X(hh)} ${Y(R0)}L${X(hh+2)} ${Y(RN)}L${X(10)} ${Y(RN)}`,bx=v=>Math.max(v,0)/7.2*W,by=B+(nar?112:94),bh=32;
+ let h=[0,2,4,6].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+t(L-6,Y(v)+4,v+'%','soft',{a:'end'})).join('')+[[0,'지금','start'],[5,'5년 뒤','middle'],[10,'10년 뒤','end']].map(([v,s,c])=>t(X(v),B+20,s,'soft',{a:c})).join('');
+ h+=`<rect x="${X(0)}" y="${Math.min(Y(a),Y(y))}" width="${X(10)-X(0)}" height="${Math.abs(Y(a)-Y(y))}" fill="var(--c2)" opacity=".22"/><path d="${path}L${X(10)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="var(--c1)" opacity=".12"/><path d="${path}" fill="none" stroke="var(--c1)" stroke-width="2.6"/><line x1="${X(0)}" x2="${X(10)}" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--c1)" stroke-width="2" stroke-dasharray="6 5"/><line x1="${X(0)}" x2="${X(10)}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--c2)" stroke-width="2.6"/>`;
+ const e=[[Y(y),'10년물 '+nf(y,2)+'%','c2'],[Y(a),'평균 '+nf(a,2)+'%','c1'],[Y(RN),'정책금리 예상','c1']].sort((p,q)=>p[0]-q[0]);for(let k=1;k<3;k++)if(e[k][0]-e[k-1][0]<18)e[k][0]=e[k-1][0]+18;
+ h+=e.map(([v,s,c])=>t(W-R+8,v+4,s,c,{b:1})).join('');
+ const s1=`<tspan style="fill:var(--c1)">예상 평균 ${nf(a,2)}%</tspan> ${pp<0?'−':'+'} <tspan style="fill:var(--c2)">기간 프리미엄 ${nf(Math.abs(pp),2)}%</tspan>`,s2=`= 10년물 ${nf(y,2)}%`;
+ h+=nar?t(0,B+50,s1,'ink',{b:1,z:15})+t(0,B+72,s2,'ink',{b:1,z:15}):t(0,B+54,s1+' '+s2,'ink',{b:1,z:16});
+ h+=`<rect x="0" y="${by}" width="${bx(Math.min(a,y))}" height="${bh}" fill="var(--c1)"/>`+(pp>=0?`<rect x="${bx(a)}" y="${by}" width="${bx(y)-bx(a)}" height="${bh}" fill="var(--c2)"/>`:`<rect x="${bx(y)}" y="${by+1}" width="${bx(a)-bx(y)}" height="${bh-2}" fill="none" stroke="var(--c2)" stroke-width="2" stroke-dasharray="5 4"/>`);
+ h+=`<line x1="${bx(3.86)}" x2="${bx(3.86)}" y1="${by-8}" y2="${by+bh}" stroke="var(--ink)" stroke-width="2"/><line x1="${bx(4.98)}" x2="${bx(4.98)}" y1="${by}" y2="${by+bh+8}" stroke="var(--ink)" stroke-width="2"/>`+t(bx(3.86),by-13,'7월 26일 3.86%','ink',{a:'middle'})+t(bx(4.98),by+bh+22,'10월 19일 4.98%','ink',{a:'middle'});
+ el.setAttribute('height',by+bh+28);el.innerHTML=h;
+ $('hhv').textContent=nf(hh,1)+'년';$('ppv').textContent=nf(pp,2)+'%'};
+draw(mix);
+const SET=[['7월 26일의 3.86%',[.5,.93]],['1년 더 높게 둔다',[1.5,.93]],['정책금리 예상만으로 4.98%',[4.4,.93]],['기간 프리미엄만으로 4.98%',[.5,2.05]]];
+$('hh').oninput=e=>{hh=+e.target.value;mix();mark()};$('pp').oninput=e=>{pp=+e.target.value;mix();mark()};
+const mark=()=>$('set').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',SET[i][1][0]===hh&&SET[i][1][1]===pp));
+pick('set',SET,([a,b])=>{hh=a;pp=b;$('hh').value=a;$('pp').value=b;mix();mark()});
+
+/* 자산별 막대 */
+pick('aspick',[['내릴 때','A'],['되찾을 때','B'],['2023년 한 해','C']],k=>{bars('assets',D.as[k]);$('asnote').textContent=glue({A:'2023년 7월 31일부터 10월 27일까지다.',B:'2023년 10월 27일부터 12월 29일까지다.',C:'2022년 마지막 종가부터 2023년 마지막 종가까지다.'}[k]+' 지수는 배당을 뺀 값이고, 국채는 상장지수펀드(TLT, IEF, SHY)의 값에 이자를 더했다. 금은 선물 종가다.')});
+
+/* 만기별 금리 */
+const ci=D.cur.i;
+chart('cur',{x:D.cur.x,ticks:D.cur.t,lo:3.3,hi:5.75,grid:[[3.5,'3.5%'],[4,'4.0%'],[4.5,'4.5%'],[5,'5.0%'],[5.5,'5.5%']],h:360,hn:340,L:42,read:'curr',hint:'그래프를 가리키거나 누르면 그날의 금리가 나온다.',shade:[{a:ci['2023-07-26'],b:ci['2023-10-19']}],
+ series:[{v:D.cur.p,c:'soft',name:'정책금리',n:2,u:'%',step:true,w:2},{v:D.cur.a,c:'c3',name:'2년물',n:2,u:'%'},{v:D.cur.c,c:'c4',name:'30년물',n:2,u:'%'},{v:D.cur.b,c:'c1',name:'10년물',n:2,u:'%',w:2.8}],
+ marks:[{s:3,i:ci['2023-07-26'],t:'3.86%',dy:22,dx:10},{s:3,i:ci['2023-10-19'],t:'4.98%',dy:54,dx:4,dyn:62,dxn:2}]});
+
+/* 기간 프리미엄과 정책금리 예상의 몫 */
+let dk='up';
+const dec=()=>{const el=$('dec'),W=el.clientWidth;if(!W)return;const nar=W<600,rows=D.dec[dk],L=nar?0:210,st=nar?62:46,bh=26,top=34,up=dk==='up',
+ pos=Math.max(...rows.map(r=>Math.max(r[1],0)+Math.max(r[2],0))),neg=Math.max(...rows.map(r=>-(Math.min(r[1],0)+Math.min(r[2],0)))),pad=46,sc=(W-L-pad*(neg&&pos?2:1)-4)/(pos+neg),z=L+(neg?pad+neg*sc:0),
+ tx=(x,y,s,c,a='start',b=700)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-weight="${b}" style="fill:var(--${c})">${s}</text>`;
+ let h=`<rect x="0" y="3" width="13" height="13" fill="var(--c2)"/>${tx(19,14,'기간 프리미엄','ink','start',400)}<rect x="116" y="3" width="13" height="13" fill="var(--c1)"/>${tx(135,14,'정책금리 예상','ink','start',400)}`;
+ rows.forEach(([n,a,b],i)=>{const y=top+i*st+(nar?20:0),t=a+b,p=[[a,'c2'],[b,'c1']];let l=z,r=z;
+  h+=tx(0,nar?y-6:y+bh/2+5,esc(n),'ink');
+  p.forEach(([v,c])=>{const w=Math.abs(v)*sc,x=v<0?(l-=w):r;if(v>=0)r+=w;h+=`<rect x="${x}" y="${y}" width="${Math.max(w,1)}" height="${bh}" fill="var(--${c})"/>`;if(w>40)h+=`<text class="t" x="${x+w/2}" y="${y+bh/2+5}" text-anchor="middle" font-weight="700" style="fill:var(--bg)">${nf(Math.abs(v),2)}</text>`});
+  h+=up?tx(r+7,y+bh/2+5,sg(t,2),'ink'):tx(l-7,y+bh/2+5,sg(t,2),'ink','end')});
+ h+=`<line x1="${z}" x2="${z}" y1="${top-4}" y2="${top+rows.length*st}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ el.setAttribute('height',top+rows.length*st+4);el.innerHTML=h;
+ $('decc').textContent=glue(up?'2023년 7월 26일부터 10월 19일까지 10년물 금리의 변화(%p). 끝에 적은 것은 둘을 더한 값이다.':'2023년 10월 19일부터 연말까지 10년물 금리의 변화(%p). 끝에 적은 것은 둘을 더한 값이다. 블루칩 설문에서는 정책금리 예상이 오히려 0.25%p 올랐다.')};
+draw(dec);pick('decpick',[['오를 때','up'],['내릴 때','dn']],k=>{dk=k;dec()});
+
+const ai=D.acm.i;
+chart('acm',{x:D.acm.x,ticks:D.acm.t,lo:-2,hi:5.9,grid:[[-1,'−1%'],[0,'0%'],[1.42,'평균'],[3,'3%'],[4,'4%'],[5,'5%']],h:300,hn:280,L:44,R:14,read:'acmr',hint:'그래프를 가리키거나 누르면 그달 마지막 날의 값이 나온다.',series:[{v:D.acm.v,c:'c2',name:'',say:'기간 프리미엄',n:2,u:'%',w:1.9}],
+ marks:[{i:ai['1984-05'],t:'1984년 5월 5.21%',dy:-10,dx:30},{i:ai['2020-07'],t:'2020년 7월 −1.38%',dy:20,dx:-40},{i:ai['2023-10'],t:'2023년',dy:-30,dx:-4,dyn:-30,dxn:-10}]});
+
+/* 장면 */
+const I=D.sp.i;
+steps({chart:{x:D.sp.x,ticks:D.sp.t,series:[{v:D.sp.v,c:'ink'}],lo:4020,hi:4880,grid:[[4200],[4400],[4600],[4800]],h:350,hn:320,L:44,R:14},
+ intro:{where:'전체 흐름',sub:'S&P 500 일별 종가, 2023년 7월~12월',h:'88일 동안 10.3% 내리고 35일 만에 되찾았다',p:'7월 31일 4,588.96에서 10월 27일 4,117.37까지 내렸고, 12월 1일 4,594.63으로 7월 31일의 종가를 넘었다.'},
+ scenes:[
+ {i:I['2023-07-26'],name:'마지막 인상',date:'2023년 7월 26일',dy:26,dx:-14,h:'연준이 정책금리를 5.25~5.50%로 올렸다',p:'2022년 3월부터 이어진 인상의 마지막이다. 다음에 금리를 바꾼 것은 2024년 9월로, 그때는 내렸다.',facts:[['S&P 500','4,566.75'],['10년물 금리','3.86%'],['2년물 금리','4.82%'],['변동성 지수','13.19']]},
+ {i:I['2023-07-31'],name:'고점',date:'2023년 7월 31일',dy:-24,dx:-4,h:'S&P 500이 2022년 말보다 19.5% 높은 자리에서 끝났다',p:'사상 최고치(2022년 1월 3일)에는 4.3% 모자랐다. 이날 재무부는 7~9월에 1조 70억 달러를 빌리겠다고 발표했다. 5월에 밝힌 예상보다 2,740억 달러 많다.',facts:[['S&P 500','4,588.96'],['10년물 금리','3.97%'],['2년물 금리','4.88%'],['변동성 지수','13.63']]},
+ {i:I['2023-08-02'],name:'강등과 발행 증액',date:'2023년 8월 2일',dy:-16,dx:34,dxn:26,h:'신용등급 강등 다음 날 국채 발행 증액이 나왔다',p:'피치는 하루 전 미국의 등급을 AAA에서 AA+로 내렸다. 2일 재무부는 그달에 팔 국채를 늘린다고 발표했다. 10년물 금리는 이날 0.03%p, 다음 날 0.12%p 올랐다가 4일 0.15%p 내렸다.',facts:[['S&P 500','4,513.39'],['하루','−1.4%'],['10년물 금리','4.08%'],['변동성 지수','16.09']]},
+ {i:I['2023-09-20'],name:'연준의 전망표',date:'2023년 9월 20일',dy:-26,dx:10,h:'2024년 말 정책금리 전망이 4.6%에서 5.1%로 올랐다',p:'연준은 금리를 그대로 두었지만, 위원들이 적어 낸 전망의 중간값은 석 달 전보다 높아졌다. 다음 날 10년물은 0.14%p 올랐고 S&P 500은 1.64% 내렸다.',facts:[['S&P 500','4,402.20'],['고점에서','−4.1%'],['10년물 금리','4.35%'],['2년물 금리','5.12%']]},
+ {i:I['2023-10-06'],name:'강한 고용 지표',date:'2023년 10월 6일',dy:24,dx:-14,h:'금리와 주가가 함께 올랐다',p:'9월에 일자리가 33만 6천 개 늘었다는 발표가 나왔다. 10년물 금리는 하루에 0.06%p 올랐고 S&P 500도 1.18% 올랐다.',facts:[['S&P 500','4,308.50'],['하루','+1.2%'],['10년물 금리','4.78%'],['2년물 금리','5.08%']]},
+ {i:I['2023-10-19'],name:'10년물 4.98%',date:'2023년 10월 19일',dy:-34,dx:16,dxn:10,h:'10년물 금리가 2007년 7월 뒤로 가장 높아졌다',p:'이날 파월 의장은 뉴욕 연설에서 몇 달 사이 금융 여건이 크게 빡빡해졌고, 장기 금리가 그 중요한 까닭이라고 말했다. 30년물은 5.11%였다.',facts:[['S&P 500','4,278.00'],['고점에서','−6.8%'],['10년물 금리','4.98%'],['변동성 지수','21.40']]},
+ {i:I['2023-10-27'],name:'저점',date:'2023년 10월 27일',dy:20,dx:-20,h:'금리는 정점을 지났지만 주가는 더 내렸다',p:'하루 전인 26일에는 3분기 성장률이 연율 4.9%라는 속보가 나왔다. 같은 날 발표된 30년 만기 주택담보대출 금리는 7.79%로 2000년 11월 뒤로 가장 높았다.',facts:[['S&P 500','4,117.37'],['고점에서','−10.3%'],['10년물 금리','4.84%'],['변동성 지수','21.27']]},
+ {i:I['2023-11-01'],name:'재무부와 연준',date:'2023년 11월 1일',dy:18,dx:30,dxn:24,h:'장기 국채를 늘리는 속도를 늦춘다는 발표가 나왔다',p:'아침에 재무부가 분기 차입 계획을 내놓았고, 오후에 연준이 금리를 그대로 두었다. 파월 의장은 가까운 앞날에 정책금리가 더 오를 것이라는 예상이 장기 금리를 올린 것 같지는 않다고 말했다.',facts:[['S&P 500','4,237.86'],['하루','+1.1%'],['10년물 금리','4.77%'],['변동성 지수','16.87']]},
+ {i:I['2023-11-14'],name:'물가 지표',date:'2023년 11월 14일',dy:28,dx:16,h:'10년물이 하루에 0.19%p 내렸다',p:'10월 소비자물가가 앞 달과 같았고 1년 상승률은 3.2%였다. 9월의 1년 상승률은 3.7%였다.',facts:[['S&P 500','4,495.70'],['하루','+1.9%'],['10년물 금리','4.44%'],['변동성 지수','14.16']]},
+ {i:I['2023-12-01'],name:'고점 회복',date:'2023년 12월 1일',dy:-28,dx:-10,h:'S&P 500이 7월 31일의 종가를 넘었다',p:'저점에서 35일이 지났다. 10년물 금리는 7월 31일(3.97%)보다 여전히 높았다.',facts:[['S&P 500','4,594.63'],['저점에서','+11.6%'],['10년물 금리','4.22%'],['변동성 지수','12.63']]}]});
+
+/* 채권 값, 업종 */
+bars('bond',D.bond);
+pick('secpick',[['내릴 때','A'],['되찾을 때','B'],['2023년 한 해','C']],k=>bars('sec',D.sec[k].map(([t,v])=>[t,'',v]).sort((a,b)=>b[2]-a[2])));
+
+/* 10년물과 11월의 발표 */
+const yi=D.y10.i;
+chart('y10',{x:D.y10.x,ticks:D.y10.t,lo:3.6,hi:5.2,grid:[[3.8,'3.8%'],[4.2,'4.2%'],[4.6,'4.6%'],[5,'5.0%']],h:300,hn:290,L:44,R:12,read:'y10r',hint:'그래프를 가리키거나 누르면 그날의 금리가 나온다.',series:[{v:D.y10.v,c:'c1',name:'',say:'10년물 금리',n:2,u:'%',w:2.4}],
+ marks:[{i:yi['2023-07-26'],t:'3.86%',dy:22,dx:12,dxn:22},{i:yi['2023-10-19'],t:'4.98%',dy:-12,dx:-10},{i:yi['2023-11-01'],t:'11월 1일',dy:-4,dx:38,dxn:34},{i:yi['2023-11-14'],t:'11월 14일',dy:20,dx:-28},{i:yi['2023-12-13'],t:'12월 13일',dy:-8,dx:38,dxn:-32,dyn:20},{i:yi['2023-12-27'],t:'3.79%',dy:20,dx:-6}]});
+
+/* 한국 */
+const ki=D.kr.i;
+chart('kr',{x:D.kr.x,ticks:D.kr.t,lo:3,hi:5.2,grid:[[3,'3.0%'],[3.5,'3.5%'],[4,'4.0%'],[4.5,'4.5%'],[5,'5.0%']],h:300,hn:290,L:44,read:'krr',hint:'그래프를 가리키거나 누르면 그날의 금리가 나온다.',series:[{v:D.kr.u,c:'soft',name:'미국',n:2,u:'%',w:2},{v:D.kr.k,c:'c1',name:'한국',n:2,u:'%',w:2.6}],marks:[{s:1,i:ki['2023-10-26'],t:'4.39%',dy:42,dx:-6,dxn:-6}]});
+
+/* 되찾기까지 */
+const xi=D.idx.i;
+chart('idx',{x:D.idx.x,ticks:D.idx.t,lo:80,hi:110,grid:[[80],[85],[90],[95],[100,'시작'],[105]],h:340,hn:320,L:40,read:'idxr',hint:'그래프를 가리키거나 누르면 그날의 값이 나온다.',shade:[{a:xi['2023-10-27'],b:xi['2023-12-01']}],
+ series:[{v:D.idx.n,c:'c1',name:'나스닥',n:1,w:2.1},{v:D.idx.k,c:'c3',name:'코스피',n:1,w:2.1},{v:D.idx.b,c:'c2',name:'장기국채',n:1,w:2.1},{v:D.idx.s,c:'ink',name:'S&P 500',n:1,w:2.6}]});
+const li=D.lat.i;
+chart('lat',{x:D.lat.x,ticks:D.lat.t,lo:-1,hi:6,grid:[[-1,'−1%'],[0,'0%'],[1,'1%'],[2,'2%'],[3,'3%'],[4,'4%'],[5,'5%']],h:320,hn:300,L:40,read:'latr',hint:'그래프를 가리키거나 누르면 그날의 값이 나온다.',series:[{v:D.lat.y,c:'c1',name:'10년물',n:2,u:'%',w:2.3},{v:D.lat.p,c:'c2',name:nar0()?'프리미엄':'기간 프리미엄',say:'기간 프리미엄',n:2,u:'%',w:2.1}],
+ marks:[{i:li['2023-10-19'],t:'4.98%',dy:-12,dx:0},{i:li['2026-10-05'],t:'5.31%',dy:-12,dx:-14},{s:1,i:li['2023-10-19'],t:'0.45%',dy:-12},{s:1,i:li['2026-10-05'],t:'0.96%',dy:-12,dx:-14}]});
+function nar0(){return document.body.clientWidth<600}
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ interface SectionHeadProps {
 export function SectionHead({ title, more }: SectionHeadProps) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 border-foreground pb-3">
-      <h2 className="text-[30px] font-bold leading-[1.6] tracking-[-0.03em]">{title}</h2>
+      <h2 className="min-w-0 text-[30px] font-bold leading-[1.6] tracking-[-0.03em]">{title}</h2>
       {more && (
         <Link
           href={more.href}

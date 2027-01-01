@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>닉슨 쇼크 - 금 태환 정지와 브레턴우즈 체제의 종말</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b151d);--ink:light-dark(#0f1f2b,#e9f3f9);--soft:light-dark(#4c5f6c,#a3b7c4);
+--pale:light-dark(#e9eef2,#141d25);--line:light-dark(#cfdde5,#294050);
+--up:light-dark(#d2331b,#ff8468);--down:light-dark(#1b5fc9,#74aefc);--c1:light-dark(#6a4ce2,#9887ef);--c2:light-dark(#b86e00,#d28e05);--c3:light-dark(#008a6e,#00a888);--c4:light-dark(#8e0b62,#c229a8);--sun:light-dark(#ffc21a,#e0a91b);
+--head:var(--font-sans,var(--body));--body:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.72 var(--font-sans,var(--body));word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.band{padding-block:clamp(38px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin-inline:auto}
+.pale{background:var(--pale);--ground:var(--pale)}
+/* 블로그 안에서는 블로그의 색과 각진 모서리를 쓴다. --blog-* 는 빌드가 넣은 스크립트가 넘긴다 */
+html[data-framed]{background:none;--bg:var(--blog-background);--ink:var(--blog-foreground);--soft:var(--blog-muted-foreground);--line:var(--blog-border);--pale:var(--blog-muted);--up:var(--blog-up);--down:var(--blog-down)}
+[data-framed] body{background:none}
+[data-framed] .band{padding-inline:0;padding-block:clamp(28px,4vw,46px)}
+[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px)}
+[data-framed] :is(.ctl,.chips button,.nav button,.road>div){border-radius:0}
+h2{font-family:var(--head);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(25px,3.3vw,36px);line-height:1.32;margin:0 0 14px}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:42em}
+.s{font-size:14px;line-height:1.6;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--down);outline-offset:3px}
+figure{margin:26px 0 0}figcaption{font-size:14px;line-height:1.6;color:var(--soft);margin-top:8px;max-width:54em}
+
+/* 움직여 보는 그림: 그림은 .lab 안의 svg.hero, 조작은 .ctl */
+.lab{margin-top:20px}
+.hero{display:block;width:100%;overflow:visible;fill:var(--ink)}
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px clamp(20px,4vw,48px);margin-top:20px;padding:18px clamp(14px,2.5vw,26px);background:var(--bg);border-radius:10px;align-items:start}
+.ctl .s{color:var(--soft);margin:0}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--up)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.nav button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:6px;background:none;font-size:15px;line-height:1.35;text-align:start}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(16px,3vw,40px);margin:26px 0 0}
+.figs div{border-top:3px solid var(--ink);padding-top:12px}
+.figs b{display:block;font:700 clamp(27px,3.8vw,42px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;margin-bottom:6px}
+.figs span{font-size:15px;line-height:1.55;display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,64px);margin-top:26px}
+
+/* 오르내린 막대 */
+.div{margin-top:22px}
+.div .r{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:2px 18px;padding:9px 0;border-top:1px solid var(--line);align-items:center;line-height:1.4}
+.div small{display:block;font-size:14px;color:var(--soft)}
+.ax{position:relative;height:26px}
+.ax i{position:absolute;top:2px;height:22px}
+.ax b{position:absolute;top:0;line-height:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax::before{content:"";position:absolute;top:-9px;bottom:-9px;left:var(--z);width:1.5px;background:var(--ink)}
+.u{color:var(--up)}.d{color:var(--down)}
+.grp{font-weight:700;margin:22px 0 6px}
+
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.chart text{font-size:13px;fill:var(--ink);font-family:inherit;paint-order:stroke;stroke:var(--ground,var(--bg));stroke-width:4px;stroke-linejoin:round}
+.chart .a{fill:var(--soft)}
+.read{min-height:24px;font-size:14px;margin:6px 0 0;font-variant-numeric:tabular-nums;max-width:none}
+
+.chart .t{stroke:none}
+.nav,.pick{font-variant-numeric:tabular-nums}
+
+/* 장면 넘기기 */
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;padding-block:10px;border-block:1.5px solid var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav p{margin:0;text-align:center;font-weight:700;line-height:1.4;max-width:none}
+.nav small{display:block;font-weight:400;font-size:14px}
+#panel{padding-top:18px}
+#panel dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin:14px 0 0}
+#panel dt{font-size:14px;color:var(--soft)}#panel dd{margin:0;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3}
+#jump{margin-top:14px}#jump button{font-size:14px;padding:6px 10px;border-width:1px;border-color:var(--soft)}
+
+/* 두 갈래 길 */
+.road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(18px,3vw,36px);margin-top:22px}
+.road>div{background:var(--bg);border-radius:10px;padding:18px clamp(14px,2vw,22px)}
+.road ol{list-style:none;margin:12px 0 0;padding:0}
+.road li{position:relative;padding:0 0 18px 28px;line-height:1.55}
+.road li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.road li:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;bottom:-4px;width:2px;background:var(--c)}
+.road li:last-child{font-weight:700;padding-bottom:0}
+
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:16px}
+thead th{border-bottom:2px solid var(--ink)}
+.cmp th:first-child{width:12em}.cmp td{font-variant-numeric:tabular-nums}
+.line{list-style:none;margin:22px 0 0;padding:0}
+.line li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px solid var(--line)}
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px);margin-top:20px}
+.take div{border-top:3px solid var(--ink);padding-top:14px}.take p{margin-bottom:0}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:13px 36px 13px 0;font-weight:600;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:26px}
+ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:7px;font-size:16px;line-height:1.65;max-width:46em}
+
+@media(max-width:760px){
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctl,.cols,.take,.road{grid-template-columns:minmax(0,1fr)}
+.div .r,.line li{grid-template-columns:minmax(0,1fr)}.ax{margin-inline:36px}.ax::before{top:-1px}
+.nav{gap:8px}.nav button{padding-inline:10px}
+#panel dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp th:first-child{width:7em}.cmp th,.cmp td{font-size:15px;padding-right:10px}
+}
+
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+<p>1971년 여름까지 미국은 외국 정부와 중앙은행이 달러를 가져오면 35달러에 금 1온스를 내주기로 되어 있었다. 그런데 그해 7월 말 이들이 가진 달러는 미국이 가진 금의 세 배가 넘었다. 8월 15일 닉슨 대통령은 이 교환을 멈췄다. 아래에서 외국이 금을 달라고 할수록 무엇이 남는지 움직여 보자.</p>
+<div class="lab">
+<svg id="run" class="hero" role="img" aria-label="미국에 남은 금과 외국에 남은 달러를 견준 막대. 1971년 7월 말의 숫자로는 외국이 달러를 금으로 바꿔 갈수록 남은 달러 가운데 금으로 바꿔 줄 수 있는 몫이 줄어든다."></svg>
+<div class="ctl">
+<div>
+<label for="ask"><span>외국이 금으로 바꿔 달라고 한 달러</span><output id="askv" for="ask"></output></label>
+<input id="ask" type="range" min="0" max="100" step="1" value="0">
+<p id="runt" style="margin:6px 0 0" aria-live="polite"></p>
+</div>
+<div>
+<p style="font-weight:600;margin:0 0 10px">어느 때의 금과 달러로 볼까</p>
+<div class="chips" id="yr"></div>
+<p class="s" style="margin-top:12px">금은 1온스 35달러로 셈한 값이다. 달러는 외국 정부와 중앙은행 같은 공적기관이 가진 단기 예금과 미국 국채로, 연준이 유동 부채로 센 것이다. 외국의 은행과 기업이 가진 달러, 미국이 가진 외화와 다른 준비자산은 뺐다. 실제로는 요청이 오면 미국이 금 대신 다른 자산으로 막기도 했다.</p>
+</div>
+</div>
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2 id="terms">먼저 알아 둘 용어</h2>
+<ul class="line">
+<li><b>금 태환</b><span>돈을 가져오면 정해진 값에 금으로 바꿔 주는 것이다. 이때의 미국은 외국 정부와 중앙은행에만 바꿔 줬다. 미국에 사는 사람은 해당하지 않았다.</span></li>
+<li><b>브레턴우즈 체제</b><span>1944년에 짠 국제 통화의 틀이다. 달러는 금에, 다른 나라의 돈은 달러에 값을 묶었다.</span></li>
+<li><b>공식 가격과 시장 가격</b><span>공식 가격은 미국이 정한 금값으로, 1971년 12월에 38달러로 올리기로 할 때까지 1온스에 35달러였다. 시장 가격은 런던에서 민간이 사고판 값이다.</span></li>
+<li><b>평가절하와 평가절상</b><span>정부가 묶어 둔 자기 돈의 값을 내리는 것이 평가절하, 올리는 것이 평가절상이다.</span></li>
+<li><b>변동환율</b><span>환율을 한 값에 묶지 않고 시장에서 움직이게 두는 것이다.</span></li>
+<li><b>준비자산</b><span>나라가 바깥에 돈을 치르거나 자기 돈의 값을 지키려고 쌓아 둔 금과 외화 같은 것이다.</span></li>
+</ul>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="summary">숫자로 요약</h2>
+<div class="figs">
+<div><b>31.7%</b><span>1971년 7월 말 미국이 가진 금을 외국 공적기관이 가진 달러로 나눈 값. 1959년 말에는 192.8%였다.</span></div>
+<div><b>+3.2%</b><span>발표 다음 거래일인 8월 16일 S&amp;P 500이 오른 폭. 종가 95.69에서 98.76.</span></div>
+<div><b>+16.9%</b><span>1971년 12월 합의로 달러에 견준 엔의 공식 값이 오른 폭. 1달러 360엔에서 308엔.</span></div>
+<div><b>+64.5%</b><span>1971년 8월 말부터 1972년 8월 말까지 금값. 앞선 열두 달에는 13.5% 올랐다.</span></div>
+</div>
+<p style="margin-top:24px">글 맨 위의 숫자는 발표가 있던 1971년 8월을 가운데 두고 앞뒤 열두 달씩, 1970년 8월부터 1972년 8월까지를 견준 것이다. 고점에서 저점까지 내린 폭이 아니어서 S&amp;P 500(달마다 낸 평균)이 42.45% 오른 것으로 나온다. 전미경제연구소(NBER)의 기준일로 이 24개월 가운데 1970년 11월부터는 경기가 넓어지던 때다.</p>
+<p class="grp" style="margin-top:30px">1971년부터 1972년까지 2년 동안의 수익률</p>
+<div id="assets" style="margin-top:0"></div>
+<p class="s" style="margin-top:12px">주식과 채권은 배당과 이자를 더한 값이다(다모다란 교수의 연 수익률을 이어 계산). 금과 집은 값만 견줬다. 소비자물가는 1970년 12월부터 1972년 12월까지다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="bretton">달러가 금보다 빨리 늘었다</h2>
+<p>1944년 7월 44개 나라가 미국 브레턴우즈에 모여 전쟁 뒤의 통화 질서를 짰다. 여러 나라는 자기 돈의 값을 달러에 묶어 위아래 1% 안에서 지키고, 미국은 달러를 금 1온스에 35달러로 묶었다. 유럽 나라들이 무역에 쓰는 돈을 자유롭게 바꿔 주기 시작한 1958년 12월부터 이 틀이 제대로 돌아갔다. 전쟁 뒤 미국이 가진 금은 세계의 정부와 중앙은행이 가진 금의 3분의 2(경제학자 마이클 보도 교수의 논문)에서 4분의 3(연준의 역사 자료)에 이르렀다.</p>
+<figure>
+<svg class="chart" id="gap" role="img" aria-label="1959년부터 1971년 7월까지 미국의 금 보유액과 외국 공적기관이 가진 달러. 금은 195억 달러에서 105억 달러로 줄고 달러는 101억 달러에서 330억 달러로 늘었다."></svg>
+<p class="read" id="gapr"></p>
+<figcaption>미국의 금 보유액과 외국 공적기관에 대한 미국의 유동 부채(10억 달러). 유동 부채는 외국이 가진 단기 예금과 미국 국채 같은 것이다. 시장에서 팔 수 없는 국채도 일부 들어 있다. 해마다 연말 값이고 마지막은 1971년 7월 말이다. 그때의 부채는 잠정치다. 연준 회보 1971년 10월호.</figcaption>
+</figure>
+<p style="margin-top:20px">세계의 거래가 늘면 나라들이 쌓아 둘 준비자산도 더 필요하다. 금은 그만큼 늘지 않았고, 그 자리를 미국이 국제수지 적자(밖으로 나간 돈이 들어온 돈보다 많은 것)로 내보낸 달러가 메웠다. 달러가 더 나오지 않으면 틀이 돌아가지 않고, 더 나오면 금으로 바꿔 줄 수 있다는 믿음이 흔들린다. 경제학자 로버트 트리핀이 1960년에 짚은 이 모순을 ‘트리핀의 딜레마’라고 부른다.</p>
+<p>연말 값으로는 1965년부터 외국 공적기관의 달러가 미국의 금보다 많았다. 1969년 말에는 두 값이 거의 같은 데까지 돌아왔다. 보도 교수는 1968~69년의 긴축이 달러의 부담을 잠시 덜었고, 1970년에 미국이 돈을 빠르게 풀어 금리가 내려가자 국제수지 적자가 크게 불어났다고 설명한다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="twotier">금의 시장 가격은 1968년에 이미 갈라져 있었다</h2>
+<ol class="line">
+<li><b>1960년 10월 20일</b><span>런던에서 금을 사려는 사람이 몰려 값이 1온스 40달러까지 올랐다.</span></li>
+<li><b>1961년 11월</b><span>미국과 유럽의 중앙은행 여덟 곳이 금을 모아 함께 팔고 사며 런던의 값을 35달러에 붙들기로 했다. 이것을 금 풀이라고 부른다.</span></li>
+<li><b>1967년 11월</b><span>영국이 파운드를 평가절하했다. 그해 12월부터 이듬해 3월까지 금 풀은 금 30억 달러어치를 잃었고 그 가운데 22억 달러가 미국 몫이었다.</span></li>
+<li><b>1968년 3월 17일</b><span>금 풀을 접었다. 중앙은행끼리는 그대로 35달러에 주고받고, 민간 시장의 값에는 손대지 않기로 했다.</span></li>
+</ol>
+<p style="margin-top:20px">이때부터 금값은 둘이 됐다. 시장 가격은 월말 값으로 1969년 4월 43.60달러까지 올랐다가 1970년 1월 34.99달러로 내려와 공식 가격과 다시 만났다. 1971년 7월 말에는 42.40달러였다. 보도 교수는 1968년 뒤로 미국이 다른 나라 중앙은행에 달러를 금으로 바꾸지 말라고 상당히 압박했다고 적었다. 경제학자 리처드 쿠퍼는 적어도 공식으로 그런 일이 있었는지 의심스럽다고 했다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="pressure">일곱 달 만에 외국 공적기관의 달러가 129억 늘었다</h2>
+<table class="cmp">
+<thead><tr><th>그달 말</th><th>미국의 금</th><th>외국 공적기관의 달러</th><th>금 ÷ 달러</th></tr></thead>
+<tbody>
+<tr><th>1970년 12월</th><td>110.7억</td><td>200.4억</td><td>55.2%</td></tr>
+<tr><th>1971년 3월</th><td>109.6억</td><td>248.4억</td><td>44.1%</td></tr>
+<tr><th>1971년 5월</th><td>105.7억</td><td>320.9억</td><td>32.9%</td></tr>
+<tr><th>1971년 7월</th><td>104.5억</td><td>329.5억</td><td>31.7%</td></tr>
+</tbody>
+</table>
+<p class="s" style="margin-top:12px">단위는 달러. 연준 회보 1971년 10월호의 표로 계산했고 7월의 달러는 잠정치다.</p>
+<p style="margin-top:20px">달러를 팔고 마르크 같은 다른 돈을 사려는 거래가 몰리면, 환율을 묶어 둔 나라의 중앙은행은 자기 돈을 내주고 달러를 사들여야 했다. 연초부터 미국과 유럽의 금리 차이가 더 벌어지며 그런 돈이 유럽으로 빠르게 흘렀다. 미국은 2분기에 무역에서도 10억 달러 적자를 냈다.</p>
+<div class="cols">
+<div><h3>5월, 독일이 먼저 놓았다</h3><p>독일 중앙은행은 5월 3일과 4일에 10억 달러 넘게, 5일에는 거래가 시작되고 40분 만에 또 10억 달러를 사들인 뒤 시장에서 물러났다. 마르크와 네덜란드 길더는 10일부터 변동환율이 됐다. 스위스는 프랑을 7.07%, 오스트리아는 실링을 5.05% 평가절상했다.</p></div>
+<div><h3>8월, 한 주에 37억 달러</h3><p>8월 6일 미국 의회의 한 소위원회가 달러의 값이 너무 높다는 보고서를 냈다. 같은 날 재무부는 금과 다른 준비자산이 10억 달러 넘게 줄었다고 알렸다. 연준의 보고서는 주로 영국과 프랑스가 국제통화기금(IMF)에 진 빚을 갚은 데 따른 것이라고 적었다. 다음 한 주 동안 37억 달러가 외국 중앙은행으로 넘어갔다.</p></div>
+</div>
+<p style="margin-top:20px">1월 1일부터 8월 중순까지 미국은 준비자산 31억 달러를 내줬다. 금은 그 가운데 8억 6,400만 달러였고, 나머지는 외화와 IMF에서 찾아 쓸 수 있는 돈, IMF가 만든 준비자산인 특별인출권(SDR)이었다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="aug15">캠프 데이비드에 모이기 전에 큰 틀은 정해져 있었다</h2>
+<p>미국 국무부가 펴낸 외교 문서집에 따르면 존 코널리 재무장관은 8월 2일 닉슨에게 이 계획의 거의 전부를 설명했다. 그 뒤로는 의회가 다시 열리는 9월에 발표하는 쪽으로 이야기가 모였다. 닉슨은 12일 코널리와 조지 슐츠 예산관리국장을 만나 발표를 앞당기기로 했다. 코널리는 이 자리에서, 캠프 데이비드에서는 이미 정해졌다는 것을 내비치지 말고 모두를 토론에 끌어들이자고 했다.</p>
+<p>캠프 데이비드 회의는 13일 금요일 오후에 시작해 15일 오전까지 이어졌다. 아서 번스 연준 의장과 폴 볼커 재무부 차관을 비롯해 열다섯 명이 대통령과 함께했다. 번스는 금 교환을 멈추는 데 반대했지만 뜻을 이루지 못했다. 국무부와 국가안보회의에서는 아무도 오지 않았다. 국무장관과 국가안보보좌관은 회의가 시작될 때 이를 모르고 있었다.</p>
+<p style="margin-top:20px;font-weight:600">일요일 밤 9시, 텔레비전 연설의 핵심 세 가지</p>
+<ol class="line">
+<li><b>임금과 물가 동결</b><span>90일 동안 미국의 모든 물가와 임금을 묶는다고 했다. 가공하지 않은 농산물은 뺐다. 연준의 역사 자료는 미국 정부가 전쟁 때가 아닌데 임금과 물가를 통제한 것은 이때가 처음이라고 적었다.</span></li>
+<li><b>금 태환 정지</b><span>달러를 금이나 다른 준비자산으로 바꿔 주는 일을 “일시적으로 멈추라”고 재무장관에게 지시했다고 말했다. 그 뒤로 다시 열리지 않았다.</span></li>
+<li><b>수입 부과금 10%</b><span>수입품에 매기는 임시 세금이다. 불공정한 환율 때문에 미국 제품이 불리해지지 않게 하려는 것이라고 했다.</span></li>
+</ol>
+<p style="margin-top:20px">닉슨은 미국에서 미국 제품을 사는 사람이라면 “당신의 달러는 내일도 오늘과 똑같은 값어치를 지닐 것”이라고 말했다. 일자리를 늘리는 대책으로는 새 기계와 장비에 쓴 돈의 10%를 세금에서 빼 주고, 자동차에 매기던 7% 세금을 없애자고 의회에 제안하겠다고 했다.</p>
+<div class="cols">
+<div><h3>부과금은 넉 달 만에 사라졌다</h3><p>부과금은 8월 16일부터 12월 20일까지 매겼다. 경제학자 더글러스 어윈의 계산으로는 전체 수입의 52%쯤에만 걸렸다. 같은 때 항만 파업이 겹쳐 효과를 가려내기 어렵고, 약한 증거로 보면 관세가 붙는 수입이 2%쯤 줄었다고 한다.</p></div>
+<div><h3>미국의 주가와 금리</h3><p>다음 거래일인 16일 S&amp;P 500은 3.2% 올랐다. 1970년 5월 27일 뒤로 하루에 가장 크게 올랐다. 미국 10년물 국채의 금리는 6.68%에서 6.41%로 내렸다. 1962년에 시작한 일별 기록에서 그날까지 하루에 가장 크게 내린 폭이다.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="scenes">마르크에서 변동환율까지 열 장면</h2>
+<p>주가는 발표 뒤 잠깐 올랐다가 두 달 만에 발표 전보다 낮아졌고, 1972년에는 1971년의 고점을 넘어 올랐다.</p>
+<figure style="margin-top:14px"><svg class="chart" id="sp" role="img" aria-label="1971년 1월부터 1973년 4월까지 S&P 500 일별 종가와 열 장면의 위치"></svg></figure>
+<div class="nav"><button type="button" id="prev">← 이전</button><p id="where" aria-live="polite"></p><button type="button" id="next">다음 →</button></div>
+<div id="panel"></div>
+<div class="chips" id="jump" role="group" aria-label="장면 바로 가기"></div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="float">새로 정한 환율은 열다섯 달 안에 무너졌다</h2>
+<p>발표 뒤 넉 달 동안 엔과 마르크를 비롯한 여러 통화가 달러에 견줘 비싸졌다. 프랑스 프랑은 11월까지 거의 그대로였다. 1971년 12월 17일과 18일, 주요 10개국(G10)의 재무장관과 중앙은행 총재가 워싱턴의 스미스소니언 협회에서 만나 새 환율에 합의했다. 어윈은 이 합의가 외환시장이 이미 상당 부분 옮겨 놓은 환율을 공식으로 적은 것에 그쳤다고 썼다. 영국은 1972년 6월부터 파운드를 따로 변동환율로 움직였다.</p>
+<figure>
+<svg class="chart" id="fx" role="img" aria-label="1971년 1월을 100으로 놓은 엔, 마르크, 프랑스 프랑, 파운드의 달러 값. 1971년 여름부터 이듬해 초까지, 그리고 1973년 2월부터 여름까지 두 번 크게 오른다. 파운드만 1972년 말에 100 아래로 내려간다."></svg>
+<p class="read" id="fxr"></p>
+<figcaption>통화마다 달러로 잰 값. 1971년 1월 = 100, 달마다 평균. 선이 오르면 그 통화가 비싸지고 달러가 싸진 것이다.</figcaption>
+</figure>
+<table class="cmp" style="margin-top:26px">
+<thead><tr><th>통화</th><th>1971년 4월 말</th><th>12월 합의</th><th>달러에 견준 값</th></tr></thead>
+<tbody>
+<tr><th>일본 엔</th><td>360</td><td>308</td><td>+16.9%</td></tr>
+<tr><th>스위스 프랑</th><td>4.37</td><td>3.84</td><td>+13.9%</td></tr>
+<tr><th>독일 마르크</th><td>3.66</td><td>3.22</td><td>+13.6%</td></tr>
+<tr><th>네덜란드 길더</th><td>3.62</td><td>3.24</td><td>+11.6%</td></tr>
+<tr><th>프랑스 프랑</th><td>5.55</td><td>5.12</td><td>+8.6%</td></tr>
+<tr><th>영국 파운드</th><td>0.42</td><td>0.38</td><td>+8.6%</td></tr>
+<tr><th>이탈리아 리라</th><td>625</td><td>581.5</td><td>+7.5%</td></tr>
+</tbody>
+</table>
+<p class="s" style="margin-top:12px">가운데 두 칸은 1달러의 공식 환율이다. 국무부 문서집에 실린 1972년 2월의 의회 설명 자료에서 일곱 나라를 옮겼다. 환율은 소수 둘째 자리로 줄여 적은 것이어서, 파운드처럼 직접 나눈 값이 오른쪽 칸과 다를 수 있다.</p>
+<div class="cols">
+<div><h3>금값은 8.57% 올리고 달러는 7.89% 내렸다</h3><p>미국은 금의 공식 가격을 35달러에서 38달러로 올리기로 했다. 금값으로 재면 8.57% 오른 것이고, 금으로 잰 달러의 값은 7.89% 내린 것이다. 프랑스와 영국은 금으로 정한 자기 돈의 값을 그대로 두었다. 그래서 두 나라 돈은 달러에 견줘 금값과 똑같이 8.57% 올랐다. 환율이 움직여도 되는 폭은 위아래 1%에서 2.25%로 넓혔다. 달러를 금으로 바꿔 주는 일은 되살리지 않았다.</p></div>
+<div><h3>1973년 2월과 3월</h3><p>2월 10일 외환시장이 닫혔고, 12일 미국은 달러를 10% 더 평가절하한다고 발표했다. 금의 공식 가격으로는 42.22달러다. 3월 1일 하루에 36억 달러가 넘는 돈이 유럽 중앙은행으로 쏟아져 유럽은 그날 밤 시장을 다시 닫았다. 공식 시장은 19일에 열렸고, 그때는 주요 통화가 거의 모두 달러에 대해 변동환율이었다.</p></div>
+</div>
+<h3 style="margin-top:26px">한국의 원화</h3>
+<p>한국은 닉슨의 발표보다 앞선 1971년 6월에 원화를 평가절하했다. 프랭크, 김광석, 웨스트팔의 1975년 책에 따르면 1달러가 326원에서 370원이 됐고, 1972년 6월에는 400원쯤에 묶였다. 이 책은 미국의 10% 부과금이 한국 수출 기업에도 타격을 줬다고 적었다. 성장률은 1971년 9.2%에서 1972년 7.0%로 낮아졌다(당시 통계). 미국과 일본의 수요가 덜 늘어난 것과 국내 기업의 자금난도 까닭으로 꼽았다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="gold">금값은 발표한 달이 아니라 이듬해에 크게 올랐다</h2>
+<p>1971년 8월 말의 금값은 40.65달러로 7월 말의 42.40달러보다 오히려 4.1% 낮았다. 그해 말에도 43.63달러였다. 크게 오른 것은 1972년이다. 7월 말 68.30달러까지 일곱 달 동안 56.5% 올랐고, 공식 가격 38달러보다 79.7% 높았다.</p>
+<figure>
+<svg class="chart" id="goldc" role="img" aria-label="1968년 4월부터 1974년 12월까지 월말 금값과 공식 가격. 1971년까지 35달러 안팎에서 44달러 사이에 있던 시장 가격이 1972년부터 공식 가격에서 크게 벌어져 1974년 12월 186.50달러가 된다."></svg>
+<p class="read" id="goldcr"></p>
+<figcaption>런던 금 시장의 월말 값과 미국의 공식 가격, 1온스에 달러. 공식 가격은 38달러로 올리기로 합의한 달과 42.22달러로 올린다고 발표한 달에 맞춰 그렸다. 의회가 법으로 정한 것은 1972년 3월과 1973년 9월이다.</figcaption>
+</figure>
+<div class="cols">
+<div><h3>앞 열두 달과 뒤 열두 달</h3><p>1970년 8월 말부터 1971년 8월 말까지 금은 13.5%, 그 뒤 1972년 8월 말까지는 64.5% 올랐다. 글 맨 위에 나오는 24개월의 금 상승률 86.82%는 대부분 발표 뒤에 생겼다. 다만 금은 월말 값만 구했기 때문에 발표 바로 앞뒤 며칠의 움직임은 알 수 없다.</p></div>
+<div><h3>미국 사람은 아직 자유롭게 살 수 없었다</h3><p>미국에서는 1930년대부터 개인이 금을 사고 가지는 것을 정부가 규제했다. 그 규제는 1974년 12월 31일에 없어졌다. 그달 말의 금값은 186.50달러였다. 1971년 8월 말에 견줘 4.6배다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="controls">물가 상승률은 낮아졌다가 1973년에 다시 뛰었다</h2>
+<p>동결은 8월 16일부터 11월 13일까지였다. 14일부터는 기준을 정해 두고 가장 큰 기업들은 값을 올리기 전에 미리 알려 승인을 받게 한 2단계로, 1973년 1월에는 식품과 의료, 건설을 뺀 대부분이 기준을 스스로 지키게 한 3단계로 바뀌었다. 정부는 1973년 6월 13일에 물가를 다시 동결했고, 통제를 조금씩 풀어 1974년 4월 30일에 끝냈다.</p>
+<table class="cmp">
+<thead><tr><th>기간</th><th>소비자물가</th><th>식품</th><th>식품 말고</th></tr></thead>
+<tbody>
+<tr><th>동결과 2단계<br><small>1971년 8월~1973년 1월</small></th><td>3.4%</td><td>5.9%</td><td>2.7%</td></tr>
+<tr><th>3단계<br><small>1973년 1~6월</small></th><td>8.3%</td><td>20.2%</td><td>5.0%</td></tr>
+<tr><th>두 번째 동결과 4단계<br><small>1973년 6월~1974년 4월</small></th><td>10.7%</td><td>16.2%</td><td>8.7%</td></tr>
+<tr><th>통제가 끝난 뒤<br><small>1974년 4~8월</small></th><td>12.7%</td><td>7.0%</td><td>15.3%</td></tr>
+</tbody>
+</table>
+<p class="s" style="margin-top:12px">오른 속도를 1년 치로 바꾼 값이다. 계절에 따른 오르내림은 뺐다. 1975년 대통령 경제보고서.</p>
+<p style="margin-top:20px">연준의 역사 자료는 90일 동결 동안 물가가 거의 멈췄지만 곧 다시 올랐다고 적었다. 1973년에 물가가 뛴 데는 여러 일이 겹쳤다. 경제학자 블라인더와 러드는 식품과 <a href="/history/1973-oil-shock/">석유 값의 충격</a>에 더해, 눌러 둔 값이 통제가 풀리면서 한꺼번에 오른 것도 1973~74년 물가 급등의 중요한 까닭이라고 봤다. 두 사람은 이 통제를 앞선 물가 상승에 대한 대응보다는 닉슨의 재선 운동의 일부로 본다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="burns">선거 앞에 금리가 낮았던 까닭은 갈린다</h2>
+<p>미국 은행끼리 하루 동안 돈을 빌려주는 금리인 연방기금금리는 1971년 2월 3.72%에서 8월 5.57%로 올라 있었다. 발표 뒤에는 1972년 2월 3.30%까지 내려갔다. 대통령 선거가 있던 11월에는 5.06%, 이듬해 7월에는 10.40%가 됐다.</p>
+<figure>
+<svg class="chart" id="rate" role="img" aria-label="1970년부터 1974년까지 연방기금금리와 소비자물가의 1년 상승률. 금리는 1972년 2월 3.30%까지 내렸다가 1973년 여름 10%를 넘고, 물가 상승률은 1972년 6월 2.7%까지 낮아졌다가 1974년 12월 12.3%가 된다."></svg>
+<p class="read" id="rater"></p>
+<figcaption>달마다 평균 금리와 1년 전과 견준 소비자물가(%). 옅게 칠한 곳은 임금과 물가를 통제한 1971년 8월부터 1974년 4월까지다.</figcaption>
+</figure>
+<div class="cols">
+<div><h3>녹음에 남은 압박</h3><p>경제학자 버턴 에이브럼스는 2006년 논문에서 백악관 녹음을 풀어, 닉슨이 1972년 선거를 앞두고 번스에게 돈을 풀라고 직접 또 간접으로 압박한 것이 분명히 드러난다고 썼다. 1971년 12월 10일 번스가 재할인율(연준이 은행에 직접 빌려줄 때의 금리)을 4.5%로 내렸다고 전화로 말하자, 닉슨은 통화정책 회의의 위원들을 두고 “엉덩이를 조금 걷어차 주라”고 했다.</p></div>
+<div><h3>압박의 크기를 잰 연구</h3><p>토마스 드렉셀(Thomas Drechsel)의 2024년 논문은 닉슨과 번스가 1971년 3분기와 4분기에 열일곱 번씩 접촉했다고 셌다. 또 로머와 로머의 2004년 추정을 가져와, 1971년 4분기에 경제 상황으로는 설명되지 않는 완화가 1.5%p를 넘었다고 적었다. 그는 이것을 닉슨의 영향으로 돌린다.</p></div>
+<div><h3>다르게 볼 까닭</h3><p>에이브럼스도 번스가 압박에 따른 것인지 스스로 옳다고 믿은 것인지는 끝내 가려지지 않을 수 있다고 적었다. 번스는 통제가 물가를 눌러 주니 돈을 풀어도 물가가 크게 오르지 않는다고 봤을 수 있다는 것이다. 그때 실업률은 6% 안팎이었다.</p></div>
+<div><h3>다른 선거까지 넓혀 보면</h3><p>에이브럼스는 대통령 선거 앞의 연준을 살핀 실증 연구가 대부분, 선거에 맞춰 돈을 푼 흔적을 찾지 못했다는 것도 함께 적었다. 다만 그가 이오시포프와 쓴 다른 논문은 대통령과 연준 의장이 같은 당일 때만 그런 흔적이 있다고 봤다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="debate">체제가 무너진 까닭도 설명이 갈린다</h2>
+<div class="road">
+<div style="--c:var(--c1)"><h3>미국의 정책이 무너뜨렸다</h3><ol><li>1965년부터 미국이 전쟁과 복지에 쓴 돈을 통화정책이 받쳐 주며 물가가 오르기 시작했다</li><li>국제수지 적자가 커져 독일 같은 흑자 나라에 달러가 쌓였다</li><li>흑자 나라는 달러를 더 받는 것도, 자기 돈을 평가절상하는 것도 꺼렸다</li><li>물가를 안정시켜야 할 중심 나라가 그 규칙을 어겼다</li></ol></div>
+<div style="--c:var(--c3)"><h3>체제가 이미 약해져 있었다</h3><ol><li>세계 경제가 예상보다 빨리 컸고 새로 캐는 금은 모자랐다</li><li>달러가 금을 대신했지만 끝없이 그럴 수는 없었다</li><li>나라 사이를 오가는 민간 자본이 커져 1970년에는 충격을 견딜 힘이 낮았다</li><li>1970년의 충격이 아니었어도 다른 충격에 무너졌을 것이다</li></ol></div>
+</div>
+<p class="s" style="margin-top:14px">첫 번째는 보도 교수의 설명이다. 그는 체제를 설계할 때부터 있던 결함 두 가지도 까닭으로 함께 든다. 두 번째는 쿠퍼가 보도 교수의 글에 붙인 논평이다.</p>
+<div class="cols">
+<div><h3>적자는 문제가 아니었다는 견해</h3><p>데프레(Despres), 킨들버거(Kindleberger), 설런트(Salant)는 1966년에 미국의 국제수지 적자가 문제가 아니라고 봤다. 다른 나라들이 쓸모가 있어서 스스로 달러를 들고 있다는 것이다. 이들은 체제가 계속 갈 수 있다고 생각했다.</p></div>
+<div><h3>1970년대의 물가로 이어졌나</h3><p>바스키와 킬리언은 금 교환을 멈춰 남아 있던 제약이 없어진 것이 그 뒤 돈이 크게 늘어난 까닭의 하나라고 봤다. 블라인더는 고정환율이 1971년 8월부터 1973년 초까지 단계를 밟아 끝났으니, 1971~72년에 돈이 빠르게 늘어난 까닭으로 보기에는 때가 잘 맞지 않는다고 반박했다.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="invest">투자자의 눈으로 다시 보면</h2>
+<p>위에 적은 기록에서 나온 것만 모았다. 한 번의 사건이라 법칙으로 쓸 수는 없다.</p>
+<div class="take">
+<div><h3>발표 뒤에 오른 폭은 두 달 남짓 만에 사라졌다</h3><p>S&amp;P 500은 발표 다음 거래일에 3.2% 올랐지만 10월 20일에 발표 전 종가보다 낮아졌다. 11월 23일에는 90.16으로 5.8% 아래였다. 거기서 1973년 1월 11일까지는 33.4% 올랐다.</p></div>
+<div><h3>금은 발표한 달에 내렸고 이듬해에 뛰었다</h3><p>월말 값으로 1971년 8월 한 달 동안 4.1% 내렸다. 1971년 말부터 1972년 7월 말까지는 56.5% 올랐다.</p></div>
+<div><h3>공식으로 정한 값과 시장의 값은 크게 벌어질 수 있었다</h3><p>1972년 7월 말 금의 공식 가격은 38달러, 시장 가격은 68.30달러였다. 이듬해 2월에 발표한 두 번째 평가절하로도 공식 가격은 42.22달러였다.</p></div>
+<div><h3>요약에 나온 여섯 자산은 2년 동안 모두 물가보다 더 올랐다</h3><p>1971년과 1972년에 금은 73.6%, 배당을 더한 S&amp;P 500은 35.6%, 10년물 국채는 12.9%의 수익을 냈다. 소비자물가는 6.8% 올랐다. 그다음 두 해는 <a href="/history/1973-oil-shock/">오일쇼크</a>에서 이어진다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in cols" style="margin-top:0">
+<div>
+<h2 id="confuse">헷갈리기 쉬운 점</h2>
+<details><summary>금은 이때 처음으로 시장 가격을 갖게 됐나?</summary><p>아니다. 민간이 거래하는 런던의 금값은 그 전부터 있었고, 1968년 3월부터는 중앙은행들이 그 값을 35달러에 붙들어 두지도 않았다. 1971년 8월에 사라진 것은 외국 정부와 중앙은행이 35달러에 금을 받아 갈 수 있는 길이다.</p></details>
+<details><summary>영국이 금 30억 달러어치를 요구해서 교환을 멈췄나?</summary><p>자료마다 다르다. 보도 교수와 쿠퍼는 영국과 프랑스가 달러를 금으로 바꾸려 한 것이 계기였다고 적었다. 어윈은 13일 아침 영국이 요청한 것은 달러가 평가절하될 때의 손실을 일부 막아 달라는 것이었는데, 전하는 과정에서 30억 달러어치 금을 달라는 말로 바뀌었다고 썼다. 대통령이 주말 회의를 정한 것은 그 전날이었다. 볼커도 영국의 요청이 결정을 불렀다는 이야기는 사실이 아니라고 했다.</p></details>
+<details><summary>브레턴우즈 체제는 1971년 8월에 끝났나?</summary><p>8월에 끊긴 것은 달러와 금의 연결이다. 환율을 달러에 묶는 나머지 절반은 12월 합의로 이어졌다가 1973년 3월에 무너졌다. 그래서 1973년 3월을 끝으로 보는 연구자도 있다.</p></details>
+<details><summary>발표 바로 다음 날 모든 통화가 달러에서 풀렸나?</summary><p>아니다. 유럽의 큰 나라들은 한 주 동안 외환시장을 닫았다가 23일에 제각각 열었다. 프랑스는 무역에 쓰는 프랑의 환율을 계속 지켰고, 일본은 28일에야 엔의 한도를 풀었다.</p></details>
+</div>
+<div>
+<h2 id="check">읽고 나서 떠올려 보기</h2>
+<details><summary>1971년 7월의 숫자에서, 외국이 금을 찾아갈수록 남은 나라의 처지는 왜 나빠지나?</summary><p>금이 달러의 31.7%뿐이었기 때문이다. 먼저 온 쪽이 35달러에 1온스를 다 받아 가면, 남은 금을 남은 달러로 나눈 비율은 더 낮아진다.</p></details>
+<details><summary>1968년 3월에 금값은 어떻게 둘이 됐나?</summary><p>중앙은행끼리는 35달러에 그대로 주고받고, 민간 시장의 값은 더 붙들지 않기로 했기 때문이다.</p></details>
+<details><summary>닉슨이 1971년 8월 15일 연설에서 발표한 핵심 세 가지는?</summary><p>90일 동안의 임금과 물가 동결, 달러의 금 태환 정지, 수입품에 매기는 10% 부과금이다.</p></details>
+<details><summary>프랑스와 영국은 금으로 정한 돈값을 바꾸지 않았는데 왜 달러에 견줘 8.57% 올랐나?</summary><p>미국이 금의 공식 가격을 35달러에서 38달러로 8.57% 올렸기 때문이다.</p></details>
+<details><summary>1973년 3월 19일에 다시 열린 외환시장은 무엇이 달라져 있었나?</summary><p>주요 통화가 거의 모두 달러에 묶이지 않고 움직였다.</p></details>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2 id="differ">자료마다 다른 것과 확인하지 못한 것</h2>
+<ul class="notes">
+<li><b>달러가 금보다 많아진 해.</b> 연준의 역사 자료는 1961년부터라고 적었다. 보도 교수는 외국이 가진 달러를 모두 세면 1959년, 공적기관만 세면 1964년이라고 했고, 2018년 논문에서는 1966년이라고 적었다. 이 글은 연준 회보의 연말 값으로 1965년이라고 썼다.</li>
+<li><b>12월 합의로 내려간 달러의 폭.</b> 연준의 역사 자료는 평균 10.7%, 코널리는 그날 12%라고 했다. 어윈은 무역 비중으로 재면 8%에 조금 못 미치고 캐나다를 빼면 12%라고 적었다.</li>
+<li><b>함께 움직이기로 한 유럽 나라의 수.</b> 1973년 3월의 공동변동에 뉴욕 연방준비은행의 보고서는 다섯 나라가 합의하고 노르웨이와 스웨덴이 뒤에 들어왔다고, 국무부의 역사 자료는 여섯 나라라고 적었다. 이 글은 그해에 쓴 뉴욕 연방준비은행의 보고서를 따랐다.</li>
+<li><b>회의에 온 사람.</b> 대통령의 일지에는 열 명만 나온다. 방명록에 적힌 다섯 명을 더하면 연준의 역사 자료가 적은 열다섯 명과 같다.</li>
+<li><b>두 번째로 올린 금의 공식 가격.</b> 연준의 역사 자료는 42달러라고 적었다. 미국 의회조사국의 보고서는 42.22달러다.</li>
+<li><b>금값.</b> 월말 값만 구했다. 1971년 8월의 날마다의 금값과 그달 안의 고점은 확인하지 못했다.</li>
+<li><b>닉슨과 번스의 대화.</b> 공식 녹취록이 없어 에이브럼스가 직접 들은 것을 옮겼다. 음질이 나쁜 녹음이 많다고 그는 밝혔다. 다만 전화 통화는 아주 또렷하다고 했다.</li>
+<li><b>닛케이 평균.</b> 그때 도쿄 증시는 토요일에도 반나절 열렸는데, 이 글이 쓴 일별 자료에는 토요일 값이 없어 8월 13일 금요일을 출발점으로 삼았다. 발표 앞 마지막 종가가 2,740.98이었다고 적은 자료가 있다. 거기서부터 재면 24일까지 21.1% 내린 것이 된다.</li>
+<li><b>8월 16일의 주가가 오른 까닭.</b> 그때의 신문 원문을 열지 못해 종가만 적고 까닭은 적지 않았다.</li>
+</ul>
+</div></footer>
+
+<script>
+/* ---------- 공통: 숫자 ---------- */
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const nf=(v,n=0)=>{const r=+(+v).toFixed(n);return (r<0?'−':'')+Math.abs(r).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})};
+const sg=(v,n=1)=>{const r=+(+v).toFixed(n);return (r>0?'+':'')+nf(r,n)};
+/* ---------- 공통: '15%였다' 가 '15%' 와 '였다' 로 갈라져 줄이 바뀌지 않게 한다 ---------- */
+const glue=t=>t.replace(/([%)”])(?=[가-힣])/g,'$1\u2060');
+(w=>{for(let n;n=w.nextNode();)if(!n.parentElement.closest('script,style,svg'))n.data=glue(n.data)})(document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT));
+/* ---------- 공통: 다시 그리기 ---------- */
+const DR=[],draw=f=>{DR.push(f);f()};let LW=0;
+new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==LW){LW=w;DR.forEach(f=>f())}}).observe(document.body);
+/* 글자 폭 어림(13px 기준) */
+const tw=(t,z=13)=>[...String(t)].reduce((a,c)=>a+(c.charCodeAt(0)>255?z*.98:z*.6),0);
+/* ---------- 공통: 선 그래프 ----------
+chart('id',{x:['1929년 9월',…],ticks:[[0,'1929'],…],series:[{v:[…],c:'ink',name:'S&P 500',n:1,u:'%',w:2.2,step:false,fill:false,dash:false,end:true}],
+ lo,hi,log:false,grid:[[값,'글자'],…],h:300,L:44,R:0,marks:[{i,s:0,t:'고점',dy:-12,dx:0,a:'middle',c:'ink'}],shade:[{a,b,t}],read:'idr',hint:'그래프를 가리키거나 누르면 그달의 값이 나온다.'})
+ 달마다 막대로 그리려면 계열에 bar:true, 진하게 할 자리는 hot:[i,…] (나머지는 옅게). 막대와 선을 함께 둘 수 있다
+ 값이 없는 달은 null. name 은 선 끝에 적는다(end:false 면 적지 않는다). 글자에 & 를 그대로 써도 된다 */
+function chart(id,o){draw(()=>paint(id,o))}
+function paint(id,o){
+ const el=$(id),W=el.clientWidth;if(!W)return null;
+ const nar=W<600,H=(nar&&o.hn)||o.h||300,L=o.L??44,named=o.series.filter(s=>s.name&&s.end!==false),R=o.R??(named.length?Math.max(...named.map(s=>tw(s.name,13.6)))+14:10);
+ const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,X=i=>L+i/(n-1)*(W-L-R),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
+ el.setAttribute('height',H);
+ const seg=s=>{const out=[];let c=[];s.v.forEach((v,i)=>{if(v==null){if(c.length)out.push(c);c=[]}else{if(s.step&&c.length)c.push([X(i),c[c.length-1][1]]);c.push([X(i),Y(v)])}});if(c.length)out.push(c);return out};
+ const P=p=>p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+ let h=(o.shade||[]).map(s=>`<rect x="${X(s.a)}" y="${T}" width="${Math.max(X(s.b)-X(s.a),1)}" height="${B-T}" fill="var(--${s.c||'soft'})" opacity=".14"/>${s.t?`<text class="a" x="${(X(s.a)+X(s.b))/2}" y="${T-8}" text-anchor="middle">${esc(s.t)}</text>`:''}`).join('');
+ h+=o.grid.map(([v,t])=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v===0&&o.lo<0?'soft':'line'})"/><text class="a" x="${L-7}" y="${Y(v)+4}" text-anchor="end">${esc(t??nf(v))}</text>`).join('');
+ /* 눈금 글자가 겹치면 하나 건너, 둘 건너 식으로 고르게 솎는다 */
+ const tk=o.ticks.map(([i,t])=>{const w=tw(t),x=X(i),a=i===0||x-w/2<0?'start':i>=n-1||x+w/2>W?'end':'middle';return {x,t,a,l:a==='start'?x:a==='end'?x-w:x-w/2,r:a==='start'?x+w:a==='end'?x:x+w/2}});
+ let sk=1;while(sk<tk.length&&tk.filter((_,k)=>k%sk===0).some((q,k,z)=>k&&q.l<z[k-1].r+7))sk++;
+ h+=tk.filter((_,k)=>k%sk===0).map(q=>`<text class="a" x="${q.x}" y="${B+21}" text-anchor="${q.a}">${esc(q.t)}</text>`).join('');
+ h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${Math.max(L,X(i)-w/2)}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
+ h+=o.series.filter(s=>!s.bar).map(s=>seg(s).map(p=>(s.fill?`<path d="M${p[0][0]} ${Y(Math.max(o.lo,0))}L${P(p)}L${p[p.length-1][0]} ${Y(Math.max(o.lo,0))}Z" fill="var(--${s.c||'ink'})" opacity=".14"/>`:'')+`<path d="M${P(p)}" fill="none" stroke="var(--${s.c||'ink'})" stroke-width="${s.w??2.2}" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 5"':''}/>`).join('')).join('');
+ const ends=named.map(s=>{let i=n-1;while(i>0&&s.v[i]==null)i--;return {s,y:Y(s.v[i])+4}}).sort((a,b)=>a.y-b.y);
+ for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<17)ends[k].y=ends[k-1].y+17;
+ const over=ends.length?ends[ends.length-1].y-(B+4):0;if(over>0)for(let k=ends.length-1,lim=B+4;k>=0;k--){ends[k].y=Math.min(ends[k].y,lim);lim=ends[k].y-17}
+ h+=ends.map(e=>`<text x="${W-R+8}" y="${e.y}" font-weight="700" style="fill:var(--${e.s.c||'ink'})">${esc(e.s.name)}</text>`).join('');
+ h+=(o.marks||[]).filter(m=>!(nar&&m.wide)).map(m=>{const v=o.series[m.s||0].v[m.i],c=m.c||o.series[m.s||0].c||'ink';return `${o.series[m.s||0].bar?'':`<circle cx="${X(m.i)}" cy="${Y(v)}" r="4.5" fill="var(--${c})" stroke="var(--ground,var(--bg))" stroke-width="2"/>`}${m.t?(()=>{const w=tw(m.t,13.6),x=X(m.i)+((nar?m.dxn:null)??m.dx??0),l=m.a==='end'?x-w:m.a==='start'?x:x-w/2;return `<text x="${Math.max(2,Math.min(W-w-2,l))}" y="${Y(v)+((nar?m.dyn:null)??m.dy??-12)}" font-weight="700">${esc(m.t)}</text>`})():''}`}).join('');
+ h+=`<line class="hv" y1="${T}" y2="${B}" stroke="var(--soft)" stroke-width="1.5" visibility="hidden"/>`;
+ el.innerHTML=h;
+ if(o.read){const hv=el.querySelector('.hv'),show=i=>{hv.setAttribute('visibility',i<0?'hidden':'visible');if(i>=0){hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i))}
+   $(o.read).textContent=i<0?(o.hint||'그래프를 가리키거나 누르면 그때의 값이 나온다.'):`${o.x[i]}: `+(o.say?o.say(i):o.series.filter(s=>s.v[i]!=null&&(s.name||s.say)).map(s=>`${s.say||s.name} ${s.sign?sg(s.v[i],s.n??1):nf(s.v[i],s.n??1)}${s.u||''}`).join(', '))};
+  hover(el,n,X,show);show(-1)}
+ return {X,Y,W,L,R,T,B,nar};
+}
+const hover=(svg,n,X,fn)=>{svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;for(let i=1;i<n;i++)if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i;fn(b)};svg.onpointerleave=()=>fn(-1)};
+/* ---------- 공통: 오르내린 막대 ----------
+bars('id',[['이름','작은 글자',값],…],{u:'%',n:1})  오른 값은 빨강, 내린 값은 파랑 */
+function bars(id,rows,{u='%',n=1}={}){
+ const v=rows.map(r=>r[2]),sp=Math.max(...v,0)-Math.min(...v,0),lo=Math.min(...v,0)<0?Math.min(...v,0)-sp*.24:0,hi=Math.max(...v,0)>0?Math.max(...v,0)+sp*.24:0,P=x=>(x-lo)/(hi-lo)*100,z=P(0);
+ $(id).classList.add('div');
+ $(id).innerHTML=rows.map(([a,b,x])=>`<div class="r"><div>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${x>0?`left:${z}%;width:${P(x)-z}%`:`left:${P(x)}%;width:${z-P(x)}%`};background:var(--${x>0?'up':'down'})"></i><b class="${+(+x).toFixed(n)>0?'u':+(+x).toFixed(n)<0?'d':''}" style="${x>=0?`left:calc(${P(x)}% + 8px)`:`right:calc(${100-P(x)}% + 8px)`}">${sg(x,n)}${u}</b></div></div>`).join('')}
+/* ---------- 공통: 장면 넘기기 ----------
+steps({chart:{chart()와 같은 설정, 첫 계열이 따라가는 선},intro:{where:'전체 흐름',sub:'S&P 500, 일별 종가',h:'제목',p:'글(HTML)'},
+ scenes:[{i:자리,name:'짧은 이름',date:'10월 24일',h:'제목',p:'글(HTML)',facts:[['S&P 500','261.84'],…],dy:-20,dx:0,dyn,dxn}]})
+ HTML 에는 svg#sp, #prev #next #where #panel #jump 가 있어야 한다(본보기 참고) */
+function steps(o){
+ let at=-1;const S=o.scenes,N=S.length;
+ $('jump').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${i+1} ${esc(s.name)}</button>`).join('');
+ const pic=()=>{const c=o.chart,m=c.series[0],full={...c,series:[{...m,c:'soft',w:1.6,end:false},{...m,v:at<0?m.v:m.v.map((v,i)=>i<=S[at].i?v:null),end:false,w:at<0?2:2.6},...c.series.slice(1)]};
+  const q=paint('sp',full);if(!q)return;const {X,Y,nar}=q;
+  $('sp').insertAdjacentHTML('beforeend',S.map((s,k)=>{const x0=X(s.i),y=Y(m.v[s.i]),x=x0+((nar?s.dxn:null)??s.dx??0),y1=y+((nar?s.dyn:null)??s.dy??-22),on=k===at;return `<line x1="${x0}" y1="${y}" x2="${x}" y2="${y1}" stroke="var(--ink)"/><circle cx="${x0}" cy="${y}" r="3" fill="var(--ink)"/><circle class="no" cx="${x}" cy="${y1}" r="${on?13:10.5}" fill="var(--${on?'ink':'bg'})" stroke="var(--ink)" stroke-width="1.8"/><text class="t" x="${x}" y="${y1+4.5}" text-anchor="middle" font-weight="700" style="fill:var(--${on?'bg':'ink'})">${k+1}</text>`}).join(''))};
+ const html=i=>glue(i<0?`<h3>${o.intro.h}</h3><p>${o.intro.p}</p>`:`<h3>${S[i].h}</h3><p>${S[i].p}</p>${S[i].facts?`<dl>${S[i].facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`:''}`);
+ const step=()=>{$('prev').disabled=at<0;$('next').disabled=at===N-1;$('next').textContent=at<0?'첫 장면 보기 →':'다음 →';
+  $('where').innerHTML=at<0?`${esc(o.intro.where||'전체 흐름')}<small>${esc(o.intro.sub||'')}</small>`:`${at+1} / ${N} · ${esc(S[at].name)}<small>${esc(S[at].date)}</small>`;
+  $('jump').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===at));$('panel').style.minHeight=at<0?'0':mh+'px';$('panel').innerHTML=html(at);pic()};
+ /* 설명 칸은 가장 긴 장면에 맞춰 높이를 고정한다. 넘길 때 아래가 흔들리지 않는다. 첫 화면은 제 높이대로 둔다 */
+ let mh=0;const fit=()=>{const p=$('panel');p.style.minHeight='0';mh=0;for(let i=0;i<N;i++){p.innerHTML=html(i);mh=Math.max(mh,p.offsetHeight)}};
+ const go=i=>{at=Math.max(-1,Math.min(N-1,i));step()};
+ $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+ $('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
+  const r=$('sp').getBoundingClientRect(),q=$('panel').getBoundingClientRect();if(q.bottom<0||r.top>innerHeight)return;go(at+(e.key==='ArrowRight'?1:-1))});
+ draw(()=>{fit();step()});
+}
+/* ---------- 공통: 고르는 단추 ----------
+pick('id',[['글자',값],…],값=>…,처음 고를 자리) */
+function pick(id,items,fn,first=0){const el=$(id);el.innerHTML=items.map((t,i)=>`<button type="button" data-i="${i}">${esc(t[0])}</button>`).join('');
+ const set=i=>{el.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));fn(items[i][1],i)};el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});set(first)}
+/* ---------- 이 글의 자료 ---------- */
+const D={"gap":{"x":["1959년 말","1960년 말","1961년 말","1962년 말","1963년 말","1964년 말","1965년 말","1966년 말","1967년 말","1968년 말","1969년 말","1970년 말","1971년 7월 말"],"t":[[0,"1959"],[1,"1960"],[2,"1961"],[3,"1962"],[4,"1963"],[5,"1964"],[6,"1965"],[7,"1966"],[8,"1967"],[9,"1968"],[10,"1969"],[11,"1970"],[12,"1971.7"]],"g":[19.5,17.8,16.9,16.1,15.6,15.5,13.8,13.2,12.1,10.9,11.9,11.1,10.5],"l":[10.1,11.1,11.8,12.7,14.4,15.4,15.4,13.6,15.7,12.5,12.0,20.0,33.0]},"pre":[["1959년 말",19.507,10.12],["1964년 말",15.471,15.428],["1968년 말",10.892,12.548],["1970년 말",11.072,20.041],["1971년 7월 말",10.453,32.953]],"gold":{"x":["1968년 4월 말","1968년 5월 말","1968년 6월 말","1968년 7월 말","1968년 8월 말","1968년 9월 말","1968년 10월 말","1968년 11월 말","1968년 12월 말","1969년 1월 말","1969년 2월 말","1969년 3월 말","1969년 4월 말","1969년 5월 말","1969년 6월 말","1969년 7월 말","1969년 8월 말","1969년 9월 말","1969년 10월 말","1969년 11월 말","1969년 12월 말","1970년 1월 말","1970년 2월 말","1970년 3월 말","1970년 4월 말","1970년 5월 말","1970년 6월 말","1970년 7월 말","1970년 8월 말","1970년 9월 말","1970년 10월 말","1970년 11월 말","1970년 12월 말","1971년 1월 말","1971년 2월 말","1971년 3월 말","1971년 4월 말","1971년 5월 말","1971년 6월 말","1971년 7월 말","1971년 8월 말","1971년 9월 말","1971년 10월 말","1971년 11월 말","1971년 12월 말","1972년 1월 말","1972년 2월 말","1972년 3월 말","1972년 4월 말","1972년 5월 말","1972년 6월 말","1972년 7월 말","1972년 8월 말","1972년 9월 말","1972년 10월 말","1972년 11월 말","1972년 12월 말","1973년 1월 말","1973년 2월 말","1973년 3월 말","1973년 4월 말","1973년 5월 말","1973년 6월 말","1973년 7월 말","1973년 8월 말","1973년 9월 말","1973년 10월 말","1973년 11월 말","1973년 12월 말","1974년 1월 말","1974년 2월 말","1974년 3월 말","1974년 4월 말","1974년 5월 말","1974년 6월 말","1974년 7월 말","1974년 8월 말","1974년 9월 말","1974년 10월 말","1974년 11월 말","1974년 12월 말"],"t":[[0,"1968"],[9,"1969"],[21,"1970"],[33,"1971"],[45,"1972"],[57,"1973"],[69,"1974"]],"v":[39.1,41.95,40.9,38.85,39.8,39.6,39,39.85,41.9,42.54,42.7,42.9,43.6,43.08,41.2,41.39,40.86,40.68,39.75,35.6,35.2,34.99,35.02,35.3,35.85,35.45,35.49,35.3,35.8,36.4,37.25,37.54,37.38,38.05,38.8,38.88,39.7,40.84,40.1,42.4,40.65,42.6,42.34,43.6,43.63,47.15,48.2,48.38,49.6,59.45,64.65,68.3,66.88,64.2,64.39,63.6,64.9,66,85,90,90.73,114.75,123.25,115.6,103.5,100,98,101,112.25,132.5,162.5,173,169.25,156.75,144.25,156,156,151.25,167,184,186.5],"o":[35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,38,38,38,38,38,38,38,38,38,38,38,38,38,38,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22,42.22],"i":{"1969-04":12,"1970-01":21,"1971-08":40,"1971-12":44,"1972-07":51,"1973-02":58,"1973-06":62,"1974-12":80}},"fx":{"x":["1971년 1월","1971년 2월","1971년 3월","1971년 4월","1971년 5월","1971년 6월","1971년 7월","1971년 8월","1971년 9월","1971년 10월","1971년 11월","1971년 12월","1972년 1월","1972년 2월","1972년 3월","1972년 4월","1972년 5월","1972년 6월","1972년 7월","1972년 8월","1972년 9월","1972년 10월","1972년 11월","1972년 12월","1973년 1월","1973년 2월","1973년 3월","1973년 4월","1973년 5월","1973년 6월","1973년 7월","1973년 8월","1973년 9월","1973년 10월","1973년 11월","1973년 12월"],"t":[[0,"1971년"],[12,"1972년"],[24,"1973년"]],"j":[100.0,100.1,100.1,100.1,100.2,100.2,100.2,100.6,105.9,108.1,108.9,111.9,114.5,117.3,118.3,117.9,117.6,118.4,118.9,118.9,118.9,118.9,118.9,118.8,118.6,128.6,136.7,134.9,135.3,135.4,135.3,135.0,134.9,134.4,128.7,127.8],"g":[100.0,100.2,100.2,100.1,102.3,103.6,104.5,106.5,108.4,109.3,109.1,111.3,112.6,114.2,114.6,114.5,114.4,114.8,115.1,114.1,113.9,113.4,113.5,113.7,113.8,121.0,129.3,128.2,130.3,141.0,155.7,149.9,150.0,150.7,140.9,136.8],"f":[100.0,100.0,100.1,100.0,99.9,99.9,100.1,100.1,100.0,99.7,99.9,102.3,106.7,108.5,109.5,109.5,110.1,110.0,110.3,110.3,110.3,109.9,109.5,108.5,108.6,115.6,122.2,121.2,123.3,129.5,136.0,129.8,129.5,130.9,125.2,120.1],"u":[100.0,100.5,100.5,100.5,100.5,100.5,100.5,101.2,102.6,103.5,103.6,105.0,106.8,108.2,108.8,108.5,108.6,106.8,101.6,101.8,101.5,99.5,97.7,97.5,97.9,100.9,102.8,103.2,105.2,107.1,105.5,102.9,100.5,101.0,99.2,96.3],"i":{"1971-05":4,"1971-08":7,"1971-12":11,"1972-01":12,"1973-02":25,"1973-03":26,"1973-07":30,"1973-12":35}},"sp":{"x":["1971년 1월 4일","1971년 1월 5일","1971년 1월 6일","1971년 1월 7일","1971년 1월 8일","1971년 1월 11일","1971년 1월 12일","1971년 1월 13일","1971년 1월 14일","1971년 1월 15일","1971년 1월 18일","1971년 1월 19일","1971년 1월 20일","1971년 1월 21일","1971년 1월 22일","1971년 1월 25일","1971년 1월 26일","1971년 1월 27일","1971년 1월 28일","1971년 1월 29일","1971년 2월 1일","1971년 2월 2일","1971년 2월 3일","1971년 2월 4일","1971년 2월 5일","1971년 2월 8일","1971년 2월 9일","1971년 2월 10일","1971년 2월 11일","1971년 2월 12일","1971년 2월 16일","1971년 2월 17일","1971년 2월 18일","1971년 2월 19일","1971년 2월 22일","1971년 2월 23일","1971년 2월 24일","1971년 2월 25일","1971년 2월 26일","1971년 3월 1일","1971년 3월 2일","1971년 3월 3일","1971년 3월 4일","1971년 3월 5일","1971년 3월 8일","1971년 3월 9일","1971년 3월 10일","1971년 3월 11일","1971년 3월 12일","1971년 3월 15일","1971년 3월 16일","1971년 3월 17일","1971년 3월 18일","1971년 3월 19일","1971년 3월 22일","1971년 3월 23일","1971년 3월 24일","1971년 3월 25일","1971년 3월 26일","1971년 3월 29일","1971년 3월 30일","1971년 3월 31일","1971년 4월 1일","1971년 4월 2일","1971년 4월 5일","1971년 4월 6일","1971년 4월 7일","1971년 4월 8일","1971년 4월 12일","1971년 4월 13일","1971년 4월 14일","1971년 4월 15일","1971년 4월 16일","1971년 4월 19일","1971년 4월 20일","1971년 4월 21일","1971년 4월 22일","1971년 4월 23일","1971년 4월 26일","1971년 4월 27일","1971년 4월 28일","1971년 4월 29일","1971년 4월 30일","1971년 5월 3일","1971년 5월 4일","1971년 5월 5일","1971년 5월 6일","1971년 5월 7일","1971년 5월 10일","1971년 5월 11일","1971년 5월 12일","1971년 5월 13일","1971년 5월 14일","1971년 5월 17일","1971년 5월 18일","1971년 5월 19일","1971년 5월 20일","1971년 5월 21일","1971년 5월 24일","1971년 5월 25일","1971년 5월 26일","1971년 5월 27일","1971년 5월 28일","1971년 6월 1일","1971년 6월 2일","1971년 6월 3일","1971년 6월 4일","1971년 6월 7일","1971년 6월 8일","1971년 6월 9일","1971년 6월 10일","1971년 6월 11일","1971년 6월 14일","1971년 6월 15일","1971년 6월 16일","1971년 6월 17일","1971년 6월 18일","1971년 6월 21일","1971년 6월 22일","1971년 6월 23일","1971년 6월 24일","1971년 6월 25일","1971년 6월 28일","1971년 6월 29일","1971년 6월 30일","1971년 7월 1일","1971년 7월 2일","1971년 7월 6일","1971년 7월 7일","1971년 7월 8일","1971년 7월 9일","1971년 7월 12일","1971년 7월 13일","1971년 7월 14일","1971년 7월 15일","1971년 7월 16일","1971년 7월 19일","1971년 7월 20일","1971년 7월 21일","1971년 7월 22일","1971년 7월 23일","1971년 7월 26일","1971년 7월 27일","1971년 7월 28일","1971년 7월 29일","1971년 7월 30일","1971년 8월 2일","1971년 8월 3일","1971년 8월 4일","1971년 8월 5일","1971년 8월 6일","1971년 8월 9일","1971년 8월 10일","1971년 8월 11일","1971년 8월 12일","1971년 8월 13일","1971년 8월 16일","1971년 8월 17일","1971년 8월 18일","1971년 8월 19일","1971년 8월 20일","1971년 8월 23일","1971년 8월 24일","1971년 8월 25일","1971년 8월 26일","1971년 8월 27일","1971년 8월 30일","1971년 8월 31일","1971년 9월 1일","1971년 9월 2일","1971년 9월 3일","1971년 9월 7일","1971년 9월 8일","1971년 9월 9일","1971년 9월 10일","1971년 9월 13일","1971년 9월 14일","1971년 9월 15일","1971년 9월 16일","1971년 9월 17일","1971년 9월 20일","1971년 9월 21일","1971년 9월 22일","1971년 9월 23일","1971년 9월 24일","1971년 9월 27일","1971년 9월 28일","1971년 9월 29일","1971년 9월 30일","1971년 10월 1일","1971년 10월 4일","1971년 10월 5일","1971년 10월 6일","1971년 10월 7일","1971년 10월 8일","1971년 10월 11일","1971년 10월 12일","1971년 10월 13일","1971년 10월 14일","1971년 10월 15일","1971년 10월 18일","1971년 10월 19일","1971년 10월 20일","1971년 10월 21일","1971년 10월 22일","1971년 10월 25일","1971년 10월 26일","1971년 10월 27일","1971년 10월 28일","1971년 10월 29일","1971년 11월 1일","1971년 11월 2일","1971년 11월 3일","1971년 11월 4일","1971년 11월 5일","1971년 11월 8일","1971년 11월 9일","1971년 11월 10일","1971년 11월 11일","1971년 11월 12일","1971년 11월 15일","1971년 11월 16일","1971년 11월 17일","1971년 11월 18일","1971년 11월 19일","1971년 11월 22일","1971년 11월 23일","1971년 11월 24일","1971년 11월 26일","1971년 11월 29일","1971년 11월 30일","1971년 12월 1일","1971년 12월 2일","1971년 12월 3일","1971년 12월 6일","1971년 12월 7일","1971년 12월 8일","1971년 12월 9일","1971년 12월 10일","1971년 12월 13일","1971년 12월 14일","1971년 12월 15일","1971년 12월 16일","1971년 12월 17일","1971년 12월 20일","1971년 12월 21일","1971년 12월 22일","1971년 12월 23일","1971년 12월 27일","1971년 12월 28일","1971년 12월 29일","1971년 12월 30일","1971년 12월 31일","1972년 1월 3일","1972년 1월 4일","1972년 1월 5일","1972년 1월 6일","1972년 1월 7일","1972년 1월 10일","1972년 1월 11일","1972년 1월 12일","1972년 1월 13일","1972년 1월 14일","1972년 1월 17일","1972년 1월 18일","1972년 1월 19일","1972년 1월 20일","1972년 1월 21일","1972년 1월 24일","1972년 1월 25일","1972년 1월 26일","1972년 1월 27일","1972년 1월 28일","1972년 1월 31일","1972년 2월 1일","1972년 2월 2일","1972년 2월 3일","1972년 2월 4일","1972년 2월 7일","1972년 2월 8일","1972년 2월 9일","1972년 2월 10일","1972년 2월 11일","1972년 2월 14일","1972년 2월 15일","1972년 2월 16일","1972년 2월 17일","1972년 2월 18일","1972년 2월 22일","1972년 2월 23일","1972년 2월 24일","1972년 2월 25일","1972년 2월 28일","1972년 2월 29일","1972년 3월 1일","1972년 3월 2일","1972년 3월 3일","1972년 3월 6일","1972년 3월 7일","1972년 3월 8일","1972년 3월 9일","1972년 3월 10일","1972년 3월 13일","1972년 3월 14일","1972년 3월 15일","1972년 3월 16일","1972년 3월 17일","1972년 3월 20일","1972년 3월 21일","1972년 3월 22일","1972년 3월 23일","1972년 3월 24일","1972년 3월 27일","1972년 3월 28일","1972년 3월 29일","1972년 3월 30일","1972년 4월 3일","1972년 4월 4일","1972년 4월 5일","1972년 4월 6일","1972년 4월 7일","1972년 4월 10일","1972년 4월 11일","1972년 4월 12일","1972년 4월 13일","1972년 4월 14일","1972년 4월 17일","1972년 4월 18일","1972년 4월 19일","1972년 4월 20일","1972년 4월 21일","1972년 4월 24일","1972년 4월 25일","1972년 4월 26일","1972년 4월 27일","1972년 4월 28일","1972년 5월 1일","1972년 5월 2일","1972년 5월 3일","1972년 5월 4일","1972년 5월 5일","1972년 5월 8일","1972년 5월 9일","1972년 5월 10일","1972년 5월 11일","1972년 5월 12일","1972년 5월 15일","1972년 5월 16일","1972년 5월 17일","1972년 5월 18일","1972년 5월 19일","1972년 5월 22일","1972년 5월 23일","1972년 5월 24일","1972년 5월 25일","1972년 5월 26일","1972년 5월 30일","1972년 5월 31일","1972년 6월 1일","1972년 6월 2일","1972년 6월 5일","1972년 6월 6일","1972년 6월 7일","1972년 6월 8일","1972년 6월 9일","1972년 6월 12일","1972년 6월 13일","1972년 6월 14일","1972년 6월 15일","1972년 6월 16일","1972년 6월 19일","1972년 6월 20일","1972년 6월 21일","1972년 6월 22일","1972년 6월 23일","1972년 6월 26일","1972년 6월 27일","1972년 6월 28일","1972년 6월 29일","1972년 6월 30일","1972년 7월 3일","1972년 7월 5일","1972년 7월 6일","1972년 7월 7일","1972년 7월 10일","1972년 7월 11일","1972년 7월 12일","1972년 7월 13일","1972년 7월 14일","1972년 7월 17일","1972년 7월 18일","1972년 7월 19일","1972년 7월 20일","1972년 7월 21일","1972년 7월 24일","1972년 7월 25일","1972년 7월 26일","1972년 7월 27일","1972년 7월 28일","1972년 7월 31일","1972년 8월 1일","1972년 8월 2일","1972년 8월 3일","1972년 8월 4일","1972년 8월 7일","1972년 8월 8일","1972년 8월 9일","1972년 8월 10일","1972년 8월 11일","1972년 8월 14일","1972년 8월 15일","1972년 8월 16일","1972년 8월 17일","1972년 8월 18일","1972년 8월 21일","1972년 8월 22일","1972년 8월 23일","1972년 8월 24일","1972년 8월 25일","1972년 8월 28일","1972년 8월 29일","1972년 8월 30일","1972년 8월 31일","1972년 9월 1일","1972년 9월 5일","1972년 9월 6일","1972년 9월 7일","1972년 9월 8일","1972년 9월 11일","1972년 9월 12일","1972년 9월 13일","1972년 9월 14일","1972년 9월 15일","1972년 9월 18일","1972년 9월 19일","1972년 9월 20일","1972년 9월 21일","1972년 9월 22일","1972년 9월 25일","1972년 9월 26일","1972년 9월 27일","1972년 9월 28일","1972년 9월 29일","1972년 10월 2일","1972년 10월 3일","1972년 10월 4일","1972년 10월 5일","1972년 10월 6일","1972년 10월 9일","1972년 10월 10일","1972년 10월 11일","1972년 10월 12일","1972년 10월 13일","1972년 10월 16일","1972년 10월 17일","1972년 10월 18일","1972년 10월 19일","1972년 10월 20일","1972년 10월 23일","1972년 10월 24일","1972년 10월 25일","1972년 10월 26일","1972년 10월 27일","1972년 10월 30일","1972년 10월 31일","1972년 11월 1일","1972년 11월 2일","1972년 11월 3일","1972년 11월 6일","1972년 11월 8일","1972년 11월 9일","1972년 11월 10일","1972년 11월 13일","1972년 11월 14일","1972년 11월 15일","1972년 11월 16일","1972년 11월 17일","1972년 11월 20일","1972년 11월 21일","1972년 11월 22일","1972년 11월 24일","1972년 11월 27일","1972년 11월 28일","1972년 11월 29일","1972년 11월 30일","1972년 12월 1일","1972년 12월 4일","1972년 12월 5일","1972년 12월 6일","1972년 12월 7일","1972년 12월 8일","1972년 12월 11일","1972년 12월 12일","1972년 12월 13일","1972년 12월 14일","1972년 12월 15일","1972년 12월 18일","1972년 12월 19일","1972년 12월 20일","1972년 12월 21일","1972년 12월 22일","1972년 12월 26일","1972년 12월 27일","1972년 12월 29일","1973년 1월 2일","1973년 1월 3일","1973년 1월 4일","1973년 1월 5일","1973년 1월 8일","1973년 1월 9일","1973년 1월 10일","1973년 1월 11일","1973년 1월 12일","1973년 1월 15일","1973년 1월 16일","1973년 1월 17일","1973년 1월 18일","1973년 1월 19일","1973년 1월 22일","1973년 1월 23일","1973년 1월 24일","1973년 1월 26일","1973년 1월 29일","1973년 1월 30일","1973년 1월 31일","1973년 2월 1일","1973년 2월 2일","1973년 2월 5일","1973년 2월 6일","1973년 2월 7일","1973년 2월 8일","1973년 2월 9일","1973년 2월 12일","1973년 2월 13일","1973년 2월 14일","1973년 2월 15일","1973년 2월 16일","1973년 2월 20일","1973년 2월 21일","1973년 2월 22일","1973년 2월 23일","1973년 2월 26일","1973년 2월 27일","1973년 2월 28일","1973년 3월 1일","1973년 3월 2일","1973년 3월 5일","1973년 3월 6일","1973년 3월 7일","1973년 3월 8일","1973년 3월 9일","1973년 3월 12일","1973년 3월 13일","1973년 3월 14일","1973년 3월 15일","1973년 3월 16일","1973년 3월 19일","1973년 3월 20일","1973년 3월 21일","1973년 3월 22일","1973년 3월 23일","1973년 3월 26일","1973년 3월 27일","1973년 3월 28일","1973년 3월 29일","1973년 3월 30일","1973년 4월 2일","1973년 4월 3일","1973년 4월 4일","1973년 4월 5일","1973년 4월 6일","1973년 4월 9일","1973년 4월 10일","1973년 4월 11일","1973년 4월 12일","1973년 4월 13일","1973년 4월 16일","1973년 4월 17일","1973년 4월 18일","1973년 4월 19일","1973년 4월 23일","1973년 4월 24일","1973년 4월 25일","1973년 4월 26일","1973년 4월 27일","1973년 4월 30일"],"v":[91.15,91.8,92.35,92.38,92.19,91.98,92.72,92.56,92.8,93.03,93.41,93.76,93.78,94.19,94.88,95.28,95.59,94.89,95.21,95.88,96.42,96.43,96.63,96.62,96.93,97.45,97.51,97.39,97.91,98.43,98.66,98.2,97.56,96.74,95.72,96.09,96.73,96.96,96.75,97.0,96.98,96.95,97.92,98.96,99.38,99.46,99.3,99.39,99.57,100.71,101.21,101.12,101.19,101.01,100.62,100.28,99.62,99.61,99.95,100.03,100.26,100.31,100.39,100.56,100.79,101.51,101.98,102.1,102.88,102.98,103.37,103.52,103.49,104.01,103.61,103.36,103.56,104.05,103.94,104.59,104.77,104.63,103.95,103.29,103.79,103.78,103.23,102.87,102.36,102.62,102.9,102.69,102.21,100.69,100.83,101.07,101.31,100.99,100.13,99.47,99.59,99.4,99.63,100.2,100.96,101.01,101.3,101.09,100.32,100.29,100.64,101.07,100.22,100.32,100.52,100.5,98.97,97.87,97.59,98.41,98.13,97.99,97.74,98.82,98.7,99.78,99.78,99.76,100.04,100.34,100.69,100.82,99.5,99.22,99.28,99.11,98.93,99.32,99.28,99.11,98.94,98.14,97.78,97.07,96.02,95.58,95.96,94.51,93.89,94.09,94.25,93.53,93.54,94.66,96.0,95.69,98.76,99.99,98.6,98.16,98.33,99.25,100.4,100.41,100.24,100.48,99.52,99.03,99.07,99.29,100.69,101.15,101.34,100.8,100.42,100.07,99.34,99.77,99.66,99.96,99.68,99.34,98.47,98.38,98.15,97.62,97.88,97.9,98.34,98.93,99.21,99.11,99.82,100.02,99.36,99.21,99.57,99.03,98.13,97.79,97.35,97.0,95.65,95.6,95.57,95.1,94.74,93.79,93.96,94.23,92.8,93.18,94.91,94.79,94.46,94.39,94.46,93.41,92.12,92.12,91.81,92.71,92.85,92.13,91.61,90.79,90.16,90.33,91.94,93.41,93.99,95.44,95.84,97.06,96.51,96.87,96.92,96.96,97.69,97.97,97.67,98.54,99.74,100.26,101.55,101.8,101.18,100.74,100.95,101.95,102.21,101.78,102.09,101.67,102.09,103.06,103.51,103.47,103.32,103.65,103.59,102.99,103.39,103.7,104.05,103.88,103.88,103.65,102.57,102.7,102.5,103.5,104.16,103.94,104.01,104.68,104.64,104.86,104.54,104.74,105.55,105.59,105.08,104.59,105.03,105.62,105.59,105.28,105.29,105.38,105.45,106.18,106.19,106.57,107.35,107.32,107.94,108.77,108.87,108.96,108.94,108.38,107.33,107.61,107.75,107.5,107.92,107.59,106.69,106.84,107.75,107.52,107.3,107.17,106.49,107.2,107.48,108.12,109.0,109.53,109.62,109.45,109.76,110.18,109.91,109.84,109.51,109.77,109.2,109.04,108.89,108.19,107.12,106.89,107.05,107.67,106.69,106.08,105.99,106.25,106.63,106.14,104.74,105.42,105.77,106.38,106.86,106.66,106.89,107.94,108.98,109.69,109.78,110.31,110.46,110.66,110.35,109.53,109.69,109.73,108.82,108.21,107.65,107.28,106.86,107.01,107.55,108.39,108.44,108.36,108.11,108.56,108.79,108.68,108.27,107.48,107.37,107.02,106.82,107.14,107.49,108.1,109.04,108.69,108.11,107.32,106.89,106.28,106.8,105.88,105.83,106.14,105.81,106.66,107.92,107.6,107.53,107.28,107.38,107.39,108.4,109.29,110.14,110.43,110.61,110.69,110.86,111.05,111.95,112.55,112.06,111.66,111.34,111.76,111.72,112.41,112.26,111.02,110.67,110.23,110.41,110.57,111.09,111.51,111.23,110.55,110.29,110.15,109.51,108.47,108.9,108.93,108.81,108.61,108.55,108.6,108.43,108.52,108.05,108.12,109.66,110.35,110.55,110.16,110.3,110.09,108.89,109.62,109.9,109.99,109.5,108.6,107.92,106.77,107.5,108.19,108.05,109.24,110.35,110.81,110.72,110.99,110.62,110.59,111.58,112.67,113.23,114.22,113.98,113.35,113.5,113.73,113.9,114.95,114.5,115.13,115.49,115.53,116.21,116.9,117.27,116.72,116.47,116.52,116.67,117.38,117.77,117.58,118.01,118.6,118.86,119.12,118.66,118.56,118.24,118.26,116.9,116.34,115.95,115.11,115.83,116.3,116.93,118.05,119.1,119.57,119.4,119.87,119.85,119.73,119.43,120.24,119.3,118.44,118.14,118.68,118.85,118.78,118.21,118.22,116.73,116.45,116.01,115.83,116.03,114.76,114.35,114.23,114.45,113.66,113.16,114.68,116.06,116.78,115.1,114.45,114.98,115.4,114.69,114.44,113.16,112.19,110.9,111.68,111.05,112.28,112.68,114.1,114.45,114.23,113.79,113.86,114.48,114.98,114.12,113.54,112.17,111.95,110.49,108.84,108.88,109.84,111.56,111.62,112.71,111.52,110.18,109.24,108.77,108.52,109.28,110.86,112.21,112.68,112.58,112.08,111.44,110.94,111.54,112.17,111.57,109.99,108.34,108.89,107.23,106.97],"t":[[0,"1971년"],[253,"1972년"],[504,"1973년"]],"i":{"1971-05-05":85,"1971-08-06":150,"1971-08-16":156,"1971-08-30":166,"1971-11-23":226,"1971-12-20":244,"1973-01-11":511,"1973-02-13":533,"1973-03-02":545,"1973-03-19":556}},"rate":{"x":["1970년 1월","1970년 2월","1970년 3월","1970년 4월","1970년 5월","1970년 6월","1970년 7월","1970년 8월","1970년 9월","1970년 10월","1970년 11월","1970년 12월","1971년 1월","1971년 2월","1971년 3월","1971년 4월","1971년 5월","1971년 6월","1971년 7월","1971년 8월","1971년 9월","1971년 10월","1971년 11월","1971년 12월","1972년 1월","1972년 2월","1972년 3월","1972년 4월","1972년 5월","1972년 6월","1972년 7월","1972년 8월","1972년 9월","1972년 10월","1972년 11월","1972년 12월","1973년 1월","1973년 2월","1973년 3월","1973년 4월","1973년 5월","1973년 6월","1973년 7월","1973년 8월","1973년 9월","1973년 10월","1973년 11월","1973년 12월","1974년 1월","1974년 2월","1974년 3월","1974년 4월","1974년 5월","1974년 6월","1974년 7월","1974년 8월","1974년 9월","1974년 10월","1974년 11월","1974년 12월"],"t":[[0,"1970년"],[12,"1971년"],[24,"1972년"],[36,"1973년"],[48,"1974년"]],"f":[8.98,8.98,7.76,8.1,7.95,7.61,7.21,6.62,6.29,6.2,5.6,4.9,4.14,3.72,3.71,4.16,4.63,4.91,5.31,5.57,5.55,5.2,4.91,4.14,3.51,3.3,3.83,4.17,4.27,4.46,4.55,4.81,4.87,5.05,5.06,5.33,5.94,6.58,7.09,7.12,7.84,8.49,10.4,10.5,10.78,10.01,10.03,9.95,9.65,8.97,9.35,10.51,11.31,11.93,12.92,12.01,11.34,10.06,9.45,8.53],"c":[6.2,6.1,5.8,6.1,6.0,6.0,6.0,5.4,5.7,5.6,5.6,5.6,5.3,5.0,4.7,4.2,4.4,4.6,4.4,4.6,4.1,3.8,3.3,3.3,3.3,3.5,3.5,3.5,3.2,2.7,2.9,2.9,3.2,3.4,3.7,3.4,3.6,3.9,4.6,5.1,5.5,6.0,5.7,7.4,7.4,7.8,8.3,8.7,9.4,10.0,10.4,10.1,10.7,10.9,11.5,10.9,11.9,12.1,12.2,12.3],"i":{"1970-01":0,"1970-02":1,"1970-03":2,"1970-04":3,"1970-05":4,"1970-06":5,"1970-07":6,"1970-08":7,"1970-09":8,"1970-10":9,"1970-11":10,"1970-12":11,"1971-01":12,"1971-02":13,"1971-03":14,"1971-04":15,"1971-05":16,"1971-06":17,"1971-07":18,"1971-08":19,"1971-09":20,"1971-10":21,"1971-11":22,"1971-12":23,"1972-01":24,"1972-02":25,"1972-03":26,"1972-04":27,"1972-05":28,"1972-06":29,"1972-07":30,"1972-08":31,"1972-09":32,"1972-10":33,"1972-11":34,"1972-12":35,"1973-01":36,"1973-02":37,"1973-03":38,"1973-04":39,"1973-05":40,"1973-06":41,"1973-07":42,"1973-08":43,"1973-09":44,"1973-10":45,"1973-11":46,"1973-12":47,"1974-01":48,"1974-02":49,"1974-03":50,"1974-04":51,"1974-05":52,"1974-06":53,"1974-07":54,"1974-08":55,"1974-09":56,"1974-10":57,"1974-11":58,"1974-12":59}}};
+/* 첫 그림: 외국이 금을 찾아갈수록 무엇이 남나 (10억 달러) */
+let A=0,Q=D.pre[4];
+const run=()=>{const el=$('run'),W=el.clientWidth,nar=W<560,[,g,l]=Q,out=Math.min(l*A/100,g),gl=g-out,ll=l-out,rate=ll?gl/ll*100:0,cov=Math.min(gl,ll);
+ const Lx=nar?0:148,bh=44,st=nar?84:72,top=nar?28:10,w=W-Lx-(nar?0:10),px=v=>v/34*w,H=top+st+bh+34;el.setAttribute('height',H);
+ const y1=top,y2=top+st,lab=(y,a)=>`<text x="0" y="${nar?y-9:y+bh/2+5}" font-weight="700" style="font-size:14px;fill:var(--ink)">${a}</text>`;
+ const num=(x,y,t)=>{const k=tw(t,14),q=Lx+px(x)+8;return q+k>W?`<text x="${W}" y="${y-8}" text-anchor="end" font-weight="700" style="font-size:14px">${t}</text>`:`<text x="${q}" y="${y+bh/2+5}" font-weight="700" style="font-size:14px">${t}</text>`};
+ el.innerHTML=lab(y1,'미국에 남은 금')+lab(y2,'외국에 남은 달러')+
+  `<rect x="${Lx}" y="${y1}" width="${px(g)}" height="${bh}" fill="none" stroke="var(--c2)" stroke-dasharray="4 4"/><rect x="${Lx}" y="${y1}" width="${px(gl)}" height="${bh}" fill="var(--c2)"/>`+num(g,y1,`${nf(gl*10,0)}억 달러`)+
+  `<rect x="${Lx}" y="${y2}" width="${px(l)}" height="${bh}" fill="none" stroke="var(--c1)" stroke-dasharray="4 4"/><rect x="${Lx}" y="${y2}" width="${px(ll)}" height="${bh}" fill="var(--c1)" opacity=".3"/><rect x="${Lx}" y="${y2}" width="${px(cov)}" height="${bh}" fill="var(--c1)"/>`+num(l,y2,`${nf(ll*10,0)}억 달러`)+
+  `<line x1="${Lx+px(cov)}" x2="${Lx+px(cov)}" y1="${y1+bh}" y2="${y2+bh+8}" stroke="var(--soft)" stroke-dasharray="3 4"/><text class="a" x="${Lx}" y="${y2+bh+25}">진한 곳이 금으로 바꿔 줄 수 있는 몫</text>`;
+ $('askv').textContent=A+'%';
+ const gone=out<l*A/100-1e-9||gl<1e-9;
+ $('runt').textContent=gone?`금이 모두 나갔다. 남은 달러 ${nf(ll*10,0)}억은 금으로 바꿔 줄 수 없다.`:ll<1e-9?`달러를 모두 바꿔 주고도 금이 ${nf(gl*10,0)}억 달러어치 남는다.`:rate>=100?`남은 달러를 모두 바꿔 줄 수 있다. 금이 남은 달러의 ${nf(rate,1)}%다.`:`남은 100달러마다 금으로 바꿔 줄 수 있는 것은 ${nf(rate,1)}달러어치다.`};
+draw(run);
+pick('yr',D.pre.map(q=>[q[0],q]),v=>{Q=v;run()},4);
+$('ask').addEventListener('input',e=>{A=+e.target.value;run()});
+
+bars('assets',[['금','',73.6],['S&P 500','배당 포함',35.6],['Baa 회사채','신용등급이 낮은 편, 이자 포함',27.0],['미국 10년물 국채','이자 포함',12.9],['3개월 만기 국채','현금처럼 들고 있을 때',8.6],['미국 집값','',7.3],['소비자물가','',6.8]]);
+
+chart('gap',{x:D.gap.x,ticks:D.gap.t,lo:0,hi:36,grid:[[0,'0'],[10,'10'],[20,'20'],[30,'30']],h:320,hn:290,L:32,read:'gapr',hint:'그래프를 가리키거나 누르면 그때의 금액이 나온다.',
+ say:i=>`금 ${nf(D.gap.g[i]*10,0)}억 달러, 외국 공적기관의 달러 ${nf(D.gap.l[i]*10,0)}억 달러`,
+ series:[{v:D.gap.g,c:'c2',name:'미국의 금',w:2.6},{v:D.gap.l,c:'c1',name:'외국의 달러',w:2.6}],
+ marks:[{s:0,i:0,t:'195억',dy:-12,dx:16},{s:1,i:0,t:'101억',dy:24,dx:16},{s:1,i:12,t:'330억',dy:-12,dx:-14},{s:0,i:12,t:'105억',dy:24,dx:-14}]});
+
+const I=D.sp.i;
+steps({chart:{x:D.sp.x,ticks:D.sp.t,series:[{v:D.sp.v,c:'ink'}],lo:86,hi:124,grid:[[90],[100],[110],[120]],h:330,hn:300,L:34,R:14},
+ intro:{where:'전체 흐름',sub:'S&P 500 일별 종가, 1971년 1월~1973년 4월',h:'1971년 봄부터 11월까지 내리고, 거기서 1973년 1월까지 올랐다',p:'1971년 4월 28일 104.77에서 발표 앞 금요일인 8월 13일 95.69까지 8.7% 내려 있었다. 발표 뒤 잠깐 올랐다가 11월 23일 90.16까지 내렸고, 1973년 1월 11일 120.24까지 올랐다.'},
+ scenes:[
+ {i:I['1971-05-05'],name:'마르크',date:'1971년 5월 5일',dy:-26,dx:12,dxn:-16,h:'독일 중앙은행이 달러를 더 사지 않기로 했다',p:'거래를 시작한 지 40분 만에 10억 달러가 들어온 아침이었다. 네덜란드와 스위스, 벨기에, 오스트리아의 중앙은행도 같은 날 달러를 사들이는 일을 멈췄다. 닷새 뒤 마르크와 길더는 변동환율로 시장에 나왔다.',facts:[['S&P 500','103.78'],['10년물 금리','6.26%'],['1달러','357.40엔']]},
+ {i:I['1971-08-06'],name:'의회 보고서',date:'1971년 8월 6일',dy:30,dx:-14,h:'달러의 값이 너무 높다는 보고서가 나왔다',p:'헨리 로이스 하원의원이 이끄는 의회 소위원회가 냈다. 어윈은 이 보고서가 다른 소식과 함께 9일 월요일부터 달러를 팔려는 강한 압력에 보탬이 됐다고 적었다. 그 한 주에 외국 중앙은행이 떠안은 달러는 37억이었다.',facts:[['S&P 500','94.25'],['10년물 금리','6.86%'],['1달러','357.37엔']]},
+ {i:I['1971-08-16'],name:'발표 다음 날',date:'1971년 8월 16일',dy:-46,dx:-16,dxn:-4,dyn:-58,h:'미국 주가는 오르고 일본 주가는 크게 내렸다',p:'일요일 밤의 연설이 끝난 뒤 처음 열린 시장이다. S&P 500은 3.2% 올랐다. 유럽의 큰 나라들은 외환시장을 한 주 내내 닫았다. 일본 닛케이 평균은 13일 2,727.80에서 24일 2,162.82까지 20.7% 내렸다.',facts:[['S&P 500','98.76'],['전 거래일보다','+3.2%'],['10년물 금리','6.41%']]},
+ {i:I['1971-08-30'],name:'엔',date:'1971년 8월 30일',dy:-34,dx:14,dxn:12,dyn:-32,h:'일본이 버티다 엔의 한도를 풀었다',p:'유럽은 23일 제각각 시장을 열었고, 프랑스 말고는 자기 돈이 더 비싸지지 않게 막던 한도를 지키지 않기로 했다. 일본은 계속 달러를 사들여 그달 말까지 준비자산이 44억 달러 불어났다. 28일 한도를 풀자 엔은 곧바로 한도보다 4.7% 비싸졌다.',facts:[['S&P 500','99.52'],['1달러(8월 13일)','357.35엔'],['1달러(8월 31일)','339.85엔']]},
+ {i:I['1971-11-23'],name:'그해의 저점',date:'1971년 11월 23일',dy:26,dx:10,h:'주가가 발표 전보다 5.8% 낮아졌다',p:'1971년에 종가가 가장 낮은 날이다. 9월 8일 101.34에서 11.0% 내렸다. 임금과 물가 통제는 14일에 2단계로 넘어갔고 새 환율은 아직 정해지지 않았다. S&P 500은 12월 2일부터 이 그래프가 끝날 때까지 발표 전 종가 위에 머물렀다.',facts:[['S&P 500','90.16'],['8월 13일보다','−5.8%'],['10년물 금리','5.89%'],['1달러','328.19엔']]},
+ {i:I['1971-12-20'],name:'스미스소니언 합의',date:'1971년 12월 20일',dy:-30,dx:-12,dxn:-2,dyn:-50,h:'주말에 새 환율을 정했다',p:'17일과 18일의 회의에서 금의 공식 가격을 38달러로 올리기로 하고 통화마다 새 환율을 정했다. 닉슨은 이것을 “세계 역사에서 가장 중요한 통화 합의”라고 불렀다. 20일에는 수입 부과금을 없앤다고 발표했다.',facts:[['S&P 500','101.55'],['전 거래일보다','+1.3%'],['10년물 금리','5.97%'],['1달러(21일)','314.98엔']]},
+ {i:I['1973-01-11'],name:'고점',date:'1973년 1월 11일',dy:-16,dx:-20,h:'S&P 500이 120.24까지 올랐다',p:'1971년 저점에서 33.4% 오른 자리다. 여기서 시작한 하락은 <a href="/history/1973-oil-shock/">오일쇼크</a>에서 다룬다. 외환시장은 11일 뒤 다시 흔들렸다. 스위스가 프랑을 변동환율로 돌리자 엔과 마르크도 오를 것이라는 예상이 커졌다.',facts:[['S&P 500','120.24'],['1971년 8월 13일보다','+25.7%'],['10년물 금리','6.43%'],['1달러','301.48엔']]},
+ {i:I['1973-02-13'],name:'두 번째 평가절하',date:'1973년 2월 13일',dy:-32,dx:14,dxn:10,h:'달러의 값을 10% 더 내렸다',p:'12일 저녁 슐츠 재무장관이 발표했다. 2월 첫 주에 달러를 팔아 엔과 마르크를 사는 거래가 절정에 이르러 외환시장이 닫힌 뒤였다. 금의 공식 가격으로는 42.22달러다. 일본은 엔을 변동환율로 돌렸다.',facts:[['S&P 500','116.78'],['1달러(2월 9일)','293.26엔'],['1달러(2월 13일)','266.67엔']]},
+ {i:I['1973-03-02'],name:'다시 닫힌 시장',date:'1973년 3월 2일',dy:30,dx:-16,dxn:-16,h:'유럽이 외환시장을 다시 닫았다',p:'전날 36억 달러가 넘는 돈이 유럽 중앙은행으로 쏟아졌다. 닉슨은 이날 “평가절하가 또 있지는 않을 것”이라고 말했다. 공식 시장은 19일까지 열리지 않았고, 민간끼리의 거래는 이어졌다.',facts:[['S&P 500','112.28'],['10년물 금리','6.67%'],['1달러','262.12엔']]},
+ {i:I['1973-03-19'],name:'변동환율',date:'1973년 3월 19일',dy:40,dx:4,dxn:4,h:'달러에 묶지 않은 채로 시장이 열렸다',p:'독일, 프랑스, 벨기에, 네덜란드, 덴마크는 서로의 환율만 묶고 달러에 대해서는 함께 움직이기로 했다. 엔과 파운드, 스위스 프랑, 리라는 따로 움직였다. 1944년에 짠 고정환율은 여기서 끝났다.',facts:[['S&P 500','112.17'],['1971년 8월 13일보다','+17.2%'],['10년물 금리','6.75%'],['1달러','263.16엔']]}
+ ]});
+
+const f=D.fx.i;
+chart('fx',{x:D.fx.x,ticks:D.fx.t,lo:90,hi:162,grid:[[100],[120],[140],[160]],h:330,hn:300,L:36,read:'fxr',hint:'그래프를 가리키거나 누르면 그달의 값이 나온다.',
+ shade:[{a:f['1971-08'],b:f['1971-12'],t:'발표~합의'},{a:f['1973-02'],b:f['1973-03'],t:'1973년 2~3월'}],
+ series:[{v:D.fx.g,c:'c1',name:'마르크'},{v:D.fx.j,c:'c2',name:'엔'},{v:D.fx.f,c:'c3',name:'프랑스 프랑'},{v:D.fx.u,c:'c4',name:'파운드'}]});
+
+const gi=D.gold.i;
+chart('goldc',{x:D.gold.x,ticks:D.gold.t,lo:0,hi:200,grid:[[0,'0'],[50,'50'],[100,'100'],[150,'150'],[200,'200']],h:340,hn:310,L:36,read:'goldcr',hint:'그래프를 가리키거나 누르면 그달 말의 값이 나온다.',
+ series:[{v:D.gold.v,c:'c2',name:'시장 가격',n:2,u:'달러',w:2.6},{v:D.gold.o,c:'ink',name:'공식 가격',n:2,u:'달러',step:true,w:2,dash:true}],
+ marks:[{i:gi['1971-08'],t:'1971년 8월 40.65',dy:-18,dx:-20,dxn:-10},{i:gi['1972-07'],t:'68.30',dy:-12,dx:-14},{i:gi['1974-12'],t:'186.50',dy:-10,dx:-20}]});
+
+const r=D.rate.i;
+chart('rate',{x:D.rate.x,ticks:D.rate.t,lo:0,hi:14,grid:[[0,'0%'],[5,'5%'],[10,'10%']],h:330,hn:300,L:40,read:'rater',hint:'그래프를 가리키거나 누르면 그달의 값이 나온다.',shade:[{a:r['1971-08'],b:r['1974-04'],t:'임금과 물가 통제'}],
+ series:[{v:D.rate.f,c:'c1',name:'금리',say:'연방기금금리',n:2,u:'%',w:2.4},{v:D.rate.c,c:'c2',name:'물가',say:'물가 상승률',n:1,u:'%',sign:true,w:2.4}],
+ marks:[{s:0,i:r['1971-08'],t:'5.57%',dy:-14,dx:6,wide:true},{s:0,i:r['1972-02'],t:'3.30%',dy:42,dyn:42,dx:4},{s:0,i:r['1972-11'],t:'선거 5.06%',dy:-16,dx:-8,dxn:-10},{s:0,i:r['1974-07'],t:'12.92%',dy:-10}]});
+</script>
+</body>
+</html>

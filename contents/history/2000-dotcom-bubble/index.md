@@ -1,7 +1,8 @@
 ---
-title: "닷컴 버블 붕괴 - 실적 없는 성장 서사가 값을 치른 시간"
-description: "2000년 닷컴 버블 붕괴에서 나스닥이 70% 넘게 하락하는 동안 지수·금·금리·채권이 어떻게 움직였는지 정리한다."
+title: "닷컴 버블 붕괴 - 나스닥이 77.9% 내리고 15년 만에 값을 되찾기까지"
+description: "2000년 닷컴 버블 붕괴에서 나스닥이 일별 종가로 77.9% 내리는 동안 인터넷 기업의 값과 공모주, 금리, 가치주와 기술주, 코스닥이 어떻게 움직였는지 정리한다."
 date: 2026-08-01
+update: 2027-01-01
 category: History
 tags:
   - 닷컴버블
@@ -12,94 +13,35 @@ event:
   peak: 2000-03
   trough: 2002-10
   label: 닷컴 버블
-  summary: 기술주 밸류에이션이 무너지며 나스닥이 70% 넘게 빠졌다. 실적 없는 성장 서사가 처음으로 값을 치렀다.
+  summary: 기술주 값이 무너지며 S&P 500이 49.1% 내렸다. 기술주의 비중이 큰 나스닥은 낙폭이 더 컸고, 값을 되찾는 데 S&P 500은 7년, 나스닥은 15년이 걸렸다.
   headlineDrawdown: -49.1   # 일간 종가 2000-03-24 1527.46 → 2002-10-09 776.76
 stub: false
 ---
 
-# 1. 숫자로 본 닷컴 버블
+2000년 2월 미국에 상장된 인터넷 기업들의 시가총액은 모두 9,430억 달러였다. 이 기업들의 1999년 매출은 274억 달러였고 순이익은 적자였다. 나스닥은 2000년 3월 10일 5,048.62에서 꺾여 2002년 10월 9일 1,114.11까지 77.9% 내렸고, 2015년 4월에야 값을 되찾았다. 이익이 3.7배로 자란 시스코의 주가는 왜 내렸는지, 연준이 금리를 내리기 시작한 뒤에도 얼마나 더 내렸는지, 그동안 어떤 주식은 올랐는지, 정말 버블이었는지를 두고 연구자들이 어떻게 갈리는지를 논문과 연준의 기록, 일별 자료로 따라가 본다.
 
-2000년 3월부터 2002년 10월까지 31개월. 같은 기간인데 지수마다 낙폭이 크게 달랐다.
+<!-- blog html -->
 
-| | 낙폭 |
-|---|---|
-| S&P 500 | -49.1% |
-| **나스닥** | **-70.9%** |
-| 코스피 | -26.7% |
+# 참고 자료
 
-이 표가 닷컴 버블의 성격을 거의 다 말해준다. 시장 전체가 무너진 게 아니라 **특정 섹터가 무너졌고**, 그 섹터에 얼마나 노출됐느냐가 결과를 갈랐다.
-
-그리고 잘 알려지지 않은 숫자가 하나 더 있다. 나스닥이 2000년 3월 수준을 다시 보는 데 **14년이 넘게** 걸렸다. S&P 500은 6.9년이었다. 같은 사건인데 회복 기간이 두 배 차이다.
-
-# 2. 무엇이 부풀었나
-
-## 2.1 서사가 실적을 앞질렀다
-
-1990년대 후반의 논리는 단순했다. 인터넷이 모든 것을 바꾼다, 그러니 지금 이익을 못 내도 괜찮다, 점유율을 먼저 잡는 쪽이 나중에 다 가져간다.
-
-절반은 맞는 말이었다. 인터넷은 실제로 모든 것을 바꿨다. 문제는 **"그러니 지금 이 가격이 정당하다"로** 넘어가는 대목이었다. 회사 이름 뒤에 닷컴을 붙이는 것만으로 주가가 뛰던 시기였고, 이익이 아니라 페이지뷰나 가입자 수로 기업가치를 설명하는 지표들이 등장했다.
-
-## 2.2 그래서 실적이 나오자 무너졌다
-
-버블이 터지는 계기는 보통 극적이지 않다. 2000년 봄에 벌어진 일은 단순했다. 현금이 떨어진 회사들이 하나씩 문을 닫기 시작했고, 그러자 "언젠가 이익을 낼 것"이라는 전제 자체가 검증 대상이 됐다.
-
-살아남은 쪽과 사라진 쪽의 차이는 결국 이익을 낼 수 있는 구조였느냐였다. 아마존은 살아남아 지금의 아마존이 됐다. 같은 시기 같은 서사를 팔았던 회사들 상당수는 이름도 남지 않았다.
-
-# 3. 대공황과 정반대였던 것
-
-이 타임라인의 [대공황](/history/1929-great-depression) 편과 나란히 놓고 보면 흥미로운 대비가 나온다. 낙폭은 대공황이 훨씬 컸지만, **정책 대응은 정확히 반대**였다.
-
-## 3.1 이번엔 연준이 금리를 내렸다
-
-이 글 위 금리 차트에서 정책금리 선이 계속 내려간다. 5.85%에서 **1.75%까지** 떨어졌다. 2001년 한 해에만 연준은 열한 번 금리를 내렸다.
-
-1931년 가을 연준이 붕괴 한복판에서 금리를 **올렸던** 것과 대비된다. 그때는 금본위제를 지키느라 그랬고, 지금은 지킬 금본위제가 없다. 프리드먼과 슈워츠가 지적한 그 실수를 반복하지 않은 셈이다.
-
-미 10년물도 6.03%에서 3.93%로 **2.1%p** 내렸다. 주식에서 빠져나온 돈이 채권으로 갔다는, 오늘날 우리가 익숙한 그림이다. 대공황 때 10년물이 0.14%p밖에 안 움직였던 것과는 완전히 다르다.
-
-## 3.2 물가는 오히려 올랐다
-
-대공황을 깊게 만든 건 27% 디플레이션이었다. 닷컴 구간에서 물가는 **5.9% 올랐다**.
-
-디플레이션이 없었다는 건 부채의 실질 무게가 불어나지 않았다는 뜻이고, 자산 가격 하락이 실물 경제로 번지는 통로가 그만큼 좁았다는 뜻이다. 2001년 미국 경기침체는 8개월 만에 끝났다. 주식은 그 뒤로도 1년 반을 더 빠졌지만, 실물 경제의 타격은 대공황과 비교할 수준이 아니었다.
-
-# 4. 그때 다른 자산은 어땠나
-
-## 4.1 금의 20년 상승이 여기서 시작됐다
-
-닷컴 구간에서 금은 **14.5%** 올랐다. 276달러에서 317달러다.
-
-숫자만 보면 대단치 않지만, 이 시점이 중요하다. 금은 1980년 볼커 쇼크 이후 20년 동안 지지부진했다. 2001년 무렵 바닥을 찍고 방향을 틀었고, 그 뒤 10년간 여섯 배 넘게 오른다. 금리를 1.75%까지 내린 통화 완화가 그 출발점이었다.
-
-주식이 반토막 나는 동안 금이 오른 이 패턴은 2008년에 더 뚜렷하게 반복된다.
-
-## 4.2 코스피는 상대적으로 덜 빠졌다
-
-코스피 낙폭은 -26.7%로 S&P 500의 절반 수준이다. 한국은 1997년 외환위기로 이미 한 번 크게 무너진 뒤였고, 그 저점에서 회복하는 국면이었기 때문이다.
-
-같은 사건이 시장마다 다르게 도착한다는 건 타임라인을 훑다 보면 반복해서 나오는 패턴이다. [1997년](/history/1997-asian-financial-crisis)에는 반대였다. 그때는 한국이 고점에서 저점까지 59% 빠지는 동안 S&P 500이 올랐다.
-
-# 5. 나스닥의 14년
-
-이 사건에서 가장 오래 기억할 숫자는 -70.9%가 아니라 **14년**이라고 생각한다.
-
-2000년 3월 나스닥에 투자한 사람이 원금을 회복한 건 2014년이다. 그 사이에 2008년 금융위기가 한 번 더 지나갔다. 30대에 산 사람이 40대 중반에 본전을 찾았다.
-
-대공황의 25년만큼은 아니지만, 사람의 투자 인생에서 14년은 짧지 않다. 그리고 이건 **분산이 왜 필요한가**에 대한 가장 구체적인 답이기도 하다. 같은 31개월 동안 S&P 500은 6.9년 만에, 금은 오히려 오른 채로 지나갔다.
-
-# 6. 마무리
-
-닷컴 버블에서 가져갈 건 "기술주는 위험하다"가 아니다. 인터넷에 대한 전망은 대체로 옳았고, 그때 상상하던 것보다 세상은 더 많이 바뀌었다.
-
-틀린 건 전망이 아니라 **가격**이었다. 맞는 이야기에 얼마를 지불할 것인가는 별개의 질문인데, 서사가 강할수록 그 질문이 사라진다. 지금도 새로운 기술이 등장할 때마다 같은 구조가 반복된다.
-
-그리고 하나 더. 지수 하나만 보면 이 사건은 -49%짜리 하락장이지만, 나스닥으로 보면 -71%에 회복 14년짜리 사건이다. **어떤 지수를 들고 있었느냐가 결과를 갈랐다.** 이 페이지의 차트를 여러 지표로 겹쳐 그리는 이유가 여기에 있다.
-
-# 7. 참고 자료
-
-- Robert Shiller, [『Irrational Exuberance』](https://en.wikipedia.org/wiki/Irrational_Exuberance_%28book%29) — 초판이 2000년 3월, 나스닥 고점과 같은 달에 나왔다
-- Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가 데이터
-- FRED — [나스닥 종합](https://fred.stlouisfed.org/series/NASDAQCOM), [미 10년물](https://fred.stlouisfed.org/series/DGS10), [정책금리](https://fred.stlouisfed.org/series/FEDFUNDS)
-- [LBMA 금 현물](https://www.lbma.org.uk/prices-and-data/precious-metal-prices)
-- [연준 공개시장조작 기록](https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm) — 2001년 금리 인하 11회, 6.5% → 1.75%
-- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 2001년 침체 2001-03 ~ 2001-11, 8개월
+- 그린스펀의 강연: [1996년 12월 5일](https://www.federalreserve.gov/boarddocs/speeches/1996/19961205.htm) (비이성적 과열), [2002년 8월 30일](https://www.federalreserve.gov/boarddocs/speeches/2002/20020830/default.htm)
+- 연준의 금리 결정: [목표 금리가 바뀐 날](https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm), 발표문 [2000년 2월 2일](https://www.federalreserve.gov/boarddocs/press/general/2000/20000202/default.htm), [2000년 5월 16일](https://www.federalreserve.gov/boarddocs/press/general/2000/20000516/default.htm), [2001년 1월 3일](https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/default.htm), [2001년 9월 17일](https://www.federalreserve.gov/boarddocs/press/general/2001/20010917/default.htm)
+- 연준이 의회에 낸 통화정책 보고서: [2001년 2월](https://www.federalreserve.gov/boarddocs/hh/2001/february/ReportSection2.htm), [2001년 7월](https://www.federalreserve.gov/boarddocs/hh/2001/july/ReportSection2.htm), [2002년 2월](https://www.federalreserve.gov/boarddocs/hh/2002/february/reportsection2.htm), [2002년 7월](https://www.federalreserve.gov/boarddocs/hh/2002/july/ReportSection2.htm)
+- 연준 역사 자료: [2001년 9월 11일](https://www.federalreservehistory.org/essays/september-11)
+- NBER: [경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions), [2001년 11월 26일 발표](https://www.nber.org/news/business-cycle-dating-committee-announcement-november-26-2001), [2003년 7월 17일 발표](https://www.nber.org/news/business-cycle-dating-committee-announcement-july-17-2003)
+- 인터넷 기업의 값과 보호예수: [Ofek, Richardson: DotCom Mania](https://www.nber.org/system/files/working_papers/w8630/w8630.pdf) (2001)
+- 버블이 아니었을 수 있다는 논문: [Pástor, Veronesi: Was There a Nasdaq Bubble in the Late 1990s?](https://www.nber.org/system/files/working_papers/w10581/w10581.pdf) (2004)
+- 쓰리콤과 팜: [Lamont, Thaler: Can the Market Add and Subtract?](https://www.nber.org/system/files/working_papers/w8302/w8302.pdf) (2001)
+- 이름을 닷컴으로 바꾼 회사: [Cooper, Dimitrov, Rau: A Rose.com by Any Other Name](https://ideas.repec.org/a/bla/jfinan/v56y2001i6p2371-2388.html) (2001, 초록)
+- 헤지펀드: [Brunnermeier, Nagel: Hedge Funds and the Technology Bubble](https://www.princeton.edu/~markus/research/papers/hedgefunds_bubble.pdf) (2004)
+- 1996년 연준 증언과 그 뒤: [Campbell, Shiller: Valuation Ratios and the Long-Run Stock Market Outlook](https://www.nber.org/system/files/working_papers/w8221/w8221.pdf) (2001)
+- 1996년의 나스닥: [DeLong, Magin: A Short Note on the Size of the Dot-Com Bubble](https://www.nber.org/system/files/working_papers/w12011/w12011.pdf) (2006)
+- 공모주: [제이 리터 교수의 통계](https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf) (2026년 12월판)
+- 시스코 실적 발표: [2000 회계연도](https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2000/m08/cisco-systems-reports-fourth-quarter-earnings.html), [2010 회계연도](https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2010/m08/cisco-reports-fourth-quarter-and-fiscal-year-2010-earnings.html)
+- 엔론과 월드컴: [엔론 하원 청문회 기록](https://www.govinfo.gov/content/pkg/CHRG-107hhrg80682/pdf/CHRG-107hhrg80682.pdf), [월드컴 사건을 맡은 법원의 안내](https://www.nysb.uscourts.gov/worldcom-inc-bankruptcy-information), [미국 법무부 연방관재인 2002년 보고서](https://www.justice.gov/sites/default/files/ust/legacy/2015/03/19/ar2002.pdf) (신고한 자산)
+- 사베인스·옥슬리법: [2002년 7월 30일 서명식 기록](https://georgewbush-whitehouse.archives.gov/news/releases/2002/07/20020730.html)
+- 업종과 가치주의 수익률: 케네스 프렌치 교수의 [업종 다섯 묶음](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_5_ind_port.html), [크기와 장부 재산으로 나눈 여섯 묶음](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/six_portfolios.html), [시장 전체와 1개월 만기 국채](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html)
+- 코스닥: [이코노미스트, 2016년 7월 17일](https://economist.co.kr/article/view/ecn201607170004) (고점), [한국민족문화대백과사전: 코스닥지수](https://encykorea.aks.ac.kr/Article/E0068518) (2004년의 10배 조정)
+- FRED: [연방기금금리 목표](https://fred.stlouisfed.org/series/DFEDTAR), [10년물 금리](https://fred.stlouisfed.org/series/DGS10), [소비자물가](https://fred.stlouisfed.org/series/CPIAUCNS), [실업률](https://fred.stlouisfed.org/series/UNRATE), [일자리](https://fred.stlouisfed.org/series/PAYEMS)
+- 시세: Yahoo Finance 일별 종가 [나스닥 종합지수](https://finance.yahoo.com/quote/%5EIXIC/history/), [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/), [배당 포함 S&P 500](https://finance.yahoo.com/quote/%5ESP500TR/history/), [코스피](https://finance.yahoo.com/quote/%5EKS11/history/), [시스코](https://finance.yahoo.com/quote/CSCO/history/), [아마존](https://finance.yahoo.com/quote/AMZN/history/), [마이크로소프트](https://finance.yahoo.com/quote/MSFT/history/), [오라클](https://finance.yahoo.com/quote/ORCL/history/), [퀄컴](https://finance.yahoo.com/quote/QCOM/history/)
+- 시세: [네이버 금융 코스닥](https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ), [야후 파이낸스 코스닥](https://finance.yahoo.com/quote/%5EKQ11/history/), [로버트 실러의 월별 자료](http://www.econ.yale.edu/~shiller/data.htm) (지수, 배당, 이익, 물가), [다모다란 교수: 1928년부터의 자산별 연 수익률](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html)

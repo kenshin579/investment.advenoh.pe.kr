@@ -24,6 +24,8 @@ export interface TimelineEvent {
   trough: string;
   href: string;
   stub: boolean;
+  /** S&P 500 이 아직 고점을 되찾지 못해 저점이 바뀔 수 있다 */
+  ongoing: boolean;
   drawdown: number | null;
   /** 달 단위 값이 아니라 frontmatter 에 적은 하루 종가로 잰 지표 */
   dailyKeys: SeriesKey[];

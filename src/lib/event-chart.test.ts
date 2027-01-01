@@ -28,6 +28,7 @@ function event(overrides: Partial<TimelineEvent>): TimelineEvent {
     trough: '2005-12',
     href: '/history/a',
     stub: false,
+    ongoing: false,
     drawdown: -10,
     dailyKeys: [],
     indicators: Object.fromEntries(KEYS.map((key) => [key, change])) as Record<SeriesKey, Indicator>,

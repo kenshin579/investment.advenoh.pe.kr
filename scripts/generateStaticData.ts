@@ -98,7 +98,8 @@ function extractNestedBlock(
     subValue = subValue.replace(/^["']|["']$/g, '');
 
     if (subValue === '') continue;
-    value[subKey] = /^-?\d+(\.\d+)?$/.test(subValue) ? Number(subValue) : subValue;
+    if (subValue === 'true' || subValue === 'false') value[subKey] = subValue === 'true';
+    else value[subKey] = /^-?\d+(\.\d+)?$/.test(subValue) ? Number(subValue) : subValue;
   }
 
   const rest = [...lines.slice(0, startIndex), ...lines.slice(endIndex)].join('\n');

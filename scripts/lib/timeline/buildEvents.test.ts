@@ -54,6 +54,12 @@ describe('buildEvent', () => {
     expect(e.indicators.kospi.kind).toBe('unavailable');
   });
 
+  it('끝 달의 값이 아직 나오지 않은 계열은 예전이라 없는 것과 구분한다', () => {
+    const e = buildEvent('x', 'x', { ...frontMatter, peak: '1932-06', trough: '1932-08' }, false, seriesFile);
+    expect(e.indicators.policyRate).toEqual({ kind: 'unavailable', note: '아직 없음' });
+    expect(e.indicators.nasdaq).toEqual({ kind: 'unavailable', note: '1971년 이후' });
+  });
+
   it('headlineDrawdown 이 있으면 자동 계산값 대신 그것을 쓴다', () => {
     const e = buildEvent(
       'x',

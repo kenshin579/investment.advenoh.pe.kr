@@ -19,6 +19,7 @@ const event = {
   trough: '1990-12',
   href: '/history/1990-shock',
   stub: false,
+  ongoing: false,
   drawdown: -90,
   dailyKeys: [],
   indicators: {
@@ -74,6 +75,11 @@ describe('buildMarketHistory', () => {
       to: 11,
       mark: 11,
     });
+  });
+
+  it('아직 끝나지 않은 사건은 기간 옆에 밝힌다', () => {
+    const [ongoing] = buildMarketHistory(series, [{ ...event, ongoing: true }]).events;
+    expect(ongoing.period).toBe('1990.07 – 1990.12, 진행 중');
   });
 
   it('한 시점의 사건은 앞뒤 1년의 한가운데를 가리키고, 자료 밖의 달은 끝에 맞춘다', () => {

@@ -168,7 +168,7 @@ function columnNote(key: SeriesKey, { from }: SeriesData): string | undefined {
 
 /** 언제부터 있는 자료인지는 열 이름에 있으므로 칸에는 짧게 적는다 */
 function shortNote(indicator: Indicator): string | undefined {
-  if (indicator.kind === 'unavailable') return '집계 전';
+  if (indicator.kind === 'unavailable') return /^\d{4}년 이후$/.test(indicator.note) ? '집계 전' : indicator.note;
   if (indicator.kind === 'fixed') return indicator.note.replace(/^고정 (\$[\d.,]+)\/oz$/, '$1 고정');
 }
 

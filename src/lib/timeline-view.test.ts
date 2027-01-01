@@ -124,6 +124,7 @@ describe('buildEventTable', () => {
     trough: '1974-10',
     href: '/history/1973-oil-shock',
     stub: false,
+    ongoing: false,
     drawdown: -40,
     dailyKeys: [],
     indicators: {

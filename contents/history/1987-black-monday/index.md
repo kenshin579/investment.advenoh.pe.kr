@@ -13,6 +13,8 @@ event:
   trough: 1987-12
   label: 블랙먼데이
   summary: 하루 만에 사상 최대 낙폭을 기록했지만 경기 침체로 이어지지 않았다.
+  peakClose: 1987-08-25 336.77
+  troughClose: 1987-12-04 223.92
   headlineDrawdown: -33.5   # S&P 500 일간 종가 1987-08-25 336.77 → 1987-12-04 223.92 (Yardeni Research, S&P 500 Corporation 데이터)
   # S&P 500 과 같은 두 날짜의 종가. 나스닥 455.10 → 292.92 = -35.64% (FRED NASDAQCOM). 코스피는 날마다의 종가를 구하지 못해 월평균으로 둔다
   nasdaqDaily: -35.6

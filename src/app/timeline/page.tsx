@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { EventTable } from '@/components/timeline/event-table';
 import { HistoryChart } from '@/components/timeline/history-chart';
+import { buildTimelineChart } from '@/lib/timeline-chart';
 import { getTimeline } from '@/lib/timeline-server';
 
 export const metadata: Metadata = {
@@ -19,17 +20,23 @@ export default async function TimelinePage() {
 
   return (
     <div className="mx-auto w-full max-w-page">
-      <HistoryChart events={events} series={series.sp500.values}>
+      <HistoryChart chart={buildTimelineChart(series.sp500.values, events)}>
         <h1 className="text-[clamp(40px,6.2vw,90px)] font-bold leading-[1.12] tracking-[-0.04em]">투자 역사 타임라인</h1>
         <p className="mt-3.5 max-w-[500px] text-lg leading-[1.65] text-muted-foreground wide:mt-[18px]">
           1900년부터 지금까지 시장을 흔든 사건 {events.length}개를 S&amp;P 500 위에 표시했다.{' '}
-          <span className="[@container_(min-width:1185px)]:hidden">옆으로 밀면 지금까지 이어진다. </span>
           이름을 누르면 아래 표의 그 사건으로 간다.
         </p>
       </HistoryChart>
 
       <p className="px-gutter pt-2.5 text-[13px] text-muted-foreground">
-        S&amp;P 500 월별 지수, 로그 눈금. 색을 입힌 곳이 아래 표에서 잰 기간이다.
+        <span className="block max-w-[860px] leading-[1.6]">
+          <span className="[@media(hover:none)]:hidden">
+            그래프 위에서 ⌘(윈도는 Ctrl)를 누르고 휠을 굴리면 확대되고, 확대한 뒤에는 잡고 끌어 옮긴다.{' '}
+          </span>
+          <span className="[@media(hover:hover)]:hidden">두 손가락으로 벌리면 확대되고, 확대한 뒤에는 옆으로 밀어 옮긴다. </span>
+          S&amp;P 500의 달 평균을 이은 선이고 로그 눈금이다. 색을 입힌 곳이 아래 표에서 잰 기간이고, 그 양 끝은 고점과 저점 날의
+          종가다. {monthly.join(', ')}만 양 끝도 달 평균이다.
+        </span>
       </p>
 
       <section className="pt-[52px]">

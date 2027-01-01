@@ -13,6 +13,8 @@ event:
   trough: 1974-10
   label: 오일쇼크
   summary: 유가가 석 달 만에 네 배 가까이 올랐고, 경기 침체와 물가 상승이 함께 왔다.
+  peakClose: 1973-01-11 120.24
+  troughClose: 1974-10-03 62.28
   headlineDrawdown: -48.2   # 일간 종가 1973-01-11 120.24 → 1974-10-03 62.28, 값만 되찾은 날 1980-07-17 (Yahoo Finance ^GSPC)
   # S&P 500 과 같은 두 날짜의 종가. 나스닥 136.84 → 54.87 = -59.90% (FRED NASDAQCOM)
   nasdaqDaily: -59.9

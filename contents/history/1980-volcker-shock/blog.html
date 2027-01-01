@@ -35,7 +35,7 @@ figure{margin:26px 0 0}figcaption{font-size:14px;line-height:1.6;color:var(--sof
 
 /* 움직여 보는 그림: 그림은 .lab 안의 svg.hero, 조작은 .ctl */
 .lab{margin-top:20px}
-.hero{display:block;width:100%;overflow:visible}
+.hero{display:block;width:100%;overflow:visible;fill:var(--ink)}
 .ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px clamp(20px,4vw,48px);margin-top:20px;padding:18px clamp(14px,2.5vw,26px);background:var(--bg);border-radius:10px;align-items:start}
 .ctl .s{color:var(--soft);margin:0}
 .ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
@@ -296,7 +296,7 @@ ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:7px;font-size:16px
 <div style="--c:var(--c1)"><h3>믿음이 비용을 줄였다</h3><ol><li>오쿤이 1978년에 모은 여섯 모형은 물가 상승률 1%p를 낮추려면 한 해 생산의 10%(6~18%)를 잃는다고 봤다</li><li>그대로라면 6%p를 낮추는 데 36~108%가 든다</li><li>실제로 잃은 생산은 모두 더해 20%쯤이다</li><li>볼커를 믿었기 때문에 예상보다 덜 들었다</li></ol></div>
 <div style="--c:var(--c3)"><h3>믿지 않아서 비용이 컸다</h3><ol><li>연준은 앞선 20년 동안 여러 번 조였다가 물러섰고, 1980년 봄에도 그랬다</li><li>기업과 가계는 몇 해 동안 높은 물가가 돌아올 것으로 봤다</li><li>그래서 장기 금리가 높게 머물렀다</li><li>믿음이 모자란 만큼 생산을 더 잃었다</li></ol></div>
 </div>
-<p class="s" style="margin-top:14px">왼쪽의 숫자는 굿프렌드와 킹이 2005년 논문에 정리한 것이고, 마지막 줄은 그들이 거시경제학자들 사이에 꽤 널리 퍼진 생각이라고 소개한 것이다. 오른쪽은 그 둘의 주장이다.</p>
+<p class="s" style="margin-top:14px">첫 번째의 숫자는 굿프렌드와 킹이 2005년 논문에 정리한 것이고, 마지막 줄은 그들이 거시경제학자들 사이에 꽤 널리 퍼진 생각이라고 소개한 것이다. 두 번째는 그 둘의 주장이다.</p>
 <div class="cols">
 <div><h3>물가는 무엇이 올렸나</h3><p>연준 역사 자료의 브라이언은 1965년부터 이어진 높은 물가의 뿌리가 돈을 지나치게 늘린 연준의 정책이라는 데 다툼이 거의 없다고 썼다. 블라인더와 러드(2008)는 다르게 본다. 1973~74년과 1978~80년의 물가 급등은 석유와 식품의 충격이 이끌었고(앞의 급등에는 가격 통제를 푼 것도 들어간다), 통화와 수요의 몫은 그에 견줘 작았다는 것이다.</p></div>
 <div><h3>그때의 물가는 지금과 다르게 쟀다</h3><p>1983년 전의 소비자물가에는 집값과 주택담보대출 금리가 들어 있었다. 금리를 올리면 물가 지수도 함께 올랐다는 뜻이다. 볼하위스, 크레이머, 서머스(2022)가 지금 방식에 맞춰 다시 계산하자 1980년 3월의 물가 상승률은 14.8%가 아니라 11.6%였고, 1983년 7월까지 낮아진 폭은 12.3%p가 아니라 8.2%p였다. 그래서 <a href="/history/2022-inflation-tightening/">2022년</a>의 물가 상승률은 공식 숫자로 견줄 때보다 그때의 정점에 훨씬 가깝다고 봤다.</p></div>
@@ -368,7 +368,7 @@ function chart(id,o){draw(()=>paint(id,o))}
 function paint(id,o){
  const el=$(id),W=el.clientWidth;if(!W)return null;
  const nar=W<600,H=(nar&&o.hn)||o.h||300,L=o.L??44,named=o.series.filter(s=>s.name&&s.end!==false),R=o.R??(named.length?Math.max(...named.map(s=>tw(s.name,13.6)))+14:10);
- const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,X=i=>L+i/(n-1)*(W-L-R),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
+ const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,pad=o.series.some(s=>s.bar)?(W-L-R)/n/2:0,X=i=>L+pad+i/(n-1)*(W-L-R-2*pad),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
  el.setAttribute('height',H);
  const seg=s=>{const out=[];let c=[];s.v.forEach((v,i)=>{if(v==null){if(c.length)out.push(c);c=[]}else{if(s.step&&c.length)c.push([X(i),c[c.length-1][1]]);c.push([X(i),Y(v)])}});if(c.length)out.push(c);return out};
  const P=p=>p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
@@ -378,7 +378,7 @@ function paint(id,o){
  const tk=o.ticks.map(([i,t])=>{const w=tw(t),x=X(i),a=i===0||x-w/2<0?'start':i>=n-1||x+w/2>W?'end':'middle';return {x,t,a,l:a==='start'?x:a==='end'?x-w:x-w/2,r:a==='start'?x+w:a==='end'?x:x+w/2}});
  let sk=1;while(sk<tk.length&&tk.filter((_,k)=>k%sk===0).some((q,k,z)=>k&&q.l<z[k-1].r+7))sk++;
  h+=tk.filter((_,k)=>k%sk===0).map(q=>`<text class="a" x="${q.x}" y="${B+21}" text-anchor="${q.a}">${esc(q.t)}</text>`).join('');
- h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${Math.max(L,X(i)-w/2)}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
+ h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${X(i)-w/2}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
  h+=o.series.filter(s=>!s.bar).map(s=>seg(s).map(p=>(s.fill?`<path d="M${p[0][0]} ${Y(Math.max(o.lo,0))}L${P(p)}L${p[p.length-1][0]} ${Y(Math.max(o.lo,0))}Z" fill="var(--${s.c||'ink'})" opacity=".14"/>`:'')+`<path d="M${P(p)}" fill="none" stroke="var(--${s.c||'ink'})" stroke-width="${s.w??2.2}" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 5"':''}/>`).join('')).join('');
  const ends=named.map(s=>{let i=n-1;while(i>0&&s.v[i]==null)i--;return {s,y:Y(s.v[i])+4}}).sort((a,b)=>a.y-b.y);
  for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<17)ends[k].y=ends[k-1].y+17;
@@ -398,7 +398,7 @@ bars('id',[['이름','작은 글자',값],…],{u:'%',n:1})  오른 값은 빨�
 function bars(id,rows,{u='%',n=1}={}){
  const v=rows.map(r=>r[2]),sp=Math.max(...v,0)-Math.min(...v,0),lo=Math.min(...v,0)<0?Math.min(...v,0)-sp*.24:0,hi=Math.max(...v,0)>0?Math.max(...v,0)+sp*.24:0,P=x=>(x-lo)/(hi-lo)*100,z=P(0);
  $(id).classList.add('div');
- $(id).innerHTML=rows.map(([a,b,x])=>`<div class="r"><div>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${x>0?`left:${z}%;width:${P(x)-z}%`:`left:${P(x)}%;width:${z-P(x)}%`};background:var(--${x>0?'up':'down'})"></i><b class="${x>0?'u':'d'}" style="${x>0?`left:calc(${P(x)}% + 8px)`:`right:calc(${100-P(x)}% + 8px)`}">${sg(x,n)}${u}</b></div></div>`).join('')}
+ $(id).innerHTML=rows.map(([a,b,x])=>`<div class="r"><div>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${x>0?`left:${z}%;width:${P(x)-z}%`:`left:${P(x)}%;width:${z-P(x)}%`};background:var(--${x>0?'up':'down'})"></i><b class="${+(+x).toFixed(n)>0?'u':+(+x).toFixed(n)<0?'d':''}" style="${x>=0?`left:calc(${P(x)}% + 8px)`:`right:calc(${100-P(x)}% + 8px)`}">${sg(x,n)}${u}</b></div></div>`).join('')}
 /* ---------- 공통: 장면 넘기기 ----------
 steps({chart:{chart()와 같은 설정, 첫 계열이 따라가는 선},intro:{where:'전체 흐름',sub:'S&P 500, 일별 종가',h:'제목',p:'글(HTML)'},
  scenes:[{i:자리,name:'짧은 이름',date:'10월 24일',h:'제목',p:'글(HTML)',facts:[['S&P 500','261.84'],…],dy:-20,dx:0,dyn,dxn}]})

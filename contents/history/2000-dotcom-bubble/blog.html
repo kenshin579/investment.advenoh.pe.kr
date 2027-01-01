@@ -298,7 +298,7 @@ ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:7px;font-size:16px
 <div style="--c:var(--c1)"><h3>값이 이익과 동떨어졌다</h3><ol><li>PER 605배를 맞추려면 이익이 1951~1998년 상위 2%의 문턱보다 빨리 자라야 했다</li><li>낙관하는 투자자가 몰렸고, 비관하는 쪽은 공매도할 주식을 구하기 어려웠다</li><li>2000년 늦봄까지 보호예수가 풀린 주식이 모두 3,000억 달러를 넘었다</li><li>팔 수 있게 된 사람들이 늘며 값이 무너졌다</li></ol></div>
 <div style="--c:var(--c3)"><h3>꼭 버블이었다고 할 수는 없다</h3><ol><li>앞으로의 이익을 가늠하기 어려울수록 주식의 이론값은 높아진다. 망할 수도 크게 성공할 수도 있는 회사라면, 크게 성공할 가능성이 값을 더 많이 올린다</li><li>1990년대 말에는 그 불확실성이 유난히 컸다</li><li>이를 넣어 계산하면 고점의 나스닥도 설명할 수 있다</li><li>2000년에 이익률이 무너져 기대가 낮아졌다고 보면 값이 내린 것도 설명할 수 있다</li></ol></div>
 </div>
-<p class="s" style="margin-top:14px">왼쪽은 오펙과 리처드슨(2001), 오른쪽은 파스토르와 베로네시(2004)의 논문이다. 오펙과 리처드슨은 보호예수 설명이 정황 증거이며 확실하게 증명할 수는 없다고 밝혔다.</p>
+<p class="s" style="margin-top:14px">첫 번째는 오펙과 리처드슨(2001), 두 번째는 파스토르와 베로네시(2004)의 논문이다. 오펙과 리처드슨은 보호예수 설명이 정황 증거이며 확실하게 증명할 수는 없다고 밝혔다.</p>
 <div class="cols">
 <div><h3>헤지펀드는 거품에 맞서지 않았다</h3><p>브루너마이어와 나겔은 헤지펀드 운용사 53곳의 보유 주식을 조사했다. 2000년 3월 이들은 주식의 31%를 매출에 견줘 값이 가장 비싼 나스닥 기술주에 두고 있었다. 시장 전체에서 그 비중은 21%였다. 이들은 종목마다 값이 무너지기 전에 보유량을 줄이기 시작했다.</p></div>
 <div><h3>맞섰던 타이거는 고점 무렵 문을 닫았다</h3><p>타이거 매니지먼트는 1999년에 이런 기술주를 거의 모두 정리했다. 그해 4분기에 투자자들이 돈을 빼 가 펀드 하나의 자산이 25%쯤 줄었다. 타이거는 2000년 3월 청산을 발표했다. 기술주가 막 무너지기 시작하던 때다.</p></div>
@@ -372,7 +372,7 @@ function chart(id,o){draw(()=>paint(id,o))}
 function paint(id,o){
  const el=$(id),W=el.clientWidth;if(!W)return null;
  const nar=W<600,H=(nar&&o.hn)||o.h||300,L=o.L??44,named=o.series.filter(s=>s.name&&s.end!==false),R=o.R??(named.length?Math.max(...named.map(s=>tw(s.name,13.6)))+14:10);
- const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,X=i=>L+i/(n-1)*(W-L-R),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
+ const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,pad=o.series.some(s=>s.bar)?(W-L-R)/n/2:0,X=i=>L+pad+i/(n-1)*(W-L-R-2*pad),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
  el.setAttribute('height',H);
  const seg=s=>{const out=[];let c=[];s.v.forEach((v,i)=>{if(v==null){if(c.length)out.push(c);c=[]}else{if(s.step&&c.length)c.push([X(i),c[c.length-1][1]]);c.push([X(i),Y(v)])}});if(c.length)out.push(c);return out};
  const P=p=>p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
@@ -382,7 +382,7 @@ function paint(id,o){
  const tk=o.ticks.map(([i,t])=>{const w=tw(t),x=X(i),a=i===0||x-w/2<0?'start':i>=n-1||x+w/2>W?'end':'middle';return {x,t,a,l:a==='start'?x:a==='end'?x-w:x-w/2,r:a==='start'?x+w:a==='end'?x:x+w/2}});
  let sk=1;while(sk<tk.length&&tk.filter((_,k)=>k%sk===0).some((q,k,z)=>k&&q.l<z[k-1].r+7))sk++;
  h+=tk.filter((_,k)=>k%sk===0).map(q=>`<text class="a" x="${q.x}" y="${B+21}" text-anchor="${q.a}">${esc(q.t)}</text>`).join('');
- h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${Math.max(L,X(i)-w/2)}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
+ h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${X(i)-w/2}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
  h+=o.series.filter(s=>!s.bar).map(s=>seg(s).map(p=>(s.fill?`<path d="M${p[0][0]} ${Y(Math.max(o.lo,0))}L${P(p)}L${p[p.length-1][0]} ${Y(Math.max(o.lo,0))}Z" fill="var(--${s.c||'ink'})" opacity=".14"/>`:'')+`<path d="M${P(p)}" fill="none" stroke="var(--${s.c||'ink'})" stroke-width="${s.w??2.2}" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 5"':''}/>`).join('')).join('');
  const ends=named.map(s=>{let i=n-1;while(i>0&&s.v[i]==null)i--;return {s,y:Y(s.v[i])+4}}).sort((a,b)=>a.y-b.y);
  for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<17)ends[k].y=ends[k-1].y+17;

@@ -229,7 +229,7 @@ ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:7px;font-size:16px
 <div style="--c:var(--c1)"><h3>폭락이 경기를 더 끌어내렸다</h3><ol><li>1929년 여름에 이미 경기가 꺾이기 시작했다</li><li>폭락으로 저축을 잃고 일자리를 걱정하게 된 사람들이 자동차처럼 비싼 물건을 덜 샀다</li><li>공장이 생산을 줄이고 사람을 내보냈다</li><li>다만 이 충격은 몇 달 만에 옅어졌고, 은행 위기가 짧은 침체로 끝날 수도 있던 것을 대공황으로 바꿨다</li></ol></div>
 <div style="--c:var(--c3)"><h3>폭락은 원인보다 결과에 가깝다</h3><ol><li>연준이 주식 투기를 잡으려고 1928년 봄부터 금리를 올렸다</li><li>높은 금리로 경기가 먼저 식었다</li><li>경기 둔화와 높은 금리가 폭락의 가장 큰 원인이었을 가능성이 크다</li><li>그 뒤 은행 위기를 내버려 둔 것이 불황을 깊게 했다</li></ol></div>
 </div>
-<p class="s" style="margin-top:14px">왼쪽은 연준 역사 자료의 글(리처드슨 등, 2013)에 나오는 설명으로, 글쓴이들은 이것이 학계의 중론이라고 본다. 오른쪽은 버냉키가 2004년 강연에서 프리드먼과 슈워츠의 책을 바탕으로 정리한 것이다. 두 쪽 모두 폭락이 경기를 더 나쁘게 했다고 보고, 은행 위기를 크게 본다. 통화량이 줄어 경기가 나빠졌는지, 경기가 나빠져 통화량이 줄었는지도 오래 다퉜는데, 버냉키는 여러 나라를 견준 연구가 앞쪽을 뒷받침한다고 봤다.</p>
+<p class="s" style="margin-top:14px">첫 번째는 연준 역사 자료의 글(리처드슨 등, 2013)에 나오는 설명으로, 글쓴이들은 이것이 학계의 중론이라고 본다. 두 번째는 버냉키가 2004년 강연에서 프리드먼과 슈워츠의 책을 바탕으로 정리한 것이다. 두 쪽 모두 폭락이 경기를 더 나쁘게 했다고 보고, 은행 위기를 크게 본다. 통화량이 줄어 경기가 나빠졌는지, 경기가 나빠져 통화량이 줄었는지도 오래 다퉜는데, 버냉키는 여러 나라를 견준 연구가 앞쪽을 뒷받침한다고 봤다.</p>
 </div></section>
 
 <section class="band pale"><div class="in">
@@ -326,7 +326,7 @@ function chart(id,o){draw(()=>paint(id,o))}
 function paint(id,o){
  const el=$(id),W=el.clientWidth;if(!W)return null;
  const nar=W<600,H=(nar&&o.hn)||o.h||300,L=o.L??44,named=o.series.filter(s=>s.name&&s.end!==false),R=o.R??(named.length?Math.max(...named.map(s=>tw(s.name,13.6)))+14:10);
- const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,X=i=>L+i/(n-1)*(W-L-R),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
+ const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,pad=o.series.some(s=>s.bar)?(W-L-R)/n/2:0,X=i=>L+pad+i/(n-1)*(W-L-R-2*pad),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
  el.setAttribute('height',H);
  const seg=s=>{const out=[];let c=[];s.v.forEach((v,i)=>{if(v==null){if(c.length)out.push(c);c=[]}else{if(s.step&&c.length)c.push([X(i),c[c.length-1][1]]);c.push([X(i),Y(v)])}});if(c.length)out.push(c);return out};
  const P=p=>p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
@@ -336,7 +336,7 @@ function paint(id,o){
  const tk=o.ticks.map(([i,t])=>{const w=tw(t),x=X(i),a=i===0||x-w/2<0?'start':i>=n-1||x+w/2>W?'end':'middle';return {x,t,a,l:a==='start'?x:a==='end'?x-w:x-w/2,r:a==='start'?x+w:a==='end'?x:x+w/2}});
  let sk=1;while(sk<tk.length&&tk.filter((_,k)=>k%sk===0).some((q,k,z)=>k&&q.l<z[k-1].r+7))sk++;
  h+=tk.filter((_,k)=>k%sk===0).map(q=>`<text class="a" x="${q.x}" y="${B+21}" text-anchor="${q.a}">${esc(q.t)}</text>`).join('');
- h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${Math.max(L,X(i)-w/2)}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
+ h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${X(i)-w/2}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
  h+=o.series.filter(s=>!s.bar).map(s=>seg(s).map(p=>(s.fill?`<path d="M${p[0][0]} ${Y(Math.max(o.lo,0))}L${P(p)}L${p[p.length-1][0]} ${Y(Math.max(o.lo,0))}Z" fill="var(--${s.c||'ink'})" opacity=".14"/>`:'')+`<path d="M${P(p)}" fill="none" stroke="var(--${s.c||'ink'})" stroke-width="${s.w??2.2}" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 5"':''}/>`).join('')).join('');
  const ends=named.map(s=>{let i=n-1;while(i>0&&s.v[i]==null)i--;return {s,y:Y(s.v[i])+4}}).sort((a,b)=>a.y-b.y);
  for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<17)ends[k].y=ends[k-1].y+17;

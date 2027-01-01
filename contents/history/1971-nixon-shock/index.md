@@ -1,153 +1,40 @@
 ---
-title: "닉슨 쇼크 - 금 태환 정지와 브레튼우즈 체제의 종말"
-description: "달러의 금 태환이 정지되며 브레튼우즈 체제가 끝나고, 금이 처음으로 시장가격을 갖게 된 닉슨 쇼크를 정리한다."
+title: "닉슨 쇼크 - 금 태환 정지와 브레턴우즈 체제의 종말"
+description: "1971년 8월 금 태환 정지 발표부터 1973년 3월 변동환율까지, 브레턴우즈 체제가 무너지는 동안 달러와 금, 주식, 금리가 어떻게 움직였는지 정리한다."
 date: 2026-08-01
 update: 2027-01-01
 category: History
 tags:
   - 닉슨쇼크
-  - 브레튼우즈
+  - 브레턴우즈
   - 금본위제
 event:
   kind: moment
   at: 1971-08
   label: 닉슨 쇼크
-  summary: 달러의 금 태환이 정지되며 브레튼우즈 체제가 끝났다. 금이 처음으로 시장가격을 갖게 됐다.
+  summary: 미국이 외국 중앙은행의 달러를 금으로 바꿔 주던 일을 멈췄다. 그해 12월에 새로 정한 환율도 1973년 3월 무너져 브레턴우즈 체제가 끝났다.
 stub: false
 ---
 
-# 1. 숫자로 본 닉슨 쇼크
+1971년 8월 15일 일요일 밤, 닉슨 대통령은 외국 정부와 중앙은행의 달러를 금으로 바꿔 주던 일을 멈춘다고 발표했다. 7월 말에 미국이 가진 금은 이들이 가진 달러의 31.7%였다. 다음 거래일에 S&P 500은 3.2% 올랐지만 11월에는 발표 전보다 낮아졌고, 금값은 발표한 달이 아니라 1972년에 크게 올랐다. 캠프 데이비드 회의 전에 무엇이 정해져 있었는지, 금값 8.57%와 달러 7.89%는 어떻게 다른지, 새로 정한 환율이 어떻게 열다섯 달 안에 무너졌는지를 연준과 국무부의 기록, 일별 시세로 따라가 본다.
 
-이 타임라인의 다른 사건들과 숫자를 나란히 놓으면 닉슨 쇼크는 이질적으로 보인다. 지수(S&P 500)가 **42.45%** 올랐다. 하락장이 아니라서다.
+<!-- blog html -->
 
-이 사건은 한 시점에 찍힌 사건이다. 아래 값은 그 시점 기준 앞뒤 12개월, **1970년 8월부터 1972년 8월까지** 24개월 구간으로 계산된다. 대공황이나 금융위기처럼 고점에서 저점까지 시장이 무너진 구간이 아니라, 1971년 8월 15일이라는 특정 발표를 가운데 두고 그 전후를 자른 것이다. 그래서 지수가 오른 채로 나온다.
+# 참고 자료
 
-| 지표 | 값 |
-|---|---|
-| 지수(S&P 500) | **+42.45%** |
-| 금 | **+86.82%** |
-| 美10년물 | **-1.07%p** |
-| 정책금리 | **-1.81%p** |
-| 물가 | **+7.69%** |
-
-나스닥과 코스피는 이 표에 없다. 나스닥 지수는 1971년 2월에야 시작됐고, 코스피 데이터는 1981년 이후만 있어서다.
-
-가장 눈에 띄는 숫자는 금이다. **86.82%.** 이 타임라인에서 [오일쇼크](/history/1973-oil-shock)(+153.0%) 다음으로 크다. 그런데 이 숫자를 읽는 방법이 다른 사건들과는 다르다. 그 이야기가 이 글의 핵심이다.
-
-# 2. 1971년 8월 15일, 무엇을 발표했나
-
-## 2.1 브레튼우즈 체제와 이미 벌어져 있던 균열
-
-1944년 브레튼우즈 체제는 달러를 금 1온스당 35달러에 고정하고, 다른 나라 통화는 다시 달러에 고정하는 구조였다. 미국만 금을 지키면 전체 환율 체계가 유지되는 설계였다.
-
-균열은 1971년보다 훨씬 먼저 시작됐다. 베트남전 지출과 국내 재정 확대로 달러가 해외에 계속 쌓이자, 각국 중앙은행이 보유한 달러를 금으로 바꿔달라고 요구하는 압력이 커졌다. **1968년 3월 17일** 미국과 영국은 런던 금 풀(Gold Pool)을 접었고, 그 결과로 이원 가격 체계가 생겼다. 중앙은행 간 거래는 여전히 1온스 35달러였지만, 민간이 거래하는 자유시장 가격은 별도로 움직이기 시작했다. 우리 데이터의 금 계열이 1968년 4월부터 런던 자유시장가(LBMA)를 쓰는 이유다.
-
-## 2.2 캠프 데이비드의 세 가지 조치
-
-**1971년 8월 13일부터 15일까지**, 닉슨은 연준 의장 아서 번스, 재무장관 존 코널리, 국제통화 담당 차관 폴 볼커를 포함한 참모 15명과 캠프 데이비드에 모였다. 8월 15일 저녁 닉슨은 TV 연설로 새 경제정책(New Economic Policy)을 발표했다. 세 가지였다.
-
-1. **금 태환 정지** — 외국 정부가 보유한 달러를 더 이상 금으로 바꿔줄 수 없다고 선언했다. "금 창구를 닫는다"는 표현이 이것이다.
-2. **90일 임금·물가 동결** — 행정명령 11615호로, 평시 최초의 전면적 임금·물가 통제였다. 이후 페이즈 II, III로 이어졌다.
-3. **10% 수입 부과금** — 무역수지를 개선하려는 조치였다.
-
-세 조치 모두 같은 문제, 즉 달러에 대한 압력을 겨냥했다. 물가 상승과 국제수지 악화, 그리고 금으로 몰리는 달러 태환 요구를 하루아침에 끊어낸 것이다.
-
-# 3. 금은 발표 전부터 이미 움직이고 있었다
-
-여기서 틀리기 쉬운 지점이 있다. "닉슨의 발표로 금값이 오르기 시작했다"는 서술은 사실과 다르다.
-
-발표 시점인 1971년 8월 자유시장 금값은 이미 **1온스 40달러를 넘어 있었다.** 공정가 35달러보다 16% 높았다. 아래는 이 구간 금값의 실제 경로다.
-
-| 시점 | 금 (LBMA, $/oz) |
-|---|---|
-| 1970-08 | 35.80 |
-| 1971-06 | 40.10 |
-| 1971-08 (발표) | 40.65 |
-| 1971-09 | 42.60 |
-| 1971-12 | 43.63 |
-| 1972-03 | 48.38 |
-| 1972-06 | 64.65 |
-| 1972-08 | 66.88 |
-| 1972-09 | 64.20 |
-| 1972-12 | 64.90 |
-| 1973-03 | 90.00 |
-| 1973-06 | 123.25 |
-
-1968년 골드 풀 붕괴로 이미 갈라져 있던 공정가와 자유시장가가, 1971년 여름에는 이미 크게 벌어져 있었다. 닉슨의 발표는 이 이탈을 만든 게 아니라 **공식화**한 것이다. 그때까지 금 태환은 법적으로는 살아 있었고, 각국 중앙은행이 공정가로 달러를 금으로 바꿔달라고 요구하는 것도 가능했다. 8월 15일 이후에는 그 통로 자체가 사라졌다.
-
-이 글 위 차트에서 금 선이 발표일 이전부터 이미 위로 꺾여 있는 것도 같은 이유다. 차트에서 봐야 할 건 "발표 이후 급등"이 아니라, **발표 전후로 기울기가 거의 바뀌지 않는다는 사실**이다. 이미 벌어지고 있던 이탈이 발표 이후에도 같은 속도로 계속됐다.
-
-# 4. 봉합하려던 체제는 15개월 만에 다시 무너졌다
-
-```mermaid
-graph LR
-    A["1968-03 골드 풀 붕괴 (이원 가격 시작)"] --> B["1971-08-15 닉슨 쇼크 (금 태환 정지)"]
-    B --> C["1971-12-18 스미소니언 협정 (공정가 35달러에서 38달러로)"]
-    C --> D["1973-02-12 2차 평가절하 (공정가 42.22달러)"]
-    D --> E["1973-03 주요국 변동환율제 (브레튼우즈 사실상 종료)"]
-```
-
-**1971년 12월 18일**, G10 재무장관·중앙은행 총재들이 워싱턴 스미소니언 협회에 모여 스미소니언 협정을 맺었다. 금 공정가를 1온스 35달러에서 **38달러로** 올리고(달러 약 7.9% 평가절하), 통화 변동폭을 기존 ±1%에서 **±2.25%로** 넓혔다. 수입 부과금은 철회했다.
-
-이 협정은 오래가지 못했다. 자유시장 금값은 새 공정가 38달러를 가볍게 넘어 계속 올랐다. 우리 데이터로도 **1972년 6월 64.65달러, 1973년 3월 90.00달러**다. 시장이 새 공정가를 신뢰하지 않는다는 뜻이었다. **1973년 2월 12일** 미국은 두 번째 평가절하를 단행해 공정가를 **42.22달러로** 올렸지만 이번에도 시장을 잠재우지 못했다. 그달 안에 주요국이 외환시장을 일시 폐쇄했고, 다시 열렸을 때는 달러에 대해 변동환율제로 넘어가 있었다. 고정환율이라는 브레튼우즈의 핵심 장치가 이때 사실상 끝났다.
-
-그래서 "브레튼우즈 체제의 종말"은 한 날짜가 아니라 두 단계로 나눠 보는 게 정확하다. **1971년 8월**에 금 태환이라는 핵심 연결고리가 끊어졌고, **1973년 3월**에 고정환율이라는 나머지 뼈대까지 무너졌다.
-
-# 5. 침체가 아니었다
-
-이 타임라인의 다른 사건 대부분은 경기 침체와 겹친다. 닉슨 쇼크는 다르다. [NBER](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) 기준으로 1970년 11월 저점에서 1973년 11월 고점까지는 **36개월짜리 확장기**였다. 1971년 8월은 이 확장기 한가운데다.
-
-지수가 +42.45%로 나오는 이유가 여기 있다. 통화 체제의 근간이 흔들린 사건인데도 주식시장은 경기 확장을 타고 올랐다. 다음 침체는 **1973년 11월부터 1975년 3월까지 16개월**이며, 이 타임라인의 다음 사건인 [오일쇼크](/history/1973-oil-shock)와 겹친다. 통화 체제의 균열과 실물 경기의 균열 사이에는 2년 넘는 시차가 있었다.
-
-# 6. 그때 다른 자산은 어땠나
-
-## 6.1 금리는 오히려 내렸다
-
-미 10년물은 7.49%에서 6.42%로 **1.07%p** 내렸고, 정책금리는 6.62%에서 4.81%로 **1.81%p** 내렸다. 물가 압력이 쌓이던 시기에 금리가 내렸다는 건 언뜻 어색하다.
-
-여기엔 정치적 배경이 있다. 닉슨 녹음테이프와 번스의 개인 일기를 분석한 연구([Abrams, 2006](https://fraser.stlouisfed.org/files/docs/meltzer/jep_2006_abrams_how_richard_nixon.pdf))는 닉슨이 1972년 재선을 앞두고 번스 의장에게 완화적 통화정책을 지속하도록 압박했다고 기록한다. 이 압박을 계량화한 후속 연구([Drechsel, NBER Working Paper 32461](https://www.nber.org/papers/w32461))는 1971년 4분기에만 정치적 압력에 따른 완화 효과가 150bp를 넘는 것으로 추정한다. 우리 데이터의 정책금리(월평균)도 같은 모양이다. 1970년 8월 6.62%에서 내려와 **1972년 2월 3.30%로** 바닥을 찍는다. 그리고 선거가 끝나자 정반대로 움직였다. 1972년 8월 4.81%에서 **1973년 7월 10.40%까지,** 열한 달 만에 5.59%p 뛴다. 이 글의 24개월 창은 하필 그 반전이 막 시작되는 1972년 8월에서 끝난다. 앞에서 본 **-1.81%p는** 완화 구간만 잘라낸 숫자다.
-
-## 6.2 물가는 이미 달아오르고 있었다
-
-물가는 이 구간에서 **7.69%** 올랐다. 24개월 누적으로는 대공황의 디플레이션이나 2008년의 거의 정지 상태와는 분명히 다른, 이미 상승 추세로 들어선 물가다.
-
-임금·물가 통제가 시행되던 구간이 이 24개월 중 일부 겹쳐 있다는 점도 함께 봐야 한다. 통제는 측정된 물가 상승을 일시적으로 눌렀을 뿐 원인을 없애지는 못했고, 통제가 단계적으로 풀리면서 물가는 더 가파르게 올랐다. 이 흐름은 1973년 오일쇼크에서 유가 충격과 겹쳐 본격적인 스태그플레이션으로 이어진다.
-
-# 7. 금이 자산이 되는 순간
-
-이 타임라인의 다른 글에서 금이 어떻게 다뤄졌는지 나란히 놓으면 이 사건의 위치가 분명해진다.
-
-| 글 | 금 |
-|---|---|
-| [대공황](/history/1929-great-depression) | 법정 고정가. 1934년 1온스 20.67달러 → 35달러 |
-| [닷컴](/history/2000-dotcom-bubble) | +14.5% |
-| [금융위기](/history/2008-financial-crisis) | +16.1% |
-| [코로나](/history/2020-covid-pandemic) | -0.06% |
-| [2022 긴축](/history/2022-inflation-tightening) | -8.7% |
-
-대공황 편에서 금은 지표가 아니라 법이었다. 1934년 금준비법으로 공정가가 35달러로 오른 것도 금이 오른 게 아니라 달러가 41% 깎인 것이었다고 썼다. 그 고정가 체제가 이 글에서 끝난다.
-
-닷컴·금융위기·코로나·2022는 전부 금이 그 시기의 금리, 물가, 위험 선호에 반응해 오르내린 결과다. 그 반응이 가능하려면 금에 시장가격이 있어야 한다. 닉슨 쇼크의 +86.82%는 그런 반응이 아니다. 시장가격이라는 게 처음으로 공식 인정받는 순간, 그리고 그 위에서 반응이 시작되는 출발점이다. 다른 글의 금이 지표라면, 이 글의 금은 지표가 **생겨나는 사건**이다.
-
-# 8. 마무리
-
-닉슨 쇼크에서 가져갈 건 두 가지다.
-
-하나는 **발표와 원인을 구분해야 한다**는 것이다. 1971년 8월 15일은 금값 상승의 출발점이 아니라 이미 벌어지고 있던 이탈의 공식 인정이었다. 정책 발표가 항상 흐름을 만드는 건 아니다. 이미 진행 중인 흐름을 뒤늦게 인정하는 경우도 있다.
-
-다른 하나는 **이 사건 이후 금이 다른 자산과 같은 방식으로 값이 매겨지기 시작했다**는 것이다. 이 타임라인의 뒤 아홉 사건에서 금값이 등락으로 표시되는 건 당연해 보이지만, 그 당연함은 1971년 8월 이전에는 존재하지 않았다. 이 글이 이 타임라인에서 짧지만 결절점인 이유다.
-
-# 9. 참고 자료
-
-- [연준 사료 — Nixon Ends Convertibility of U.S. Dollars to Gold and Announces Wage/Price Controls](https://www.federalreservehistory.org/essays/gold-convertibility-ends) — 캠프 데이비드 회의(1971-08-13~15)와 발표 내용
-- [연준 사료 — The Smithsonian Agreement](https://www.federalreservehistory.org/essays/smithsonian-agreement) — 1971년 12월 협정과 그 실패
-- [연준 공개시장조작 기록](https://www.federalreserve.gov/monetarypolicy/openmarket.htm)
-- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) — 1970-11 ~ 1973-11 확장기(36개월). 다음 침체는 1973-11부터 1975-03까지 16개월
-- [Nixon shock — Wikipedia](https://en.wikipedia.org/wiki/Nixon_shock) — 새 경제정책 3대 조치, 행정명령 11615호
-- [Smithsonian Agreement — Wikipedia](https://en.wikipedia.org/wiki/Smithsonian_Agreement) — 1971-12-18, 공정가 $35→$38, 변동폭 ±2.25%
-- [London Gold Pool — Wikipedia](https://en.wikipedia.org/wiki/London_Gold_Pool) — 1968-03-17 붕괴와 이원 가격 체계
-- Burton Abrams, [How Richard Nixon Pressured Arthur Burns: Evidence from the Nixon Tapes](https://fraser.stlouisfed.org/files/docs/meltzer/jep_2006_abrams_how_richard_nixon.pdf) (Journal of Economic Perspectives, 2006) — 닉슨 녹음테이프·번스 일기 기반 압박 정황
-- Thomas Drechsel, [Estimating the Effects of Political Pressure on the Fed](https://www.nber.org/papers/w32461) (NBER Working Paper 32461) — 1971년 4분기 150bp 넘는 정치적 완화 효과 추정치
-- Robert Shiller, [Online Data](http://www.econ.yale.edu/~shiller/data.htm) — 이 글의 S&P 500·물가 데이터
-- FRED — [미 10년물](https://fred.stlouisfed.org/series/DGS10), [정책금리](https://fred.stlouisfed.org/series/FEDFUNDS)
-- [LBMA 금 현물](https://www.lbma.org.uk/prices-and-data/precious-metal-prices) — 1968년 이후 자유시장 가격
+- 연준 역사 자료: [금 태환 정지와 임금·물가 통제](https://www.federalreservehistory.org/essays/gold-convertibility-ends), [스미스소니언 합의](https://www.federalreservehistory.org/essays/smithsonian-agreement), [브레턴우즈 체제의 탄생](https://www.federalreservehistory.org/essays/bretton-woods-created), [브레턴우즈 체제의 출발](https://www.federalreservehistory.org/essays/bretton-woods-launched)
+- 닉슨의 1971년 8월 15일 연설: [대통령 공식 문서집에 실린 전문](https://fraser.stlouisfed.org/files/docs/historical/nixon/nixcha71.pdf), [‘세계와 일본’ 자료실의 발췌](https://worldjpn.net/documents/texts/JPUS/19710815.S1E.html)
+- 미국 국무부 외교 문서집: [8월 2일의 논의(문서 164)](https://history.state.gov/historicaldocuments/frus1969-76v03/d164), [8월 12일의 결정(문서 165)](https://history.state.gov/historicaldocuments/frus1969-76v03/d165), [캠프 데이비드 회의(문서 168)](https://history.state.gov/historicaldocuments/frus1969-76v03/d168), [스미스소니언 합의와 새 환율표(문서 221)](https://history.state.gov/historicaldocuments/frus1969-76v03/d221), [1973년 3월의 시장 폐쇄(제31권 문서 14)](https://history.state.gov/historicaldocuments/frus1969-76v31/d14), [닉슨 쇼크 요약](https://history.state.gov/milestones/1969-1976/nixon-shock)
+- 금 보유액과 외국의 달러, 1971년의 외환시장: [연준 회보 1971년 10월호](https://fraser.stlouisfed.org/files/docs/publications/FRB/1970s/frb_101971.pdf) 783~814쪽과 국제 통계표
+- 1973년 2월과 3월: [뉴욕 연방준비은행 월보 1973년 9월호](https://fraser.stlouisfed.org/files/docs/publications/frbnyreview/rev_frbny_197309.pdf), [1974년 대통령 경제보고서의 국제 통화 부분](https://fraser.stlouisfed.org/files/docs/publications/ERP/pages/3945_1970-1974.pdf)
+- 대통령 경제보고서: [1972년](https://fraser.stlouisfed.org/files/docs/publications/ERP/1972/ERP_1972.pdf), [1973년](https://fraser.stlouisfed.org/files/docs/publications/ERP/1973/ERP_1973.pdf), [1975년](https://fraser.stlouisfed.org/files/docs/publications/ERP/1975/ERP_1975.pdf) (물가 통제 기간별 물가)
+- 브레턴우즈 체제: [Bordo: The Bretton Woods International Monetary System](https://www.nber.org/chapters/c6867.pdf) (1993, 쿠퍼의 논평 포함), [Bordo: The Operation and Demise of the Bretton Woods System](https://www.nber.org/papers/w23189.pdf) (2017), [Bordo: The Imbalances of the Bretton Woods System 1965 to 1973](https://www.nber.org/system/files/working_papers/w25409/w25409.pdf) (2018)
+- 수입 부과금: [Irwin: The Nixon Shock after Forty Years](https://www.nber.org/system/files/working_papers/w17749/w17749.pdf) (2012)
+- 닉슨과 번스: [Abrams: How Richard Nixon Pressured Arthur Burns](https://fraser.stlouisfed.org/files/docs/meltzer/jep_2006_abrams_how_richard_nixon.pdf) (2006), [Drechsel: Estimating the Effects of Political Pressure on the Fed](https://www.nber.org/system/files/working_papers/w32461/w32461.pdf) (2024)
+- 1970년대의 물가: [Blinder, Rudd: The Supply-Shock Explanation of the Great Stagflation Revisited](https://www.nber.org/system/files/chapters/c9160/c9160.pdf) (2013), [Barsky, Kilian: Do We Really Know that Oil Caused the Great Stagflation?](https://www.nber.org/system/files/chapters/c11065/c11065.pdf) (2001, 블라인더의 논평 포함)
+- 금의 공식 가격과 규제: [미국 의회조사국: Brief History of the Gold Standard in the United States](https://sgp.fas.org/crs/misc/R41887.pdf), [행정명령 11825호](https://www.archives.gov/federal-register/codification/executive-order/11825.html), [미국 법률 93-373호](https://www.govinfo.gov/content/pkg/STATUTE-88/pdf/STATUTE-88-Pg445.pdf)
+- 한국: [Frank, Kim, Westphal: Foreign Trade Regimes and Economic Development: South Korea](https://www.nber.org/system/files/chapters/c4063/c4063.pdf) (1975) 2장, [같은 책 5장](https://nber.org/chapters/c4066.pdf)
+- [NBER 경기순환 기준일](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions)
+- FRED 환율: 일별 [엔](https://fred.stlouisfed.org/series/DEXJPUS), 월평균 [엔](https://fred.stlouisfed.org/series/EXJPUS), [마르크](https://fred.stlouisfed.org/series/EXGEUS), [프랑스 프랑](https://fred.stlouisfed.org/series/EXFRUS), [파운드](https://fred.stlouisfed.org/series/EXUSUK)
+- FRED 금리와 물가: [연방기금금리](https://fred.stlouisfed.org/series/FEDFUNDS), [10년물 국채](https://fred.stlouisfed.org/series/DGS10), [소비자물가](https://fred.stlouisfed.org/series/CPIAUCNS), [실업률](https://fred.stlouisfed.org/series/UNRATE)
+- 시세: Yahoo Finance [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/), [닛케이 평균](https://finance.yahoo.com/quote/%5EN225/history/) 일별 종가, [일본거래소의 거래 시간과 휴일 변천](https://www.jpx.co.jp/equities/trading/domestic/tvdivq0000006blj-att/tradinghours_jp.pdf), [라쿠텐증권: 1971년 8월 15일](https://media.rakuten-sec.net/articles/-/53196) (발표 앞 마지막 닛케이 종가), [로버트 실러의 월별 자료](http://www.econ.yale.edu/~shiller/data.htm) (맨 위의 S&P 500), [다모다란 교수: 1928년부터의 자산별 연 수익률](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html), [LBMA 금 가격](https://www.lbma.org.uk/prices-and-data/precious-metal-prices) (월말 값)

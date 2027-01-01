@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2차 세계대전과 진주만 - 생산은 늘고 주가는 내린 30개월</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b151d);--ink:light-dark(#0f1f2b,#e9f3f9);--soft:light-dark(#4c5f6c,#a3b7c4);
+--pale:light-dark(#e9eef2,#141d25);--line:light-dark(#cfdde5,#294050);
+--up:light-dark(#d2331b,#ff8468);--down:light-dark(#1b5fc9,#74aefc);--c1:light-dark(#6a4ce2,#9887ef);--c2:light-dark(#b86e00,#d28e05);--c3:light-dark(#008a6e,#00a888);--c4:light-dark(#8e0b62,#c229a8);--sun:light-dark(#ffc21a,#e0a91b);
+--head:var(--font-sans,var(--body));--body:"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.72 var(--font-sans,var(--body));word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.band{padding-block:clamp(38px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin-inline:auto}
+.pale{background:var(--pale);--ground:var(--pale)}
+/* 블로그 안에서는 블로그의 색과 각진 모서리를 쓴다. --blog-* 는 빌드가 넣은 스크립트가 넘긴다 */
+html[data-framed]{background:none;--bg:var(--blog-background);--ink:var(--blog-foreground);--soft:var(--blog-muted-foreground);--line:var(--blog-border);--pale:var(--blog-muted);--up:var(--blog-up);--down:var(--blog-down)}
+[data-framed] body{background:none}
+[data-framed] .band{padding-inline:0;padding-block:clamp(28px,4vw,46px)}
+[data-framed] .pale{padding-inline:clamp(16px,3.5vw,36px)}
+[data-framed] :is(.ctl,.chips button,.nav button,.road>div){border-radius:0}
+h2{font-family:var(--head);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(25px,3.3vw,36px);line-height:1.32;margin:0 0 14px}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:42em}
+.s{font-size:14px;line-height:1.6;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--down);outline-offset:3px}
+figure{margin:26px 0 0}figcaption{font-size:14px;line-height:1.6;color:var(--soft);margin-top:8px;max-width:54em}
+
+/* 움직여 보는 그림: 그림은 .lab 안의 svg.hero, 조작은 .ctl */
+.lab{margin-top:20px}
+.hero{display:block;width:100%;overflow:visible;fill:var(--ink)}
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px clamp(20px,4vw,48px);margin-top:20px;padding:18px clamp(14px,2.5vw,26px);background:var(--bg);border-radius:10px;align-items:start}
+.ctl .s{color:var(--soft);margin:0}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--up)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.nav button{min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:6px;background:none;font-size:15px;line-height:1.35;text-align:start}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(16px,3vw,40px);margin:26px 0 0}
+.figs div{border-top:3px solid var(--ink);padding-top:12px}
+.figs b{display:block;font:700 clamp(27px,3.8vw,42px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap;margin-bottom:6px}
+.figs span{font-size:15px;line-height:1.55;display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(24px,5vw,64px);margin-top:26px}
+
+/* 오르내린 막대 */
+.div{margin-top:22px}
+.div .r{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:2px 18px;padding:9px 0;border-top:1px solid var(--line);align-items:center;line-height:1.4}
+.div small{display:block;font-size:14px;color:var(--soft)}
+.ax{position:relative;height:26px}
+.ax i{position:absolute;top:2px;height:22px}
+.ax b{position:absolute;top:0;line-height:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax::before{content:"";position:absolute;top:-9px;bottom:-9px;left:var(--z);width:1.5px;background:var(--ink)}
+.u{color:var(--up)}.d{color:var(--down)}
+.grp{font-weight:700;margin:22px 0 6px}
+
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.chart text{font-size:13px;fill:var(--ink);font-family:inherit;paint-order:stroke;stroke:var(--ground,var(--bg));stroke-width:4px;stroke-linejoin:round}
+.chart .a{fill:var(--soft)}
+.read{min-height:24px;font-size:14px;margin:6px 0 0;font-variant-numeric:tabular-nums;max-width:none}
+
+.chart .t{stroke:none}
+.nav,.pick{font-variant-numeric:tabular-nums}
+
+/* 장면 넘기기 */
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:12px;padding-block:10px;border-block:1.5px solid var(--ink)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav p{margin:0;text-align:center;font-weight:700;line-height:1.4;max-width:none}
+.nav small{display:block;font-weight:400;font-size:14px}
+#panel{padding-top:18px}
+#panel dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin:14px 0 0}
+#panel dt{font-size:14px;color:var(--soft)}#panel dd{margin:0;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3}
+#jump{margin-top:14px}#jump button{font-size:14px;padding:6px 10px;border-width:1px;border-color:var(--soft)}
+
+/* 두 갈래 길 */
+.road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(18px,3vw,36px);margin-top:22px}
+.road>div{background:var(--bg);border-radius:10px;padding:18px clamp(14px,2vw,22px)}
+.road ol{list-style:none;margin:12px 0 0;padding:0}
+.road li{position:relative;padding:0 0 18px 28px;line-height:1.55}
+.road li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.road li:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;bottom:-4px;width:2px;background:var(--c)}
+.road li:last-child{font-weight:700;padding-bottom:0}
+
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);line-height:1.6;font-size:16px}
+thead th{border-bottom:2px solid var(--ink)}
+.cmp th:first-child{width:12em}.cmp td{font-variant-numeric:tabular-nums}
+.line{list-style:none;margin:22px 0 0;padding:0}
+.line li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px solid var(--line)}
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px);margin-top:20px}
+.take div{border-top:3px solid var(--ink);padding-top:14px}.take p{margin-bottom:0}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:13px 36px 13px 0;font-weight:600;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:26px}
+ul.notes{padding-left:20px;margin:0}ul.notes li{margin-bottom:7px;font-size:16px;line-height:1.65;max-width:46em}
+
+@media(max-width:760px){
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctl,.cols,.take,.road{grid-template-columns:minmax(0,1fr)}
+.div .r,.line li{grid-template-columns:minmax(0,1fr)}.ax{margin-inline:36px}.ax::before{top:-1px}
+.nav{gap:8px}.nav button{padding-inline:10px}
+#panel dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp th:first-child{width:7em}.cmp th,.cmp td{font-size:15px;padding-right:10px}
+}
+.five th:first-child{width:5.5em}.days th:first-child{width:9.5em;white-space:nowrap}@media(max-width:760px){.five th:first-child{width:4em}.five th,.five td{font-size:14px;padding-right:6px}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+<p>1939년 10월부터 1942년 4월까지 미국의 산업생산은 43.5% 늘었다. 같은 동안 S&amp;P 500은 43.5% 내렸다. 뉴욕 연방준비은행은 1942년 3월 월보에서 전쟁 자체의 영향 말고도 한 가지를 더 짚었다. 법인세와 비용이 늘어 기업 이익이 제한되리라는 예상이 주가를 눌러 왔다는 것이다. 이익이 늘 때 주주에게 얼마가 남는지 세법마다 견줘 보자.</p>
+<div class="lab">
+<svg id="tax" class="hero" role="img" aria-label="전쟁 전 평균 이익을 100으로 놓고, 세전 이익이 늘 때 주주에게 남는 이익과 세금을 1939년 세율, 1941년 법, 1942년 3월 재무부 안, 1942년 10월 법으로 견준 막대. 이익이 늘수록 1939년 세율로 남는 이익과 나머지 셋의 차이가 커진다."></svg>
+<div class="ctl">
+<div>
+<label for="pf"><span>세금을 내기 전의 이익</span><output id="pfv" for="pf"></output></label>
+<input id="pf" type="range" min="50" max="350" step="1" value="200">
+<p style="font-weight:600;margin:6px 0 10px">미국 기업 전체의 실제 이익</p>
+<div class="chips" id="yr"></div>
+</div>
+<p class="s">1936~39년의 평균 이익을 100으로 놓은 단순한 계산이다. 가장 높은 세율이 걸리는 큰 회사로 보고, 100을 넘는 이익 전체에 초과이윤세의 최고 세율을 매긴 뒤 나머지에 법인세를 매겼다. 실제로는 1942년 10월 법이 나오기 전까지 넘는 몫이 적으면 세율이 더 낮았다. 초과이윤세를 재는 기준은 평균 이익의 95%였고, 빼 주는 금액도 있었다. 평균 이익 대신 들어간 자본을 기준으로 삼을 수도 있었다. 기업 전체가 낸 세금은 이보다 적었다(1941년에는 세전 이익의 40.6%). 1942년 10월 법에서 전쟁 뒤에 돌려주기로 한 몫은 넣지 않았다.</p>
+</div>
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2 id="terms">먼저 알아 둘 용어</h2>
+<ul class="line">
+<li><b>초과이윤세</b><span>기업이 전쟁 전의 평균 이익이나 들어간 자본의 일정한 비율을 넘겨 벌면, 그 넘는 몫에 따로 매긴 세금이다. 2차 세계대전 때는 1940년부터 1945년까지 매겼다.</span></li>
+<li><b>주가수익비율</b><span>주가를 주식 한 주의 이익으로 나눈 값이다. 15배라면 이익 1달러에 15달러를 치르고 산 셈이다. 아래에서는 ‘배수’라고 쓴다.</span></li>
+<li><b>재할인율</b><span>연방준비은행이 은행에 돈을 빌려줄 때 받는 금리다. 이 글의 재할인율은 뉴욕 연방준비은행의 것이다.</span></li>
+<li><b>국채 금리 고정</b><span>연준(연방준비제도)이 미리 정한 금리로 국채를 얼마든지 사 주어, 시장 금리가 그 위로 오르지 않게 하는 일이다.</span></li>
+<li><b>일반최고가격규제</b><span>대부분의 물건을 1942년 3월의 값보다 비싸게 팔지 못하게 한 규제다. 1942년 4월 28일에 나왔다.</span></li>
+</ul>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="summary">숫자로 요약</h2>
+<div class="figs">
+<div><b>−43.5%</b><span>S&amp;P 500이 1939년 10월 25일(13.21)에서 1942년 4월 28일(7.47)까지 내린 폭. 일별 종가로 쟀다.</span></div>
+<div><b>−3.5%</b><span>진주만 공습 다음 날인 1941년 12월 8일 다우지수의 하락. 전쟁 기간의 하루 하락으로는 다섯 번째다.</span></div>
+<div><b>7.7배</b><span>1942년 4월의 주가수익비율. 1939년 10월에는 15.4배였다. 월평균 주가로 계산했다.</span></div>
+<div><b>12.6%</b><span>1942년 4월 소비자물가의 1년 상승률. 그달 장기 국채의 금리는 2.44%였다.</span></div>
+</div>
+<p class="grp" style="margin-top:34px">두 기간의 수익률</p>
+<div class="chips" id="aspick" role="group" aria-label="기간 고르기"></div>
+<div id="assets" style="margin-top:14px"></div>
+<p class="s" style="margin-top:12px">배당과 이자를 더한 값이다(다모다란 교수의 연 수익률을 이어 계산). 소비자물가는 앞 기간이 1939년 12월~1941년 12월, 뒤 기간이 1941년 12월~1945년 12월이다. 이보다 덜 오른 것은 실제 구매력이 줄었다. 해마다 하나씩 있는 자료라 1942년 1~4월의 하락은 뒤 기간에 섞여 있다. 금은 1온스 35달러로 묶여 있어 뺐다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="start">전쟁이 터지자 주가는 올랐다</h2>
+<p>1939년 9월 1일 독일이 폴란드를 침공했고, 3일 영국과 프랑스가 독일에 선전포고했다. 뉴욕 연방준비은행에 따르면 8월의 주가는 전쟁이 나리라는 걱정에 내렸는데, 막상 전쟁이 시작되자 크게 올랐다. 다우지수는 연휴 뒤 첫 거래일인 9월 5일 하루에 7.3% 올랐고, 12일에는 8월 말보다 16.0% 높은 155.92가 됐다.</p>
+<div class="cols">
+<div><h3>주식: 기업 이익에 대한 기대</h3><p>처음에는 철강, 금속, 화학, 항공기처럼 전쟁으로 일감이 늘 만한 회사가 올랐다. 몇몇 철강주는 12일까지 70% 넘게 올랐다. 1914년 1차 세계대전이 터졌을 때는 쏟아지는 매물에 뉴욕증권거래소가 한동안 문을 닫았다. 연준의 10월 회보는 이번에 달랐던 까닭의 일부로 두 가지를 적었다. 전쟁이 미국 기업의 이익에 미칠 효과를 시장이 앞서 셈했고, 전쟁하는 나라들이 가진 미국 주식이 1914년처럼 쏟아져 나오지 않았다는 것이다.</p></div>
+<div><h3>국채: 금리가 오르고 값이 내렸다</h3><p>장기 국채의 금리는 8월 평균 2.27%에서 9월 2.67%로 올랐다. 금리가 오르면 이미 나온 채권의 값은 내린다. 연준은 9월 13일까지 2주 동안 국채를 4억 달러쯤 사들였다. 시장의 질서를 지키려는 것이라고 밝혔다.</p></div>
+</div>
+<p style="margin-top:20px">S&amp;P 500은 10월 25일 13.21까지 올랐다. 이 타임라인이 고점으로 잡은 달이다. 다만 한 해 전인 1938년 11월의 고점 13.79보다는 낮았다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="france">가장 가파른 하락은 1940년 5월에 왔다</h2>
+<p>1940년 5월 10일 독일이 네덜란드, 벨기에, 룩셈부르크와 프랑스를 공격했다. 다우지수는 9일 148.17에서 21일 114.13으로 23.0% 내렸다. 뉴욕 연방준비은행은 주가가 평균 25% 내렸다면서, 비슷한 길이로 견주면 1929년 10월 뒤로 가장 가파르다고 적었다.</p>
+<p>이 은행은 그사이 달라진 예상을 까닭으로 들었다. 1939년 9월에는 유럽의 전쟁이 미국의 경기와 물가와 금리를 끌어올리고, 위험이 큰 증권이 돈이 되리라는 예상이 흔했다. 1940년 5월에는 전쟁의 결과에 대한 두려움과 전쟁이 얼마나 길어질지 모른다는 의문이 일어, 투자자들이 바로 쓸 수 있는 돈을 더 찾은 것으로 보인다고 했다.</p>
+<p>이탈리아가 참전한 6월 10일 S&amp;P 500은 8.99로 그해 가장 낮았다. 고점에서 31.9% 내린 자리다. 그 뒤 다우지수는 11월 9일까지 23.5% 올랐지만 5월 9일의 값을 되찾지는 못했다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="pearl">진주만 다음 날의 하락은 전쟁 중 다섯 번째였다</h2>
+<p>일본이 하와이의 진주만을 공격한 1941년 12월 7일은 일요일이었다. 그때는 토요일에도 주식시장이 열렸다. 다우지수는 6일 토요일 116.60에서 8일 월요일 112.53으로 3.5% 내렸다. 전쟁이 이어진 6년(1939년 9월 1일~1945년 9월 2일) 동안 하루에 이보다 더 내린 날은 나흘이고, 모두 1940년 5월 독일의 서유럽 공격 직후다.</p>
+<table class="cmp days">
+<thead><tr><th>날짜</th><th>하루 등락</th><th>다우지수 종가</th></tr></thead>
+<tbody>
+<tr><th>1940년 5월 14일</th><td>−6.8%</td><td>128.27</td></tr>
+<tr><th>1940년 5월 21일</th><td>−6.8%</td><td>114.13</td></tr>
+<tr><th>1940년 5월 13일</th><td>−5.0%</td><td>137.63</td></tr>
+<tr><th>1940년 5월 17일</th><td>−4.8%</td><td>124.20</td></tr>
+<tr><th>1941년 12월 8일</th><td>−3.5%</td><td>112.53</td></tr>
+</tbody>
+</table>
+<p style="margin-top:20px">연준의 1942년 1월 회보는 미국의 참전이 증권시장에 그리 크지 않은 반응을 불렀다고 적었다. 12월 8~10일에 주가는 8%쯤 내렸고, 이 움직임은 사흘쯤에 끝났다. 9일에는 1940년 5월 뒤로 가장 많은 250만 주가 거래됐다. 국채 값도 내려 연준이 사들였다. 연준은 전쟁에 드는 돈이 언제나 넉넉하도록 힘을 쓰겠다고 밝혔다.</p>
+<p>그러나 하락은 여기서 끝나지 않았다. 다우지수는 12월 23일 106.34까지 내렸고, 이듬해 4월 28일에는 92.92로 진주만 공습 전보다 20.3% 낮아졌다. S&amp;P 500이 고점에서 저점까지 내린 5.74포인트 가운데 3분의 2쯤은 진주만 전에, 3분의 1쯤은 그 뒤에 왔다. 뉴욕 연방준비은행은 12월의 주가를 누른 것으로 전쟁 소식 말고도 세금을 줄이려고 연말에 주식을 파는 매물이 있었다고 전했다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="economy">주가가 내리는 동안 경제는 빠르게 커졌다</h2>
+<p>전미경제연구소(NBER)의 기준으로 1938년 6월부터 1945년 2월까지 80개월은 하나로 이어진 확장기다. 30개월의 주가 하락이 모두 이 안에 들어 있다. 실업률은 미국 인구조사국의 집계로 1940년 1월 15.5%에서 1942년 4월 5.8%가 됐다. 1941년 3월에는 미국의 방위에 중요하다고 보는 나라에 전쟁 물자를 빌려주는 무기대여법이 통과됐다. 국방 지출은 1940년 국내총생산의 2.7%에서 1942년 32.2%로 늘었다.</p>
+<table class="cmp five">
+<thead><tr><th>해</th><th>실질 성장률</th><th>국방 지출</th><th>기업의 세후 이익</th><th>S&amp;P 500</th></tr></thead>
+<tbody>
+<tr><th>1939년</th><td>8.0%</td><td>1.8%</td><td>63억 달러</td><td>−1.1%</td></tr>
+<tr><th>1940년</th><td>8.8%</td><td>2.7%</td><td>78억 달러</td><td>−10.7%</td></tr>
+<tr><th>1941년</th><td>17.7%</td><td>11.9%</td><td>112억 달러</td><td>−12.8%</td></tr>
+<tr><th>1942년</th><td>18.9%</td><td>32.2%</td><td>111억 달러</td><td>19.2%</td></tr>
+<tr><th>1943년</th><td>17.0%</td><td>42.7%</td><td>118억 달러</td><td>25.1%</td></tr>
+<tr><th>1944년</th><td>8.0%</td><td>43.3%</td><td>118억 달러</td><td>19.0%</td></tr>
+<tr><th>1945년</th><td>−1.0%</td><td>37.2%</td><td>97억 달러</td><td>35.8%</td></tr>
+<tr><th>1946년</th><td>−11.6%</td><td>12.3%</td><td>165억 달러</td><td>−8.4%</td></tr>
+</tbody>
+</table>
+<p class="s" style="margin-top:12px">성장률은 물가를 뺀 국내총생산, 국방 지출은 국내총생산에서 차지하는 비중, S&amp;P 500은 배당을 더한 한 해 수익률이다.</p>
+<p style="margin-top:20px">1940년과 1941년은 경제가 크게 자랐는데 주식이 손해를 봤고, 1945년은 경제가 조금 줄었는데 주식이 크게 올랐다. 기업의 세후 이익은 1941년부터 1944년까지 3년 동안 6% 느는 데 그쳤다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="profits">늘어난 이익의 3분의 2는 세금으로 나갔다</h2>
+<p>미국 기업의 세전 이익은 1939년 78억 달러에서 1942년 225억 달러가 됐다. 늘어난 147억 달러 가운데 100억 달러가 세금으로 나갔다. 1942년에는 세전 이익이 한 해 전보다 19.8% 늘었는데 세후 이익은 0.8% 줄었다. 세금의 몫이 세전 이익의 40.6%에서 50.8%로 커졌기 때문이다.</p>
+<figure>
+<svg id="bea" class="chart" role="img" aria-label="1939년부터 1946년까지 미국 기업의 이익을 세금과 세후 이익으로 나눈 막대. 세전 이익은 1943년까지 늘었지만 세후 이익은 1941년부터 1944년까지 110억 달러대에 머물렀다."></svg>
+<figcaption>미국 기업의 세전 이익(억 달러). 경제분석국(BEA)의 국민소득 통계다. 막대 위의 수는 세전 이익이다. 반올림해서 두 칸을 더한 값과 1억 달러 다를 수 있다.</figcaption>
+</figure>
+<p style="margin-top:20px">큰 회사의 결산에서는 세금의 몫이 더 가파르게 커졌다. 연준이 모은 대기업 245곳에서 연방 세금으로 떼어 둔 몫은 1939년 세전 이익의 17%, 1940년 33%, 1941년 56%였다. 이 회사들의 세전 이익은 두 해 동안 160% 늘었지만 세후 이익은 40%쯤 늘었다.</p>
+<h3 style="margin-top:26px">이익은 늘었는데 값을 매기는 배수가 절반이 됐다</h3>
+<p>S&amp;P 500의 주당 이익은 1939년 10월 0.84달러에서 1942년 4월 1.02달러로 21% 늘었다. 그사이 월평균 주가는 39% 내려 배수가 15.4배에서 7.7배로 낮아졌다. 주가에 견준 배당의 비율은 4.5%에서 8.7%로 올랐다.</p>
+<figure>
+<svg class="chart" id="pe" role="img" aria-label="1939년 10월을 100으로 놓은 S&P 500의 월평균 주가와 주당 이익. 1942년 4월에 주가는 60.8, 주당 이익은 121.4다."></svg>
+<p class="read" id="per"></p>
+<figcaption>1939년 10월 = 100. 실러 교수의 자료다. 달마다의 이익은 분기 자료 사이를 직선으로 이은 값이다.</figcaption>
+</figure>
+<p style="margin-top:20px">뉴욕 연방준비은행은 1942년 3월, 전쟁 동안 주식의 값이 대체로 더 보수적으로 매겨졌다고 썼다. 여기에는 늘어난 법인세와 비용, 그래서 이익이 상대적으로 제한되리라는 예상이 담겨 있다고 봤다. 예전에는 활발한 경기가 이어지면 대개 주가를 받쳐 주었는데, 이번에는 이 요인들이 그 효과를 누른 것으로 보인다고 했다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="bottom">저점은 세법이 정해지기 반년쯤 전에 왔다</h2>
+<p>1942년 봄에는 전황, 세금, 물가 규제, 국채 금리에 관한 일이 잇따랐다. 아래는 차례대로 적은 것이다. 어느 것이 저점을 만들었는지는 이 차례만으로 알 수 없다.</p>
+<ol class="line">
+<li><b>3월 3일</b><span>재무장관 모겐소가 의회에 기업 세금을 30억 달러 더 걷자고 했다. 초과이윤세의 최고 세율은 60%에서 75%로 올리자는 안이었다.</span></li>
+<li><b>3월 11일</b><span>S&amp;P 500이 7.98로 내렸다. 뉴욕 연방준비은행은 나쁜 전황 소식과 재무부의 세금 인상안이 시장에 영향을 줬다고 적었다.</span></li>
+<li><b>4월 27일</b><span>루스벨트 대통령이 물가를 누르기 위한 일곱 가지를 의회에 보냈다. 첫째는 세금을 무겁게 매겨 개인과 기업의 이익을 알맞은 수준에 두는 것이었다.</span></li>
+<li><b>4월 28일</b><span>일반최고가격규제가 나왔다. S&amp;P 500은 이날 7.47로 저점을 찍었다. 1933년 4월 뒤로 가장 낮은 종가다.</span></li>
+<li><b>4월 30일</b><span>연준의 공개시장위원회(통화정책을 정하는 회의)가 단기 국채를 연 0.375%에 나오는 대로 사들이라고 지시했다.</span></li>
+<li><b>5월 11일</b><span>다우지수가 저점보다 6.8% 높아졌다. 뉴욕 연방준비은행은 마다가스카르와 호주 쪽의 좋은 전황 소식이 적어도 얼마쯤은 반영됐다고 봤다.</span></li>
+<li><b>6월</b><span>3~7일에 미드웨이 해전이 있었다. 뉴욕 연방준비은행에 따르면 6월 초의 주가는 독일 폭격과 태평양 해군의 성공 소식에 영향을 받아 계속 올랐다.</span></li>
+<li><b>7월 23일</b><span>뉴욕 연방준비은행은 재무부가 더 무거운 세법을 요구하자 주가가 눌렸다고 적었다. 그래도 7월 한 달로는 올랐다.</span></li>
+<li><b>10월 21일</b><span>1942년 세법이 서명됐다. 큰 회사의 법인세는 31%에서 40%로, 35~60%이던 초과이윤세는 일률 90%로 올랐다. 그 대신 초과이윤세의 10%는 전쟁 뒤 돌려주고, 두 세금을 더해 이익의 80%를 넘지 않게 했다. 뉴욕 연방준비은행은 10월에 주가가 오른 까닭의 하나로 세법을 둘러싼 불확실성이 걷힌 것을 들었다.</span></li>
+</ol>
+<p style="margin-top:20px">세율은 재무부의 안보다 초과이윤세가 더 높고 법인세가 더 낮은 모양으로 정해졌다. S&amp;P 500은 저점에서 1942년 말까지 30.8%, 1943년 4월 28일까지 1년 동안 53.7% 올랐다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="scenes">개전에서 고점 회복까지 열 장면</h2>
+<p>S&amp;P 500의 일별 종가 위에서 날짜를 하나씩 넘겨 본다.</p>
+<figure style="margin-top:14px"><svg class="chart" id="sp" role="img" aria-label="1939년 8월부터 1944년 7월까지 S&P 500 일별 종가와 열 장면의 위치"></svg></figure>
+<div class="nav"><button type="button" id="prev">← 이전</button><p id="where" aria-live="polite"></p><button type="button" id="next">다음 →</button></div>
+<div id="panel"></div>
+<div class="chips" id="jump" role="group" aria-label="장면 바로 가기"></div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="peg">금리는 묶였고, 눌러 둔 물가는 전쟁 뒤에 튀었다</h2>
+<p>뉴욕의 재할인율은 1937년 8월 말 1.0%로 내려간 뒤 1948년 1월에야 올랐다. 1942년 봄 연준은 재무부의 요청을 받아 국채 금리까지 묶었다. 증권시장을 안정시키고, 전쟁에 드는 빚을 싸게 내게 하려는 것이었다. 단기 국채는 연 0.375%로 묶었고, 장기 국채도 드러내 약속하지는 않았지만 2.5%를 넘지 않게 했다. 10월에는 만기가 1년 안에 오는 국채를 담보로 맡기는 은행에 0.5%로 빌려주는 우대금리도 생겼다. 연방정부의 빚은 1941년 말 580억 달러에서 1945년 말 2,760억 달러로 늘었다. 정해진 금리에 민간이 사지 않는 국채를 연준이 사들이면서, 연준이 들고 있는 국채는 22억 5천만 달러에서 242억 6천만 달러가 됐다.</p>
+<figure>
+<svg class="chart" id="rate" role="img" aria-label="1939년부터 1951년까지 소비자물가의 1년 상승률과 장기 국채, 3개월 만기 국채의 금리. 금리는 거의 평평한데 물가 상승률은 1942년 5월 13.2%, 1947년 3월 19.7%까지 올랐다."></svg>
+<p class="read" id="rater"></p>
+<figcaption>1년 전과 견준 소비자물가와 달마다의 금리 평균(%).</figcaption>
+</figure>
+<p style="margin-top:20px">물가는 값을 정해 눌렀다. 1942년 1월 30일의 긴급물가통제법으로 물가관리국이 독립 기관이 됐고, 4월 28일에는 일반최고가격규제가 나왔다. 물가관리국은 모자라는 필수품을 배급하는 일도 맡았다. 1942년 5월 13.2%이던 물가 상승률은 1944년 5월 0%까지 내려왔고, 1945년 12월에는 2.2%였다. 그러나 연준의 역사 자료는 1946년 여름 통제가 끝나자 전쟁 동안 눌려 있던 물가가 터져 나왔다고 적었다. 1946년 6월부터 1년 동안 소비자물가는 17.6% 올랐다.</p>
+<div class="cols">
+<div><h3>저축채권을 10년 들고 있었다면</h3><p>정부는 1941년 5월 국방저축채권을 팔기 시작했고, 1942년 봄에 이름을 전쟁저축채권으로 바꿨다. 그 가운데 E종은 18.75달러에 사서 10년을 채우면 25달러를 받는다. 연 2.9%쯤 되는 이자다. 1942년 5월에 샀다면 10년 동안 돈은 33.3% 늘었다. 그동안 소비자물가는 62.0% 올랐다. 같은 물건을 기준으로 보면 17.7% 줄어든 셈이다. 세금은 셈하지 않았다.</p></div>
+<div><h3>1951년에야 금리에서 손을 뗐다</h3><p>0.375% 고정은 1947년 6월까지 이어졌다. 장기 국채의 금리를 누르는 일은 더 오래갔다. 한국전쟁이 시작되고 물가가 다시 오르자 연준은 금리를 묶어 두면 물가가 지나치게 오르리라고 봤고, 재무부와 부딪쳤다. 두 기관은 1951년 3월 4일 합의를 발표했다. 연준의 역사 자료는 이 합의가 통화정책을 재무부에서 떼어 내 지금 연준의 토대가 됐다고 적었다.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="recover">고점을 되찾는 데 57개월, 배당까지 넣으면 40개월</h2>
+<p>월평균으로 S&amp;P 500은 1944년 7월에 1939년 10월의 값을 되찾았다. 유럽과 태평양의 전쟁이 아직 끝나지 않은 때다. 그해 8, 9, 11월에는 다시 조금 밑돌았다. 배당을 다시 투자했다면 1943년 2월이다. 배당을 넣고 물가까지 셈하면 1944년 6월이다.</p>
+<div class="chips" id="recpick" role="group" aria-label="재는 방법" style="margin-top:18px"></div>
+<figure style="margin-top:10px">
+<svg class="chart" id="rec" role="img" aria-label="1939년 10월을 100으로 놓은 S&P 500. 값만 보면 1944년 7월, 배당을 다시 투자하면 1943년 2월, 배당과 물가를 함께 셈하면 1944년 6월에 100을 되찾는다."></svg>
+<p class="read" id="recr"></p>
+<figcaption>1939년 10월 = 100. 실러 교수의 월평균 자료로 계산했고 세금과 수수료는 뺐다.</figcaption>
+</figure>
+<p style="margin-top:20px">배당을 빼고 물가만 셈하면 이야기가 다르다. 1945년 11월에야 100을 넘었고, 1946년 7월부터 다시 밑으로 내려가 1950년 말에도 85.7이었다.</p>
+</div></section>
+
+<section class="band pale"><div class="in">
+<h2 id="debate">전쟁 소식이 주가를 얼마나 움직였나, 연구는 갈린다</h2>
+<div class="road">
+<div style="--c:var(--c1)"><h3>큰 사건이 흐름을 바꿨다</h3><ol><li>추드리(2010)는 1939년 1월부터 1945년 12월까지 다우지수의 일별 값을 봤다</li><li>주가와 변동성의 흐름이 꺾인 때를 통계로 찾았다</li><li>역사가들이 중요하다고 꼽은 전쟁 사건의 대다수에서 흐름이 꺾였다</li></ol></div>
+<div style="--c:var(--c3)"><h3>뚜렷한 연결은 많지 않았다</h3><ol><li>허드슨과 어쿼트(2015)는 같은 전쟁이 영국 주식시장에 준 영향을 봤다</li><li>큰 사건이 있던 날의 수익률과, 주가가 가장 크게 움직인 날의 까닭을 함께 따졌다</li><li>전쟁 사건과 수익률 사이의 강한 연결은 제한적으로만 나타났다. 나쁜 소식에 더 크게 반응한다는 점은 뒷받침됐다</li></ol></div>
+</div>
+<p class="s" style="margin-top:14px">두 논문은 초록만 읽었다. 본 나라와 방법이 달라 바로 견줄 수는 없다.</p>
+<p style="margin-top:20px">커틀러, 포터바, 서머스는 1988년 논문에서 진주만 공습을 비롯한 정치, 군사, 경제정책의 큰 사건 49가지를 모았다. 그 소식에 S&amp;P 지수는 오르든 내리든 평균 1.46% 움직였다. 1941~87년 전체로는 하루 평균 0.56%다. 보통 날보다는 크지만, 세 사람은 이런 소식에 시장이 비교적 작게 반응했고 뚜렷한 큰 소식이 없는 날에도 주가가 크게 움직인 일이 많았다면서, 주가의 움직임이 새 소식만으로 다 설명된다는 생각에 의문을 던졌다.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="invest">투자자의 눈으로 다시 보면</h2>
+<p>위에 적은 기록에서 나온 것만 모았다. 한 번의 사건이라 법칙으로 쓸 수는 없다.</p>
+<div class="take">
+<div><h3>경제가 자라는 해에도 주식은 손해를 봤다</h3><p>실질 성장률은 1940년 8.8%, 1941년 17.7%였다. 배당을 더한 S&amp;P 500의 수익률은 −10.7%와 −12.8%였다.</p></div>
+<div><h3>세전 이익과 세후 이익이 다르게 움직였다</h3><p>1941년에서 1942년 사이 기업의 세전 이익은 19.8% 늘었고 세후 이익은 0.8% 줄었다.</p></div>
+<div><h3>저점은 불확실한 일이 남아 있을 때 왔다</h3><p>1942년 4월 28일은 세법이 서명되기 여섯 달쯤 전이고, 유럽의 전쟁이 끝나기 3년 전이다. 1945년 5월 8일의 S&amp;P 500은 저점의 두 배였다.</p></div>
+<div><h3>이자를 받아도 구매력은 줄었다</h3><p>1942년부터 1945년까지 10년물 국채의 수익률은 11.6%, 3개월 만기 국채는 1.5%였다. 소비자물가는 17.4% 올랐다.</p></div>
+</div>
+</div></section>
+
+<section class="band pale"><div class="in cols" style="margin-top:0">
+<div>
+<h2 id="confuse">헷갈리기 쉬운 점</h2>
+<details><summary>진주만 공습 때문에 주가가 내리기 시작했나?</summary><p>아니다. 다우지수는 공습 전날인 토요일까지 이미 1939년 9월의 고점에서 25.2% 내려 있었다. 그렇다고 하락이 그 전에 끝난 것도 아니다. 공습 뒤로 저점까지 20.3% 더 내렸다.</p></details>
+<details><summary>진주만 다음 날의 하락이 글마다 다른데</summary><p>지수와 견주는 날이 달라서다. 다우지수는 토요일과 견줘 −3.5%다. S&amp;P 지수는 토요일과 견주면 −4.4%인데, 토요일이 빠진 자료에서 금요일과 견주면 −3.8%가 나온다.</p></details>
+<details><summary>전쟁이 끝나야 주가가 돌아섰나?</summary><p>저점은 1942년 4월이었다. 독일의 항복이 발효된 1945년 5월 8일에는 저점보다 100.3% 높았다.</p></details>
+<details><summary>물가 통제로 물가를 잡았나?</summary><p>통제하는 동안에는 상승률이 크게 내려와 1945년 12월에 2.2%였다. 그러나 통제가 끝난 뒤 1년 동안 17.6% 올랐다.</p></details>
+</div>
+<div>
+<h2 id="check">읽고 나서 떠올려 보기</h2>
+<details><summary>1939년 9월에는 왜 전쟁이 났는데 주가가 올랐나?</summary><p>연준 회보는 1914년과 달랐던 까닭의 일부로, 전쟁이 미국 기업의 이익에 미칠 효과를 시장이 앞서 셈한 것과 전쟁하는 나라들이 가진 미국 주식이 쏟아져 나오지 않은 것을 들었다.</p></details>
+<details><summary>전쟁 중 하루 하락이 가장 컸던 때는 언제인가?</summary><p>1940년 5월이다. 14일 다우지수가 6.8% 내렸다.</p></details>
+<details><summary>1942년에 세전 이익이 늘었는데 세후 이익이 줄어든 까닭은?</summary><p>법인세와 초과이윤세가 더 빨리 늘었다. 세금의 몫은 1941년 40.6%에서 1942년 50.8%가 됐다.</p></details>
+<details><summary>뉴욕 연방준비은행은 활발한 경기가 왜 주가를 받치지 못했다고 봤나?</summary><p>늘어난 법인세와 비용 때문에 이익이 제한되리라는 예상이 경기의 효과를 눌렀다고 봤다.</p></details>
+<details><summary>저축채권을 10년 들고 있으면 돈이 늘었는데 왜 손해인 셈인가?</summary><p>돈은 33.3% 늘었지만 물가가 62.0% 올라 살 수 있는 물건은 17.7% 줄었다.</p></details>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2 id="differ">자료마다 다른 것과 확인하지 못한 것</h2>
+<ul class="notes">
+<li><b>고점과 낙폭.</b> S&amp;P 500은 1939년 10월 25일에서 1942년 4월 28일까지 −43.5%, 다우지수는 1939년 9월 12일에서 같은 날까지 −40.4%다. 월평균으로 재면 S&amp;P 500이 −39.2%다.</li>
+<li><b>약세장을 세는 법.</b> 야데니 리서치의 표는 이 기간을 둘로 나눈다. 1939년 10월 25일부터 1940년 6월 10일까지 −31.9%, 1940년 11월 9일부터 1942년 4월 28일까지 −34.5%다. 이 타임라인은 하나로 이어 셌다. 그사이 반등의 고점은 11.40으로 1939년의 고점보다 낮다.</li>
+<li><b>토요일.</b> 이때는 토요일에도 거래소가 열렸는데 야후의 S&amp;P 500 일별 자료에는 토요일이 없다. 하루 등락률은 토요일이 들어 있는 다우지수로 쟀다. 커틀러 등이 적은 1941년 12월 8일 S&amp;P 지수의 −4.37%는 토요일과 견준 값으로 보인다. 거꾸로 셈하면 토요일 종가가 9.38이 되는데, 금요일의 9.32보다 0.6% 높아 그날 다우지수가 오른 폭과 맞는다. 이 9.38은 셈으로 얻은 값이라 본문의 낙폭에는 쓰지 않았다.</li>
+<li><b>S&amp;P 500.</b> 지금처럼 500개 회사가 된 것은 1957년이다. 그 전 값은 회사 수가 더 적은 이전 지수를 이은 것이다. 본문에 옮긴 뉴욕 연방준비은행의 주가는 90개 종목 지수로 잰 것이다.</li>
+<li><b>금리 고정이 시작된 때.</b> 연준의 역사 자료는 한 편이 1942년 4월, 다른 한 편이 1942년 7월이라고 적었다. 당시 연준 회보에는 4월 30일의 지시가 실려 있다. 3개월 만기 국채의 월평균 금리는 5월에 0.37%였고 7월부터 0.38%로 움직이지 않았다. 0.5% 우대금리도 연준의 역사 자료는 1942년 봄에 생겼다고 적었지만, 당시 뉴욕 연방준비은행 월보에는 10월 15~30일에 모든 연방준비은행이 정했다고 되어 있다.</li>
+<li><b>주당 이익.</b> 실러 교수의 달 이익은 나중에 모은 분기 자료를 이은 것이라, 1942년 4월의 투자자가 그때 알던 숫자와 다를 수 있다.</li>
+<li><b>기업 이익.</b> 본문의 막대는 지금 기준의 국민소득 통계다. 대기업 245곳의 숫자는 1942년 4월 연준 회보의 것으로 서로 이어 붙일 수 없다.</li>
+<li><b>확인하지 못한 것.</b> 1942년 세법은 법 조문을 열지 못해 연준 회보와 재무부 보고서, 국세청의 세율표로 확인했다.</li>
+</ul>
+</div></footer>
+
+<script>
+/* ---------- 공통: 숫자 ---------- */
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const nf=(v,n=0)=>{const r=+(+v).toFixed(n);return (r<0?'−':'')+Math.abs(r).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})};
+const sg=(v,n=1)=>{const r=+(+v).toFixed(n);return (r>0?'+':'')+nf(r,n)};
+/* ---------- 공통: '15%였다' 가 '15%' 와 '였다' 로 갈라져 줄이 바뀌지 않게 한다 ---------- */
+const glue=t=>t.replace(/([%)”])(?=[가-힣])/g,'$1\u2060');
+(w=>{for(let n;n=w.nextNode();)if(!n.parentElement.closest('script,style,svg'))n.data=glue(n.data)})(document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT));
+/* ---------- 공통: 다시 그리기 ---------- */
+const DR=[],draw=f=>{DR.push(f);f()};let LW=0;
+new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==LW){LW=w;DR.forEach(f=>f())}}).observe(document.body);
+/* 글자 폭 어림(13px 기준) */
+const tw=(t,z=13)=>[...String(t)].reduce((a,c)=>a+(c.charCodeAt(0)>255?z*.98:z*.6),0);
+/* ---------- 공통: 선 그래프 ----------
+chart('id',{x:['1929년 9월',…],ticks:[[0,'1929'],…],series:[{v:[…],c:'ink',name:'S&P 500',n:1,u:'%',w:2.2,step:false,fill:false,dash:false,end:true}],
+ lo,hi,log:false,grid:[[값,'글자'],…],h:300,L:44,R:0,marks:[{i,s:0,t:'고점',dy:-12,dx:0,a:'middle',c:'ink'}],shade:[{a,b,t}],read:'idr',hint:'그래프를 가리키거나 누르면 그달의 값이 나온다.'})
+ 달마다 막대로 그리려면 계열에 bar:true, 진하게 할 자리는 hot:[i,…] (나머지는 옅게). 막대와 선을 함께 둘 수 있다
+ 값이 없는 달은 null. name 은 선 끝에 적는다(end:false 면 적지 않는다). 글자에 & 를 그대로 써도 된다 */
+function chart(id,o){draw(()=>paint(id,o))}
+function paint(id,o){
+ const el=$(id),W=el.clientWidth;if(!W)return null;
+ const nar=W<600,H=(nar&&o.hn)||o.h||300,L=o.L??44,named=o.series.filter(s=>s.name&&s.end!==false),R=o.R??(named.length?Math.max(...named.map(s=>tw(s.name,13.6)))+14:10);
+ const T=o.T??24,B=H-28,n=o.x.length,g=o.log?Math.log:v=>v,X=i=>L+i/(n-1)*(W-L-R),Y=v=>B-(g(v)-g(o.lo))/(g(o.hi)-g(o.lo))*(B-T);
+ el.setAttribute('height',H);
+ const seg=s=>{const out=[];let c=[];s.v.forEach((v,i)=>{if(v==null){if(c.length)out.push(c);c=[]}else{if(s.step&&c.length)c.push([X(i),c[c.length-1][1]]);c.push([X(i),Y(v)])}});if(c.length)out.push(c);return out};
+ const P=p=>p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+ let h=(o.shade||[]).map(s=>`<rect x="${X(s.a)}" y="${T}" width="${Math.max(X(s.b)-X(s.a),1)}" height="${B-T}" fill="var(--${s.c||'soft'})" opacity=".14"/>${s.t?`<text class="a" x="${(X(s.a)+X(s.b))/2}" y="${T-8}" text-anchor="middle">${esc(s.t)}</text>`:''}`).join('');
+ h+=o.grid.map(([v,t])=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${v===0&&o.lo<0?'soft':'line'})"/><text class="a" x="${L-7}" y="${Y(v)+4}" text-anchor="end">${esc(t??nf(v))}</text>`).join('');
+ /* 눈금 글자가 겹치면 하나 건너, 둘 건너 식으로 고르게 솎는다 */
+ const tk=o.ticks.map(([i,t])=>{const w=tw(t),x=X(i),a=i===0||x-w/2<0?'start':i>=n-1||x+w/2>W?'end':'middle';return {x,t,a,l:a==='start'?x:a==='end'?x-w:x-w/2,r:a==='start'?x+w:a==='end'?x:x+w/2}});
+ let sk=1;while(sk<tk.length&&tk.filter((_,k)=>k%sk===0).some((q,k,z)=>k&&q.l<z[k-1].r+7))sk++;
+ h+=tk.filter((_,k)=>k%sk===0).map(q=>`<text class="a" x="${q.x}" y="${B+21}" text-anchor="${q.a}">${esc(q.t)}</text>`).join('');
+ h+=o.series.filter(s=>s.bar).map(s=>{const w=Math.max((W-L-R)/n-2,1.5),z=Y(Math.max(o.lo,0));return s.v.map((v,i)=>v==null?'':`<rect x="${Math.max(L,X(i)-w/2)}" y="${Math.min(Y(v),z)}" width="${w}" height="${Math.max(Math.abs(z-Y(v)),.5)}" fill="var(--${s.c||'ink'})" opacity="${!s.hot||s.hot.includes(i)?1:.5}"/>`).join('')}).join('');
+ h+=o.series.filter(s=>!s.bar).map(s=>seg(s).map(p=>(s.fill?`<path d="M${p[0][0]} ${Y(Math.max(o.lo,0))}L${P(p)}L${p[p.length-1][0]} ${Y(Math.max(o.lo,0))}Z" fill="var(--${s.c||'ink'})" opacity=".14"/>`:'')+`<path d="M${P(p)}" fill="none" stroke="var(--${s.c||'ink'})" stroke-width="${s.w??2.2}" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 5"':''}/>`).join('')).join('');
+ const ends=named.map(s=>{let i=n-1;while(i>0&&s.v[i]==null)i--;return {s,y:Y(s.v[i])+4}}).sort((a,b)=>a.y-b.y);
+ for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<17)ends[k].y=ends[k-1].y+17;
+ const over=ends.length?ends[ends.length-1].y-(B+4):0;if(over>0)for(let k=ends.length-1,lim=B+4;k>=0;k--){ends[k].y=Math.min(ends[k].y,lim);lim=ends[k].y-17}
+ h+=ends.map(e=>`<text x="${W-R+8}" y="${e.y}" font-weight="700" style="fill:var(--${e.s.c||'ink'})">${esc(e.s.name)}</text>`).join('');
+ h+=(o.marks||[]).filter(m=>!(nar&&m.wide)).map(m=>{const v=o.series[m.s||0].v[m.i],c=m.c||o.series[m.s||0].c||'ink';return `${o.series[m.s||0].bar?'':`<circle cx="${X(m.i)}" cy="${Y(v)}" r="4.5" fill="var(--${c})" stroke="var(--ground,var(--bg))" stroke-width="2"/>`}${m.t?(()=>{const w=tw(m.t,13.6),x=X(m.i)+((nar?m.dxn:null)??m.dx??0),l=m.a==='end'?x-w:m.a==='start'?x:x-w/2;return `<text x="${Math.max(2,Math.min(W-w-2,l))}" y="${Y(v)+((nar?m.dyn:null)??m.dy??-12)}" font-weight="700">${esc(m.t)}</text>`})():''}`}).join('');
+ h+=`<line class="hv" y1="${T}" y2="${B}" stroke="var(--soft)" stroke-width="1.5" visibility="hidden"/>`;
+ el.innerHTML=h;
+ if(o.read){const hv=el.querySelector('.hv'),show=i=>{hv.setAttribute('visibility',i<0?'hidden':'visible');if(i>=0){hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i))}
+   $(o.read).textContent=i<0?(o.hint||'그래프를 가리키거나 누르면 그때의 값이 나온다.'):`${o.x[i]}: `+(o.say?o.say(i):o.series.filter(s=>s.v[i]!=null&&(s.name||s.say)).map(s=>`${s.say||s.name} ${s.sign?sg(s.v[i],s.n??1):nf(s.v[i],s.n??1)}${s.u||''}`).join(', '))};
+  hover(el,n,X,show);show(-1)}
+ return {X,Y,W,L,R,T,B,nar};
+}
+const hover=(svg,n,X,fn)=>{svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;for(let i=1;i<n;i++)if(Math.abs(X(i)-x)<Math.abs(X(b)-x))b=i;fn(b)};svg.onpointerleave=()=>fn(-1)};
+/* ---------- 공통: 오르내린 막대 ----------
+bars('id',[['이름','작은 글자',값],…],{u:'%',n:1})  오른 값은 빨강, 내린 값은 파랑 */
+function bars(id,rows,{u='%',n=1}={}){
+ const v=rows.map(r=>r[2]),sp=Math.max(...v,0)-Math.min(...v,0),lo=Math.min(...v,0)<0?Math.min(...v,0)-sp*.24:0,hi=Math.max(...v,0)>0?Math.max(...v,0)+sp*.24:0,P=x=>(x-lo)/(hi-lo)*100,z=P(0);
+ $(id).classList.add('div');
+ $(id).innerHTML=rows.map(([a,b,x])=>`<div class="r"><div>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${x>0?`left:${z}%;width:${P(x)-z}%`:`left:${P(x)}%;width:${z-P(x)}%`};background:var(--${x>0?'up':'down'})"></i><b class="${+(+x).toFixed(n)>0?'u':+(+x).toFixed(n)<0?'d':''}" style="${x>=0?`left:calc(${P(x)}% + 8px)`:`right:calc(${100-P(x)}% + 8px)`}">${sg(x,n)}${u}</b></div></div>`).join('')}
+/* ---------- 공통: 장면 넘기기 ----------
+steps({chart:{chart()와 같은 설정, 첫 계열이 따라가는 선},intro:{where:'전체 흐름',sub:'S&P 500, 일별 종가',h:'제목',p:'글(HTML)'},
+ scenes:[{i:자리,name:'짧은 이름',date:'10월 24일',h:'제목',p:'글(HTML)',facts:[['S&P 500','261.84'],…],dy:-20,dx:0,dyn,dxn}]})
+ HTML 에는 svg#sp, #prev #next #where #panel #jump 가 있어야 한다(본보기 참고) */
+function steps(o){
+ let at=-1;const S=o.scenes,N=S.length;
+ $('jump').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${i+1} ${esc(s.name)}</button>`).join('');
+ const pic=()=>{const c=o.chart,m=c.series[0],full={...c,series:[{...m,c:'soft',w:1.6,end:false},{...m,v:at<0?m.v:m.v.map((v,i)=>i<=S[at].i?v:null),end:false,w:at<0?2:2.6},...c.series.slice(1)]};
+  const q=paint('sp',full);if(!q)return;const {X,Y,nar}=q;
+  $('sp').insertAdjacentHTML('beforeend',S.map((s,k)=>{const x0=X(s.i),y=Y(m.v[s.i]),x=x0+((nar?s.dxn:null)??s.dx??0),y1=y+((nar?s.dyn:null)??s.dy??-22),on=k===at;return `<line x1="${x0}" y1="${y}" x2="${x}" y2="${y1}" stroke="var(--ink)"/><circle cx="${x0}" cy="${y}" r="3" fill="var(--ink)"/><circle class="no" cx="${x}" cy="${y1}" r="${on?13:10.5}" fill="var(--${on?'ink':'bg'})" stroke="var(--ink)" stroke-width="1.8"/><text class="t" x="${x}" y="${y1+4.5}" text-anchor="middle" font-weight="700" style="fill:var(--${on?'bg':'ink'})">${k+1}</text>`}).join(''))};
+ const html=i=>glue(i<0?`<h3>${o.intro.h}</h3><p>${o.intro.p}</p>`:`<h3>${S[i].h}</h3><p>${S[i].p}</p>${S[i].facts?`<dl>${S[i].facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`:''}`);
+ const step=()=>{$('prev').disabled=at<0;$('next').disabled=at===N-1;$('next').textContent=at<0?'첫 장면 보기 →':'다음 →';
+  $('where').innerHTML=at<0?`${esc(o.intro.where||'전체 흐름')}<small>${esc(o.intro.sub||'')}</small>`:`${at+1} / ${N} · ${esc(S[at].name)}<small>${esc(S[at].date)}</small>`;
+  $('jump').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===at));$('panel').style.minHeight=at<0?'0':mh+'px';$('panel').innerHTML=html(at);pic()};
+ /* 설명 칸은 가장 긴 장면에 맞춰 높이를 고정한다. 넘길 때 아래가 흔들리지 않는다. 첫 화면은 제 높이대로 둔다 */
+ let mh=0;const fit=()=>{const p=$('panel');p.style.minHeight='0';mh=0;for(let i=0;i<N;i++){p.innerHTML=html(i);mh=Math.max(mh,p.offsetHeight)}};
+ const go=i=>{at=Math.max(-1,Math.min(N-1,i));step()};
+ $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+ $('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
+  const r=$('sp').getBoundingClientRect(),q=$('panel').getBoundingClientRect();if(q.bottom<0||r.top>innerHeight)return;go(at+(e.key==='ArrowRight'?1:-1))});
+ draw(()=>{fit();step()});
+}
+/* ---------- 공통: 고르는 단추 ----------
+pick('id',[['글자',값],…],값=>…,처음 고를 자리) */
+function pick(id,items,fn,first=0){const el=$(id);el.innerHTML=items.map((t,i)=>`<button type="button" data-i="${i}">${esc(t[0])}</button>`).join('');
+ const set=i=>{el.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));fn(items[i][1],i)};el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i)});set(first)}
+/* ---------- 이 글의 자료 ---------- */
+const D={"pre":[[1939,115],[1940,157],[1941,277],[1942,332]],"bea":[[1939,6.337,1.441,7.778],[1940,7.802,2.834,10.636],[1941,11.152,7.61,18.762],[1942,11.061,11.415,22.476],[1943,11.772,14.074,25.846],[1944,11.837,12.949,24.786],[1945,9.704,10.689,20.393],[1946,16.459,9.104,25.563]],"top":[["1940-05-14","화",-6.8,128.27],["1940-05-21","화",-6.78,114.13],["1940-05-13","월",-4.98,137.63],["1940-05-17","금",-4.78,124.2],["1941-12-08","월",-3.49,112.53]],"sp":{"x":["1939년 8월 1일","1939년 8월 2일","1939년 8월 3일","1939년 8월 4일","1939년 8월 7일","1939년 8월 8일","1939년 8월 9일","1939년 8월 10일","1939년 8월 11일","1939년 8월 14일","1939년 8월 15일","1939년 8월 16일","1939년 8월 17일","1939년 8월 18일","1939년 8월 21일","1939년 8월 22일","1939년 8월 23일","1939년 8월 24일","1939년 8월 25일","1939년 8월 28일","1939년 8월 29일","1939년 8월 30일","1939년 8월 31일","1939년 9월 1일","1939년 9월 5일","1939년 9월 6일","1939년 9월 7일","1939년 9월 8일","1939년 9월 11일","1939년 9월 12일","1939년 9월 13일","1939년 9월 14일","1939년 9월 15일","1939년 9월 18일","1939년 9월 19일","1939년 9월 20일","1939년 9월 21일","1939년 9월 22일","1939년 9월 25일","1939년 9월 26일","1939년 9월 27일","1939년 9월 28일","1939년 9월 29일","1939년 10월 2일","1939년 10월 3일","1939년 10월 4일","1939년 10월 5일","1939년 10월 6일","1939년 10월 9일","1939년 10월 10일","1939년 10월 11일","1939년 10월 13일","1939년 10월 16일","1939년 10월 17일","1939년 10월 18일","1939년 10월 19일","1939년 10월 20일","1939년 10월 23일","1939년 10월 24일","1939년 10월 25일","1939년 10월 26일","1939년 10월 27일","1939년 10월 30일","1939년 10월 31일","1939년 11월 1일","1939년 11월 2일","1939년 11월 3일","1939년 11월 6일","1939년 11월 8일","1939년 11월 9일","1939년 11월 10일","1939년 11월 13일","1939년 11월 14일","1939년 11월 15일","1939년 11월 16일","1939년 11월 17일","1939년 11월 20일","1939년 11월 21일","1939년 11월 22일","1939년 11월 24일","1939년 11월 27일","1939년 11월 28일","1939년 11월 29일","1939년 11월 30일","1939년 12월 1일","1939년 12월 4일","1939년 12월 5일","1939년 12월 6일","1939년 12월 7일","1939년 12월 8일","1939년 12월 11일","1939년 12월 12일","1939년 12월 13일","1939년 12월 14일","1939년 12월 15일","1939년 12월 18일","1939년 12월 19일","1939년 12월 20일","1939년 12월 21일","1939년 12월 22일","1939년 12월 26일","1939년 12월 27일","1939년 12월 28일","1939년 12월 29일","1940년 1월 2일","1940년 1월 3일","1940년 1월 4일","1940년 1월 5일","1940년 1월 8일","1940년 1월 9일","1940년 1월 10일","1940년 1월 11일","1940년 1월 12일","1940년 1월 15일","1940년 1월 16일","1940년 1월 17일","1940년 1월 18일","1940년 1월 19일","1940년 1월 22일","1940년 1월 23일","1940년 1월 24일","1940년 1월 25일","1940년 1월 26일","1940년 1월 29일","1940년 1월 30일","1940년 1월 31일","1940년 2월 1일","1940년 2월 2일","1940년 2월 5일","1940년 2월 6일","1940년 2월 7일","1940년 2월 8일","1940년 2월 9일","1940년 2월 13일","1940년 2월 14일","1940년 2월 15일","1940년 2월 16일","1940년 2월 19일","1940년 2월 20일","1940년 2월 21일","1940년 2월 23일","1940년 2월 26일","1940년 2월 27일","1940년 2월 28일","1940년 2월 29일","1940년 3월 1일","1940년 3월 4일","1940년 3월 5일","1940년 3월 6일","1940년 3월 7일","1940년 3월 8일","1940년 3월 11일","1940년 3월 12일","1940년 3월 13일","1940년 3월 14일","1940년 3월 15일","1940년 3월 18일","1940년 3월 19일","1940년 3월 20일","1940년 3월 21일","1940년 3월 25일","1940년 3월 26일","1940년 3월 27일","1940년 3월 28일","1940년 3월 29일","1940년 4월 1일","1940년 4월 2일","1940년 4월 3일","1940년 4월 4일","1940년 4월 5일","1940년 4월 8일","1940년 4월 9일","1940년 4월 10일","1940년 4월 11일","1940년 4월 12일","1940년 4월 15일","1940년 4월 16일","1940년 4월 17일","1940년 4월 18일","1940년 4월 19일","1940년 4월 22일","1940년 4월 23일","1940년 4월 24일","1940년 4월 25일","1940년 4월 26일","1940년 4월 29일","1940년 4월 30일","1940년 5월 1일","1940년 5월 2일","1940년 5월 3일","1940년 5월 6일","1940년 5월 7일","1940년 5월 8일","1940년 5월 9일","1940년 5월 10일","1940년 5월 13일","1940년 5월 14일","1940년 5월 15일","1940년 5월 16일","1940년 5월 17일","1940년 5월 20일","1940년 5월 21일","1940년 5월 22일","1940년 5월 23일","1940년 5월 24일","1940년 5월 27일","1940년 5월 28일","1940년 5월 29일","1940년 5월 31일","1940년 6월 3일","1940년 6월 4일","1940년 6월 5일","1940년 6월 6일","1940년 6월 7일","1940년 6월 10일","1940년 6월 11일","1940년 6월 12일","1940년 6월 13일","1940년 6월 14일","1940년 6월 17일","1940년 6월 18일","1940년 6월 19일","1940년 6월 20일","1940년 6월 21일","1940년 6월 24일","1940년 6월 25일","1940년 6월 26일","1940년 6월 27일","1940년 6월 28일","1940년 7월 1일","1940년 7월 2일","1940년 7월 3일","1940년 7월 5일","1940년 7월 8일","1940년 7월 9일","1940년 7월 10일","1940년 7월 11일","1940년 7월 12일","1940년 7월 15일","1940년 7월 16일","1940년 7월 17일","1940년 7월 18일","1940년 7월 19일","1940년 7월 22일","1940년 7월 23일","1940년 7월 24일","1940년 7월 25일","1940년 7월 26일","1940년 7월 29일","1940년 7월 30일","1940년 7월 31일","1940년 8월 1일","1940년 8월 2일","1940년 8월 5일","1940년 8월 6일","1940년 8월 7일","1940년 8월 8일","1940년 8월 9일","1940년 8월 12일","1940년 8월 13일","1940년 8월 14일","1940년 8월 15일","1940년 8월 16일","1940년 8월 19일","1940년 8월 20일","1940년 8월 21일","1940년 8월 22일","1940년 8월 23일","1940년 8월 26일","1940년 8월 27일","1940년 8월 28일","1940년 8월 29일","1940년 8월 30일","1940년 9월 3일","1940년 9월 4일","1940년 9월 5일","1940년 9월 6일","1940년 9월 9일","1940년 9월 10일","1940년 9월 11일","1940년 9월 12일","1940년 9월 13일","1940년 9월 16일","1940년 9월 17일","1940년 9월 18일","1940년 9월 19일","1940년 9월 20일","1940년 9월 23일","1940년 9월 24일","1940년 9월 25일","1940년 9월 26일","1940년 9월 27일","1940년 9월 30일","1940년 10월 1일","1940년 10월 2일","1940년 10월 3일","1940년 10월 4일","1940년 10월 7일","1940년 10월 8일","1940년 10월 9일","1940년 10월 10일","1940년 10월 11일","1940년 10월 14일","1940년 10월 15일","1940년 10월 16일","1940년 10월 17일","1940년 10월 18일","1940년 10월 21일","1940년 10월 22일","1940년 10월 23일","1940년 10월 24일","1940년 10월 25일","1940년 10월 28일","1940년 10월 29일","1940년 10월 30일","1940년 10월 31일","1940년 11월 1일","1940년 11월 4일","1940년 11월 6일","1940년 11월 7일","1940년 11월 8일","1940년 11월 12일","1940년 11월 13일","1940년 11월 14일","1940년 11월 15일","1940년 11월 18일","1940년 11월 19일","1940년 11월 20일","1940년 11월 22일","1940년 11월 25일","1940년 11월 26일","1940년 11월 27일","1940년 11월 28일","1940년 11월 29일","1940년 12월 2일","1940년 12월 3일","1940년 12월 4일","1940년 12월 5일","1940년 12월 6일","1940년 12월 9일","1940년 12월 10일","1940년 12월 11일","1940년 12월 12일","1940년 12월 13일","1940년 12월 16일","1940년 12월 17일","1940년 12월 18일","1940년 12월 19일","1940년 12월 20일","1940년 12월 23일","1940년 12월 24일","1940년 12월 26일","1940년 12월 27일","1940년 12월 30일","1940년 12월 31일","1941년 1월 2일","1941년 1월 3일","1941년 1월 6일","1941년 1월 7일","1941년 1월 8일","1941년 1월 9일","1941년 1월 10일","1941년 1월 13일","1941년 1월 14일","1941년 1월 15일","1941년 1월 16일","1941년 1월 17일","1941년 1월 20일","1941년 1월 21일","1941년 1월 22일","1941년 1월 23일","1941년 1월 24일","1941년 1월 27일","1941년 1월 28일","1941년 1월 29일","1941년 1월 30일","1941년 1월 31일","1941년 2월 3일","1941년 2월 4일","1941년 2월 5일","1941년 2월 6일","1941년 2월 7일","1941년 2월 10일","1941년 2월 11일","1941년 2월 13일","1941년 2월 14일","1941년 2월 17일","1941년 2월 18일","1941년 2월 19일","1941년 2월 20일","1941년 2월 21일","1941년 2월 24일","1941년 2월 25일","1941년 2월 26일","1941년 2월 27일","1941년 2월 28일","1941년 3월 3일","1941년 3월 4일","1941년 3월 5일","1941년 3월 6일","1941년 3월 7일","1941년 3월 10일","1941년 3월 11일","1941년 3월 12일","1941년 3월 13일","1941년 3월 14일","1941년 3월 17일","1941년 3월 18일","1941년 3월 19일","1941년 3월 20일","1941년 3월 21일","1941년 3월 24일","1941년 3월 25일","1941년 3월 26일","1941년 3월 27일","1941년 3월 28일","1941년 3월 31일","1941년 4월 1일","1941년 4월 2일","1941년 4월 3일","1941년 4월 4일","1941년 4월 7일","1941년 4월 8일","1941년 4월 9일","1941년 4월 10일","1941년 4월 14일","1941년 4월 15일","1941년 4월 16일","1941년 4월 17일","1941년 4월 18일","1941년 4월 21일","1941년 4월 22일","1941년 4월 23일","1941년 4월 24일","1941년 4월 25일","1941년 4월 28일","1941년 4월 29일","1941년 4월 30일","1941년 5월 1일","1941년 5월 2일","1941년 5월 5일","1941년 5월 6일","1941년 5월 7일","1941년 5월 8일","1941년 5월 9일","1941년 5월 12일","1941년 5월 13일","1941년 5월 14일","1941년 5월 15일","1941년 5월 16일","1941년 5월 19일","1941년 5월 20일","1941년 5월 21일","1941년 5월 22일","1941년 5월 23일","1941년 5월 26일","1941년 5월 27일","1941년 5월 28일","1941년 5월 29일","1941년 6월 2일","1941년 6월 3일","1941년 6월 4일","1941년 6월 5일","1941년 6월 6일","1941년 6월 9일","1941년 6월 10일","1941년 6월 11일","1941년 6월 12일","1941년 6월 13일","1941년 6월 16일","1941년 6월 17일","1941년 6월 18일","1941년 6월 19일","1941년 6월 20일","1941년 6월 23일","1941년 6월 24일","1941년 6월 25일","1941년 6월 26일","1941년 6월 27일","1941년 6월 30일","1941년 7월 1일","1941년 7월 2일","1941년 7월 3일","1941년 7월 7일","1941년 7월 8일","1941년 7월 9일","1941년 7월 10일","1941년 7월 11일","1941년 7월 14일","1941년 7월 15일","1941년 7월 16일","1941년 7월 17일","1941년 7월 18일","1941년 7월 21일","1941년 7월 22일","1941년 7월 23일","1941년 7월 24일","1941년 7월 25일","1941년 7월 28일","1941년 7월 29일","1941년 7월 30일","1941년 7월 31일","1941년 8월 1일","1941년 8월 4일","1941년 8월 5일","1941년 8월 6일","1941년 8월 7일","1941년 8월 8일","1941년 8월 11일","1941년 8월 12일","1941년 8월 13일","1941년 8월 14일","1941년 8월 15일","1941년 8월 18일","1941년 8월 19일","1941년 8월 20일","1941년 8월 21일","1941년 8월 22일","1941년 8월 25일","1941년 8월 26일","1941년 8월 27일","1941년 8월 28일","1941년 8월 29일","1941년 9월 2일","1941년 9월 3일","1941년 9월 4일","1941년 9월 5일","1941년 9월 8일","1941년 9월 9일","1941년 9월 10일","1941년 9월 11일","1941년 9월 12일","1941년 9월 15일","1941년 9월 16일","1941년 9월 17일","1941년 9월 18일","1941년 9월 19일","1941년 9월 22일","1941년 9월 23일","1941년 9월 24일","1941년 9월 25일","1941년 9월 26일","1941년 9월 29일","1941년 9월 30일","1941년 10월 1일","1941년 10월 2일","1941년 10월 3일","1941년 10월 6일","1941년 10월 7일","1941년 10월 8일","1941년 10월 9일","1941년 10월 10일","1941년 10월 14일","1941년 10월 15일","1941년 10월 16일","1941년 10월 17일","1941년 10월 20일","1941년 10월 21일","1941년 10월 22일","1941년 10월 23일","1941년 10월 24일","1941년 10월 27일","1941년 10월 28일","1941년 10월 29일","1941년 10월 30일","1941년 10월 31일","1941년 11월 3일","1941년 11월 5일","1941년 11월 6일","1941년 11월 7일","1941년 11월 10일","1941년 11월 12일","1941년 11월 13일","1941년 11월 14일","1941년 11월 17일","1941년 11월 18일","1941년 11월 19일","1941년 11월 21일","1941년 11월 24일","1941년 11월 25일","1941년 11월 26일","1941년 11월 27일","1941년 11월 28일","1941년 12월 1일","1941년 12월 2일","1941년 12월 3일","1941년 12월 4일","1941년 12월 5일","1941년 12월 8일","1941년 12월 9일","1941년 12월 10일","1941년 12월 11일","1941년 12월 12일","1941년 12월 15일","1941년 12월 16일","1941년 12월 17일","1941년 12월 18일","1941년 12월 19일","1941년 12월 22일","1941년 12월 23일","1941년 12월 24일","1941년 12월 26일","1941년 12월 29일","1941년 12월 30일","1941년 12월 31일","1942년 1월 2일","1942년 1월 5일","1942년 1월 6일","1942년 1월 7일","1942년 1월 8일","1942년 1월 9일","1942년 1월 12일","1942년 1월 13일","1942년 1월 14일","1942년 1월 15일","1942년 1월 16일","1942년 1월 19일","1942년 1월 20일","1942년 1월 21일","1942년 1월 22일","1942년 1월 23일","1942년 1월 26일","1942년 1월 27일","1942년 1월 28일","1942년 1월 29일","1942년 1월 30일","1942년 2월 2일","1942년 2월 3일","1942년 2월 4일","1942년 2월 5일","1942년 2월 6일","1942년 2월 9일","1942년 2월 10일","1942년 2월 11일","1942년 2월 13일","1942년 2월 16일","1942년 2월 17일","1942년 2월 18일","1942년 2월 19일","1942년 2월 20일","1942년 2월 24일","1942년 2월 25일","1942년 2월 26일","1942년 2월 27일","1942년 3월 2일","1942년 3월 3일","1942년 3월 4일","1942년 3월 5일","1942년 3월 6일","1942년 3월 9일","1942년 3월 10일","1942년 3월 11일","1942년 3월 12일","1942년 3월 13일","1942년 3월 16일","1942년 3월 17일","1942년 3월 18일","1942년 3월 19일","1942년 3월 20일","1942년 3월 23일","1942년 3월 24일","1942년 3월 25일","1942년 3월 26일","1942년 3월 27일","1942년 3월 30일","1942년 3월 31일","1942년 4월 1일","1942년 4월 2일","1942년 4월 6일","1942년 4월 7일","1942년 4월 8일","1942년 4월 9일","1942년 4월 10일","1942년 4월 13일","1942년 4월 14일","1942년 4월 15일","1942년 4월 16일","1942년 4월 17일","1942년 4월 20일","1942년 4월 21일","1942년 4월 22일","1942년 4월 23일","1942년 4월 24일","1942년 4월 27일","1942년 4월 28일","1942년 4월 29일","1942년 4월 30일","1942년 5월 1일","1942년 5월 4일","1942년 5월 5일","1942년 5월 6일","1942년 5월 7일","1942년 5월 8일","1942년 5월 11일","1942년 5월 12일","1942년 5월 13일","1942년 5월 14일","1942년 5월 15일","1942년 5월 18일","1942년 5월 19일","1942년 5월 20일","1942년 5월 21일","1942년 5월 22일","1942년 5월 25일","1942년 5월 26일","1942년 5월 27일","1942년 5월 28일","1942년 5월 29일","1942년 6월 1일","1942년 6월 2일","1942년 6월 3일","1942년 6월 4일","1942년 6월 5일","1942년 6월 8일","1942년 6월 9일","1942년 6월 10일","1942년 6월 11일","1942년 6월 12일","1942년 6월 15일","1942년 6월 16일","1942년 6월 17일","1942년 6월 18일","1942년 6월 19일","1942년 6월 22일","1942년 6월 23일","1942년 6월 24일","1942년 6월 25일","1942년 6월 26일","1942년 6월 29일","1942년 6월 30일","1942년 7월 1일","1942년 7월 2일","1942년 7월 3일","1942년 7월 6일","1942년 7월 7일","1942년 7월 8일","1942년 7월 9일","1942년 7월 10일","1942년 7월 13일","1942년 7월 14일","1942년 7월 15일","1942년 7월 16일","1942년 7월 17일","1942년 7월 20일","1942년 7월 21일","1942년 7월 22일","1942년 7월 23일","1942년 7월 24일","1942년 7월 27일","1942년 7월 28일","1942년 7월 29일","1942년 7월 30일","1942년 7월 31일","1942년 8월 3일","1942년 8월 4일","1942년 8월 5일","1942년 8월 6일","1942년 8월 7일","1942년 8월 10일","1942년 8월 11일","1942년 8월 12일","1942년 8월 13일","1942년 8월 14일","1942년 8월 17일","1942년 8월 18일","1942년 8월 19일","1942년 8월 20일","1942년 8월 21일","1942년 8월 24일","1942년 8월 25일","1942년 8월 26일","1942년 8월 27일","1942년 8월 28일","1942년 8월 31일","1942년 9월 1일","1942년 9월 2일","1942년 9월 3일","1942년 9월 4일","1942년 9월 8일","1942년 9월 9일","1942년 9월 10일","1942년 9월 11일","1942년 9월 14일","1942년 9월 15일","1942년 9월 16일","1942년 9월 17일","1942년 9월 18일","1942년 9월 21일","1942년 9월 22일","1942년 9월 23일","1942년 9월 24일","1942년 9월 25일","1942년 9월 28일","1942년 9월 29일","1942년 9월 30일","1942년 10월 1일","1942년 10월 2일","1942년 10월 5일","1942년 10월 6일","1942년 10월 7일","1942년 10월 8일","1942년 10월 9일","1942년 10월 13일","1942년 10월 14일","1942년 10월 15일","1942년 10월 16일","1942년 10월 19일","1942년 10월 20일","1942년 10월 21일","1942년 10월 22일","1942년 10월 23일","1942년 10월 26일","1942년 10월 27일","1942년 10월 28일","1942년 10월 29일","1942년 10월 30일","1942년 11월 2일","1942년 11월 4일","1942년 11월 5일","1942년 11월 6일","1942년 11월 9일","1942년 11월 10일","1942년 11월 12일","1942년 11월 13일","1942년 11월 16일","1942년 11월 17일","1942년 11월 18일","1942년 11월 19일","1942년 11월 20일","1942년 11월 23일","1942년 11월 24일","1942년 11월 25일","1942년 11월 27일","1942년 11월 30일","1942년 12월 1일","1942년 12월 2일","1942년 12월 3일","1942년 12월 4일","1942년 12월 7일","1942년 12월 8일","1942년 12월 9일","1942년 12월 10일","1942년 12월 11일","1942년 12월 14일","1942년 12월 15일","1942년 12월 16일","1942년 12월 17일","1942년 12월 18일","1942년 12월 21일","1942년 12월 22일","1942년 12월 23일","1942년 12월 24일","1942년 12월 28일","1942년 12월 29일","1942년 12월 30일","1942년 12월 31일","1943년 1월 4일","1943년 1월 5일","1943년 1월 6일","1943년 1월 7일","1943년 1월 8일","1943년 1월 11일","1943년 1월 12일","1943년 1월 13일","1943년 1월 14일","1943년 1월 15일","1943년 1월 18일","1943년 1월 19일","1943년 1월 20일","1943년 1월 21일","1943년 1월 22일","1943년 1월 25일","1943년 1월 26일","1943년 1월 27일","1943년 1월 28일","1943년 1월 29일","1943년 2월 1일","1943년 2월 2일","1943년 2월 3일","1943년 2월 4일","1943년 2월 5일","1943년 2월 8일","1943년 2월 9일","1943년 2월 10일","1943년 2월 11일","1943년 2월 15일","1943년 2월 16일","1943년 2월 17일","1943년 2월 18일","1943년 2월 19일","1943년 2월 23일","1943년 2월 24일","1943년 2월 25일","1943년 2월 26일","1943년 3월 1일","1943년 3월 2일","1943년 3월 3일","1943년 3월 4일","1943년 3월 5일","1943년 3월 8일","1943년 3월 9일","1943년 3월 10일","1943년 3월 11일","1943년 3월 12일","1943년 3월 15일","1943년 3월 16일","1943년 3월 17일","1943년 3월 18일","1943년 3월 19일","1943년 3월 22일","1943년 3월 23일","1943년 3월 24일","1943년 3월 25일","1943년 3월 26일","1943년 3월 29일","1943년 3월 30일","1943년 3월 31일","1943년 4월 1일","1943년 4월 2일","1943년 4월 5일","1943년 4월 6일","1943년 4월 7일","1943년 4월 8일","1943년 4월 9일","1943년 4월 12일","1943년 4월 13일","1943년 4월 14일","1943년 4월 15일","1943년 4월 16일","1943년 4월 19일","1943년 4월 20일","1943년 4월 21일","1943년 4월 22일","1943년 4월 26일","1943년 4월 27일","1943년 4월 28일","1943년 4월 29일","1943년 4월 30일","1943년 5월 3일","1943년 5월 4일","1943년 5월 5일","1943년 5월 6일","1943년 5월 7일","1943년 5월 10일","1943년 5월 11일","1943년 5월 12일","1943년 5월 13일","1943년 5월 14일","1943년 5월 17일","1943년 5월 18일","1943년 5월 19일","1943년 5월 20일","1943년 5월 21일","1943년 5월 24일","1943년 5월 25일","1943년 5월 26일","1943년 5월 27일","1943년 5월 28일","1943년 6월 1일","1943년 6월 2일","1943년 6월 3일","1943년 6월 4일","1943년 6월 7일","1943년 6월 8일","1943년 6월 9일","1943년 6월 10일","1943년 6월 11일","1943년 6월 14일","1943년 6월 15일","1943년 6월 16일","1943년 6월 17일","1943년 6월 18일","1943년 6월 21일","1943년 6월 22일","1943년 6월 23일","1943년 6월 24일","1943년 6월 25일","1943년 6월 28일","1943년 6월 29일","1943년 6월 30일","1943년 7월 1일","1943년 7월 2일","1943년 7월 6일","1943년 7월 7일","1943년 7월 8일","1943년 7월 9일","1943년 7월 12일","1943년 7월 13일","1943년 7월 14일","1943년 7월 15일","1943년 7월 16일","1943년 7월 19일","1943년 7월 20일","1943년 7월 21일","1943년 7월 22일","1943년 7월 23일","1943년 7월 26일","1943년 7월 27일","1943년 7월 28일","1943년 7월 29일","1943년 7월 30일","1943년 8월 2일","1943년 8월 3일","1943년 8월 4일","1943년 8월 5일","1943년 8월 6일","1943년 8월 9일","1943년 8월 10일","1943년 8월 11일","1943년 8월 12일","1943년 8월 13일","1943년 8월 16일","1943년 8월 17일","1943년 8월 18일","1943년 8월 19일","1943년 8월 20일","1943년 8월 23일","1943년 8월 24일","1943년 8월 25일","1943년 8월 26일","1943년 8월 27일","1943년 8월 30일","1943년 8월 31일","1943년 9월 1일","1943년 9월 2일","1943년 9월 3일","1943년 9월 7일","1943년 9월 8일","1943년 9월 9일","1943년 9월 10일","1943년 9월 13일","1943년 9월 14일","1943년 9월 15일","1943년 9월 16일","1943년 9월 17일","1943년 9월 20일","1943년 9월 21일","1943년 9월 22일","1943년 9월 23일","1943년 9월 24일","1943년 9월 27일","1943년 9월 28일","1943년 9월 29일","1943년 9월 30일","1943년 10월 1일","1943년 10월 4일","1943년 10월 5일","1943년 10월 6일","1943년 10월 7일","1943년 10월 8일","1943년 10월 11일","1943년 10월 13일","1943년 10월 14일","1943년 10월 15일","1943년 10월 18일","1943년 10월 19일","1943년 10월 20일","1943년 10월 21일","1943년 10월 22일","1943년 10월 25일","1943년 10월 26일","1943년 10월 27일","1943년 10월 28일","1943년 10월 29일","1943년 11월 1일","1943년 11월 3일","1943년 11월 4일","1943년 11월 5일","1943년 11월 8일","1943년 11월 9일","1943년 11월 10일","1943년 11월 12일","1943년 11월 15일","1943년 11월 16일","1943년 11월 17일","1943년 11월 18일","1943년 11월 19일","1943년 11월 22일","1943년 11월 23일","1943년 11월 24일","1943년 11월 26일","1943년 11월 29일","1943년 11월 30일","1943년 12월 1일","1943년 12월 2일","1943년 12월 3일","1943년 12월 6일","1943년 12월 7일","1943년 12월 8일","1943년 12월 9일","1943년 12월 10일","1943년 12월 13일","1943년 12월 14일","1943년 12월 15일","1943년 12월 16일","1943년 12월 17일","1943년 12월 20일","1943년 12월 21일","1943년 12월 22일","1943년 12월 23일","1943년 12월 24일","1943년 12월 27일","1943년 12월 28일","1943년 12월 29일","1943년 12월 30일","1943년 12월 31일","1944년 1월 3일","1944년 1월 4일","1944년 1월 5일","1944년 1월 6일","1944년 1월 7일","1944년 1월 10일","1944년 1월 11일","1944년 1월 12일","1944년 1월 13일","1944년 1월 14일","1944년 1월 17일","1944년 1월 18일","1944년 1월 19일","1944년 1월 20일","1944년 1월 21일","1944년 1월 24일","1944년 1월 25일","1944년 1월 26일","1944년 1월 27일","1944년 1월 28일","1944년 1월 31일","1944년 2월 1일","1944년 2월 2일","1944년 2월 3일","1944년 2월 4일","1944년 2월 7일","1944년 2월 8일","1944년 2월 9일","1944년 2월 10일","1944년 2월 11일","1944년 2월 14일","1944년 2월 15일","1944년 2월 16일","1944년 2월 17일","1944년 2월 18일","1944년 2월 21일","1944년 2월 23일","1944년 2월 24일","1944년 2월 25일","1944년 2월 28일","1944년 2월 29일","1944년 3월 1일","1944년 3월 2일","1944년 3월 3일","1944년 3월 6일","1944년 3월 7일","1944년 3월 8일","1944년 3월 9일","1944년 3월 10일","1944년 3월 13일","1944년 3월 14일","1944년 3월 15일","1944년 3월 16일","1944년 3월 17일","1944년 3월 20일","1944년 3월 21일","1944년 3월 22일","1944년 3월 23일","1944년 3월 24일","1944년 3월 27일","1944년 3월 28일","1944년 3월 29일","1944년 3월 30일","1944년 3월 31일","1944년 4월 3일","1944년 4월 4일","1944년 4월 5일","1944년 4월 6일","1944년 4월 10일","1944년 4월 11일","1944년 4월 12일","1944년 4월 13일","1944년 4월 14일","1944년 4월 17일","1944년 4월 18일","1944년 4월 19일","1944년 4월 20일","1944년 4월 21일","1944년 4월 24일","1944년 4월 25일","1944년 4월 26일","1944년 4월 27일","1944년 4월 28일","1944년 5월 1일","1944년 5월 2일","1944년 5월 3일","1944년 5월 4일","1944년 5월 5일","1944년 5월 8일","1944년 5월 9일","1944년 5월 10일","1944년 5월 11일","1944년 5월 12일","1944년 5월 15일","1944년 5월 16일","1944년 5월 17일","1944년 5월 18일","1944년 5월 19일","1944년 5월 22일","1944년 5월 23일","1944년 5월 24일","1944년 5월 25일","1944년 5월 26일","1944년 5월 29일","1944년 5월 31일","1944년 6월 1일","1944년 6월 2일","1944년 6월 5일","1944년 6월 6일","1944년 6월 7일","1944년 6월 8일","1944년 6월 9일","1944년 6월 12일","1944년 6월 13일","1944년 6월 14일","1944년 6월 15일","1944년 6월 16일","1944년 6월 19일","1944년 6월 20일","1944년 6월 21일","1944년 6월 22일","1944년 6월 23일","1944년 6월 26일","1944년 6월 27일","1944년 6월 28일","1944년 6월 29일","1944년 6월 30일","1944년 7월 3일","1944년 7월 5일","1944년 7월 6일","1944년 7월 7일","1944년 7월 10일","1944년 7월 11일","1944년 7월 12일","1944년 7월 13일","1944년 7월 14일","1944년 7월 17일","1944년 7월 18일","1944년 7월 19일","1944년 7월 20일","1944년 7월 21일","1944년 7월 24일","1944년 7월 25일","1944년 7월 26일","1944년 7월 27일","1944년 7월 28일","1944년 7월 31일"],"v":[12.04,12.16,12.12,11.9,11.84,11.87,11.78,11.54,11.56,11.78,11.89,11.58,11.57,11.33,11.03,11.24,10.89,10.86,11.09,11.17,11.48,11.36,11.18,11.3,12.64,12.53,12.5,12.69,13.02,13.17,13.03,13.08,13.07,12.47,12.95,12.94,13.02,12.92,12.95,13.11,13.11,12.86,12.79,12.88,12.77,12.79,12.82,12.8,12.73,12.76,12.84,12.74,12.74,13.09,13.0,12.98,12.94,12.99,13.02,13.21,13.08,13.02,12.96,12.83,12.82,12.84,12.95,12.82,12.75,12.58,12.64,12.65,12.74,12.63,12.79,12.75,12.79,12.7,12.68,12.49,12.52,12.47,12.33,12.2,12.29,12.28,12.26,12.45,12.46,12.36,12.23,12.19,12.38,12.36,12.4,12.37,12.34,12.39,12.38,12.44,12.38,12.31,12.42,12.46,12.63,12.77,12.73,12.66,12.67,12.55,12.57,12.37,12.13,12.07,12.14,12.15,12.13,12.15,12.06,12.11,12.27,12.16,12.15,12.16,12.09,12.05,12.05,12.06,12.04,12.14,12.22,12.37,12.37,12.33,12.28,12.28,12.29,12.29,12.35,12.32,12.23,12.16,12.14,12.15,12.13,12.06,12.09,12.15,12.24,12.25,12.2,12.24,12.27,12.25,12.22,12.07,12.0,12.09,12.14,12.14,12.07,12.01,12.17,12.14,12.18,12.21,12.25,12.44,12.52,12.48,12.59,12.46,12.35,12.39,12.32,12.32,12.15,12.16,12.04,12.04,12.14,12.23,12.18,12.19,12.08,12.12,12.19,12.03,12.1,12.12,12.06,12.09,12.11,12.12,11.76,11.11,10.28,10.38,10.48,9.95,9.79,9.14,9.18,9.2,9.16,9.38,9.19,9.25,9.27,9.11,9.23,9.09,9.22,9.34,8.99,9.42,9.89,9.7,9.94,9.98,10.01,10.03,9.91,9.91,10.1,9.81,9.75,9.85,9.98,9.87,9.85,9.88,9.94,9.94,9.94,9.97,9.97,9.95,9.98,10.09,10.06,10.07,9.97,9.97,9.98,9.89,9.92,9.97,10.08,10.33,10.29,10.26,10.25,10.28,10.17,10.17,10.17,10.27,10.38,10.0,9.91,10.0,9.84,9.91,10.03,10.21,10.32,10.19,10.23,10.23,10.37,10.32,10.5,10.56,10.78,10.93,10.85,10.52,10.53,10.45,10.3,10.31,10.46,10.54,10.62,10.59,10.59,10.9,10.86,10.84,10.77,10.58,10.66,10.81,10.86,10.87,10.78,10.72,10.54,10.48,10.47,10.58,10.53,10.64,10.68,10.73,10.72,10.65,10.7,10.8,10.73,10.73,10.81,10.83,10.92,11.08,11.08,11.16,10.79,11.39,11.23,11.36,11.26,11.29,11.17,11.04,11.05,10.79,10.79,10.79,10.76,10.56,10.56,10.57,10.62,10.58,10.58,10.51,10.53,10.61,10.61,10.63,10.67,10.69,10.58,10.54,10.44,10.4,10.41,10.38,10.4,10.39,10.44,10.57,10.58,10.48,10.72,10.74,10.75,10.77,10.83,10.86,10.82,10.76,10.67,10.54,10.52,10.47,10.37,10.43,10.42,10.45,10.49,10.43,10.22,10.04,10.07,9.96,9.97,10.15,10.19,10.16,10.15,9.98,9.84,9.53,9.65,9.63,9.55,9.72,9.76,9.84,9.93,9.95,9.88,9.92,9.77,9.82,9.76,9.95,9.9,10.1,10.02,10.02,9.97,9.98,10.03,10.07,10.01,10.02,9.93,9.92,9.96,9.93,10.01,9.94,9.96,9.97,10.01,10.16,10.14,10.05,9.84,9.7,9.69,9.62,9.59,9.59,9.54,9.4,9.37,9.32,9.43,9.47,9.4,9.42,9.44,9.31,9.3,9.33,9.34,9.5,9.47,9.45,9.45,9.56,9.56,9.49,9.33,9.35,9.4,9.56,9.55,9.44,9.44,9.33,9.39,9.39,9.38,9.36,9.47,9.46,9.5,9.49,9.66,9.82,9.82,9.87,9.85,9.81,9.89,9.9,9.88,9.76,9.95,9.88,9.9,9.94,9.89,9.85,9.82,9.89,9.91,10.09,10.28,10.28,10.31,10.28,10.3,10.33,10.28,10.21,10.25,10.46,10.45,10.42,10.36,10.34,10.47,10.45,10.4,10.39,10.34,10.36,10.36,10.36,10.34,10.23,10.14,10.14,10.09,10.13,10.03,10.13,10.14,10.18,10.17,10.15,10.17,10.25,10.26,10.29,10.28,10.34,10.27,10.24,10.21,10.23,10.2,10.12,10.23,10.23,10.24,10.29,10.47,10.39,10.29,10.28,10.32,10.25,10.12,10.09,10.13,10.2,10.17,10.14,10.13,10.12,10.0,9.98,9.84,9.84,9.78,9.72,9.58,9.62,9.71,9.8,9.76,9.77,9.82,9.66,9.65,9.62,9.62,9.5,9.59,9.66,9.58,9.55,9.48,9.26,9.21,9.3,9.28,9.26,9.34,9.38,9.4,9.35,9.27,9.21,9.12,9.07,9.26,9.36,9.38,9.32,8.97,8.68,8.68,8.82,8.73,8.73,8.71,8.57,8.49,8.49,8.4,8.38,8.39,8.42,8.37,8.74,8.69,8.89,9.09,9.05,9.0,8.88,8.85,8.84,9.02,9.02,9.04,8.96,8.96,8.94,8.81,8.81,8.84,8.97,8.99,8.93,8.91,8.85,8.84,8.9,8.97,8.95,8.85,8.74,8.62,8.6,8.62,8.65,8.49,8.48,8.5,8.47,8.52,8.46,8.52,8.59,8.47,8.6,8.51,8.38,8.16,8.2,8.14,7.98,7.98,8.03,8.12,8.29,8.21,8.2,8.11,8.15,8.22,8.16,8.13,8.05,8.06,8.01,8.05,8.11,8.2,8.16,8.12,7.99,7.98,7.96,7.83,7.81,7.82,7.7,7.79,7.81,7.79,7.59,7.55,7.54,7.47,7.61,7.66,7.71,7.77,7.8,7.79,7.89,7.89,8.0,7.94,7.81,7.79,7.88,7.94,7.91,7.89,8.02,8.01,7.98,8.0,8.16,8.18,8.15,8.19,8.18,8.24,8.35,8.37,8.47,8.39,8.34,8.37,8.32,8.38,8.39,8.53,8.49,8.4,8.25,8.25,8.21,8.22,8.23,8.28,8.3,8.23,8.36,8.44,8.53,8.51,8.72,8.81,8.8,8.73,8.82,8.83,8.82,8.72,8.75,8.77,8.74,8.62,8.63,8.63,8.62,8.48,8.5,8.56,8.57,8.55,8.47,8.46,8.49,8.48,8.51,8.51,8.54,8.58,8.65,8.73,8.72,8.69,8.71,8.73,8.65,8.54,8.59,8.61,8.62,8.62,8.63,8.62,8.61,8.68,8.64,8.58,8.54,8.55,8.59,8.6,8.59,8.66,8.65,8.68,8.75,8.86,8.9,8.89,8.85,8.85,8.92,9.05,9.13,9.13,9.17,9.3,9.34,9.45,9.43,9.31,9.35,9.35,9.47,9.46,9.46,9.43,9.48,9.39,9.31,9.3,9.36,9.48,9.44,9.46,9.58,9.69,9.61,9.63,9.57,9.48,9.36,9.4,9.39,9.48,9.37,9.35,9.31,9.34,9.29,9.28,9.31,9.34,9.34,9.3,9.36,9.36,9.37,9.37,9.42,9.44,9.52,9.69,9.68,9.68,9.67,9.7,9.74,9.65,9.65,9.76,9.77,9.92,9.9,9.89,9.91,9.92,9.96,9.93,9.95,10.01,10.09,10.12,10.02,10.03,10.18,10.17,10.3,10.35,10.34,10.35,10.44,10.52,10.52,10.44,10.43,10.51,10.5,10.58,10.65,10.67,10.81,10.79,10.81,10.66,10.64,10.84,10.9,10.97,10.97,10.92,10.84,10.98,11.0,11.05,11.01,10.95,10.9,11.01,11.05,11.04,11.01,10.93,10.91,10.88,10.92,10.95,10.98,11.21,11.3,11.49,11.59,11.58,11.59,11.56,11.59,11.76,11.7,11.6,11.14,11.15,11.14,11.28,11.36,11.33,11.38,11.34,11.45,11.48,11.48,11.48,11.48,11.59,11.59,11.82,11.86,11.93,11.97,11.81,11.97,11.93,11.88,11.92,11.7,11.72,11.81,11.93,11.9,11.9,11.87,11.9,11.99,12.02,12.05,12.18,12.19,12.24,12.18,12.15,12.08,12.12,12.14,12.08,11.88,11.93,11.95,11.97,11.96,11.9,11.92,11.89,11.95,12.21,12.32,12.28,12.35,12.36,12.35,12.37,12.35,12.36,12.41,12.49,12.57,12.64,12.57,12.54,12.55,12.47,12.5,12.5,12.51,12.31,11.92,11.88,12.08,11.85,11.47,11.72,11.79,11.75,11.63,11.6,11.71,11.8,11.73,11.84,11.81,11.88,11.92,11.91,11.81,11.6,11.69,11.71,11.75,11.67,11.67,11.8,11.84,11.84,11.82,11.85,11.78,11.91,11.93,11.91,11.89,11.91,11.98,12.1,12.23,12.24,12.21,12.1,12.1,12.0,11.98,12.01,12.08,12.09,12.02,11.97,11.83,11.67,11.72,11.7,11.7,11.75,11.83,11.85,11.91,11.95,11.84,11.89,11.88,11.92,11.99,11.96,11.91,11.92,11.78,11.68,11.59,11.26,11.3,11.41,11.29,11.25,11.2,11.13,11.16,11.3,11.34,11.3,11.24,11.15,10.99,11.02,11.13,11.22,11.23,11.28,11.38,11.5,11.43,11.49,11.48,11.45,11.44,11.5,11.56,11.64,11.61,11.6,11.59,11.61,11.59,11.48,11.48,11.69,11.67,11.66,11.81,11.94,11.89,11.87,11.85,11.92,11.84,11.81,11.86,11.9,11.87,11.88,11.88,11.9,11.89,11.88,11.76,11.74,11.81,11.85,11.83,11.8,11.7,11.6,11.56,11.67,11.67,11.75,11.74,11.74,11.82,11.79,11.87,11.78,11.76,11.86,11.88,11.8,11.89,11.82,11.87,11.88,11.9,11.93,12.01,12.11,12.08,12.1,12.24,12.22,12.28,12.29,12.31,12.2,12.25,12.23,12.1,12.13,12.1,11.98,11.95,12.03,12.02,11.96,11.97,11.98,12.04,12.06,12.06,11.98,11.95,11.95,11.94,11.73,11.69,11.78,11.8,11.67,11.69,11.76,11.81,11.87,11.96,11.95,12.03,12.01,12.08,12.09,12.08,12.08,12.09,12.0,11.99,12.0,12.08,12.1,12.12,12.13,12.17,12.22,12.2,12.22,12.27,12.35,12.31,12.3,12.23,12.31,12.3,12.25,12.27,12.55,12.64,12.66,12.73,12.82,12.95,12.97,12.94,12.92,12.9,12.98,13.02,12.95,12.94,12.98,13.11,13.18,13.13,13.16,13.27,13.25,13.27,13.22,13.23,13.1,12.98,13.07,12.96,12.78,12.7,12.8,12.77,12.77,12.7,12.71],"t":[[104,"1940년"],[355,"1941년"],[605,"1942년"],[856,"1943년"],[1106,"1944년"]],"i":{"1939-09-05":24,"1939-10-25":59,"1940-05-14":196,"1940-11-07":319,"1941-12-08":588,"1942-03-11":651,"1942-04-28":684,"1942-06-08":713,"1942-10-21":808,"1944-07-10":1237}},"pe":{"x":["1939년 10월","1939년 11월","1939년 12월","1940년 1월","1940년 2월","1940년 3월","1940년 4월","1940년 5월","1940년 6월","1940년 7월","1940년 8월","1940년 9월","1940년 10월","1940년 11월","1940년 12월","1941년 1월","1941년 2월","1941년 3월","1941년 4월","1941년 5월","1941년 6월","1941년 7월","1941년 8월","1941년 9월","1941년 10월","1941년 11월","1941년 12월","1942년 1월","1942년 2월","1942년 3월","1942년 4월","1942년 5월","1942년 6월","1942년 7월","1942년 8월","1942년 9월","1942년 10월","1942년 11월","1942년 12월","1943년 1월","1943년 2월","1943년 3월","1943년 4월","1943년 5월","1943년 6월","1943년 7월","1943년 8월","1943년 9월","1943년 10월","1943년 11월","1943년 12월"],"t":[[0,"1939년 10월"],[15,"1941년"],[27,"1942년"],[39,"1943년"]],"p":[100.0,98.2,95.9,95.3,94.7,94.2,95.1,82.0,75.0,77.4,79.1,82.4,83.2,85.1,81.6,81.8,76.7,77.1,74.7,73.1,75.7,79.5,79.1,79.4,76.2,72.6,67.9,69.2,67.1,63.4,60.8,61.5,64.6,67.0,66.6,67.3,72.2,73.4,73.8,78.2,82.9,85.8,88.7,92.2,93.8,95.7,91.0,92.9,92.1,87.8,89.0],"e":[100.0,103.6,107.1,110.7,114.3,117.9,119.8,121.8,123.8,125.4,127.0,128.6,127.4,126.2,125.0,125.4,125.8,126.2,127.4,128.6,129.8,133.7,137.7,141.7,140.5,139.3,138.1,133.3,128.6,123.8,121.4,119.0,116.7,115.1,113.5,111.9,115.5,119.0,122.6,124.2,125.8,127.4,128.6,129.8,131.0,130.2,129.4,128.6,123.0,117.5,111.9],"r":[15.4,14.6,13.7,13.2,12.7,12.3,12.2,10.3,9.3,9.5,9.6,9.8,10.0,10.4,10.0,10.0,9.4,9.4,9.0,8.7,9.0,9.1,8.8,8.6,8.3,8.0,7.6,8.0,8.0,7.9,7.7,7.9,8.5,8.9,9.0,9.2,9.6,9.5,9.2,9.7,10.1,10.3,10.6,10.9,11.0,11.3,10.8,11.1,11.5,11.5,12.2],"i":{"1942-04":30,"1941-12":26,"1941-11":25}},"rec":{"x":["1939년 10월","1939년 11월","1939년 12월","1940년 1월","1940년 2월","1940년 3월","1940년 4월","1940년 5월","1940년 6월","1940년 7월","1940년 8월","1940년 9월","1940년 10월","1940년 11월","1940년 12월","1941년 1월","1941년 2월","1941년 3월","1941년 4월","1941년 5월","1941년 6월","1941년 7월","1941년 8월","1941년 9월","1941년 10월","1941년 11월","1941년 12월","1942년 1월","1942년 2월","1942년 3월","1942년 4월","1942년 5월","1942년 6월","1942년 7월","1942년 8월","1942년 9월","1942년 10월","1942년 11월","1942년 12월","1943년 1월","1943년 2월","1943년 3월","1943년 4월","1943년 5월","1943년 6월","1943년 7월","1943년 8월","1943년 9월","1943년 10월","1943년 11월","1943년 12월","1944년 1월","1944년 2월","1944년 3월","1944년 4월","1944년 5월","1944년 6월","1944년 7월","1944년 8월","1944년 9월","1944년 10월","1944년 11월","1944년 12월","1945년 1월","1945년 2월","1945년 3월","1945년 4월","1945년 5월","1945년 6월","1945년 7월","1945년 8월","1945년 9월","1945년 10월","1945년 11월","1945년 12월","1946년 1월","1946년 2월","1946년 3월","1946년 4월","1946년 5월","1946년 6월","1946년 7월","1946년 8월","1946년 9월","1946년 10월","1946년 11월","1946년 12월","1947년 1월","1947년 2월","1947년 3월","1947년 4월","1947년 5월","1947년 6월","1947년 7월","1947년 8월","1947년 9월","1947년 10월","1947년 11월","1947년 12월","1948년 1월","1948년 2월","1948년 3월","1948년 4월","1948년 5월","1948년 6월","1948년 7월","1948년 8월","1948년 9월","1948년 10월","1948년 11월","1948년 12월","1949년 1월","1949년 2월","1949년 3월","1949년 4월","1949년 5월","1949년 6월","1949년 7월","1949년 8월","1949년 9월","1949년 10월","1949년 11월","1949년 12월","1950년 1월","1950년 2월","1950년 3월","1950년 4월","1950년 5월","1950년 6월","1950년 7월","1950년 8월","1950년 9월","1950년 10월","1950년 11월","1950년 12월"],"t":[[0,"1939년"],[27,"1942년"],[51,"1944년"],[75,"1946년"],[99,"1948년"],[123,"1950년"]],"p":[100.0,98.2,95.9,95.3,94.7,94.2,95.1,82.0,75.0,77.4,79.1,82.4,83.2,85.1,81.6,81.8,76.7,77.1,74.7,73.1,75.7,79.5,79.1,79.4,76.2,72.6,67.9,69.2,67.1,63.4,60.8,61.5,64.6,67.0,66.6,67.3,72.2,73.4,73.8,78.2,82.9,85.8,88.7,92.2,93.8,95.7,91.0,92.9,92.1,87.8,89.0,91.9,91.2,93.8,92.2,93.8,98.2,100.8,99.3,97.7,100.1,99.4,101.6,104.6,108.1,108.0,110.7,114.9,117.0,114.6,115.0,122.8,127.9,132.1,134.3,139.7,140.1,135.9,144.7,145.0,144.0,139.9,137.2,117.0,114.3,113.9,117.3,117.9,122.5,117.5,113.2,111.2,115.0,122.2,119.8,116.7,119.8,118.4,116.5,115.0,109.3,110.9,119.4,125.2,130.4,127.3,123.6,122.2,125.5,118.5,117.8,119.1,114.5,115.6,115.4,114.6,108.3,114.4,118.5,120.1,123.2,124.9,128.2,130.9,133.4,134.5,138.3,142.9,145.3,134.7,142.9,147.9,154.0,153.7,153.1],"d":[100,98.6,96.7,96.5,96.3,96.2,97.5,84.5,77.7,80.7,82.9,86.8,88.1,90.6,87.3,88.0,82.9,83.9,81.8,80.5,83.8,88.6,88.6,89.4,86.3,82.8,77.9,80.0,78.0,74.3,71.7,73.0,77.2,80.6,80.6,82.0,88.5,90.4,91.3,97.3,103.5,107.7,111.8,116.6,119.2,122.1,116.6,119.6,119.0,114.0,116.0,120.2,119.9,123.8,122.2,124.9,131.3,135.3,133.9,132.2,136.1,135.7,139.2,143.9,149.3,149.8,154.1,160.5,164.0,161.3,162.4,174.1,181.9,188.5,192.3,200.6,201.7,196.3,209.6,210.7,210.0,204.7,201.3,172.3,169.1,169.1,174.8,176.4,184.0,177.2,171.4,169.1,175.7,187.5,184.6,180.6,186.1,184.7,182.7,181.1,173.0,176.4,190.8,201.0,210.2,206.1,201.0,199.6,206.0,195.5,195.2,198.4,191.8,194.7,195.5,195.2,185.6,197.2,205.5,209.3,215.9,220.2,227.4,233.3,239.2,242.5,250.8,260.6,266.2,248.4,264.9,275.9,289.0,290.1,290.7],"r":[100.0,98.6,96.7,97.2,96.3,96.2,97.5,84.5,77.1,80.7,82.9,86.8,88.1,90.6,86.7,87.3,82.3,82.7,80.1,78.2,79.8,84.4,83.3,82.9,79.0,75.3,70.4,71.3,69.1,65.0,62.3,62.7,66.3,68.8,68.4,69.5,74.2,75.3,75.7,80.6,85.8,87.6,89.9,93.3,95.3,98.3,94.3,96.2,95.7,91.7,93.3,96.7,96.5,99.6,97.8,99.9,104.5,107.0,105.9,104.6,107.6,107.3,109.5,113.2,117.4,117.8,121.2,125.5,126.9,124.7,125.6,134.6,140.7,145.8,147.9,154.3,156.0,150.2,159.5,159.5,157.2,144.7,139.5,118.3,113.8,111.1,113.8,114.9,119.8,113.3,109.6,108.1,111.8,118.2,114.8,109.9,113.3,111.9,109.3,107.0,103.1,105.5,112.2,117.7,122.1,118.2,114.8,114.1,118.2,113.1,113.4,115.7,112.8,114.5,114.5,114.8,108.7,116.5,120.9,122.6,127.6,129.5,134.9,139.0,142.5,143.9,148.8,153.9,156.6,144.3,152.6,158.3,164.4,164.4,162.8],"q":[100.0,98.2,95.9,96.0,94.7,94.2,95.1,82.0,74.4,77.4,79.1,82.4,83.2,85.1,81.0,81.2,76.1,76.0,73.2,71.1,72.1,75.7,74.4,73.6,69.7,66.0,61.3,61.7,59.4,55.5,52.8,52.8,55.5,57.2,56.5,57.1,60.6,61.2,61.1,64.8,68.6,69.8,71.4,73.7,75.0,77.0,73.6,74.8,74.1,70.7,71.6,73.9,73.4,75.5,73.7,75.0,78.1,79.7,78.5,77.3,79.2,78.6,79.9,82.2,85.0,84.9,87.1,89.9,90.5,88.6,88.9,95.0,98.9,102.2,103.3,107.5,108.3,104.0,110.1,109.7,107.8,98.9,95.1,80.3,77.0,74.8,76.4,76.8,79.8,75.1,72.4,71.1,73.2,77.1,74.6,71.1,72.9,71.7,69.7,67.9,65.1,66.3,70.2,73.3,75.7,73.0,70.6,69.8,72.0,68.6,68.4,69.5,67.4,68.0,67.6,67.4,63.4,67.6,69.7,70.3,72.8,73.5,76.1,78.0,79.5,79.8,82.0,84.4,85.5,78.3,82.3,84.9,87.7,87.1,85.7],"i":{"p":57,"d":40,"r":56,"q":73}},"rate":{"x":["1939년 1월","1939년 2월","1939년 3월","1939년 4월","1939년 5월","1939년 6월","1939년 7월","1939년 8월","1939년 9월","1939년 10월","1939년 11월","1939년 12월","1940년 1월","1940년 2월","1940년 3월","1940년 4월","1940년 5월","1940년 6월","1940년 7월","1940년 8월","1940년 9월","1940년 10월","1940년 11월","1940년 12월","1941년 1월","1941년 2월","1941년 3월","1941년 4월","1941년 5월","1941년 6월","1941년 7월","1941년 8월","1941년 9월","1941년 10월","1941년 11월","1941년 12월","1942년 1월","1942년 2월","1942년 3월","1942년 4월","1942년 5월","1942년 6월","1942년 7월","1942년 8월","1942년 9월","1942년 10월","1942년 11월","1942년 12월","1943년 1월","1943년 2월","1943년 3월","1943년 4월","1943년 5월","1943년 6월","1943년 7월","1943년 8월","1943년 9월","1943년 10월","1943년 11월","1943년 12월","1944년 1월","1944년 2월","1944년 3월","1944년 4월","1944년 5월","1944년 6월","1944년 7월","1944년 8월","1944년 9월","1944년 10월","1944년 11월","1944년 12월","1945년 1월","1945년 2월","1945년 3월","1945년 4월","1945년 5월","1945년 6월","1945년 7월","1945년 8월","1945년 9월","1945년 10월","1945년 11월","1945년 12월","1946년 1월","1946년 2월","1946년 3월","1946년 4월","1946년 5월","1946년 6월","1946년 7월","1946년 8월","1946년 9월","1946년 10월","1946년 11월","1946년 12월","1947년 1월","1947년 2월","1947년 3월","1947년 4월","1947년 5월","1947년 6월","1947년 7월","1947년 8월","1947년 9월","1947년 10월","1947년 11월","1947년 12월","1948년 1월","1948년 2월","1948년 3월","1948년 4월","1948년 5월","1948년 6월","1948년 7월","1948년 8월","1948년 9월","1948년 10월","1948년 11월","1948년 12월","1949년 1월","1949년 2월","1949년 3월","1949년 4월","1949년 5월","1949년 6월","1949년 7월","1949년 8월","1949년 9월","1949년 10월","1949년 11월","1949년 12월","1950년 1월","1950년 2월","1950년 3월","1950년 4월","1950년 5월","1950년 6월","1950년 7월","1950년 8월","1950년 9월","1950년 10월","1950년 11월","1950년 12월","1951년 1월","1951년 2월","1951년 3월","1951년 4월","1951년 5월","1951년 6월","1951년 7월","1951년 8월","1951년 9월","1951년 10월","1951년 11월","1951년 12월"],"t":[[0,"1939년"],[24,"1941년"],[48,"1943년"],[72,"1945년"],[96,"1947년"],[120,"1949년"],[144,"1951년"]],"c":[-1.4,-1.4,-1.4,-2.8,-2.1,-2.1,-2.1,-2.1,0.0,0.0,0.0,0.0,-0.7,0.7,0.7,1.4,1.4,2.2,1.4,1.4,-0.7,0.0,0.0,0.7,1.4,0.7,1.4,2.1,2.9,4.3,5.0,6.4,7.9,9.3,10.0,9.9,11.3,12.1,12.7,12.6,13.2,10.9,11.6,10.7,9.3,9.2,9.1,9.0,7.6,7.0,7.5,8.1,7.4,7.4,6.1,4.8,5.5,4.2,3.6,3.0,3.0,3.0,1.2,0.6,0.0,0.6,1.7,2.3,1.7,1.7,1.7,2.3,2.3,2.3,2.3,1.7,2.3,2.8,2.3,2.3,2.3,2.3,2.3,2.2,2.2,1.7,2.8,3.4,3.4,3.3,9.4,11.6,12.7,14.9,17.7,18.1,18.1,18.8,19.7,19.0,18.4,17.6,12.1,11.4,12.7,10.6,8.5,8.8,10.2,9.3,6.8,8.7,9.1,9.5,9.9,8.9,6.5,6.1,4.8,3.0,1.3,1.3,1.7,0.4,-0.4,-0.8,-2.9,-2.9,-2.4,-2.9,-1.7,-2.1,-2.1,-1.3,-0.8,-1.3,-0.4,-0.4,1.7,2.1,2.1,3.8,3.8,5.9,8.1,9.4,9.3,9.3,9.3,8.8,7.5,6.6,7.0,6.5,6.9,6.0],"s":[0.03,0.03,0.03,0.03,0.03,0.03,0.04,0.05,0.14,0.05,0.05,0.04,0.01,0.02,0.02,0.02,0.06,0.1,0.05,0.04,0.05,0.02,0.02,0.02,0.02,0.04,0.11,0.1,0.11,0.12,0.12,0.13,0.1,0.09,0.28,0.33,0.27,0.25,0.25,0.32,0.37,0.37,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.38,0.66,0.75,0.8,0.85,0.92,0.95,0.97,1.0,1.0,1.0,1.0,1.0,1.0,1.06,1.09,1.12,1.14,1.16,1.17,1.17,1.17,1.17,1.17,1.17,1.02,1.04,1.07,1.05,1.08,1.1,1.07,1.12,1.12,1.15,1.16,1.15,1.16,1.2,1.3,1.31,1.36,1.34,1.34,1.36,1.4,1.47,1.55,1.45,1.56,1.62,1.63,1.54,1.56,1.73],"l":[2.54,2.51,2.43,2.38,2.27,2.22,2.23,2.27,2.67,2.6,2.46,2.35,2.3,2.32,2.26,2.26,2.39,2.4,2.3,2.31,2.25,2.21,2.09,2.01,2.12,2.22,2.12,2.07,2.04,2.01,1.98,2.01,2.02,1.98,2.34,2.47,2.48,2.48,2.46,2.44,2.45,2.43,2.46,2.47,2.46,2.45,2.47,2.49,2.46,2.46,2.48,2.48,2.46,2.45,2.45,2.46,2.48,2.48,2.48,2.49,2.49,2.49,2.48,2.48,2.49,2.49,2.49,2.48,2.47,2.48,2.48,2.48,2.44,2.38,2.4,2.39,2.39,2.35,2.34,2.36,2.37,2.35,2.33,2.33,2.21,2.12,2.09,2.08,2.19,2.16,2.18,2.23,2.28,2.26,2.25,2.24,2.21,2.21,2.19,2.19,2.19,2.22,2.25,2.24,2.24,2.27,2.36,2.39,2.45,2.45,2.44,2.44,2.42,2.41,2.41,2.45,2.45,2.45,2.44,2.44,2.42,2.39,2.38,2.38,2.38,2.38,2.27,2.24,2.22,2.22,2.2,2.19,2.2,2.24,2.27,2.3,2.31,2.33,2.34,2.33,2.36,2.38,2.38,2.39,2.39,2.4,2.47,2.56,2.63,2.65,2.63,2.57,2.56,2.61,2.66,2.7],"i":{"1942-04":39,"1942-05":40,"1942-07":42,"1947-03":98,"1947-06":101,"1951-03":146,"1946-06":89,"1951-02":145}},"as19401941":[-22.1,-37.4,0.2,3.3,14.1,-5.3,-1.7,10.7],"as19421945":[140.9,1218.1,1.5,11.6,29.3,50.1,2.5,17.4],"as19401945":[87.7,725.0,1.7,15.3,47.6,42.0,0.8,30.0]};
+/* 첫 그림: 세법마다 주주에게 남는 이익. 평소 이익 100 */
+let pf=200;
+const LAWS=[['1939년 세율','법인세 19%',p=>p*.81],['1941년 법','초과이윤세 60%, 법인세 31%',p=>(p-.6*Math.max(p-100,0))*.69],['1942년 3월 재무부 안','초과이윤세 75%, 법인세 55%',p=>(p-.75*Math.max(p-100,0))*.45],['1942년 10월 법','초과이윤세 90%, 법인세 40%',p=>p-.9*Math.max(p-100,0)-.4*Math.min(p,100)]];
+const tax=()=>{const el=$('tax'),W=el.clientWidth,nar=W<620,L=nar?0:216,bh=36,st=nar?76:58,top=nar?40:8,H=top+st*3+bh+(nar?6:26),w=W-L,px=v=>v/350*w;el.setAttribute('height',H);
+ const x0=L+px(100);
+ el.innerHTML=(nar?'':`<line x1="${x0}" x2="${x0}" y1="0" y2="${top+st*3+bh+6}" stroke="var(--soft)" stroke-dasharray="4 4"/><text x="${x0}" y="${H-3}" text-anchor="middle" style="font-size:13px;fill:var(--soft)">평소 이익 100</text>`)+
+ LAWS.map(([t,s,f],k)=>{const y=top+k*st,a=f(pf),b=pf-a,wa=px(a),wb=px(b);
+  const lab=nar?`<text x="0" y="${y-9}" style="font-size:14px;fill:var(--ink)"><tspan font-weight="700">${t}</tspan><tspan dx="8" style="font-size:13px;fill:var(--soft)">${s}</tspan></text>`
+   :`<text x="0" y="${y+15}" font-weight="700" style="font-size:14px;fill:var(--ink)">${t}</text><text x="0" y="${y+33}" style="font-size:13px;fill:var(--soft)">${s}</text>`;
+  return lab+`<rect x="${L}" y="${y}" width="${wa}" height="${bh}" fill="var(--c3)"/><rect x="${L+wa}" y="${y}" width="${wb}" height="${bh}" fill="var(--soft)" opacity=".3"/>`+
+   `<text x="${L+8}" y="${y+bh/2+5}" font-weight="700" style="font-size:14px;fill:var(--bg)">${wa>100?'남는 이익 ':''}${nf(a,0)}</text>`+
+   `<text x="${L+wa+wb-8}" y="${y+bh/2+5}" text-anchor="end" style="font-size:14px;fill:var(--ink)">${wb>62?'세금 ':''}${wb>26?nf(b,0):''}</text>`}).join('');
+ $('pfv').textContent=nf(pf,0)};
+draw(tax);
+pick('yr',D.pre.map(([y,v])=>[`${y}년 ${v}`,v]),v=>{pf=v;$('pf').value=v;tax()},2);
+$('pf').addEventListener('input',e=>{pf=+e.target.value;tax();$('yr').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false))});
+
+const AS=a=>[['S&P 500','배당 포함',a[0]],['Baa 회사채','신용등급이 낮은 편, 이자 포함',a[4]],['미국 10년물 국채','이자 포함',a[3]],['3개월 만기 국채','현금처럼 들고 있을 때',a[2]],['소비자물가','',a[7]]];
+pick('aspick',[['1940~1941년',D.as19401941],['1942~1945년',D.as19421945]],v=>bars('assets',AS(v)));
+
+/* 기업이익 막대: 아래 세후, 위 세금 */
+draw(()=>{const el=$('bea'),W=el.clientWidth,nar=W<600,H=nar?300:330,T=26,B=H-28,n=D.bea.length,g=nar?6:16,w=(W-g*(n-1))/n,hi=262,Y=v=>v/hi*(B-T);el.setAttribute('height',H);
+ el.innerHTML=D.bea.map(([y,a,t,p],i)=>{const x=i*(w+g),A=a*10,P=p*10,T2=t*10,ya=B-Y(A),yp=B-Y(P),c=x+w/2;
+  return `<rect x="${x}" y="${ya}" width="${w}" height="${Y(A)}" fill="var(--c3)"/><rect x="${x}" y="${yp}" width="${w}" height="${Y(T2)-1.5}" fill="var(--c2)"/>`+
+  `<text x="${c}" y="${yp-8}" text-anchor="middle" font-weight="700">${nf(P,0)}</text>`+
+  `<text class="t" x="${c}" y="${B-10}" text-anchor="middle" font-weight="700" style="fill:var(--bg)">${nf(A,0)}</text>`+
+  (Y(T2)>22?`<text class="t" x="${c}" y="${yp+18}" text-anchor="middle" font-weight="700" style="fill:var(--bg)">${nf(T2,0)}</text>`:'')+
+  `<text class="a" x="${c}" y="${H-7}" text-anchor="middle">${nar?String(y).slice(2):y+'년'}</text>`}).join('')+
+  `<g><rect x="0" y="2" width="11" height="11" fill="var(--c2)"/><text x="16" y="12">세금</text><rect x="56" y="2" width="11" height="11" fill="var(--c3)"/><text x="72" y="12">세후 이익</text></g>`});
+
+chart('pe',{x:D.pe.x,ticks:D.pe.t,lo:50,hi:150,grid:[[60],[80],[100,'100'],[120],[140]],h:300,hn:280,L:40,read:'per',
+ series:[{v:D.pe.e,c:'c3',name:'이익',say:'주당 이익',n:0,w:2.4},{v:D.pe.p,c:'ink',name:'주가',n:0,w:2.4}],say:i=>`주당 이익 ${nf(D.pe.e[i],0)}, 주가 ${nf(D.pe.p[i],0)}, 배수 ${nf(D.pe.r[i],1)}배`,
+ marks:[{s:0,i:D.pe.i['1942-04'],t:'121',dy:-12,dxn:16},{s:1,i:D.pe.i['1942-04'],t:'1942년 4월 61',dy:24}]});
+
+const I=D.sp.i;
+steps({chart:{x:D.sp.x,ticks:D.sp.t,series:[{v:D.sp.v,c:'ink'}],lo:6.4,hi:14.6,grid:[[8],[10],[12],[14]],h:330,hn:310,L:30,R:16},
+ intro:{where:'전체 흐름',sub:'S&P 500 일별 종가, 1939년 8월~1944년 7월',h:'두 번에 걸쳐 내렸고, 1942년 봄부터 올랐다',p:'1939년 10월 25일의 13.21에서 1940년 6월 10일 8.99로 먼저 내렸다. 그해 11월까지 되올랐다가 1942년 4월 28일 7.47까지 다시 내렸다. 1944년 7월 10일 1939년의 고점을 넘었다.'},
+ scenes:[
+ {i:I['1939-09-05'],name:'전쟁의 시작',date:'1939년 9월 5일',dy:30,dx:12,h:'독일의 폴란드 침공 나흘 뒤, 다우지수가 7.3% 올랐다',p:'전쟁 기간의 하루 상승으로는 가장 크다. 연준은 9월 1일 은행이 국채를 담보로 맡기면 액면(국채에 적힌 금액)만큼 빌려주겠다고 밝힌 상태였다. 9월 13일까지 2주 동안 국채 4억 달러쯤을 사들였다.',facts:[['S&P 500','12.64'],['다우지수','148.12'],['다우 하루 등락','+7.3%']]},
+ {i:I['1939-10-25'],name:'고점',date:'1939년 10월 25일',dy:-22,dx:8,h:'S&P 500이 13.21까지 올랐다',p:'8월 말보다 18.2% 높다. 다우지수의 고점은 그보다 앞선 9월 12일의 155.92다. 소비자물가는 아직 1년 전과 같았다.',facts:[['S&P 500','13.21'],['물가(1년 전보다)','0.0%'],['주가수익비율','15.4배']]},
+ {i:I['1940-05-14'],name:'서유럽 침공',date:'1940년 5월 14일',dy:36,dx:-14,h:'네덜란드가 항복한 날, 다우지수가 6.8% 내렸다',p:'독일이 서유럽을 공격한 지 나흘 뒤다. 전쟁 기간의 하루 하락으로는 가장 크다. 일주일 뒤인 21일에도 6.8% 내렸다.',facts:[['S&P 500','10.28'],['고점에서','−22.2%'],['다우 하루 등락','−6.8%']]},
+ {i:I['1940-11-07'],name:'대통령 선거',date:'1940년 11월 7일',dy:-30,dx:0,h:'선거 다음 날 내렸다가 그다음 날 크게 올랐다',p:'선거는 11월 5일이었다. 뉴욕 연방준비은행은 90개 종목 지수가 6일 3% 넘게 내렸다가 7일 5% 넘게 올랐다고 적었다. 7일에는 재무장관이 의회에 정부 빚의 한도를 크게 늘려 달라고 하겠다는 발표가 있었다. 이 상승분은 20일까지 사라졌다.',facts:[['S&P 500','11.39'],['6월 저점에서','+26.7%'],['다우 하루 등락','+4.4%']]},
+ {i:I['1941-12-08'],name:'진주만 다음 날',date:'1941년 12월 8일',dy:-40,dx:10,dxn:-8,dyn:-46,h:'미국이 일본에 선전포고한 날, 다우지수가 3.5% 내렸다',p:'진주만 공습은 전날인 일요일에 있었다. 연준은 이날 성명을 내고 전쟁에 드는 돈이 언제나 넉넉하도록 힘을 쓰겠다고 했다. 11일에는 뉴욕증권거래소가 독일, 이탈리아, 일본 증권의 거래를 멈췄다.',facts:[['S&P 500','8.97'],['고점에서','−32.1%'],['다우 하루 등락','−3.5%'],['물가(1년 전보다)','+9.9%']]},
+ {i:I['1942-03-11'],name:'세금 인상안',date:'1942년 3월 11일',dy:-46,dx:4,dxn:14,dyn:-40,h:'재무부의 세금 인상안이 나온 지 여드레, 1933년 4월 뒤로 가장 낮아졌다',p:'뉴욕 연방준비은행이 90개 종목 지수로 잰 기록이다. 그때까지 1942년의 고점이던 1월 5일보다 12% 낮다. 이 은행은 나쁜 전황 소식과 재무부의 세금 인상안을 함께 들었다.',facts:[['S&P 500','7.98'],['고점에서','−39.6%'],['물가(1년 전보다)','+12.7%']]},
+ {i:I['1942-04-28'],name:'저점',date:'1942년 4월 28일',dy:24,dx:-6,h:'S&P 500이 7.47까지 내렸다',p:'같은 날 일반최고가격규제가 나왔다. 전날 대통령은 세금을 무겁게 매기는 것을 첫째로 꼽은 일곱 가지를 의회에 보냈다. 뉴욕 연방준비은행은 좋지 않은 해외 소식과 국내의 불확실성이 4월의 주가를 눌렀다고 적었다.',facts:[['S&P 500','7.47'],['고점에서','−43.5%'],['주가수익비율','7.7배'],['물가(1년 전보다)','+12.6%']]},
+ {i:I['1942-06-08'],name:'미드웨이 뒤',date:'1942년 6월 8일',dy:36,dx:16,dxn:16,h:'미드웨이 해전 다음 날, 저점에서 13.4% 오른 자리',p:'해전은 6월 3~7일에 있었다. 주가는 4월 28일부터 이미 오르고 있었다. 뉴욕증권거래소의 5월 거래량은 1918년 8월 뒤로 가장 적었다.',facts:[['S&P 500','8.47'],['저점에서','+13.4%'],['고점에서','−35.9%']]},
+ {i:I['1942-10-21'],name:'세법 서명',date:'1942년 10월 21일',dy:-36,dx:0,h:'초과이윤세가 90%가 된 날, 주가는 거의 움직이지 않았다',p:'전날 9.47이던 S&P 500은 9.46으로 마감했다. 뉴욕 연방준비은행은 26일까지 10월의 주가가 7% 올랐다면서, 세법을 둘러싼 불확실성이 걷힌 것이 얼마쯤 반영됐다고 봤다.',facts:[['S&P 500','9.46'],['저점에서','+26.6%'],['고점에서','−28.4%']]},
+ {i:I['1944-07-10'],name:'고점 회복',date:'1944년 7월 10일',dy:-20,dx:-10,h:'S&P 500이 1939년의 고점을 넘었다',p:'고점에서 4년 8개월 반, 저점에서 2년 2개월 남짓 지난 날이다. 다우지수가 1939년 9월의 고점을 넘은 것은 1945년 2월 13일이다.',facts:[['S&P 500','13.27'],['저점에서','+77.6%'],['물가(1년 전보다)','+1.7%']]}]});
+
+const ri=D.rate.i;
+chart('rate',{x:D.rate.x,ticks:D.rate.t,lo:-3.5,hi:21.5,grid:[[0,'0%'],[5,'5%'],[10,'10%'],[15,'15%'],[20,'20%']],h:330,hn:300,L:40,read:'rater',hint:'그래프를 가리키거나 누르면 그달의 값이 나온다.',shade:[{a:ri['1942-04'],b:ri['1947-06'],t:'단기 국채 0.375% 고정'}],
+ series:[{v:D.rate.c,c:'c2',name:'물가',n:1,u:'%',sign:true,w:2.4},{v:D.rate.l,c:'c1',name:'장기 국채',n:2,u:'%',w:2.4},{v:D.rate.s,c:'c3',name:'3개월 국채',n:2,u:'%',w:2.4}],
+ marks:[{s:0,i:ri['1942-05'],t:'13.2%',dy:-11},{s:0,i:ri['1947-03'],t:'19.7%',dy:-9,dx:34}]});
+
+/* 본전 */
+const RW=[['값만',{k:'p',c:'ink',t:'1944년 7월, 57개월',dy:40,dx:60,dxn:60}],['배당을 다시 투자',{k:'d',c:'c1',t:'1943년 2월, 40개월',dy:-22,dx:-50,dxn:-40}],['배당과 물가까지',{k:'r',c:'c3',t:'1944년 6월, 56개월',dy:40,dx:60,dxn:60}]];let rw=RW[0][1];
+const rec=()=>paint('rec',{x:D.rec.x,ticks:D.rec.t,log:true,lo:52,hi:310,grid:[[60],[100,'본전'],[150],[200],[300]],h:320,hn:300,L:40,R:12,read:'recr',hint:'단추로 재는 방법을 바꾼다. 그래프를 가리키면 그달의 값이 나온다.',
+ series:[...RW.filter(r=>r[1]!==rw).map(r=>({v:D.rec[r[1].k],c:'soft',w:1.2,end:false})),{v:D.rec[rw.k],c:rw.c,w:2.8,end:false}],say:i=>RW.map(r=>`${r[0]} ${nf(D.rec[r[1].k][i],0)}`).join(', '),marks:[{s:2,i:D.rec.i[rw.k],t:rw.t,dy:rw.dy,dx:rw.dx,dxn:rw.dxn,c:rw.c}]});
+draw(rec);pick('recpick',RW,v=>{rw=v;rec()});
+</script>
+</body>
+</html>

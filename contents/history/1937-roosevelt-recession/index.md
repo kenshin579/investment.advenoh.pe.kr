@@ -13,6 +13,8 @@ event:
   trough: 1938-04
   label: 1937 불황
   summary: 회복이 끝나기 전에 재정과 통화를 함께 조였고, S&P 500은 13개월 만에 절반 넘게 내렸다.
+  peakClose: 1937-03-06 18.68
+  troughClose: 1938-03-31 8.50
   headlineDrawdown: -54.5   # 일별 종가 1937-03-06 18.68 → 1938-03-31 8.50 (Yardeni Research 약세장 표, Yahoo Finance ^GSPC). 월평균 자동 계산 -45.39% 와 9%p 차이
 stub: false
 ---

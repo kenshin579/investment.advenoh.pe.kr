@@ -19,6 +19,7 @@ import { parsePost } from '../src/lib/post-document';
 import { postHref } from '../src/lib/post-view';
 import { checkArticle } from './lib/article-checks';
 import { checkQuizBlock } from './lib/quiz-checks';
+import type { Close } from './lib/timeline/buildEvents';
 import { DERIVED_CATEGORIES, checkFigure } from './lib/figures';
 
 const HISTORY_DIR = join('contents', 'history');
@@ -42,6 +43,8 @@ interface TimelineEvent {
   peak: string;
   trough: string;
   drawdown: number | null;
+  dailyKeys: string[];
+  closes?: [Close, Close];
   indicators: Record<string, Indicator>;
 }
 
@@ -187,6 +190,20 @@ function checkRepoRules(slug: string, body: string) {
     if (/[┌└├─│+|]{3,}/.test(m[0])) {
       add(slug, 'ASCII 다이어그램', 'Mermaid 코드블록을 쓴다');
     }
+  }
+}
+
+/** 하루 종가로 잰 사건은 그 두 날짜의 종가를 적는다. 없으면 그래프의 선이 이름표의 숫자보다 얕게 내려간다 */
+function checkCloses(slug: string, event: TimelineEvent) {
+  if (!event.dailyKeys.includes('sp500') || event.drawdown === null) return;
+  if (!event.closes) {
+    add(slug, 'headlineDrawdown 을 잰 종가가 없음', 'peakClose 와 troughClose 를 적을 것');
+    return;
+  }
+  const [peak, trough] = event.closes;
+  const moved = (trough.value / peak.value - 1) * 100;
+  if (Math.abs(moved - event.drawdown) > 0.06) {
+    add(slug, 'headlineDrawdown 이 종가와 다름', `${peak.date} ${peak.value} → ${trough.date} ${trough.value} 은 ${moved.toFixed(1)}%`);
   }
 }
 
@@ -339,6 +356,7 @@ async function main(): Promise<void> {
     checked += 1;
     const summary = (front.match(/^\s*summary:\s*(.+)$/m) || [, ''])[1];
     checkSummaryAgainstFigures(slug, summary, event, rates);
+    checkCloses(slug, event);
     checkParenInLinkUrl(slug, body);
     checkReferenceLinks(slug, body);
     checkRepoRules(slug, body);

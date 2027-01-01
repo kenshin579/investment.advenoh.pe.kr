@@ -13,6 +13,12 @@ export type Indicator =
   | { kind: 'fixed'; note: string }
   | { kind: 'unavailable'; note: string };
 
+export interface Close {
+  /** "2024-07-16" */
+  date: string;
+  value: number;
+}
+
 export interface TimelineEvent {
   slug: string;
   title: string;
@@ -29,6 +35,8 @@ export interface TimelineEvent {
   drawdown: number | null;
   /** 달 단위 값이 아니라 frontmatter 에 적은 하루 종가로 잰 지표 */
   dailyKeys: SeriesKey[];
+  /** 고점과 저점 날의 S&P 500 종가. 하루 종가로 잰 사건에만 있다 */
+  closes?: [Close, Close];
   indicators: Record<SeriesKey, Indicator>;
 }
 

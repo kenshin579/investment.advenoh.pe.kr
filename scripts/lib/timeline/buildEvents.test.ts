@@ -91,6 +91,17 @@ describe('buildEvent', () => {
     expect(e.drawdown).toBe(-33.9);
   });
 
+  it('고점과 저점 날의 종가를 날짜와 값으로 나눈다', () => {
+    const closes = { headlineDrawdown: -86.2, peakClose: '1929-09-07 31.92', troughClose: '1932-06-01 4.40' };
+    const e = buildEvent('x', 'x', { ...frontMatter, ...closes }, false, seriesFile);
+    expect(e.closes).toEqual([
+      { date: '1929-09-07', value: 31.92 },
+      { date: '1932-06-01', value: 4.4 },
+    ]);
+    expect(buildEvent('x', 'x', frontMatter, false, seriesFile)).not.toHaveProperty('closes');
+    expect(() => buildEvent('x', 'x', { ...frontMatter, ...closes, peakClose: '31.92' }, false, seriesFile)).toThrow('종가는');
+  });
+
   it('headlineDrawdown 이 없으면 자동 계산값을 쓴다', () => {
     const e = buildEvent('x', 'x', frontMatter, false, seriesFile);
     expect(e.drawdown).toBe(-84.76);

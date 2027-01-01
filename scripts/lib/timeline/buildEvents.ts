@@ -12,6 +12,12 @@ type EventCommon = {
    */
   headlineDrawdown?: number;
   /**
+   * headlineDrawdown 을 잰 두 날짜와 그날의 종가. "2024-07-16 5667.20" 처럼 적는다.
+   * 투자 역사 그래프의 선은 달 평균이라 낙폭이 얕게 보인다. 사건의 양 끝만 이 값으로 그린다.
+   */
+  peakClose?: string;
+  troughClose?: string;
+  /**
    * headlineDrawdown 을 잰 두 날짜에 나스닥과 코스피의 종가가 움직인 폭. 생략하면 월간 데이터로 계산한다.
    *
    * 하루 종가로 잰 S&P 500 옆에 달 단위 값을 두면 견줄 수 없다 (코로나: 나스닥 월말 -10.1% vs 종가 -30.1%).
@@ -21,6 +27,12 @@ type EventCommon = {
   /** S&P 500 이 아직 고점을 되찾지 못했다. 저점이 바뀔 수 있어 기간 옆에 밝힌다 */
   ongoing?: boolean;
 };
+
+export interface Close {
+  /** "2024-07-16" */
+  date: string;
+  value: number;
+}
 
 export type EventFrontMatter =
   | ({ kind: 'drawdown'; peak: YearMonth; trough: YearMonth } & EventCommon)
@@ -44,6 +56,8 @@ export interface TimelineEvent {
   drawdown: number | null;
   /** 월간 데이터가 아니라 frontmatter 에 적은 하루 종가로 잰 지표 */
   dailyKeys: SeriesKey[];
+  /** 고점과 저점 날의 S&P 500 종가. 하루 종가로 잰 사건에만 있다 */
+  closes?: [Close, Close];
   indicators: Record<SeriesKey, Indicator>;
 }
 
@@ -120,6 +134,12 @@ const ALL_KEYS: SeriesKey[] = [
   'kospi',
 ];
 
+function parseClose(slug: string, text: string): Close {
+  const [, date, value] = /^(\d{4}-\d{2}-\d{2}) (\d+(?:\.\d+)?)$/.exec(text) ?? [];
+  if (!date) throw new Error(`${slug}: 종가는 "2024-07-16 5667.20" 처럼 적는다: ${text}`);
+  return { date, value: Number(value) };
+}
+
 /**
  * frontmatter의 event 블록과 시계열을 결합해 타임라인 사건 하나를 만든다.
  *
@@ -173,6 +193,7 @@ export function buildEvent(
     // 손으로 넣은 값이 있으면 그것이 이긴다. 금과 금리, 물가는 언제나 자동 계산이다.
     drawdown: fm.headlineDrawdown ?? computed,
     dailyKeys,
+    ...(fm.peakClose && fm.troughClose && { closes: [parseClose(slug, fm.peakClose), parseClose(slug, fm.troughClose)] }),
     indicators,
   };
 }

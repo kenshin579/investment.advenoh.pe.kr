@@ -14,6 +14,8 @@ event:
   label: 2차 세계대전
   summary: 전쟁 초반 생산은 크게 늘었지만 S&P 500은 30개월 동안 43.5% 내렸다. 진주만 공습 넉 달 반 뒤인 1942년 4월 28일이 저점이고, 그 뒤로는 전쟁 중에도 올랐다.
   # 일별 종가 1939-10-25 13.21 → 1942-04-28 7.47 = -43.45% (Yahoo Finance ^GSPC, Yardeni Research 약세장 표도 같은 날짜와 값). 자동 계산은 월평균이라 -39.22% 가 나온다
+  peakClose: 1939-10-25 13.21
+  troughClose: 1942-04-28 7.47
   headlineDrawdown: -43.5
 stub: false
 ---

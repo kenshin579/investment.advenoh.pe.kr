@@ -42,6 +42,7 @@ function anchorAt(clientX: number, { left, width }: DOMRect): number {
  */
 export function useChartZoom(line: Line, events: ChartEvent[], wide: Size) {
   const full = useMemo(() => fullView(line), [line]);
+  const wheelRef = useRef<HTMLDivElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const plotRef = useRef<HTMLDivElement>(null);
   const [hint, setHint] = useState('');
@@ -92,17 +93,22 @@ export function useChartZoom(line: Line, events: ChartEvent[], wide: Size) {
     };
   }, []);
 
-  // 리액트의 onWheel 은 passive 라 페이지가 함께 움직이는 것을 막지 못한다
+  // 리액트의 onWheel 은 passive 라 페이지가 함께 움직이는 것을 막지 못한다.
+  // 넓은 화면에서는 제목이 그래프를 덮고 있어 둘을 감싼 칸에서 듣는다
   useEffect(() => {
+    const target = wheelRef.current;
     const area = areaRef.current;
-    if (!area) return;
+    if (!target || !area) return;
     let hiding = 0;
     const onWheel = (event: WheelEvent) => {
+      const box = area.getBoundingClientRect();
+      // 좁은 화면에서는 제목이 그래프 위쪽에 따로 있다
+      if (event.clientY < box.top) return;
       clearTimeout(hiding);
       if (event.ctrlKey || event.metaKey) {
         event.preventDefault();
         setHint('');
-        const share = anchorAt(event.clientX, area.getBoundingClientRect());
+        const share = anchorAt(event.clientX, box);
         cancelAnimationFrame(gliding.current);
         dispatch({ move: (view) => zoomView(view, wheelFactor(event), view.from + share * (view.to - view.from), full) });
         return;
@@ -111,9 +117,9 @@ export function useChartZoom(line: Line, events: ChartEvent[], wide: Size) {
       setHint(`${/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'}를 누르고 굴리면 확대된다`);
       hiding = window.setTimeout(() => setHint(''), 900);
     };
-    area.addEventListener('wheel', onWheel, { passive: false });
+    target.addEventListener('wheel', onWheel, { passive: false });
     return () => {
-      area.removeEventListener('wheel', onWheel);
+      target.removeEventListener('wheel', onWheel);
       clearTimeout(hiding);
     };
   }, [full]);
@@ -137,6 +143,11 @@ export function useChartZoom(line: Line, events: ChartEvent[], wide: Size) {
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const held = pointers.current;
     if (!held.has(event.pointerId)) return;
+    // 그래프 밖에서 뗀 마우스는 뗀 것을 알려 주지 않는다
+    if (event.buttons === 0) {
+      held.delete(event.pointerId);
+      return;
+    }
     const isPinch = held.size > 1;
     if (!isDragging.current) {
       if (!isPinch && (isFull || Math.abs(event.clientX - pressedAt.current) < DRAG_FROM)) return;
@@ -195,6 +206,7 @@ export function useChartZoom(line: Line, events: ChartEvent[], wide: Size) {
 
   return {
     ...frame,
+    wheelRef,
     areaRef,
     plotRef,
     hint,

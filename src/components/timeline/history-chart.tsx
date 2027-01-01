@@ -44,7 +44,11 @@ interface HistoryChartProps {
 export function HistoryChart({ chart, children }: HistoryChartProps) {
   const { start, last, events } = chart;
   const line = useMemo(() => toLine(chart), [chart]);
-  const { view, size, places, areaRef, plotRef, hint, isFull, zoomIn, zoomOut, reset, handlers } = useChartZoom(line, events, WIDE);
+  const { view, size, places, wheelRef, areaRef, plotRef, hint, isFull, zoomIn, zoomOut, reset, handlers } = useChartZoom(
+    line,
+    events,
+    WIDE,
+  );
   const initial = useMemo(() => {
     const full = fullView(line);
     return { narrow: placeEvents(line, events, full, NARROW), wide: placeEvents(line, events, full, WIDE) };
@@ -56,7 +60,7 @@ export function HistoryChart({ chart, children }: HistoryChartProps) {
 
   return (
     <section>
-      <div className="relative wide:h-[740px]">
+      <div ref={wheelRef} className="relative wide:h-[740px]">
         <div
           className={cn(
             'px-gutter pt-7 wide:absolute wide:left-0 wide:top-0 wide:z-[1] wide:pt-12 wide:transition-opacity',

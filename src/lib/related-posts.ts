@@ -1,6 +1,7 @@
 /** 글 화면에서 시리즈의 몇째 글인지 적고, 끝의 "이어서 읽기" 에 넣을 글을 고른다 */
 import type { BlogPost } from '@/types/blog';
 import { hasCategory } from './post-view';
+import { compareInSeries } from './series';
 
 export interface RelatedPost {
   post: BlogPost;
@@ -20,9 +21,7 @@ export function ordinalPost(index: number): string {
 /** 같은 시리즈의 글을 먼저 나온 것부터. 혼자인 시리즈는 이어 읽을 것이 없으므로 빈 배열이다 */
 export function seriesPosts(post: BlogPost, posts: BlogPost[]): BlogPost[] {
   if (!post.series) return [];
-  const same = posts
-    .filter((item) => item.series === post.series)
-    .sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug));
+  const same = posts.filter((item) => item.series === post.series).sort(compareInSeries);
   return same.length > 1 ? same : [];
 }
 

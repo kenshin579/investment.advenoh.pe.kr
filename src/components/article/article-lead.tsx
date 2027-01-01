@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Figure } from '@/components/posts/figure';
 import { QUIZ_ID } from '@/lib/post-document';
 import { figureWidth, formatLongDay, splitTitle } from '@/lib/post-view';
+import { seriesHref } from '@/lib/series';
 import type { BlogPost } from '@/types/blog';
 
 interface ArticleLeadProps {
@@ -51,7 +52,7 @@ export function ArticleLead({ post, seriesOrder }: ArticleLeadProps) {
           )}
           {post.series && seriesOrder && (
             <span>
-              <Link href={`/series/${encodeURIComponent(post.series)}/`} prefetch={false} className={LINK}>
+              <Link href={seriesHref(post.series)} prefetch={false} className={LINK}>
                 {post.series}
               </Link>{' '}
               시리즈의 {seriesOrder}

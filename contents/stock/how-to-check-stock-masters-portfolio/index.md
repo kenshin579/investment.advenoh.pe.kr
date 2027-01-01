@@ -19,6 +19,7 @@ tags:
   - Gurufocus
   - WhaleWisdom
 series: "주식 대가들의 포트폴리오"
+seriesOrder: 1
 ---
 
 # 1. 개요

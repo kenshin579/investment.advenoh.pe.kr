@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { PageHead } from '@/components/page-head';
 import { PostRow } from '@/components/posts/post-row';
 import { SectionHead } from '@/components/section-head';
 import type { ListedPost } from '@/lib/post-view';
@@ -17,10 +18,9 @@ export function PostArchive({ title, posts, children }: PostArchiveProps) {
 
   return (
     <div className="mx-auto w-full max-w-page px-gutter pt-11">
-      <h1 className="text-[clamp(40px,6.2vw,72px)] font-bold leading-[1.12] tracking-[-0.04em]">{title}</h1>
-      <p className="mt-3 text-lg text-muted-foreground">
+      <PageHead title={title}>
         글 {posts.length}편{children}
-      </p>
+      </PageHead>
       {[...years].map(([year, items]) => (
         <section key={year} className="pt-14">
           <SectionHead title={`${year}년`} />

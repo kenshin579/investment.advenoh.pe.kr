@@ -25,6 +25,7 @@ interface MarkdownFrontMatter {
   category?: string;
   tags?: string[];
   series?: string;
+  seriesOrder?: string;
   event?: EventFrontMatter;
   stub?: boolean;
 }
@@ -44,10 +45,7 @@ interface BlogPost {
   readingTime: number;
   series?: string;
   seriesOrder?: number;
-  views: number;
-  likes: number;
   event?: EventFrontMatter;
-  hasQuiz?: boolean;
   quizCount?: number;
   stub?: boolean;
   blogHtml?: { src: string; headings: BlogHtmlHeading[]; text: string };
@@ -59,17 +57,6 @@ interface BlogPost {
 interface CategoryData {
   category: string;
   count: number;
-}
-
-interface SeriesData {
-  name: string;
-  count: number;
-  latestDate: string;
-  posts: {
-    title: string;
-    slug: string;
-    date: string;
-  }[];
 }
 
 /**
@@ -327,11 +314,8 @@ async function importMarkdownFiles(contentDir: string = 'contents'): Promise<Blo
               featuredImage: featuredImagePath || undefined,
               readingTime,
               series: frontMatter.series,
-              seriesOrder: undefined,
-              views: 0,
-              likes: 0,
+              seriesOrder: frontMatter.seriesOrder ? Number(frontMatter.seriesOrder) : undefined,
               event: frontMatter.event,
-              hasQuiz: quizCount > 0 || undefined,
               quizCount: quizCount || undefined,
               stub: frontMatter.stub === true,
               blogHtml,
@@ -372,48 +356,6 @@ function generateCategories(posts: BlogPost[]): CategoryData[] {
   return Object.entries(categoryCount)
     .sort((a, b) => b[1] - a[1])
     .map(([category, count]) => ({ category, count }));
-}
-
-function generateSeries(posts: BlogPost[]): SeriesData[] {
-  const seriesPosts = posts.filter(post => post.series);
-
-  const seriesMap = new Map<string, BlogPost[]>();
-  seriesPosts.forEach(post => {
-    if (!seriesMap.has(post.series!)) {
-      seriesMap.set(post.series!, []);
-    }
-    seriesMap.get(post.series!)!.push(post);
-  });
-
-  return Array.from(seriesMap.entries()).map(([seriesName, seriesPosts]) => {
-    const sortedPosts = seriesPosts
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-    return {
-      name: seriesName,
-      count: seriesPosts.length,
-      latestDate: sortedPosts[0].date,
-      posts: sortedPosts.map(post => ({
-        title: post.title,
-        slug: post.slug,
-        date: post.date
-      }))
-    };
-  });
-}
-
-function generateTags(posts: BlogPost[]): { tag: string; count: number }[] {
-  const tagCount: { [key: string]: number } = {};
-
-  posts.forEach(post => {
-    post.tags.forEach(tag => {
-      tagCount[tag] = (tagCount[tag] || 0) + 1;
-    });
-  });
-
-  return Object.entries(tagCount)
-    .sort((a, b) => b[1] - a[1])
-    .map(([tag, count]) => ({ tag, count }));
 }
 
 async function copyImages(contentDir: string = 'contents'): Promise<void> {
@@ -513,14 +455,10 @@ async function main() {
   // Step 2: Generate JSON data
   const posts = await importMarkdownFiles();
   const categories = generateCategories(posts);
-  const series = generateSeries(posts);
-  const tags = generateTags(posts);
 
   console.log(`\n📊 Generated data:`);
   console.log(`  - Posts: ${posts.length}`);
   console.log(`  - Categories: ${categories.length}`);
-  console.log(`  - Series: ${series.length}`);
-  console.log(`  - Tags: ${tags.length}`);
 
   await mkdir('public/data', { recursive: true });
 
@@ -539,20 +477,6 @@ async function main() {
     'utf-8'
   );
   console.log('✅ Generated: public/data/categories.json');
-
-  await writeFile(
-    'public/data/series.json',
-    JSON.stringify(series, null, 2),
-    'utf-8'
-  );
-  console.log('✅ Generated: public/data/series.json');
-
-  await writeFile(
-    'public/data/tags.json',
-    JSON.stringify(tags, null, 2),
-    'utf-8'
-  );
-  console.log('✅ Generated: public/data/tags.json');
 
   console.log('\n🎉 Static data generation complete!');
 }

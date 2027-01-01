@@ -35,7 +35,7 @@ figure{margin:26px 0 0}figcaption{font-size:14px;line-height:1.6;color:var(--sof
 
 /* 움직여 보는 그림: 그림은 .lab 안의 svg.hero, 조작은 .ctl */
 .lab{margin-top:20px}
-.hero{display:block;width:100%;overflow:visible}
+.hero{display:block;width:100%;overflow:visible;fill:var(--ink)}
 .ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px clamp(20px,4vw,48px);margin-top:20px;padding:18px clamp(14px,2.5vw,26px);background:var(--bg);border-radius:10px;align-items:start}
 .ctl .s{color:var(--soft);margin:0}
 .ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
@@ -356,7 +356,7 @@ bars('id',[['이름','작은 글자',값],…],{u:'%',n:1})  오른 값은 빨�
 function bars(id,rows,{u='%',n=1}={}){
  const v=rows.map(r=>r[2]),sp=Math.max(...v,0)-Math.min(...v,0),lo=Math.min(...v,0)<0?Math.min(...v,0)-sp*.24:0,hi=Math.max(...v,0)>0?Math.max(...v,0)+sp*.24:0,P=x=>(x-lo)/(hi-lo)*100,z=P(0);
  $(id).classList.add('div');
- $(id).innerHTML=rows.map(([a,b,x])=>`<div class="r"><div>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${x>0?`left:${z}%;width:${P(x)-z}%`:`left:${P(x)}%;width:${z-P(x)}%`};background:var(--${x>0?'up':'down'})"></i><b class="${x>0?'u':'d'}" style="${x>0?`left:calc(${P(x)}% + 8px)`:`right:calc(${100-P(x)}% + 8px)`}">${sg(x,n)}${u}</b></div></div>`).join('')}
+ $(id).innerHTML=rows.map(([a,b,x])=>`<div class="r"><div>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</div><div class="ax" style="--z:${z}%"><i style="${x>0?`left:${z}%;width:${P(x)-z}%`:`left:${P(x)}%;width:${z-P(x)}%`};background:var(--${x>0?'up':'down'})"></i><b class="${+(+x).toFixed(n)>0?'u':+(+x).toFixed(n)<0?'d':''}" style="${x>=0?`left:calc(${P(x)}% + 8px)`:`right:calc(${100-P(x)}% + 8px)`}">${sg(x,n)}${u}</b></div></div>`).join('')}
 /* ---------- 공통: 장면 넘기기 ----------
 steps({chart:{chart()와 같은 설정, 첫 계열이 따라가는 선},intro:{where:'전체 흐름',sub:'S&P 500, 일별 종가',h:'제목',p:'글(HTML)'},
  scenes:[{i:자리,name:'짧은 이름',date:'10월 24일',h:'제목',p:'글(HTML)',facts:[['S&P 500','261.84'],…],dy:-20,dx:0,dyn,dxn}]})

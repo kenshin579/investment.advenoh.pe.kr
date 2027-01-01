@@ -23,6 +23,7 @@ import { DERIVED_CATEGORIES, checkFigure } from './lib/figures';
 
 const HISTORY_DIR = join('contents', 'history');
 const TIMELINE_JSON = join('public', 'data', 'timeline.json');
+const SERIES_JSON = join('data', 'timeline', 'series.json');
 const POSTS_JSON = join('public', 'data', 'posts.json');
 const CONTENTS_DIR = 'contents';
 
@@ -87,12 +88,18 @@ function monthsBetween(a: string, b: string): number {
 // 본문 전체를 훑지 않는 이유: 본문은 다른 사건 수치(대공황 -84.8%),
 // 다른 출처(다우 -89%), 다른 기간(NBER 18개월)을 정당하게 인용한다.
 // 전부 대조하면 오탐만 쏟아진다. summary 는 이 사건만 말하는 자리라 안전하다.
+//
+// 금리는 움직인 폭(%p)이 아니라 높이로도 말하므로("19%를 넘었다") 구간의 가장 높은 값과 낮은 값도 견준다.
 // ---------------------------------------------------------------------------
-function checkSummaryAgainstFigures(slug: string, summary: string, event: TimelineEvent) {
+function checkSummaryAgainstFigures(slug: string, summary: string, event: TimelineEvent, rates: [string, number][][]) {
   const figures = Object.values(event.indicators)
     .filter((i) => typeof i.value === 'number')
     .map((i) => Math.abs(i.value as number));
   if (event.drawdown !== null) figures.push(Math.abs(event.drawdown));
+  for (const values of rates) {
+    const levels = values.filter(([month]) => month >= event.peak && month <= event.trough).map(([, value]) => value);
+    if (levels.length > 0) figures.push(Math.max(...levels), Math.min(...levels));
+  }
   if (figures.length === 0) return;
 
   for (const m of summary.matchAll(/(\d+(?:\.\d+)?)\s*%/g)) {
@@ -300,6 +307,8 @@ async function main(): Promise<void> {
     process.exit(1);
   }
   const byslug = new Map(events.map((e) => [e.slug, e]));
+  const { series } = JSON.parse(await readFile(SERIES_JSON, 'utf-8'));
+  const rates = [series.ust10y.values, series.policyRate.values];
 
   const slugs = (await readdir(HISTORY_DIR, { withFileTypes: true }))
     .filter((d) => d.isDirectory())
@@ -329,7 +338,7 @@ async function main(): Promise<void> {
 
     checked += 1;
     const summary = (front.match(/^\s*summary:\s*(.+)$/m) || [, ''])[1];
-    checkSummaryAgainstFigures(slug, summary, event);
+    checkSummaryAgainstFigures(slug, summary, event, rates);
     checkParenInLinkUrl(slug, body);
     checkReferenceLinks(slug, body);
     checkRepoRules(slug, body);

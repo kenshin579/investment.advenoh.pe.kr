@@ -29,7 +29,7 @@ function event(overrides: Partial<TimelineEvent>): TimelineEvent {
     href: '/history/a',
     stub: false,
     drawdown: -10,
-    drawdownSource: 'monthly',
+    dailyKeys: [],
     indicators: Object.fromEntries(KEYS.map((key) => [key, change])) as Record<SeriesKey, Indicator>,
     ...overrides,
   };
@@ -78,7 +78,7 @@ describe('buildEventChart', () => {
   });
 
   it('낙폭이 하루 종가 기준이면 그래프가 더 얕게 보인다고 적는다', () => {
-    const chart = buildEventChart(event({ drawdown: -56.8, drawdownSource: 'daily' }), series);
+    const chart = buildEventChart(event({ drawdown: -56.8, dailyKeys: ['sp500'] }), series);
     expect(chart.note).toContain('−56.8%');
   });
 });

@@ -25,8 +25,8 @@ export interface TimelineEvent {
   href: string;
   stub: boolean;
   drawdown: number | null;
-  /** 'daily' 면 frontmatter 의 headlineDrawdown, 'monthly' 면 자동 계산값 */
-  drawdownSource: 'monthly' | 'daily';
+  /** 달 단위 값이 아니라 frontmatter 에 적은 하루 종가로 잰 지표 */
+  dailyKeys: SeriesKey[];
   indicators: Record<SeriesKey, Indicator>;
 }
 

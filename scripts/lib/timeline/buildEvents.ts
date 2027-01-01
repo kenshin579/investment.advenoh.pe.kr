@@ -8,9 +8,16 @@ type EventCommon = {
    * 통상 인용되는 낙폭(일간 종가 고점→저점 기준). 생략하면 월간 데이터에서 계산한 값을 쓴다.
    *
    * Shiller S&P 500 은 월중 평균이고 구간도 월 단위라, 자동 계산값이 세상이 아는 숫자와
-   * 벌어진다 (코로나: 자동 -19.07% vs 통상 -34%). 손으로 넣는 숫자는 이것 하나뿐이다.
+   * 벌어진다 (코로나: 자동 -19.07% vs 통상 -34%).
    */
   headlineDrawdown?: number;
+  /**
+   * headlineDrawdown 을 잰 두 날짜에 나스닥과 코스피의 종가가 움직인 폭. 생략하면 월간 데이터로 계산한다.
+   *
+   * 하루 종가로 잰 S&P 500 옆에 달 단위 값을 두면 견줄 수 없다 (코로나: 나스닥 월말 -10.1% vs 종가 -30.1%).
+   */
+  nasdaqDaily?: number;
+  kospiDaily?: number;
 };
 
 export type EventFrontMatter =
@@ -32,8 +39,8 @@ export interface TimelineEvent {
   href: string;
   stub: boolean;
   drawdown: number | null;
-  /** drawdown 이 어느 기준에서 나왔는지. 'daily' 는 frontmatter 의 headlineDrawdown */
-  drawdownSource: 'monthly' | 'daily';
+  /** 월간 데이터가 아니라 frontmatter 에 적은 하루 종가로 잰 지표 */
+  dailyKeys: SeriesKey[];
   indicators: Record<SeriesKey, Indicator>;
 }
 
@@ -128,10 +135,18 @@ export function buildEvent(
 
   const computed = indicators.sp500.kind === 'change' ? indicators.sp500.value : null;
 
-  // 손으로 넣은 값이 있으면 화면에 보이는 지수 지표도 그 값으로 맞춘다.
+  // 손으로 넣은 값이 있으면 화면에 보이는 지표도 그 값으로 맞춘다.
   // 그러지 않으면 지표(-19%)와 drawdown 필드(-34%)가 서로 다른 숫자를 말하게 된다.
-  if (fm.headlineDrawdown !== undefined) {
-    indicators.sp500 = { kind: 'change', value: fm.headlineDrawdown };
+  const daily: [SeriesKey, number | undefined][] = [
+    ['sp500', fm.headlineDrawdown],
+    ['nasdaq', fm.nasdaqDaily],
+    ['kospi', fm.kospiDaily],
+  ];
+  const dailyKeys: SeriesKey[] = [];
+  for (const [key, value] of daily) {
+    if (value === undefined) continue;
+    indicators[key] = { kind: 'change', value };
+    dailyKeys.push(key);
   }
 
   return {
@@ -145,9 +160,9 @@ export function buildEvent(
     trough: to,
     href: `/history/${slug}`,
     stub,
-    // 손으로 넣은 값이 있으면 그것이 이긴다. 나머지 지표는 언제나 자동 계산이다.
+    // 손으로 넣은 값이 있으면 그것이 이긴다. 금과 금리, 물가는 언제나 자동 계산이다.
     drawdown: fm.headlineDrawdown ?? computed,
-    drawdownSource: fm.headlineDrawdown === undefined ? 'monthly' : 'daily',
+    dailyKeys,
     indicators,
   };
 }

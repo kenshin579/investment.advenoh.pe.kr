@@ -2,6 +2,8 @@ const LINKS = [
   { href: '/search/', label: '검색' },
   { href: '/rss.xml', label: 'RSS' },
   { href: '/sitemap.xml', label: '사이트맵' },
+  // advenoh.pe.kr 아래 사이트가 함께 쓰는 안내 (v2.advenoh.pe.kr 저장소)
+  { href: 'https://advenoh.pe.kr/ko/privacy/', label: '개인정보 처리 안내' },
   { href: 'https://blog.advenoh.pe.kr/', label: 'IT 블로그' },
   { href: 'https://www.instagram.com/frank.coffeetime', label: '커피 인스타그램' },
   { href: 'https://www.instagram.com/frank.photosnap', label: '사진 인스타그램' },
